@@ -28,7 +28,7 @@ Mọi module phải dùng đúng các tên và định dạng trong file này. �
 | `WG_ADMIN_DSN` | Chuỗi kết nối superuser tới cụm PostgreSQL. **Bắt buộc** | không có; thiếu thì báo lỗi rõ ràng |
 | `WG_EXEC_PASSWORD`, `WG_READER_PASSWORD` | Mật khẩu hai tài khoản cục bộ | `wg_exec_local`, `wg_reader_local` |
 | `WG_BENCH` | Thư mục `wgbench` | `<gốc kho>/wgbench` |
-| `WG_NGUON` | Thư mục nguồn đã tải | `<gốc kho>/nguon` |
+| `WG_NGUON` | Thư mục `nguon/` của kho `windowguard-data` đã clone (00 mục 7) | `<gốc kho>/../windowguard-data/nguon` |
 | `WG_PGDATA`, `WG_PGPORT` | Cụm phát triển | `/var/tmp/wg_pgdata`, `54329` |
 | `WG_LLM_CONFIG` | File cấu hình model | `~/.wg/llm_config.yaml` |
 | `WG_LLM_LEDGER` | Sổ chi phí | `harness/runs/llm/ledger.jsonl` |

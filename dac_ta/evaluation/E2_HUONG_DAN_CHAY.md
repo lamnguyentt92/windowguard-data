@@ -10,7 +10,7 @@ Mọi lệnh chạy trong thư mục `harness/`, đã bật môi trường Pytho
 |---|---|---|
 | Công cụ đúng, môi trường phát triển (DSN cổng 54329) | `wg-eval check --expect-pg-net emulated` | `RESULT: PASS` |
 | Công cụ đúng, môi trường Docker (DSN cổng 54330) | `wg-eval check --expect-pg-net extension` | `RESULT: PASS` |
-| Nguồn đúng | `wg-eval source verify` | 40 nguồn khớp mã SHA-256 (`WG_NGUON` trỏ tới thư mục `nguon/` của kho dữ liệu chung) |
+| Nguồn đúng, cùng một bản với cả nhóm | `git -C "$WG_NGUON/.." rev-parse HEAD` rồi `wg-eval source verify` | Commit trùng với commit ghi ở `docs/DANG_KY_TRUOC.md`; 40/40 nguồn khớp mã SHA-256 (cách lấy dữ liệu: 00 mục 7). Từ Khóa 1 trở đi không `git pull` kho dữ liệu nữa |
 | Đã khóa lần 1 và lần 2, không file nào bị đổi từ lúc khóa | `python scripts/khoa.py kiem --lan 1` và `python scripts/khoa.py kiem --lan 2` | Cả hai in "không có khác biệt", và hai file khóa đã commit |
 | Ổ đĩa, thời gian | `df -h` | còn ít nhất 10 GB |
 

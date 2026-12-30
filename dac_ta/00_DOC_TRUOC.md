@@ -23,7 +23,7 @@ Ba thứ, nằm trong một kho Git của nhóm:
 | `AGENTS.md` | Luật cho công cụ AI viết code. Chép vào gốc kho mã | AI |
 | `modules/M00` … `M16` | Đặc tả từng module: đầu vào, đầu ra, từng bước xử lý, kiểm thử phải qua, prompt mẫu | Người làm module đó; đưa cho AI |
 | `evaluation/E1` … `E3` | Đánh giá: mục đích, dữ liệu, cách đo, cách chạy, kế hoạch đăng ký trước | Cả nhóm |
-| `du_lieu/` | Danh sách 40 nguồn, script tải, prompt nguyên văn, dự án mini để tự kiểm tra, thiết kế 7 cặp giá trị | Chương trình đọc |
+| `du_lieu/` | Danh sách 40 nguồn, prompt nguyên văn, dự án mini để tự kiểm tra, thiết kế 7 cặp giá trị | Chương trình đọc |
 
 ## 3. Cách làm một module bằng vibe coding
 
@@ -92,4 +92,35 @@ Ngoài ra có một loại **đối chứng**, ký hiệu `D` (ràng buộc ch�
 - Python 3.12, Git, Docker, PostgreSQL 16 (cả phần client, vì cần `pg_dump` bản 16).
 - Một công cụ AI viết code.
 - Khóa API và file cấu hình model cho phần LLM: giảng viên cấp khi tới mốc 6. Trước đó dùng `stub`.
-- File nén bản sao của nguồn số 14 và số 40 (hai kho này không còn tải trực tiếp được): giảng viên phát.
+- Tài khoản GitHub đã được giảng viên mời vào kho dữ liệu chung `windowguard-data` (mục 7).
+
+## 7. Lấy dữ liệu: kho chung `windowguard-data`
+
+Cả nhóm dùng **một** bản dữ liệu duy nhất, để ở kho riêng tư:
+
+**https://github.com/lamnguyentt92/windowguard-data**
+
+| Trong kho | Là gì |
+|---|---|
+| `nguon/` | File migration SQL của các dự án nguồn, đúng commit đã ghim |
+| `dac_ta/` | Bộ đặc tả này. Có bản mới thì giảng viên cập nhật ở đây |
+| `dac_ta/du_lieu/40_nguon.csv` | Danh sách 40 nguồn và mã SHA-256 của từng nguồn |
+| `kiem_tra_nguon.py` | Kiểm tra dữ liệu trên máy có đúng từng byte không |
+
+Kho riêng tư nên Git cần biết bạn là ai. Làm một lần: nhận lời mời trong email của GitHub, rồi trong Linux hoặc WSL2 chạy `sudo apt install gh`, `gh auth login` (chọn GitHub.com, HTTPS, đăng nhập bằng trình duyệt). Không đăng nhập thì `git clone` báo `Repository not found`.
+
+Sau đó lấy dữ liệu:
+
+```
+git clone https://github.com/lamnguyentt92/windowguard-data.git
+cd windowguard-data
+bash dac_ta/du_lieu/tai_40_nguon.sh nguon      # tải nốt nguồn 12, 18, 35 từ kho gốc
+python3 kiem_tra_nguon.py                      # phải in: 40/40 nguon dung
+echo "export WG_NGUON=\"$PWD/nguon\"" >> ~/.bashrc && source ~/.bashrc
+```
+
+- **Vì sao phải tải thêm ba nguồn?** Giấy phép của ba dự án đó cấm người khác phân phối lại, nên kho chung không chứa chúng. Lệnh trên tải thẳng từ kho gốc, đúng commit.
+- **Chưa đủ 40/40 thì dừng lại sửa**, đừng làm tiếp: sai một file là mọi kết quả phía sau lệch với các bạn khác.
+- `windowguard-data` chỉ để **đọc dữ liệu**. Code của nhóm nằm ở một kho khác (cấu trúc ở `01_KIEN_TRUC.md` mục 6). Đừng chép `nguon/` sang kho code.
+- Có thông báo cập nhật thì `git pull`, rồi chạy lại `kiem_tra_nguon.py`. Từ Khóa 1 (mốc 8) trở đi thì không cập nhật nữa.
+- Không chuyển kho sang công khai và không gửi `nguon/` cho người ngoài nhóm.

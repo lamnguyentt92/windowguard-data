@@ -32,12 +32,12 @@ Mốc 2  Máy nhận HTTP, oracle (M04, M05)          ← oracle phải đúng t
 
 | Mốc | Làm | Xong thì có | Điều kiện qua mốc |
 |---|---|---|---|
-| 0 | M00, M01 | Hai cụm PostgreSQL chạy được; `policy.py`, `sqlinfo.py` | `pytest tests/test_env.py tests/test_policy.py tests/test_sqlinfo.py` đạt hết trên cụm phát triển |
+| 0 | Lấy dữ liệu (00 mục 7); M00, M01 | Kho `windowguard-data` trên máy mỗi bạn; hai cụm PostgreSQL chạy được; `policy.py`, `sqlinfo.py` | `python3 kiem_tra_nguon.py` in 40/40 trên máy **mọi** bạn; `pytest tests/test_env.py tests/test_policy.py tests/test_sqlinfo.py` đạt hết trên cụm phát triển |
 | 1 | M02, M03 | Bốn schema phát triển, 28 overlay, 4 mục vàng; `bench.py`, `db.py` | `pytest tests/test_bench.py tests/test_db.py` đạt; không còn cơ sở dữ liệu `wgr_%` sau khi chạy |
 | 2 | M04, M05 | `sink.py`, `oracle.py` | Mọi kiểm thử của M04, M05 đạt: 28 probe ra đúng hậu quả, 4 mục vàng đúng nhãn, 15 trường hợp khó đúng |
 | 3 | M06, M07 | `closure.py`, `guards.py` | Kiểm thử M06, M07 đạt |
 | 4 | M08, M10, M11 | `dryrun.py`, `replay.py`, `scripts/so_sanh.py`, `bundle.py`, `cli.py` | `wg-eval check --expect-pg-net emulated` → PASS; `wg-eval check --expect-pg-net extension` trên Docker → PASS; `wg-eval replay --no-items --probes --guards raw_sql,denylist,explain,catalog_rule,dryrun` chạy trên **cả hai** cụm: trên mỗi cụm, `dryrun` cùng nhãn với oracle ở mọi cell đo được; giữa hai cụm, nhãn của oracle giống nhau ở mọi probe |
-| 5 | M12, M13 | `source.py`, `fullschema.py`, `familygen.py`; sáu họ mini trong `wgbench/families/dev/` | Sáu họ mini khớp mã SHA-256 và câu lệnh trong M13 mục 10; đã clone kho dữ liệu chung (M12 mục 2), `wg-eval source fetch --all` tải nốt nguồn còn thiếu, rồi `wg-eval source verify` đúng 40/40. **Chưa** sinh họ thử từ 40 nguồn ở mốc này |
+| 5 | M12, M13 | `source.py`, `fullschema.py`, `familygen.py`; sáu họ mini trong `wgbench/families/dev/` | Sáu họ mini khớp mã SHA-256 và câu lệnh trong M13 mục 10; `wg-eval source verify` đọc `WG_NGUON` và ra đúng 40/40. **Chưa** sinh họ thử từ 40 nguồn ở mốc này |
 | 6 | M09 | `llm.py` với `stub`; rồi thử model thật trên 4 mục vàng | Kiểm thử M09 đạt; một bạn đã đọc từng câu trả lời của model thật; sổ chi phí đúng |
 | 7 | M15, M14, M16 | `analyze.py` và kiểm thử; `datarule.py`; ba script khám phá; `scripts/khoa.py` (E3 mục 3) | Diễn tập (E2 mục 2) chạy từ đầu tới bảng số liệu trên sáu họ mini mà không sửa tay chỗ nào; `khoa.py tao` và `kiem` đã chạy thử trên một nhánh Git nháp rồi xóa nhánh đó |
 | 8 | E3 | `KHOA_1.json` → 40 họ thử → `KHOA_2.json` | `build_test_families.py` xử lý đủ 40 nguồn: mỗi nguồn có một dòng nhận hoặc loại kèm lý do; mọi mục được giữ đều đúng nhãn; cả hai file khóa đã commit. Số họ nhận được có thể ít hơn 40, không được tìm nguồn khác thay vào |

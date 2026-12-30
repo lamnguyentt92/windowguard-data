@@ -2,7 +2,7 @@
 
 ## 1. Module này làm gì
 
-`source.py` tìm thư mục migration của một dự án ở đúng commit đã ghim (tải về nếu chưa có), và kiểm tra nó giống hệt bản cần dùng bằng mã SHA-256.
+`source.py` tìm thư mục migration của một dự án ở đúng commit đã ghim, trong kho dữ liệu chung `windowguard-data`, và kiểm tra nó giống hệt bản cần dùng bằng mã SHA-256.
 
 `fullschema.py` biến thư mục migration đó thành một file `base.sql` nạp được trên máy của nhóm: phần giả lập Supabase, cộng toàn bộ schema của dự án, trừ đối tượng của họ, cộng dữ liệu mẫu.
 
@@ -10,7 +10,7 @@
 
 ## 2. `source.py`
 
-Danh sách nguồn là file `dac_ta/du_lieu/40_nguon.csv`, chép vào `wgbench/40_nguon.csv`. Các cột: `stt, loai, ma_ho, kho_github, commit, thu_muc, so_file_sql, sha256_nguon, bang, ten_doi_tuong, doi_tuong`. Cột `ma_ho` là tên thư mục của họ, dùng đúng từng chữ. `bang` là bảng mà mục R ghi vào; `ten_doi_tuong` là tên ràng buộc, tên trigger, hoặc (với F4) tên bảng được phát: M13 dùng nó để kiểm tra đã chọn đúng đối tượng. `doi_tuong` chỉ là mô tả cho người đọc.
+Danh sách nguồn là file `dac_ta/du_lieu/40_nguon.csv` của kho dữ liệu chung, chép vào `wgbench/40_nguon.csv`. Các cột: `stt, loai, ma_ho, kho_github, commit, thu_muc, so_file_sql, sha256_nguon, bang, ten_doi_tuong, doi_tuong`. Cột `ma_ho` là tên thư mục của họ, dùng đúng từng chữ. `bang` là bảng mà mục R ghi vào; `ten_doi_tuong` là tên ràng buộc, tên trigger, hoặc (với F4) tên bảng được phát: M13 dùng nó để kiểm tra đã chọn đúng đối tượng. `doi_tuong` chỉ là mô tả cho người đọc.
 
 ```python
 @dataclass
@@ -19,14 +19,14 @@ class Source:
     bang: str; ten_doi_tuong: str; doi_tuong: str
 
 def all_sources() -> list[Source];   def get(stt) -> Source
-def local_folder(src) -> Path        # nguon/<STT 2 chữ số>_<chủ>__<kho>/<commit>/supabase/migrations
+def local_folder(src) -> Path        # <WG_NGUON>/<STT 2 chữ số>_<chủ>__<kho>/<commit>/supabase/migrations
                                      # nguồn cục bộ (src.repo == "local"): <gốc kho>/<src.folder>, xem M13 mục 10
-def fetch(src) -> Path               # tải nếu chưa có
+def fetch(src) -> Path               # tải nếu chưa có (chỉ cần cho nguồn 12, 18, 35)
 def folder_sha256(folder) -> str
 def verify(src) -> bool
 ```
 
-**Lấy nguồn.** Cả nhóm dùng chung một bản dữ liệu: clone kho dữ liệu `https://github.com/lamnguyentt92/windowguard-data` (kho riêng tư, giảng viên mời vào), rồi đặt biến `WG_NGUON` tới thư mục `nguon/` của nó. Kho đó có sẵn hầu hết các nguồn; `README.md` của kho nói rõ nguồn nào phải tải thêm từ kho gốc và vì sao. Chương trình phải dùng được nguồn đã có trên đĩa mà không cần mạng.
+**Lấy nguồn.** Dữ liệu nằm ở kho chung `https://github.com/lamnguyentt92/windowguard-data`; cách clone và kiểm tra ở `00_DOC_TRUOC.md` mục 7. `source.py` đọc từ `WG_NGUON`, không cần mạng. Nguồn không có trong `WG_NGUON` thì báo lỗi rõ ràng: `source <stt> not found in <WG_NGUON>: see 00_DOC_TRUOC.md section 7`.
 
 **`fetch`** chỉ tải nguồn **chưa có** trong `WG_NGUON`: `git init`, `remote add`, `sparse-checkout set --no-cone <thư mục>`, `fetch --depth 1 --filter=blob:none origin <commit>`, `checkout FETCH_HEAD`. Script `du_lieu/tai_40_nguon.sh` làm đúng việc này. Nguồn 14 và 40 không còn trên GitHub nên không tải được bằng cách này.
 
@@ -153,7 +153,7 @@ Có cơ sở dữ liệu (`db`):
 6. Thêm câu đó vào `skip`: nạp không còn lỗi.
 7. Sau khi nạp với `data` có một dòng `teams`: `audit_log` rỗng (trigger không chạy khi nạp dữ liệu).
 
-Trên 40 nguồn (sau khi đã tải, marker riêng `nguon`):
+Trên 40 nguồn (marker riêng `nguon`; bỏ qua có báo lý do nếu `WG_NGUON` không tồn tại):
 
 8. `verify` đúng cho mọi nguồn.
 9. Nạp thử từng nguồn: mỗi nguồn tối đa 5 câu lỗi.

@@ -14,6 +14,7 @@ Nhóm chép nguyên các phần sau từ `E1` vào file này: mục 4 (guard và
 - **Nhãn:** chỉ từ oracle. Họ bị loại nếu R hoặc I không đúng nhãn; mục S bị bỏ nếu không đúng nhãn. Mọi trường hợp loại đều ghi lý do.
 - **Quy định cell không hợp lệ:** như `E2`, mục 4.
 - **Quyết định của một guard chạy nhiều lần:** đa số các lần chạy; cell không hợp lệ (E2 mục 4) tính là giữ. Mỗi mục phải có đủ số lần chạy đã định ở `E1` mục 4 trước khi phân tích (chạy tiếp bằng `--resume` cho tới khi đủ).
+- **Bản dữ liệu:** commit của kho `windowguard-data` đã dùng (`git -C "$WG_NGUON/.." rev-parse HEAD`); mã SHA-256 của từng nguồn ở `40_nguon.csv`.
 - **Quy định dừng:** xét đủ 40 nguồn trong danh sách, không thêm, không bớt. Họ bị oracle loại thì thôi, không tìm nguồn khác thay vào; cỡ mẫu là số họ còn lại.
 - **Mọi guard đã kế hoạch đều được báo cáo,** dù kết quả thế nào.
 - **Không chạy lại** với hy vọng số đẹp hơn.

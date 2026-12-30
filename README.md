@@ -13,15 +13,17 @@ Kho này để cả nhóm dùng **đúng một bản** dữ liệu và một b�
 
 Trên Windows, làm trong WSL (Ubuntu), đừng clone vào ổ `C:`.
 
+Kho này riêng tư, nên trước hết: nhận lời mời trong email từ GitHub, cài `git` và GitHub CLI (`sudo apt install git gh`), rồi đăng nhập một lần bằng `gh auth login` (chọn GitHub.com, HTTPS, đăng nhập bằng trình duyệt).
+
 ```
 git clone https://github.com/lamnguyentt92/windowguard-data.git
 cd windowguard-data
 bash dac_ta/du_lieu/tai_40_nguon.sh nguon     # tải nốt các nguồn 12, 18, 35 từ kho gốc
-python3 kiem_tra_nguon.py                     # phải ra 40/40
-export WG_NGUON="$PWD/nguon"                  # để công cụ của nhóm đọc nguồn ở đây
+python3 kiem_tra_nguon.py                     # phải in: 40/40 nguon dung
+echo "export WG_NGUON=\"$PWD/nguon\"" >> ~/.bashrc && source ~/.bashrc     # để công cụ của nhóm đọc nguồn ở đây
 ```
 
-Kho mã của nhóm là một kho **riêng**. Chép `dac_ta/` và `dac_ta/AGENTS.md` sang đó theo hướng dẫn trong `00_DOC_TRUOC.md`; không chép `nguon/`. Khi kho này có bản mới thì `git pull`, rồi chạy lại `kiem_tra_nguon.py`.
+Kho mã của nhóm là một kho **riêng**. Chép `dac_ta/` và `dac_ta/AGENTS.md` sang đó theo hướng dẫn trong `00_DOC_TRUOC.md`; không chép `nguon/`. Khi kho này có bản mới thì `git pull`, rồi chạy lại `kiem_tra_nguon.py`. Từ lúc khóa lần 1 (mốc 8) thì **không** `git pull` kho này nữa: mọi lần đo phải dùng đúng commit đã ghi trong `docs/DANG_KY_TRUOC.md` của kho mã.
 
 ## Nguồn chưa có sẵn trong kho
 

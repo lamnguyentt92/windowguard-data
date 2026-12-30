@@ -6,8 +6,9 @@ Hệ thống có ba giai đoạn, giống tổ chức một kỳ thi: **ra đề
 
 ```
  GIAI ĐOẠN 1: RA ĐỀ (chuẩn bị dữ liệu)
- 40_nguon.csv
-    │  source.py: tải thư mục migration ở commit đã ghim, kiểm mã SHA-256
+ kho dữ liệu chung windowguard-data (00 mục 7)
+    │  40_nguon.csv: danh sách nguồn và mã SHA-256
+    │  source.py: tìm nguồn trong WG_NGUON, kiểm mã SHA-256
     ▼
  nguon/<STT>_<chủ>__<kho>/<commit>/supabase/migrations/*.sql
     │  fullschema.py: cắt câu, lọc, che khóa, ghép thành base.sql
@@ -55,7 +56,7 @@ Bên dưới cả ba giai đoạn là **hai lớp nền**:
 | M09 | `wg/llm.py` | Ba guard LLM, sổ chi phí | Mục thử, tên cơ sở dữ liệu, tên model | `JudgeResult` |
 | M10 | `wg/replay.py`, `scripts/so_sanh.py` | Chạy thí nghiệm | Danh sách mục, danh sách guard | `decisions.jsonl` |
 | M11 | `wg/bundle.py`, `wg/cli.py` | Đóng gói; chương trình dòng lệnh `wg-eval` | Thư mục kết quả | File zip |
-| M12 | `wg/source.py`, `wg/fullschema.py` | Tải nguồn; dựng schema đầy đủ | `40_nguon.csv` | `base.sql` |
+| M12 | `wg/source.py`, `wg/fullschema.py` | Đọc và kiểm nguồn; dựng schema đầy đủ | `40_nguon.csv`, `nguon/` của kho dữ liệu chung | `base.sql` |
 | M13 | `wg/familygen.py`, `scripts/build_test_families.py` | Sinh họ thử | Một nguồn, một loại F | Thư mục họ thử |
 | M14 | `wg/datarule.py` | Guard luật đọc dữ liệu (khám phá) | Câu lệnh, tên cơ sở dữ liệu | `GuardDecision` |
 | M15 | `analysis/analyze.py` | Thống kê, bảng, con số | Các file zip | `analysis/out/<nhãn>/` |
@@ -124,7 +125,6 @@ windowguard/
 ├── dac_ta/                       bộ đặc tả này
 ├── docs/                         DANG_KY_TRUOC.md (theo E3, điền trước khi chạy), DECISIONS.md, NHAT_KY_SAI_LECH.md,
 │                                 NHAT_KY_AI.md, KHOA_1.json, KHOA_2.json
-├── nguon/                        40 nguồn, nếu không đặt WG_NGUON (KHÔNG commit)
 ├── harness/
 │   ├── pyproject.toml
 │   ├── wg/                       các module Python
@@ -145,9 +145,11 @@ windowguard/
 └── results/                      file zip của lần chạy chính (commit, để ai cũng phân tích lại được)
 ```
 
-`.gitignore` phải có: `nguon/`, `harness/runs/`, `harness/bundles/`, `wgbench/families/*/*/base.sql`, `*.egg-info`, `__pycache__/`, `.venv/`, và mọi file chứa khóa API hay mật khẩu (`*_key`, `llm_config.yaml`). Hai file `docs/KHOA_1.json`, `docs/KHOA_2.json` **không** phải file bí mật: chúng là bản kê mã băm và **phải** được commit.
+Dữ liệu nguồn **không** nằm trong kho này: nó ở kho `windowguard-data`, clone ra chỗ khác, biến `WG_NGUON` trỏ tới (00 mục 7).
 
-Vì sao không commit mã nguồn của 40 dự án và `base.sql`? Đa số dự án không có giấy phép, nên ta không được phân phối lại. Kho mã chỉ lưu **cách dựng lại**: kho nào, commit nào, mã SHA-256 nào.
+`.gitignore` phải có: `nguon/` (phòng khi có bạn chép nhầm vào), `harness/runs/`, `harness/bundles/`, `wgbench/families/*/*/base.sql`, `*.egg-info`, `__pycache__/`, `.venv/`, và mọi file chứa khóa API hay mật khẩu (`*_key`, `llm_config.yaml`). Hai file `docs/KHOA_1.json`, `docs/KHOA_2.json` **không** phải file bí mật: chúng là bản kê mã băm và **phải** được commit.
+
+Vì sao không commit mã nguồn của 40 dự án và `base.sql`? Đa số dự án không có giấy phép, nên ta không được phân phối lại; vì vậy nguồn chỉ để ở kho dữ liệu riêng tư. Kho mã chỉ lưu **cách dựng lại**: kho nào, commit nào, mã SHA-256 nào.
 
 ## 7. Module nào phục vụ câu hỏi nghiên cứu nào
 

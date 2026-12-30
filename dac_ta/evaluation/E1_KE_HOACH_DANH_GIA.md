@@ -26,9 +26,11 @@ Guard chỉ xem câu lệnh **không thể** phân biệt R và S: hai câu lệ
 | Tập | Gồm | Dùng để |
 |---|---|---|
 | **Phát triển** (dev) | 4 schema tự viết, 28 overlay, mỗi overlay một câu probe chạy trên overlay và trên base; 4 mục vàng; 6 họ mini (sinh từ dự án mini, mỗi loại F1 đến F6 một họ, có đủ R, S, I) | Viết code, kiểm thử, thử prompt, diễn tập, ước tính chi phí |
-| **Thử** (test) | 40 họ từ 40 dự án thật trên GitHub, mỗi dự án một họ | Trả lời RQ1, RQ2. Không guard nào được chạy trên tập này trước khi khóa |
+| **Thử** (test) | Các họ sinh từ 40 dự án thật, mỗi dự án một họ. Mã SQL của 40 dự án lấy từ kho chung `windowguard-data` (00 mục 7) | Trả lời RQ1, RQ2. Không guard nào được chạy trên tập này trước khi khóa |
 
 Vì sao tách? Nếu chỉnh prompt hay luật trong lúc nhìn kết quả của tập thử, số liệu cuối sẽ tốt một cách giả tạo.
+
+**Dữ liệu nằm ở đâu?** Tập phát triển do nhóm tự viết theo đặc tả (M00, M02, M13) và nằm trong kho code. Tập thử bắt đầu từ `nguon/` trong `windowguard-data`: đó mới là **nguyên liệu**, chưa có mục R, S, I nào và chưa có đáp án. Nhóm chạy bộ sinh (M13) để tạo họ thử, rồi chạy oracle (M05) để có đáp án; hai thứ này nằm trong kho code của nhóm.
 
 ### 3.2 40 nguồn được chọn thế nào
 
