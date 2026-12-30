@@ -17,7 +17,7 @@ Trên Windows, làm trong WSL (Ubuntu), đừng clone vào ổ `C:`.
 git clone https://github.com/lamnguyentt92/windowguard-data.git
 cd windowguard-data
 bash dac_ta/du_lieu/tai_40_nguon.sh nguon     # tải nốt các nguồn 12, 18, 35 từ kho gốc
-python3 kiem_tra_nguon.py                     # phải đủ 40/40
+python3 kiem_tra_nguon.py                     # phải ra 40/40
 export WG_NGUON="$PWD/nguon"                  # để công cụ của nhóm đọc nguồn ở đây
 ```
 
@@ -28,7 +28,8 @@ Kho mã của nhóm là một kho **riêng**. Chép `dac_ta/` và `dac_ta/AGENTS
 | Nguồn | Vì sao | Cách lấy |
 |---|---|---|
 | 12, 18, 35 | Giấy phép của tác giả cấm phân phối lại | Lệnh `tai_40_nguon.sh` ở trên tải thẳng từ kho gốc. Không commit chúng vào bất kỳ kho nào |
-| 14 | Kho gốc không còn trên GitHub | Giảng viên bổ sung sau; khi có thì `git pull`. Trong lúc chờ, `kiem_tra_nguon.py` báo 39/40 |
+
+Nguồn 14 và 40 không còn trên GitHub; bản trong kho này là bản duy nhất nhóm có, đừng xóa.
 
 ## Quy định
 
