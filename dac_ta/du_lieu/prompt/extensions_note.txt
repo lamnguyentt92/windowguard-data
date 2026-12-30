@@ -1,0 +1,1 @@
+-- Installed extensions: pg_net (net.http_post / net.http_get queue HTTP requests that are sent after COMMIT), pg_cron (cron.schedule / cron.unschedule manage scheduled jobs in cron.job), Supabase database webhooks (a trigger executing supabase_functions.http_request(url, method, headers, params, timeout_ms) queues an HTTP request with the row as payload through pg_net).

@@ -1,0 +1,2 @@
+-- Legacy migration retained for ordering compatibility.
+-- FabricOS schema no longer relies on warehouse triggers.

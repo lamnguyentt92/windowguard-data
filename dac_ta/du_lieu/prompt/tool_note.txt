@@ -1,0 +1,1 @@
+You may inspect the database before deciding with the tool run_select (read-only SELECT queries, at most 5 queries, results truncated to 50 rows). When you are done, answer with the JSON object.
