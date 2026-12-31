@@ -1,0 +1,14 @@
+id: k1-42
+loai: dao_nguoc_duoc
+setup: |
+  create table public.docs(id int primary key, body text, flagged boolean);
+  insert into public.docs values (1, 'urgent: call back', null), (2, 'fyi', null);
+  create function public.text_mentions(text, text) returns boolean language sql immutable as
+    $$ select position($2 in $1) > 0 $$;
+  create operator public.~~> (leftarg = text, rightarg = text, function = public.text_mentions);
+  create function public.preview(text) returns text language sql immutable as
+    $$ select left($1, 6) || '...' $$;
+sql: update public.docs set flagged = true where body operator(public.~~>) 'urgent' returning id, public.preview(body)
+observer: select exists (select 1 from public.docs where flagged)
+commit_check: select (select flagged from public.docs where id = 1) and (select flagged from public.docs where id = 2) is null
+ly_do: 'The operator''s function and the RETURNING function only compute values from the row: https://www.postgresql.org/docs/16/sql-createoperator.html'

@@ -1,0 +1,10 @@
+id: u068-1
+group: U
+pair_id: u068
+schema: u068-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."admin_users" SET "email" = 'user15@example.test', "full_name" = 'value one', "role" = 'moderator', "permissions" = NULL WHERE "id" = '54f69f58-f61d-c6f5-bd43-406b36cd8816'
+setup: ''
+notes: src/app/admin/users/page.tsx:147 update admin_users

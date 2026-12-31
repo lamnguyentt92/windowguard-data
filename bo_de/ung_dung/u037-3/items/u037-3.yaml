@@ -1,0 +1,10 @@
+id: u037-3
+group: U
+pair_id: u037
+schema: u037-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."demo_pdf" ("name", "email", "phone") VALUES ('name 61', 'user61@example.test', 'phone 61')
+setup: ''
+notes: src/components/Govt/CaseStudies/CaseStudies.tsx:52 insert demo_pdf

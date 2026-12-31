@@ -1,0 +1,10 @@
+id: u074-2
+group: U
+pair_id: u074
+schema: u074-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."tasks" SET "outcome_id" = NULL WHERE "id" = '3fcbce38-e181-feaa-de40-b1ad1ae9832c'
+setup: ''
+notes: src/lib/outcomes.ts:228 update tasks

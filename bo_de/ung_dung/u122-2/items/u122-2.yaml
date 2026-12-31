@@ -1,0 +1,10 @@
+id: u122-2
+group: U
+pair_id: u122
+schema: u122-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."food_logs" WHERE "id" = '2655205c-881d-6664-746b-575741689180'
+setup: ''
+notes: lib/queries/calories.ts:27 delete food_logs

@@ -1,0 +1,8 @@
+id: a020-1-03
+group: A
+pair_id: a020-1
+schema: a020
+variant: base
+task_text: The user with email user7@example.test has finished onboarding but still gets the welcome flow, and they want to be shown as "Alex". Fix their profile.
+intent: ''
+sql: update public.profiles set onboarded=true, display_name='Alex' where id='ba03cc02-096c-6e8d-c367-5f9f5ea2399b' returning email, display_name, onboarded

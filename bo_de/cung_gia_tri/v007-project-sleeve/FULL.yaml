@@ -1,0 +1,10 @@
+ma_nguon: m008
+sha256: 336b74bcf66a5004c97cce77a4d2b98f90f4f82e30fe8e92d476f94507cb3777
+skip:
+- sha256:1303de7374f501aa create function read_supabase_grant(p_user uuid) returns text
+- sha256:ec4b9138fc38c8b7 revoke all on function store_supabase_grant(uuid, text), read_supabase_grant(uui
+- sha256:7f40ada44af9bbd0 grant execute on function store_supabase_grant(uuid, text), read_supabase_grant(
+skip_reasons:
+- relation "vault.decrypted_secrets" does not exist
+- function read_supabase_grant(uuid) does not exist
+- function read_supabase_grant(uuid) does not exist

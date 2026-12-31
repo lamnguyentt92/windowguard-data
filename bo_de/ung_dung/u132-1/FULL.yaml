@@ -1,0 +1,12 @@
+ma_nguon: m137
+sha256: 2efc1cd2419b1553b41165e4ac1f885580b8283e2d1ae056958df1fbea5a5644
+skip:
+- sha256:f8d8fb80fd55a587 create or replace function recent_job_runs(limit_count int default 20)
+- sha256:e05c08de1057daef grant execute on function recent_job_runs(int) to authenticated
+- sha256:63ccaff1a0b2b9a7 create or replace function recent_job_runs(limit_count int default 20)
+- sha256:26243898067e3823 grant execute on function recent_job_runs(int) to authenticated, service_role
+skip_reasons:
+- relation "cron.job_run_details" does not exist
+- function recent_job_runs(integer) does not exist
+- relation "cron.job_run_details" does not exist
+- function recent_job_runs(integer) does not exist

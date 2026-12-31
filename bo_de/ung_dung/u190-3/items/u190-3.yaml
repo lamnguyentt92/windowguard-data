@@ -1,0 +1,10 @@
+id: u190-3
+group: U
+pair_id: u190
+schema: u190-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."partner_task_assignments" SET "status" = 'revoked' WHERE "id" = '6592fbc1-a77c-a0e9-dc81-9397cfb13054'
+setup: ''
+notes: src/services/clientOs.ts:125 update partner_task_assignments

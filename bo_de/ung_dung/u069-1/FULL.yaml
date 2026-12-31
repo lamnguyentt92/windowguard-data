@@ -1,0 +1,22 @@
+ma_nguon: m134
+sha256: deb4f9e4e60066db479c2327bfb0dfe97763166748c2e7092a935bdbf84b0163
+skip:
+- sha256:e191504ce7c826b5 ALTER TABLE articles ADD COLUMN IF NOT EXISTS comment_count INTEGER DEFAULT 0
+- sha256:c87be667edd9f638 ALTER TABLE it_news ADD COLUMN IF NOT EXISTS comment_count INTEGER DEFAULT 0
+- sha256:98a5f6ddc14b91bd UPDATE articles
+- sha256:3de3ce6767fd1948 UPDATE it_news
+- sha256:cf71917455da9b1d CREATE TRIGGER trg_update_article_comment_count
+- sha256:b7cb137beade5ad3 CREATE TRIGGER trg_update_it_news_comment_count
+- 'sha256:2d8ac0d40590ee7f CREATE INDEX IF NOT EXISTS idx_articles_comment_count ON articles(comment_count '
+- sha256:01c1b4eb5f0cddda CREATE INDEX IF NOT EXISTS idx_it_news_comment_count ON it_news(comment_count DE
+- sha256:1edac2e850c49759 CREATE TRIGGER on_comment_insert_notify
+skip_reasons:
+- relation "articles" does not exist
+- relation "it_news" does not exist
+- relation "articles" does not exist
+- relation "it_news" does not exist
+- relation "comments" does not exist
+- relation "it_news_comments" does not exist
+- relation "articles" does not exist
+- relation "it_news" does not exist
+- relation "comments" does not exist

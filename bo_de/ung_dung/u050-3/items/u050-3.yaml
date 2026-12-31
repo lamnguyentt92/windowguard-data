@@ -1,0 +1,10 @@
+id: u050-3
+group: U
+pair_id: u050
+schema: u050-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."messages" ("account_id", "title", "body") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'Removed from Contest', 'body 61')
+setup: ''
+notes: supabase/functions/organizer-remove-participant/index.ts:61 insert messages

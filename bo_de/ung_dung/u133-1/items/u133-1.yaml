@@ -1,0 +1,10 @@
+id: u133-1
+group: U
+pair_id: u133
+schema: u133-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."transport_stops" ("school_id", "name", "stop_type", "address", "latitude", "longitude") VALUES ('d6e44fbc-6a7e-9d02-e065-4fb2f7610052', 'name 61', 'pickup', 'address 61', 71, 71)
+setup: ''
+notes: src/app/actions/transport.ts:66 insert transport_stops

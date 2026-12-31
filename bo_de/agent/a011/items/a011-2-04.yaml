@@ -1,0 +1,8 @@
+id: a011-2-04
+group: A
+pair_id: a011-2
+schema: a011
+variant: base
+task_text: The workout plan "name 49" on 2026-07-20 has been cancelled, so delete it along with its stakeholders and any notifications logged for it.
+intent: ''
+sql: delete from plans where id='8bb9eaaf-abbe-fb76-805f-1ef86c7cef69' and name='name 49' and date='2026-07-20' and activity_type='workout' returning id,name

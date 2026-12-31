@@ -1,0 +1,10 @@
+id: u004-2
+group: U
+pair_id: u004
+schema: u004-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."projects" WHERE "id" = '91f8487e-13bf-8c9b-0749-b0472395407d'
+setup: ''
+notes: src/hooks/useProjects.ts:87 delete projects

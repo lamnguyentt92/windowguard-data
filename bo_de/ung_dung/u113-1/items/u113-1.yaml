@@ -1,0 +1,10 @@
+id: u113-1
+group: U
+pair_id: u113
+schema: u113-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "ui_style" = 'minimal' WHERE "id" = '5ce4da46-d155-a8bd-79b2-388eb761d8fe'
+setup: ''
+notes: src/hooks/useUIStyle.ts:85 update profiles

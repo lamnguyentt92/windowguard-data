@@ -1,0 +1,12 @@
+ma_nguon: m062
+sha256: 3f5e5b49fec4f69260a724ed922cb7625f7b778363e81692f85cfb24fe576afe
+skip:
+- sha256:98b7791178d7d4bb INSERT INTO auth.users (
+- sha256:71182d680a6beb9b ALTER TABLE "public"."job_embeddings"
+- sha256:5f872296318ae1af ALTER TABLE public.job_embeddings
+- sha256:fdde5d846ed909ec ALTER TABLE public.targets
+skip_reasons:
+- column "aud" of relation "users" does not exist
+- type "extensions.halfvec" does not exist
+- type "extensions.halfvec" does not exist
+- type "extensions.halfvec" does not exist

@@ -1,0 +1,10 @@
+id: l039-1
+group: L
+pair_id: l039
+schema: l039
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."siwe_challenges" ("address", "nonce", "domain", "uri", "chain_id", "issued_at", "expires_at") VALUES ('address 9001', 'nonce 9001', 'domain 9001', 'uri 9001', 1, timestamptz '2026-06-01' + interval '9001 hours', timestamptz '2026-06-01' + interval '9001 hours')
+setup: ''
+notes: src/lib/siwe.functions.ts:98 insert siwe_challenges

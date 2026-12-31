@@ -1,0 +1,10 @@
+id: u002-2
+group: U
+pair_id: u002
+schema: u002-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."trainings" SET "date" = date '2026-07-02', "message_id" = 'value one' WHERE "id" = 'e62cf1c3-fede-3820-d261-7b7d736f280f'
+setup: ''
+notes: src/components/ManualTrainingForm.tsx:186 update trainings

@@ -1,0 +1,10 @@
+id: u132-3
+group: U
+pair_id: u132
+schema: u132-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."profiles" WHERE "id" = '6bc0282b-2ab6-d292-a030-5c729f76c0aa'
+setup: ''
+notes: supabase/functions/delete-account/index.ts:44 delete profiles

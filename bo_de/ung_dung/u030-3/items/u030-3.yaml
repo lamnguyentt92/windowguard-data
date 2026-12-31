@@ -1,0 +1,10 @@
+id: u030-3
+group: U
+pair_id: u030
+schema: u030-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "phone_number" = NULL WHERE "id" = '4387bef5-4583-dbfd-1fd1-a0eae296418b'
+setup: ''
+notes: src/components/payment/WithdrawalDetailsSection.tsx:87 update profiles

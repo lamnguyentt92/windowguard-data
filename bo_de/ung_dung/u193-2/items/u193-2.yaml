@@ -1,0 +1,10 @@
+id: u193-2
+group: U
+pair_id: u193
+schema: u193-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."monthly_plans" SET "notes" = 'value one', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '5521971c-761a-23a9-b9de-9c1b158f0e4c'
+setup: ''
+notes: src/hooks/useMonthlyPlans.ts:142 update monthly_plans

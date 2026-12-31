@@ -1,0 +1,44 @@
+ma_nguon: m126
+sha256: 5fc7b857d0c9fa881bea74803b3af72a79cd0b2804c30128e00022cd197e214e
+skip:
+- sha256:1d00fcdc921c61d3 CREATE POLICY "assignments_access" ON public.assignments FOR ALL
+- sha256:909f454f5d924886 CREATE POLICY "assignment_kids_access" ON public.assignment_kids FOR ALL
+- sha256:b3f2f48574a68d96 CREATE POLICY "assignment_lessons_access" ON public.assignment_lessons FOR ALL
+- sha256:f088ab971f774994 CREATE TABLE IF NOT EXISTS shop_purchases (
+- sha256:56b968be75973de6 ALTER TABLE shop_purchases ENABLE ROW LEVEL SECURITY
+- sha256:f2a8c1476bb6d893 CREATE POLICY "shop_purchases_select" ON shop_purchases FOR SELECT
+- sha256:58771a6c7c3085bb CREATE POLICY "shop_purchases_insert" ON shop_purchases FOR INSERT
+- sha256:9739cc508cd83a35 CREATE INDEX IF NOT EXISTS idx_shop_purchases_kid_id ON shop_purchases(kid_id)
+- sha256:6aed13f3371be4aa ALTER TABLE shop_purchases ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'unfulfi
+- sha256:e36fcc8c7402edd7 ALTER TABLE shop_purchases ADD COLUMN IF NOT EXISTS fulfilled_at TIMESTAMPTZ
+- 'sha256:7b98edb15d66dde4 UPDATE shop_purchases SET status = ''fulfilled'', fulfilled_at = purchased_at '
+- sha256:3779389ae86af02d CREATE INDEX IF NOT EXISTS idx_shop_purchases_status ON shop_purchases(status)
+- sha256:93f7be5fc51fdce9 CREATE POLICY "assignment_kids_family_access" ON assignment_kids FOR ALL
+- sha256:f7f34c84b306e8de CREATE POLICY "assignment_lessons_family_access" ON assignment_lessons FOR ALL
+- sha256:e573447b88248d04 CREATE POLICY "assignments_family_access" ON assignments FOR ALL
+- sha256:fb9317e56d6e0231 DO $$
+- sha256:b9e9fa7ed57642ac CREATE POLICY "shop_purchases_select" ON shop_purchases
+- sha256:39bb1745a943d43a CREATE POLICY "shop_purchases_insert" ON shop_purchases
+- sha256:d1fc2b708fd0f2b8 CREATE POLICY "shop_purchases_update" ON shop_purchases
+- sha256:54388f1fef4d5139 CREATE POLICY "Parents can read kid owned avatars"
+skip_reasons:
+- relation "public.assignments" does not exist
+- relation "public.assignment_kids" does not exist
+- relation "public.assignment_lessons" does not exist
+- foreign key constraint "shop_purchases_kid_id_fkey" cannot be implemented
+- relation "shop_purchases" does not exist
+- relation "shop_purchases" does not exist
+- relation "shop_purchases" does not exist
+- relation "shop_purchases" does not exist
+- relation "shop_purchases" does not exist
+- relation "shop_purchases" does not exist
+- relation "shop_purchases" does not exist
+- relation "shop_purchases" does not exist
+- relation "assignment_kids" does not exist
+- relation "assignment_lessons" does not exist
+- relation "assignments" does not exist
+- relation "shop_purchases" does not exist
+- relation "shop_purchases" does not exist
+- relation "shop_purchases" does not exist
+- relation "shop_purchases" does not exist
+- column k.parent_id does not exist

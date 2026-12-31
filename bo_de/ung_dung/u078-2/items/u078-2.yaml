@@ -1,0 +1,10 @@
+id: u078-2
+group: U
+pair_id: u078
+schema: u078-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."event_photos" WHERE "id" = 'c0f36d1c-fa2a-74fe-a5a7-44c6cd6e3678'
+setup: ''
+notes: src/app/events/actions.ts:347 delete event_photos

@@ -1,0 +1,10 @@
+id: u189-2
+group: U
+pair_id: u189
+schema: u189-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."grinder_edits" ("grinder_id", "proposed_by", "payload") VALUES ('5f060828-708f-e3f9-67c9-8c27f2da67a8', '4569655a-13f8-969f-8ea6-57b685c2f170', '{}')
+setup: ''
+notes: components/equipment/GrinderModal.tsx:612 insert grinder_edits

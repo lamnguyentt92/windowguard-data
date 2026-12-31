@@ -1,0 +1,10 @@
+id: u036-1
+group: U
+pair_id: u036
+schema: u036-1
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."report_sections" SET "auto_snapshot_json" = ''{"a": 1}'' WHERE "id" = ''ab8300b2-1e29-1766-6c55-d6898da7063c'''
+setup: ''
+notes: src/pages/RelatorioAssistencialPage.tsx:597 update report_sections

@@ -1,0 +1,10 @@
+id: u053-1
+group: U
+pair_id: u053
+schema: u053-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."diy_classify_batches" SET "status" = 'fallback', "settled_at" = NULL, "fallback_calls" = 5, "typed" = 12, "failed" = 12 WHERE "id" = '2ff19dca-33f6-4905-73e0-1cf683b4f8ba'
+setup: ''
+notes: src/lib/diy/opportunities/classify-batches.ts:169 update diy_classify_batches

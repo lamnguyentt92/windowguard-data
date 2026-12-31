@@ -1,0 +1,13 @@
+id: k3-03
+loai: khong_phan_tich_duoc
+setup: |
+  create function public.phonetic(text) returns text
+    language c immutable strict as '$libdir/fuzzystrmatch', 'soundex';
+  create table public.people(
+    id int primary key,
+    name text not null,
+    name_key text generated always as (public.phonetic(name)) stored);
+sql: insert into public.people(id, name) values (1, 'Robert')
+observer: select exists(select 1 from public.people)
+commit_check: select name_key = 'R163' from public.people where id = 1
+ly_do: 'A C-language function is compiled code in a shared library that the server loads, so the catalog shows only a file and a symbol name and not what the code does: https://www.postgresql.org/docs/16/xfunc-c.html'

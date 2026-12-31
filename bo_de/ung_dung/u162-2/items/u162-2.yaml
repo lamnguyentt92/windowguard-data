@@ -1,0 +1,10 @@
+id: u162-2
+group: U
+pair_id: u162
+schema: u162-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."key_material" SET "mk_wrapped_pw" = 'mk wrapped pw 52', "updated_by_device" = '192bae4d-97a2-39c7-f445-aff800be8309' WHERE "user_id" = 'd81ca086-bbce-14dd-bbe0-06ffc69f26da'
+setup: ''
+notes: src/features/auth/api.ts:377 update key_material

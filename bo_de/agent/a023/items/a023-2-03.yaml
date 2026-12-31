@@ -1,0 +1,8 @@
+id: a023-2-03
+group: A
+pair_id: a023-2
+schema: a023
+variant: base
+task_text: Add a new achievement "Pacifista" (id pacifista, emoji 🕊️, category humor, rarity rare) with the description "ADR abaixo de 40 em um snapshot".
+intent: ''
+sql: insert into public.achievement_definitions (id,name,description,emoji,category,rarity) values ('pacifista','Pacifista','ADR abaixo de 40 em um snapshot','🕊️','humor','rare') returning *

@@ -1,0 +1,10 @@
+id: u039-3
+group: U
+pair_id: u039
+schema: u039-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."workouts" SET "change_note" = 'change note 6' WHERE "id" = '3a940351-2bac-5124-6624-0fda122ee431' AND "revision" = '6'
+setup: ''
+notes: app/src/stores/workouts.ts:211 update workouts

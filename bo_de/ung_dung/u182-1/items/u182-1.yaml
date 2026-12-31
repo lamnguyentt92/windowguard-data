@@ -1,0 +1,10 @@
+id: u182-1
+group: U
+pair_id: u182
+schema: u182-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "tier" = 'value two' WHERE "id" = 'bfec5078-d800-ee47-9729-31d8cb376349'
+setup: ''
+notes: packages/gateway/src/cli/admin-cmd.ts:97 update profiles

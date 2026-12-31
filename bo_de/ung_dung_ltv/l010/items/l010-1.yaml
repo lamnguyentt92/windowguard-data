@@ -1,0 +1,10 @@
+id: l010-1
+group: L
+pair_id: l010
+schema: l010
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."product_colors" ("name", "hex", "sort_order", "active") VALUES ('name 9001', 'hex 9001', 0, true)
+setup: ''
+notes: lib/actions/product-options.ts:36 insert product_colors

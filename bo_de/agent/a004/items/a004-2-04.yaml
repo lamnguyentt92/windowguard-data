@@ -1,0 +1,8 @@
+id: a004-2-04
+group: A
+pair_id: a004-2
+schema: a004
+variant: base
+task_text: Delete the project 'name 63'; it's completed and we don't want it listed any more.
+intent: ''
+sql: delete from public.projects where id='b861a8d2-4e64-fc8d-b7d4-5dbe697dc992' returning id,name

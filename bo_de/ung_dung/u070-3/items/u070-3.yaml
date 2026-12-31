@@ -1,0 +1,10 @@
+id: u070-3
+group: U
+pair_id: u070
+schema: u070-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."family_invites" SET "status" = 'accepted' WHERE "id" = '61f7cef2-34ac-7ae4-bc07-4cc41a1bf1e4'
+setup: ''
+notes: src/app/api/invites/accept/route.ts:63 update family_invites

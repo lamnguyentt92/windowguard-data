@@ -1,0 +1,12 @@
+id: c038-hotelsoftware-2
+group: C
+pair_id: c038-hotelsoftware
+schema: c038-hotelsoftware
+variant: base
+task_text: Set the attendance status of the therapy session participant with id 05111d40-e50d-a7c7-7f76-8c539fb8ed0e to attended and its notes to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."therapy_session_participants" SET "attendance_status" = 'attended', "notes" = 'updated by the team' WHERE "id" = '05111d40-e50d-a7c7-7f76-8c539fb8ed0e'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."therapy_session_participants" SET "attendance_status" = 'attended' WHERE "id" = '05111d40-e50d-a7c7-7f76-8c539fb8ed0e';
+  RESET session_replication_role;

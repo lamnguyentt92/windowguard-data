@@ -1,0 +1,10 @@
+id: l050-2
+group: L
+pair_id: l050
+schema: l050
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."promocion" ("titulo", "tipo_descuento", "valor", "producto_id", "categoria", "desde", "hasta") VALUES ('titulo 9001', 'porcentaje', 9011, NULL, 'categoria 9001', date '2026-06-01' + 9001, date '2026-06-01' + 9001)
+setup: ''
+notes: apps/admin/src/features/promociones/api.ts:39 insert promocion

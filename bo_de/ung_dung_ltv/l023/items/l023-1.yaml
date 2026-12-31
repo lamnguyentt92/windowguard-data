@@ -1,0 +1,10 @@
+id: l023-1
+group: L
+pair_id: l023
+schema: l023
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."movements" ("product_id", "type", "quantity", "note") VALUES ('97375bb0-6da8-4f6a-8da0-d4845ea4217f', 'in', '24', 'Reabasto')
+setup: ''
+notes: src/lib/data/supabase-repository.ts:99 insert movements

@@ -1,0 +1,10 @@
+id: u158-1
+group: U
+pair_id: u158
+schema: u158-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."payments" SET "status" = 'confirmed', "reviewed_at" = timestamptz '2026-07-02 09:00+00' WHERE "id" = '7e517653-ef9c-10c9-8af0-3f2b33b32480' AND "status" = 'pending_verification'
+setup: ''
+notes: src/lib/ar/posting.ts:1640 update payments

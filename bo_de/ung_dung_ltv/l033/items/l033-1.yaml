@@ -1,0 +1,10 @@
+id: l033-1
+group: L
+pair_id: l033
+schema: l033
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."sheet_templates" WHERE "id" = '10000000-0000-0000-0000-000000000003'
+setup: ''
+notes: src/actions/templates.ts:381 delete sheet_templates

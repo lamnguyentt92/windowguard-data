@@ -1,0 +1,10 @@
+id: u044-1
+group: U
+pair_id: u044
+schema: u044-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."companies" ("source", "board_token", "name") VALUES ('greenhouse', 'active', 'name 61')
+setup: ''
+notes: apps/web/src/lib/jobs/companies.ts:86 insert companies

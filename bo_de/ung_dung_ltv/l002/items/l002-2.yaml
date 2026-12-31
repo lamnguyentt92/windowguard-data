@@ -1,0 +1,10 @@
+id: l002-2
+group: L
+pair_id: l002
+schema: l002
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."hr_leave_categories" SET "updated_at" = '2026-12-31T09:00:00.000Z' WHERE "id" = 'db5485a4-728e-497c-ac8d-8628712e6b90'
+setup: ''
+notes: src/services/hrSettingsService.js:48 update hr_leave_categories

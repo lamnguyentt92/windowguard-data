@@ -1,0 +1,10 @@
+id: u147-1
+group: U
+pair_id: u147
+schema: u147-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."demo_signup" SET "signup_count" = 0, "last_seen_at" = '2026-07-03T09:00:00.000Z', "marketing_consent" = 'false', "ip_address" = NULL, "user_agent" = NULL, "utm_source" = NULL, "utm_medium" = NULL, "utm_campaign" = NULL, "utm_content" = 'value two', "utm_term" = NULL, "page_url" = 'value one', "referrer" = NULL WHERE "id" = 'f15852f6-5c44-6741-65b5-8fcc35dcd26c'
+setup: ''
+notes: supabase/functions/demo-signup/index.ts:86 update demo_signup

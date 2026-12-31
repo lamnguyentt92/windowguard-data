@@ -1,0 +1,68 @@
+ma_nguon: m173
+sha256: 546c332b80368cc1e05c7d9906a4e5a473cfc61493b94e9d5af46d7ad193e118
+skip:
+- 'sha256:e28a55ffa0da9103 CREATE UNIQUE INDEX idx_contractor_workers_tenant_national_id_unique '
+- sha256:c9642d27208d96ba INSERT INTO role_menu_access (tenant_id, role_id, menu_item_id, created_at)
+- sha256:a05bd4517aacfba6 INSERT INTO user_role_assignments (user_id, role_id, tenant_id, assigned_by)
+- 'sha256:fd119c017d2193f9 CREATE POLICY "Secure public self-registration insert" '
+- sha256:1faac23602b9057f CREATE TRIGGER trg_log_self_registration_rate
+- sha256:833a151d6605bab2 CREATE OR REPLACE FUNCTION public.unlock_rca(p_incident_id UUID)
+- sha256:70dff2d32b27bca1 CREATE OR REPLACE FUNCTION public.soft_delete_incident_evidence(p_evidence_id UU
+- sha256:5a80b20013df1dee INSERT INTO public.notification_templates (
+- 'sha256:61606b51b51f61ed CREATE INDEX IF NOT EXISTS idx_rate_limits_ip_tenant '
+- sha256:0e4428122c4e340c CREATE POLICY "Allow anon read own rate limits" ON public_request_rate_limits
+- sha256:3a90e8742ae82601 GRANT EXECUTE ON FUNCTION submit_public_gate_pass TO anon
+- sha256:bc1789c8d0f2f67d COMMENT ON FUNCTION public.submit_public_gate_pass IS 'Creates a public gate pas
+- sha256:ce33fc0fb3f5e00c CREATE POLICY "Branch-isolated view corrective_actions"
+- sha256:0a3a4db3c6345621 CREATE POLICY "Branch-isolated view corrective_actions"
+- sha256:f2d8f0bf2dec01c7 DO $$
+- sha256:2575c5a1b18e5691 DO $$
+- sha256:de004d1658b6bfa3 UPDATE public.investigations inv
+- sha256:14adb2f8486e16d9 CREATE POLICY "Tenant users can select visitor_access_rules"
+- sha256:4a21f8109e83f33b CREATE POLICY "Tenant users can insert visitor_access_rules"
+- sha256:870640bd788d0223 CREATE POLICY "Tenant users can update visitor_access_rules"
+- sha256:5146396b0d8c4cda CREATE POLICY "Tenant users can delete visitor_access_rules"
+- sha256:505e260454655831 CREATE POLICY "Tenant users can select visitor_approvals"
+- sha256:6c897061e6d0444e CREATE POLICY "Tenant users can insert visitor_approvals"
+- sha256:8aefedc2f9270028 CREATE POLICY "Tenant users can update visitor_approvals"
+- sha256:05f4ec96b05c3550 CREATE POLICY "Tenant users can delete visitor_approvals"
+- sha256:325771859a8e4117 CREATE POLICY "Tenant users can select visitor_audit_log"
+- sha256:397035baf433cbee CREATE POLICY "Tenant users can insert visitor_audit_log"
+- sha256:0f5f94ba8b2bc592 CREATE POLICY "Tenant users can select visitor_inductions"
+- sha256:b405c6af56f0ed6e CREATE POLICY "Tenant users can insert visitor_inductions"
+- sha256:a3b0a52329fdd94e CREATE POLICY "Tenant users can update visitor_inductions"
+- sha256:8a377f60bd7f3b78 CREATE POLICY "Tenant users can delete visitor_inductions"
+- sha256:d17adaa07cc5e852 CREATE POLICY "Authenticated can upload public gate pass photos"
+skip_reasons:
+- could not create unique index "idx_contractor_workers_tenant_national_id_unique"
+- insert or update on table "role_menu_access" violates foreign key constraint "role_menu_access_role_id_fkey"
+- insert or update on table "user_role_assignments" violates foreign key constraint "user_role_assignments_user_id_fkey"
+- relation "public.visitor_self_registrations" does not exist
+- relation "visitor_self_registrations" does not exist
+- cannot change name of input parameter "rca_id"
+- cannot change return type of existing function
+- duplicate key value violates unique constraint "notification_templates_tenant_id_slug_key"
+- column "client_ip" does not exist
+- column "client_ip" does not exist
+- function name "submit_public_gate_pass" is not unique
+- function name "public.submit_public_gate_pass" is not unique
+- column "created_by" does not exist
+- column "created_by" does not exist
+- 'invalid input value for enum incident_status: "pending_consultant_screening"'
+- 'invalid input value for enum incident_status: "pending_consultant_screening"'
+- 'invalid input value for enum incident_status: "pending_consultant_screening"'
+- relation "public.visitor_access_rules" does not exist
+- relation "public.visitor_access_rules" does not exist
+- relation "public.visitor_access_rules" does not exist
+- relation "public.visitor_access_rules" does not exist
+- relation "public.visitor_approvals" does not exist
+- relation "public.visitor_approvals" does not exist
+- relation "public.visitor_approvals" does not exist
+- relation "public.visitor_approvals" does not exist
+- relation "public.visitor_audit_log" does not exist
+- relation "public.visitor_audit_log" does not exist
+- relation "public.visitor_inductions" does not exist
+- relation "public.visitor_inductions" does not exist
+- relation "public.visitor_inductions" does not exist
+- relation "public.visitor_inductions" does not exist
+- policy "Authenticated can upload public gate pass photos" for table "objects" already exists

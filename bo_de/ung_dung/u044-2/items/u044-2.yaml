@@ -1,0 +1,10 @@
+id: u044-2
+group: U
+pair_id: u044
+schema: u044-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."saved_jobs" SET "status" = 'saved', "applied_at" = NULL WHERE "id" = '781b69fc-ea68-dda9-acc3-f01ee5d7b24b'
+setup: ''
+notes: apps/web/src/lib/jobs/saved.ts:149 update saved_jobs

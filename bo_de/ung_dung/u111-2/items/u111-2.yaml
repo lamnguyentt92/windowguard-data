@@ -1,0 +1,10 @@
+id: u111-2
+group: U
+pair_id: u111
+schema: u111-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "auth_provider" = 'facebook' WHERE "id" = '9f9e2a5b-c29f-d7e1-e5e0-492d5be622e0'
+setup: ''
+notes: src/pages/api/auth/facebook-token.ts:71 update profiles

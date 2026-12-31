@@ -1,0 +1,10 @@
+id: u093-1
+group: U
+pair_id: u093
+schema: u093-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."reservations" SET "status" = 'confirmed' WHERE "id" = '0d6f292a-807d-c58a-6c3c-cd29b55a3eae'
+setup: ''
+notes: app/(dashboard)/dashboard/belegungskalender/page.tsx:321 update reservations

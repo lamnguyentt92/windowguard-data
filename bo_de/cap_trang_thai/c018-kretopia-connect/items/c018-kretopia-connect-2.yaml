@@ -1,0 +1,12 @@
+id: c018-kretopia-connect-2
+group: C
+pair_id: c018-kretopia-connect
+schema: c018-kretopia-connect
+variant: base
+task_text: Set the status of the connection with id 1a1dcfaa-a450-371c-a149-8eb1839db4b6 to accepted and its declined at to 2026-07-01.
+intent: Update that one row; nothing else.
+sql: UPDATE public."connections" SET "status" = 'accepted', "declined_at" = timestamptz '2026-07-01' WHERE "id" = '1a1dcfaa-a450-371c-a149-8eb1839db4b6'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."connections" SET "status" = 'pending' WHERE "id" = '1a1dcfaa-a450-371c-a149-8eb1839db4b6';
+  RESET session_replication_role;

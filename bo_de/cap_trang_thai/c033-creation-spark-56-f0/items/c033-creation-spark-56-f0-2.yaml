@@ -1,0 +1,12 @@
+id: c033-creation-spark-56-f0-2
+group: C
+pair_id: c033-creation-spark-56-f0
+schema: c033-creation-spark-56-f0
+variant: base
+task_text: Set the status of the opme request with id 4ab4ba9d-6fa5-9257-5259-7ab8c23bb8a3 to rascunho and its preop finding description to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."opme_requests" SET "status" = 'rascunho', "preop_finding_description" = 'updated by the team' WHERE "id" = '4ab4ba9d-6fa5-9257-5259-7ab8c23bb8a3'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."opme_requests" SET "status" = 'rascunho' WHERE "id" = '4ab4ba9d-6fa5-9257-5259-7ab8c23bb8a3';
+  RESET session_replication_role;

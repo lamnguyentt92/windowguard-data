@@ -1,0 +1,10 @@
+id: l014-2
+group: L
+pair_id: l014
+schema: l014
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."menu_items" ("sort_order", "category_id", "name", "price") VALUES ('10', 'c0000000-0000-4000-8000-000000000002', 'Calamansi Juice', '59.00')
+setup: ''
+notes: src/features/menu/actions.ts:125 insert menu_items

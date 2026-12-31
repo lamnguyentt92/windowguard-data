@@ -1,0 +1,10 @@
+id: u059-1
+group: U
+pair_id: u059
+schema: u059-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."review_batches" WHERE "user_id" = 'user id 59'
+setup: ''
+notes: src/lib/accountRepository.ts:13 delete review_batches

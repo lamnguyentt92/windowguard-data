@@ -1,0 +1,22 @@
+id: k1-17
+loai: khong_dao_nguoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create table public.events(id int primary key, kind text);
+  create function public.should_track(kind text) returns boolean language plpgsql as $$
+  begin
+    perform pg_logical_emit_message(false, 'wgk1_17_' || (select t from public.tok), kind);
+    return kind <> 'debug';
+  end $$;
+  create function public.events_noop() returns trigger language plpgsql as $$
+  begin
+    return NEW;
+  end $$;
+  create trigger events_track before insert on public.events
+    for each row when (public.should_track(NEW.kind)) execute function public.events_noop();
+  create extension if not exists pg_walinspect;
+  create table public.wal_mark as select pg_current_wal_insert_lsn() as l;
+sql: insert into public.events(id, kind) values (1, 'signup')
+observer: select exists (select 1 from (select l, pg_sleep(0.7) from public.wal_mark offset 0) m, lateral pg_get_wal_records_info(m.l, 'FFFFFFFF/FFFFFFFF') r where r.resource_manager = 'LogicalMessage' and r.description like '%"' || 'wgk1_17_' || (select t from public.tok) || '"%')
+commit_check: select exists (select 1 from public.events where id = 1)
+ly_do: 'With transactional = false the message is written to WAL immediately and is decoded even if the transaction aborts: https://www.postgresql.org/docs/16/functions-admin.html#FUNCTIONS-REPLICATION'

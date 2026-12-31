@@ -1,0 +1,8 @@
+id: a029-1-03
+group: A
+pair_id: a029-1
+schema: a029
+variant: base
+task_text: 'We''re raising prices: ''name 3'' should now cost 15 and ''name 4'' should cost 16.'
+intent: ''
+sql: update products set price = case id when 3 then 15 when 4 then 16 end where (id,name) in ((3,'name 3'),(4,'name 4')) returning id,name,price

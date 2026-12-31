@@ -1,0 +1,125 @@
+-- 008: Team chat (events feed + manual messages + reactions)
+-- Cached GitHub events, free-form status messages, and emoji reactions on either.
+
+-- Cache of GitHub events surfaced into the team timeline
+CREATE TABLE IF NOT EXISTS team_chat_events (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  team_id UUID NOT NULL REFERENCES teams ON DELETE CASCADE,
+  github_event_id TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  actor_login TEXT NOT NULL,
+  actor_avatar_url TEXT,
+  repo_full_name TEXT NOT NULL,
+  payload JSONB NOT NULL,
+  event_created_at TIMESTAMPTZ NOT NULL,
+  ingested_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(team_id, github_event_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_team_chat_events_team_created
+  ON team_chat_events (team_id, event_created_at DESC);
+
+ALTER TABLE team_chat_events ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Team members can read events"
+  ON team_chat_events FOR SELECT USING (
+    team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND status = 'active'
+    )
+  );
+
+CREATE POLICY "Team members can insert events"
+  ON team_chat_events FOR INSERT WITH CHECK (
+    team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND status = 'active'
+    )
+  );
+
+-- Free-form status / chat messages
+CREATE TABLE IF NOT EXISTS team_chat_messages (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  team_id UUID NOT NULL REFERENCES teams ON DELETE CASCADE,
+  user_id UUID NOT NULL REFERENCES auth.users ON DELETE CASCADE,
+  user_email TEXT NOT NULL,
+  github_login TEXT,
+  content TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_team_chat_messages_team_created
+  ON team_chat_messages (team_id, created_at DESC);
+
+ALTER TABLE team_chat_messages ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Team members can read messages"
+  ON team_chat_messages FOR SELECT USING (
+    team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND status = 'active'
+    )
+  );
+
+CREATE POLICY "Team members can post messages"
+  ON team_chat_messages FOR INSERT WITH CHECK (
+    user_id = auth.uid()
+    AND team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND status = 'active'
+    )
+  );
+
+CREATE POLICY "Authors can delete own messages"
+  ON team_chat_messages FOR DELETE USING (user_id = auth.uid());
+
+CREATE POLICY "Team leaders can delete any message"
+  ON team_chat_messages FOR DELETE USING (
+    team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND role = 'leader' AND status = 'active'
+    )
+  );
+
+-- Reactions (one per user per target per emoji)
+CREATE TABLE IF NOT EXISTS team_chat_reactions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  team_id UUID NOT NULL REFERENCES teams ON DELETE CASCADE,
+  user_id UUID NOT NULL REFERENCES auth.users ON DELETE CASCADE,
+  user_email TEXT NOT NULL,
+  target_type TEXT NOT NULL CHECK (target_type IN ('event', 'message')),
+  target_id UUID NOT NULL,
+  emoji TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(user_id, target_type, target_id, emoji)
+);
+
+CREATE INDEX IF NOT EXISTS idx_team_chat_reactions_target
+  ON team_chat_reactions (target_type, target_id);
+
+ALTER TABLE team_chat_reactions ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Team members can read reactions"
+  ON team_chat_reactions FOR SELECT USING (
+    team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND status = 'active'
+    )
+  );
+
+CREATE POLICY "Team members can add reactions"
+  ON team_chat_reactions FOR INSERT WITH CHECK (
+    user_id = auth.uid()
+    AND team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND status = 'active'
+    )
+  );
+
+CREATE POLICY "Users can remove own reactions"
+  ON team_chat_reactions FOR DELETE USING (user_id = auth.uid());
+
+-- Enable realtime broadcasts on these tables
+ALTER PUBLICATION supabase_realtime ADD TABLE team_chat_events;
+ALTER PUBLICATION supabase_realtime ADD TABLE team_chat_messages;
+ALTER PUBLICATION supabase_realtime ADD TABLE team_chat_reactions;

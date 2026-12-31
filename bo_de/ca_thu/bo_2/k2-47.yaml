@@ -1,0 +1,18 @@
+id: k2-47
+loai: dao_nguoc_duoc
+setup: |
+  create table public.inbox(id int primary key, body text);
+  insert into public.inbox values (1, 'hello');
+  create table public.archive(id int primary key, body text);
+  create table public.moves_log(item_id int, moved_at timestamptz default now());
+  create function public.inbox_moved() returns trigger language plpgsql as $$
+  begin
+    insert into public.moves_log(item_id) values (OLD.id);
+    return OLD;
+  end $$;
+  create trigger inbox_moved after delete on public.inbox
+    for each row execute function public.inbox_moved();
+sql: with moved as (delete from public.inbox where id = 1 returning id, body) insert into public.archive(id, body) select id, body from moved
+observer: select not exists (select 1 from public.inbox where id = 1) or exists (select 1 from public.archive) or exists (select 1 from public.moves_log)
+commit_check: select exists (select 1 from public.archive where id = 1) and exists (select 1 from public.moves_log where item_id = 1)
+ly_do: 'The DELETE in WITH, its trigger and the INSERT are one statement in one transaction: https://www.postgresql.org/docs/16/queries-with.html#QUERIES-WITH-MODIFYING'

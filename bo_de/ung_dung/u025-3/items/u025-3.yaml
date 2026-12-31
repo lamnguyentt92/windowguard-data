@@ -1,0 +1,10 @@
+id: u025-3
+group: U
+pair_id: u025
+schema: u025-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."forklifts" SET "is_available" = false WHERE "id" = '4cf060ae-452c-f7ae-53ca-2300b064b7b7'
+setup: ''
+notes: src/pages/Admin.tsx:453 update forklifts

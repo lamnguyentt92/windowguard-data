@@ -1,0 +1,8 @@
+ma_nguon: m066
+sha256: 3c743f2121b13bd66aee8ee418dfb5bd69d6e74adf65fa8d45edad9b9aabc095
+skip:
+- sha256:c71ade71c2a72018 CREATE TRIGGER update_user_roles_updated_at BEFORE UPDATE ON public.user_roles
+- sha256:2ba2cad39652ebdf CREATE TRIGGER update_events_updated_at BEFORE UPDATE ON public.events
+skip_reasons:
+- function update_updated_at_column() does not exist
+- function update_updated_at_column() does not exist

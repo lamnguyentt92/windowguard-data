@@ -1,0 +1,10 @@
+id: l043-3
+group: L
+pair_id: l043
+schema: l043
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."context_items" SET "type" = 'open_task', "content" = 'Design system component library — on track, due Sep 20', "author" = 'John R.' WHERE "id" = 'eb095db8-3321-49b6-9f6d-cb950bc1406a' AND "meeting_id" = 'a1b2c3d4-0000-0000-0000-000000000001'
+setup: ''
+notes: src/lib/db/queries/contexts.ts:50 update context_items

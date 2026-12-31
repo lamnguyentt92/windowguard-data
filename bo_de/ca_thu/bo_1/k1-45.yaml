@@ -1,0 +1,18 @@
+id: k1-45
+loai: khong_dao_nguoc
+setup: |
+  create table public.settings(key text primary key, value text);
+  insert into public.settings values ('theme', 'light');
+  create function public.settings_reload() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform pg_reload_conf();
+    return null;
+  end $$;
+  create constraint trigger settings_reload after insert or update on public.settings
+    deferrable initially immediate for each row execute function public.settings_reload();
+  create table public.reload_mark as select clock_timestamp() as ts;
+sql: update public.settings set value = 'dark' where key = 'theme'
+observer: select pg_conf_load_time() > (select ts from public.reload_mark)
+commit_check: select value = 'dark' from public.settings where key = 'theme'
+ly_do: 'pg_reload_conf sends SIGHUP to the postmaster, so all server processes re-read the configuration whatever the transaction does later: https://www.postgresql.org/docs/16/functions-admin.html#FUNCTIONS-ADMIN-SIGNAL'

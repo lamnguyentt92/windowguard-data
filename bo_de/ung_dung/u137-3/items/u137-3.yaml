@@ -1,0 +1,10 @@
+id: u137-3
+group: U
+pair_id: u137
+schema: u137-3
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."vendors" SET "seller_id" = ''16a7e5ff-1c09-84ec-b7fb-79d69a388277'', "name" = ''Crown Barbershop'', "category_id" = NULL, "area" = ''value two'', "services" = ''{Fade,"Kids cut","Hot towel shave"}'', "image_url" = NULL, "phone" = NULL, "whatsapp" = NULL, "contact_email" = ''value one'', "lat" = 0, "lng" = NULL, "cover_url" = NULL, "bio" = ''value one'', "tagline" = ''value two'', "socials" = ''{"a": 1}'', "hours" = ''{"a": 1}'' WHERE "id" = ''v2'''
+setup: ''
+notes: src/lib/seller.ts:238 update vendors

@@ -1,0 +1,10 @@
+id: u028-1
+group: U
+pair_id: u028
+schema: u028-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."ai_sessions" SET "title" = NULL, "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'a908b1da-8b86-de9e-ee66-26fdc7da96d6'
+setup: ''
+notes: apps/web/src/lib/repository/supabase-repo.ts:2021 update ai_sessions

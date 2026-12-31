@@ -1,0 +1,50 @@
+ma_nguon: m286
+sha256: 0c0adf44301d9cc1df4fd4a7eda030c26c4f032d1ca4a394dbf79d0ac4edcddc
+skip:
+- "sha256:779dd76b8985bf9f \uFEFF-- Enable extensions"
+- sha256:c0003be92005cb82 insert into staging_employees (email, full_name, role, department, job_title, ye
+- sha256:5b5bdf94d1a8b889 insert into auth.users (
+- 'sha256:d384306dd1101f49 insert into auth.identities (id, user_id, provider_id, identity_data, provider, '
+- 'sha256:2776aac8c398681e insert into public.profiles (id, email, full_name, role, department, job_title, '
+- sha256:c8a1aef5449e6a7f insert into staging_skills (name, category, market_demand_score) values
+- sha256:519a99c87c0ea0ee insert into public.skills (name, category, market_demand_score)
+- sha256:0424c272c3d02163 insert into staging_employee_skills (employee_email, skill_name, proficiency, se
+- sha256:cdaac96d086ae53c insert into public.employee_skills (employee_id, skill_id, proficiency, self_rat
+- sha256:9a1d36c3cf81112d insert into staging_availability (employee_email, status, available_from, notes)
+- sha256:5ef65e84b3a91a6f insert into public.employee_availability (employee_id, status, available_from, n
+- sha256:6095d1f6ae96945d insert into staging_jobs (title, department, min_experience_years, required_skil
+- sha256:a86a7a07298dbf3b insert into public.job_requirements (title, department, min_experience_years, re
+- sha256:cfd485363079a173 insert into auth.users (
+- sha256:399980393ee36953 insert into auth.identities (
+- 'sha256:8e506129d3ff501c insert into public.profiles (id, full_name, email, role, department, job_title, '
+- sha256:009e75c092f4961b update auth.users
+- sha256:1842a657d9318737 update auth.users
+- sha256:91e3b2394fecb5c0 update auth.users
+- sha256:1842a657d9318737 update auth.users
+- sha256:91e3b2394fecb5c0 update auth.users
+- sha256:0ea2edf985c8dbb1 do $$
+- sha256:813fa4a74666a87d do $$
+skip_reasons:
+- "syntax error at or near \"\uFEFF\""
+- relation "staging_employees" does not exist
+- column "aud" of relation "users" does not exist
+- relation "auth.identities" does not exist
+- relation "staging_employees" does not exist
+- relation "staging_skills" does not exist
+- relation "staging_skills" does not exist
+- relation "staging_employee_skills" does not exist
+- relation "staging_employee_skills" does not exist
+- relation "staging_availability" does not exist
+- relation "staging_availability" does not exist
+- relation "staging_jobs" does not exist
+- relation "staging_jobs" does not exist
+- column "aud" of relation "users" does not exist
+- relation "auth.identities" does not exist
+- insert or update on table "profiles" violates foreign key constraint "profiles_id_fkey"
+- column "encrypted_password" of relation "users" does not exist
+- column "instance_id" does not exist
+- column "confirmation_token" does not exist
+- column "instance_id" does not exist
+- column "confirmation_token" does not exist
+- column "instance_id" of relation "users" does not exist
+- column "instance_id" of relation "users" does not exist

@@ -1,0 +1,10 @@
+id: u065-2
+group: U
+pair_id: u065
+schema: u065-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."plans" SET "name" = 'value two', "activity_type" = 'laundry', "date" = date '2026-07-01', "time" = '10:00:00', "location_name" = 'value two', "latitude" = 12, "longitude" = '18', "weather_verdict" = NULL, "notified_at" = NULL, "backup_location_name" = NULL, "backup_latitude" = NULL, "backup_longitude" = NULL WHERE "id" = 'f52112f9-a832-fcc6-c8af-8db82150871a'
+setup: ''
+notes: app/plan/[id].tsx:135 update plans

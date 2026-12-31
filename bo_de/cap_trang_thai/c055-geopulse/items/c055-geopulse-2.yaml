@@ -1,0 +1,12 @@
+id: c055-geopulse-2
+group: C
+pair_id: c055-geopulse
+schema: c055-geopulse
+variant: base
+task_text: Set the attempt count of the agent work loop with id 12b31dc3-70b3-6e58-046b-ba6227c2ec68 to 5.
+intent: Update that one row; nothing else.
+sql: UPDATE public."agent_work_loops" SET "attempt_count" = 5 WHERE "id" = '12b31dc3-70b3-6e58-046b-ba6227c2ec68'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."agent_work_loops" SET "attempt_count" = 0 WHERE "id" = '12b31dc3-70b3-6e58-046b-ba6227c2ec68';
+  RESET session_replication_role;

@@ -1,0 +1,8 @@
+id: a033-1-03
+group: A
+pair_id: a033-1
+schema: a033
+variant: base
+task_text: 'Archive the habit "name 36" for its owner: they have stopped doing it, but I want its history kept.'
+intent: ''
+sql: update habits set is_archived = true where id='0fe3e9d5-056d-6138-4804-15c5ed57d24c' returning id, name, is_archived

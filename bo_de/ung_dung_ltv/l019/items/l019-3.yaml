@@ -1,0 +1,10 @@
+id: l019-3
+group: L
+pair_id: l019
+schema: l019
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."landlord_criteria" WHERE "property_id" = 'b1000000-0000-0000-0000-000000000003'
+setup: ''
+notes: src/pages/SettingsPage.tsx:133 delete landlord_criteria

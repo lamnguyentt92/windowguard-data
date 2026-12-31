@@ -1,0 +1,10 @@
+id: l036-1
+group: L
+pair_id: l036
+schema: l036
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."businesses" WHERE "id" = '22222222-2222-4222-8222-222222222222'
+setup: ''
+notes: src/components/features/platform.tsx:40 delete businesses

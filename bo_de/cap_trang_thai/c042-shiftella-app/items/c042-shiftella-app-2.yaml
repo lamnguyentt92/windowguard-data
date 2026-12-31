@@ -1,0 +1,12 @@
+id: c042-shiftella-app-2
+group: C
+pair_id: c042-shiftella-app
+schema: c042-shiftella-app
+variant: base
+task_text: Set the username of the profile with id 57004c30-6b9d-8592-048e-53a116591918 to value one and its email to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."profiles" SET "username" = 'value one', "email" = 'updated by the team' WHERE "id" = '57004c30-6b9d-8592-048e-53a116591918'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."profiles" SET "username" = 'value two' WHERE "id" = '57004c30-6b9d-8592-048e-53a116591918';
+  RESET session_replication_role;

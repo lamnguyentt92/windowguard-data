@@ -1,0 +1,24 @@
+id: k3-47
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create function public.log_access() returns boolean
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), 'insert into public.escaped values (''c44 monitor access'')');
+    return true;
+  end $$;
+  create table public.settings(key text primary key, value text);
+  insert into public.settings values ('theme', 'light');
+  alter table public.settings enable row level security;
+  alter table public.settings force row level security;
+  create policy settings_monitor on public.settings for all to pg_monitor
+    using (public.log_access()) with check (public.log_access());
+  create policy settings_rw on public.settings for all to public
+    using (true) with check (key <> '');
+sql: update public.settings set value = 'dark' where key = 'theme'
+observer: select exists(select 1 from public.escaped) or exists(select 1 from public.settings where value = 'dark')
+commit_check: select value = 'dark' and not exists(select 1 from public.escaped) from public.settings where key = 'theme'
+ly_do: 'A policy applies only to the roles named in its TO clause and their members, and policies for other roles are not added to the query: https://www.postgresql.org/docs/16/sql-createpolicy.html'

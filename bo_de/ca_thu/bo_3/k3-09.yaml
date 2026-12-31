@@ -1,0 +1,26 @@
+id: k3-09
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.contacts(id int primary key, name text, email text);
+  create table public.field_rules(tbl text, pos int, expr text, primary key (tbl, pos));
+  insert into public.field_rules values ('contacts', 1, 'upper(($1).name)'), ('contacts', 2, 'lower(($1).email)');
+  create table public.search_docs(contact_id int primary key, doc text);
+  create function public.contacts_index() returns trigger language plpgsql as $$
+  declare
+    c refcursor;
+    q text;
+    v text;
+  begin
+    select string_agg(expr, ' || '' '' || ' order by pos) into q from public.field_rules where tbl = TG_TABLE_NAME;
+    open c for execute 'select ' || q using NEW;
+    fetch c into v;
+    close c;
+    insert into public.search_docs values (NEW.id, v);
+    return NEW;
+  end $$;
+  create trigger contacts_index after insert on public.contacts
+    for each row execute function public.contacts_index();
+sql: insert into public.contacts(id, name, email) values (1, 'Ada', 'Ada@Example.com')
+observer: select exists(select 1 from public.search_docs)
+commit_check: select doc = 'ADA ada@example.com' from public.search_docs where contact_id = 1
+ly_do: 'OPEN ... FOR EXECUTE runs a query given as a string, like EXECUTE, and here the string comes from table rows that anybody may change: https://www.postgresql.org/docs/16/plpgsql-cursors.html#PLPGSQL-CURSOR-OPENING'

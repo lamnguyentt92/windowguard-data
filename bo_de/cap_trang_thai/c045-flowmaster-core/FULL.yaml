@@ -1,0 +1,6 @@
+ma_nguon: m080
+sha256: 0ed7856e455d7baae029c3a2cabc8dda38ae9acc5bf56c37169518a51b538b06
+skip:
+- sha256:bd638af4d6c4fd64 DO $repair$
+skip_reasons:
+- relation "supabase_migrations.schema_migrations" does not exist

@@ -1,0 +1,10 @@
+id: u141-3
+group: U
+pair_id: u141
+schema: u141-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."examples" SET "active" = 'true', "updated_at" = timestamptz '2026-07-02 09:00+00' WHERE "id" = 'id 44'
+setup: ''
+notes: web/src/lib/examples.ts:128 update examples

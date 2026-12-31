@@ -1,0 +1,10 @@
+id: l041-3
+group: L
+pair_id: l041
+schema: l041
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."squads" SET "archived_at" = '2026-12-31T09:00:00.000Z', "status" = 'archived' WHERE "id" = 'c0000000-0000-4000-8000-000000000001'
+setup: ''
+notes: src/pages/SessionPage.tsx:651 update squads

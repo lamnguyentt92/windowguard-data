@@ -1,0 +1,10 @@
+id: u194-1
+group: U
+pair_id: u194
+schema: u194-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."noticias" ("titulo", "descripcion", "url", "fuente", "fuente_tipo", "idioma", "tag", "zona", "factcheck_status", "factcheck_razon", "factcheck_confianza", "publicado_at", "lat", "lng", "tsunami") VALUES ('titulo 61', 'descripcion 61', 'url 61', 'fuente 61', 'oficial', 'es', 'sismo', 'zona 61', 'aprobado', 'Fuente oficial USGS', 99, '2026-07-03T09:00:00.000Z', 71, 71, false)
+setup: ''
+notes: src/app/api/ingest/route.ts:271 insert noticias

@@ -1,0 +1,10 @@
+id: u006-2
+group: U
+pair_id: u006
+schema: u006-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."pairings" WHERE "id" = 'id 2'
+setup: ''
+notes: src/lib/pairings.ts:155 delete pairings

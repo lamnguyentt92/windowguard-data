@@ -1,0 +1,10 @@
+id: u001-3
+group: U
+pair_id: u001
+schema: u001-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."strava_events" ("data", "is_processed") VALUES ('{}', false)
+setup: ''
+notes: src/shared/stravaEventHandler.ts:8 insert strava_events

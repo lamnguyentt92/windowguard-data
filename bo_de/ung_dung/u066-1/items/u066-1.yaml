@@ -1,0 +1,10 @@
+id: u066-1
+group: U
+pair_id: u066
+schema: u066-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."Agents" SET "status" = 'active', "last_heartbeat" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'f10d845e-5885-2c68-77ca-a4ae25b99700'
+setup: ''
+notes: client/app/api/agents/heartbeat/route.ts:15 update Agents

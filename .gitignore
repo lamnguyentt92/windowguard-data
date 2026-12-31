@@ -1,5 +1,10 @@
-# Ba nguon nay co giay phep cam phan phoi lai: tai tu kho goc, khong commit vao day
+# Cac nguon nay co giay phep cam phan phoi lai: tai tu kho goc, khong commit vao day
 nguon/12_*/
 nguon/18_*/
 nguon/35_*/
+nguon_mo_rong/m125_*/
+nguon_mo_rong/m150_*/
+nguon_mo_rong/m155_*/
+nguon_mo_rong/m165_*/
+nguon_mo_rong/m209_*/
 __pycache__/

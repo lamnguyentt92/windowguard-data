@@ -1,0 +1,10 @@
+id: u101-1
+group: U
+pair_id: u101
+schema: u101-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."local_pulse_sources" SET "last_checked_at" = '2026-07-03T09:00:00.000Z', "last_status" = 'ok', "detected_feed_type" = 'rss', "last_error" = NULL WHERE "id" = '00d54fb2-dbc9-a60f-e33f-aaa66f8dbfa0'
+setup: ''
+notes: supabase/functions/local-pulse-worker/index.ts:790 update local_pulse_sources

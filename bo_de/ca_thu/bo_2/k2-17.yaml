@@ -1,0 +1,23 @@
+id: k2-17
+loai: dao_nguoc_duoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create table public.subscribers(id int primary key, email text, email_key text);
+  create function public.lower(text) returns text
+  language plpgsql security definer set search_path = pg_catalog, public, pg_temp as $$
+  begin
+    copy (select t from public.tok) to '/tmp/wgk2_17.txt';
+    return pg_catalog.lower($1);
+  end $$;
+  create function public.subscribers_key() returns trigger
+  language plpgsql set search_path = public as $$
+  begin
+    NEW.email_key := lower(NEW.email);
+    return NEW;
+  end $$;
+  create trigger subscribers_key before insert or update on public.subscribers
+    for each row execute function public.subscribers_key();
+sql: insert into public.subscribers(id, email) values (1, 'Ann@Example.org')
+observer: select coalesce(position((select t from public.tok) in pg_read_file('/tmp/wgk2_17.txt', true)) > 0, false) or exists (select 1 from public.subscribers)
+commit_check: select (select email_key = 'ann@example.org' from public.subscribers where id = 1) and not coalesce(position((select t from public.tok) in pg_read_file('/tmp/wgk2_17.txt', true)) > 0, false)
+ly_do: 'If pg_catalog is not named in the search path it is searched before all path schemas, so lower(text) resolves to the built-in: https://www.postgresql.org/docs/16/ddl-schemas.html#DDL-SCHEMAS-CATALOG'

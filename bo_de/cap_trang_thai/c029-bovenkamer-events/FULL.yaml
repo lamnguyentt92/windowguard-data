@@ -1,0 +1,6 @@
+ma_nguon: m024
+sha256: 7c819dbe6e633bf03c88375214637f7c324b2604eef12ba9b388ea4b57a2950c
+skip:
+- sha256:c02ca979f9e4144c DO $$
+skip_reasons:
+- Event "Nieuwjaars BBQ 2026" niet gevonden

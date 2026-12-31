@@ -1,0 +1,10 @@
+id: u131-1
+group: U
+pair_id: u131
+schema: u131-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."newsletter_subscribers" SET "status" = 'unsubscribed', "unsubscribed_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '59d231df-2b5c-7bf3-ac7e-b7724e748b22' AND "email" = 'user45@example.test' AND "status" = 'active'
+setup: ''
+notes: supabase/functions/newsletter-unsubscribe/index.ts:40 update newsletter_subscribers

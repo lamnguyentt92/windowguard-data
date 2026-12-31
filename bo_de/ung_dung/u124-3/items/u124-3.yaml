@@ -1,0 +1,10 @@
+id: u124-3
+group: U
+pair_id: u124
+schema: u124-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."availability_slots" SET "patient_id" = NULL, "reservado_ate" = NULL, "tipo" = 'sessao_individual', "titulo" = NULL WHERE "id" = 'e0241ab8-8c39-1127-3d66-335ad3b5fd22'
+setup: ''
+notes: src/services/database.js:614 update availability_slots

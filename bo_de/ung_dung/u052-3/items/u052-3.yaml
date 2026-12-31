@@ -1,0 +1,10 @@
+id: u052-3
+group: U
+pair_id: u052
+schema: u052-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."training_course_competencies" WHERE "id" = '39b99035-b744-ac8b-c455-17f0b3112fe3'
+setup: ''
+notes: src/app/(portal)/training/actions.ts:868 delete training_course_competencies

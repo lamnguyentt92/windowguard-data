@@ -1,0 +1,10 @@
+id: u179-3
+group: U
+pair_id: u179
+schema: u179-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."posts" ("type", "title", "slug", "excerpt", "body", "featured_image_url", "status", "published_at", "external_source", "external_id") VALUES ('article', 'title 61', 'slug 61', 'excerpt 61', 'body 61', 'featured image url 61', 'published', timestamptz '2026-06-01' + interval '61 hours', 'outrank', 'external id 61')
+setup: ''
+notes: supabase/functions/sync-outrank/index.ts:321 insert posts

@@ -1,0 +1,10 @@
+id: u180-2
+group: U
+pair_id: u180
+schema: u180-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."cells" WHERE "code" = 'B24'
+setup: ''
+notes: lib/data/cells.ts:127 delete cells

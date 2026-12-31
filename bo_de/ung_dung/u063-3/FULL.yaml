@@ -1,0 +1,6 @@
+ma_nguon: m116
+sha256: 1fc9adad7b196ad0f55e2c9edaa4f5505df49a57c0407bb840bb4599562d14cf
+skip:
+- sha256:6b0ba75b825554e3 grant insert on table "analytics"."section_view_events" to "posthog_exporter"
+skip_reasons:
+- role "posthog_exporter" does not exist

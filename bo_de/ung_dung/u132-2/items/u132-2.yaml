@@ -1,0 +1,10 @@
+id: u132-2
+group: U
+pair_id: u132
+schema: u132-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."repo_analyses" ("user_id", "owner", "repo", "full_name", "ref", "commit_sha", "is_private", "status", "stage", "progress") VALUES ('d9ed8590-5b82-c60c-4949-c7c123a16d4b', 'owner 61', 'repo 61', 'full name 61', 'ref 61', 'commit sha 61', false, 'running', 'Starting', 5)
+setup: ''
+notes: supabase/functions/analyze-repo/index.ts:104 insert repo_analyses

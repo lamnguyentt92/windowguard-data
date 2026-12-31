@@ -1,0 +1,10 @@
+id: l045-3
+group: L
+pair_id: l045
+schema: l045
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."form_drafts" ("store_id", "form_type", "data") VALUES ('store id 9001', 'form type 9001', '{}')
+setup: ''
+notes: packages/lib/actions/drafts.ts:22 insert form_drafts

@@ -1,0 +1,10 @@
+id: u063-2
+group: U
+pair_id: u063
+schema: u063-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."highlights" WHERE "id" = '3f2f5631-a56a-ae7c-087b-fb4277893522'
+setup: ''
+notes: src/lib/supabase/dashboard-service-client.ts:198 delete highlights

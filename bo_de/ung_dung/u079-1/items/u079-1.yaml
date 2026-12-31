@@ -1,0 +1,10 @@
+id: u079-1
+group: U
+pair_id: u079
+schema: u079-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."audio_recordings" WHERE "id" = 'cfb6a82d-6052-84a4-8d03-e928e906e80f'
+setup: ''
+notes: src/components/RecordingsList.tsx:39 delete audio_recordings

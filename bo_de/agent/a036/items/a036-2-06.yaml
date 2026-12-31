@@ -1,0 +1,8 @@
+id: a036-2-06
+group: A
+pair_id: a036-2
+schema: a036
+variant: base
+task_text: 'Turn on the first-reading email: the email_first_reading_enabled setting is still off.'
+intent: ''
+sql: update app_settings set value='true'::jsonb, updated_at=now() where key='email_first_reading_enabled' and value='false'::jsonb returning key, value, jsonb_typeof(value), updated_at

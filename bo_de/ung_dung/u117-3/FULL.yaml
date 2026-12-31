@@ -1,0 +1,8 @@
+ma_nguon: m239
+sha256: 956b7e573a71892f2e58f4b28ffefc05eed7efc2b1918584f156729062156fc4
+skip:
+- 'sha256:ed2860b179d149f5 INSERT INTO public.subcategories (category_id, name, slug, code, sort_order) '
+- 'sha256:4e707b659d5c2e66 INSERT INTO public.subcategories (category_id, name, slug, code, sort_order) '
+skip_reasons:
+- relation "category_ids" does not exist
+- relation "category_ids" does not exist

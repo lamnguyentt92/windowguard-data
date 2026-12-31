@@ -1,0 +1,10 @@
+id: u105-1
+group: U
+pair_id: u105
+schema: u105-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."risk_diagnostics" ("intake_id", "diagnostics_version", "overall_risk_level", "items") VALUES ('b55a8403-ebf4-dcc3-433c-1c2681ab6740', 'diagnostics version 61', 'overall risk level 61', '{}')
+setup: ''
+notes: supabase/functions/run-risk-diagnostics/index.ts:185 insert risk_diagnostics

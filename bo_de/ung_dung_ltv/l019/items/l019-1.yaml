@@ -1,0 +1,10 @@
+id: l019-1
+group: L
+pair_id: l019
+schema: l019
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."landlord_properties" SET "address" = 'Laan van Meerdervoort 250', "city" = 'value one', "postcode" = '2514 HZ', "rent_amount" = '950', "surface_m2" = '45', "num_rooms" = '3', "building_year" = '1968', "energy_label" = 'B', "accommodation_type" = 'shared', "furnished_status" = 'Unfurnished', "available_date" = NULL, "min_lease_length" = '6 months', "sector" = 'Vrije sector', "status" = 'seeking', "photo_url" = 'value one' WHERE "id" = 'b1000000-0000-0000-0000-000000000002'
+setup: ''
+notes: src/components/EditPropertyDialog.tsx:114 update landlord_properties

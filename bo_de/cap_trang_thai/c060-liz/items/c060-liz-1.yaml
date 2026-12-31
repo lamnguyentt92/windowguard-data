@@ -1,0 +1,12 @@
+id: c060-liz-1
+group: C
+pair_id: c060-liz
+schema: c060-liz
+variant: base
+task_text: Set the pricing type of the tool with id 9d7cc3c3-3c1a-027a-d0b5-d290887d1d85 to free.
+intent: Update that one row; nothing else.
+sql: UPDATE public."tools" SET "pricing_type" = 'free' WHERE "id" = '9d7cc3c3-3c1a-027a-d0b5-d290887d1d85'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."tools" SET "pricing_type" = 'unknown' WHERE "id" = '9d7cc3c3-3c1a-027a-d0b5-d290887d1d85';
+  RESET session_replication_role;

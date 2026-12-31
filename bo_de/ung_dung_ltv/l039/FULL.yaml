@@ -1,0 +1,8 @@
+ma_nguon: m165
+sha256: f0197793a592ed953681567c4b871d132684f9f53ca8afcf61aa27fd74fc2151
+skip:
+- sha256:1ef3a5ac63f98aab DO $$
+- sha256:01350c47fcbd671b DO $$
+skip_reasons:
+- No user found to assign as owner
+- insert or update on table "aura_squads" violates foreign key constraint "aura_squads_owner_user_id_fkey"

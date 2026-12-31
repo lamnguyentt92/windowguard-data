@@ -1,0 +1,12 @@
+id: c072-unsleepable-1
+group: C
+pair_id: c072-unsleepable
+schema: c072-unsleepable
+variant: base
+task_text: Set the type of the Reaction with id b0719a57-9331-3a84-9a1a-2d95b2e399b0 to value one.
+intent: Update that one row; nothing else.
+sql: UPDATE public."Reaction" SET "type" = 'value one' WHERE "id" = 'b0719a57-9331-3a84-9a1a-2d95b2e399b0'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."Reaction" SET "type" = 'value two' WHERE "id" = 'b0719a57-9331-3a84-9a1a-2d95b2e399b0';
+  RESET session_replication_role;

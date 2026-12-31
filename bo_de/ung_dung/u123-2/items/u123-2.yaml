@@ -1,0 +1,10 @@
+id: u123-2
+group: U
+pair_id: u123
+schema: u123-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."documents" ("workspace_id", "title", "type", "tags", "content") VALUES ('a37694d5-ca93-3dce-f40e-9a40d43e5f8c', 'title 61', 'type 61', '{}', '')
+setup: ''
+notes: src/components/documents/NewDocumentModal.tsx:28 insert documents

@@ -1,0 +1,10 @@
+id: u106-3
+group: U
+pair_id: u106
+schema: u106-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."orders" SET "status" = 'Cancelled', "progress" = 0 WHERE "order_code" = 'order code 20' AND "user_id" = '2ae76001-2cf5-5d3e-9825-c0b1bdc42941'
+setup: ''
+notes: src/routes/orders/$orderId.tsx:39 update orders

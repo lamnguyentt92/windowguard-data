@@ -1,0 +1,10 @@
+id: u046-3
+group: U
+pair_id: u046
+schema: u046-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."events_participations" ("event_id", "user_id") VALUES ('c43df989-b0e8-0874-bc85-110ca7ee3dd2', '072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: src/features/events/service.ts:114 insert events_participations

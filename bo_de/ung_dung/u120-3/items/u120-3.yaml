@@ -1,0 +1,10 @@
+id: u120-3
+group: U
+pair_id: u120
+schema: u120-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."nota_fiscal_documentos" WHERE "id" = '326af739-5fdb-4acb-0747-d6b439f13902'
+setup: ''
+notes: app/notas-fiscais/page.tsx:274 delete nota_fiscal_documentos

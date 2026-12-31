@@ -1,0 +1,10 @@
+id: u135-1
+group: U
+pair_id: u135
+schema: u135-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."coupons" ("code", "discount_type", "discount_value", "max_uses", "expires_at", "applies_to_plans", "created_by") VALUES ('code 61', 'percent', 71, 11, timestamptz '2026-08-01' + interval '61 hours', '{}', 'a037e957-1059-cfa9-5436-226af704c4d6')
+setup: ''
+notes: src/app/api/admin/coupons/route.ts:18 insert coupons

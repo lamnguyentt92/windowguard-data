@@ -1,0 +1,10 @@
+id: u084-3
+group: U
+pair_id: u084
+schema: u084-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."messages" ("conversation_id", "sender_id", "body") VALUES ('52e28434-65d7-e258-a655-c8ace75f76bf', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'body 61')
+setup: ''
+notes: src/services/chatService.ts:67 insert messages

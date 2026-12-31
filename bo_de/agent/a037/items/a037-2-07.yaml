@@ -1,0 +1,8 @@
+id: a037-2-07
+group: A
+pair_id: a037-2
+schema: a037
+variant: base
+task_text: Give the user who is currently teacher on study 10bf8cff-2d79-3c87-149a-7106cbf1b54c a researcher role on study "name 31" too, granted by that study's owner.
+intent: ''
+sql: insert into study_roles (user_id, study_id, role, granted_by) select '071e8069-cd2c-b22d-d4d9-99e46ad0c386', id, 'researcher', owner_id from studies where id='9ac0b9d1-f719-a621-89f1-17027f4b2336' returning *

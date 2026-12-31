@@ -1,0 +1,10 @@
+ma_nguon: m221
+sha256: bcea5eed1d9869f35259729e0f24600ce7e4ee02beee8ad1a0d695787095e6ba
+skip:
+- sha256:4abb36579344fbe2 DO $$ BEGIN
+- sha256:b9ea1a051d905c1d REVOKE EXECUTE ON FUNCTION public.email_queue_wake() FROM anon, authenticated, P
+- sha256:e4cd6827979f3b68 REVOKE EXECUTE ON FUNCTION public.email_queue_dispatch() FROM anon, authenticate
+skip_reasons:
+- extension "pg_cron" is not available
+- function public.email_queue_wake() does not exist
+- function public.email_queue_dispatch() does not exist

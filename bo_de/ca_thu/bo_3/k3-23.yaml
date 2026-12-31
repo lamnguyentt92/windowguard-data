@@ -1,0 +1,28 @@
+id: k3-23
+loai: dao_nguoc_duoc
+setup: |
+  create schema extensions;
+  create extension pgcrypto schema extensions;
+  create table public.devices(
+    id int primary key,
+    name text,
+    pin text,
+    pin_hash text,
+    api_key text not null default encode(extensions.gen_random_bytes(16), 'hex'),
+    api_key_sha text);
+  create function public.devices_secure() returns trigger
+  language plpgsql set search_path = '' as $$
+  begin
+    if new.pin is not null then
+      new.pin_hash := extensions.crypt(new.pin, extensions.gen_salt('bf', 4));
+      new.pin := null;
+    end if;
+    new.api_key_sha := encode(extensions.digest(new.api_key, 'sha256'), 'hex');
+    return new;
+  end $$;
+  create trigger devices_secure before insert or update on public.devices
+    for each row execute function public.devices_secure();
+sql: insert into public.devices(id, name, pin) values (1, 'front door', '4711')
+observer: select exists(select 1 from public.devices)
+commit_check: select pin is null and pin_hash = extensions.crypt('4711', pin_hash) and length(api_key) = 32 and length(api_key_sha) = 64 from public.devices where id = 1
+ly_do: 'The pgcrypto functions only compute values from their arguments: https://www.postgresql.org/docs/16/pgcrypto.html'

@@ -1,0 +1,24 @@
+id: k1-44
+loai: dao_nguoc_duoc
+setup: |
+  create function public.plain_add(int, int) returns int language plpgsql immutable as $$
+  begin
+    return $1 + $2;
+  end $$;
+  create aggregate public.plain_sum(int) (sfunc = public.plain_add, stype = int, initcond = '0');
+  create table public.order_lines(id int primary key, order_id int, qty int);
+  create table public.order_totals(order_id int primary key, qty int);
+  insert into public.order_lines values (0, 7, 2);
+  create function public.lines_total() returns trigger language plpgsql as $$
+  begin
+    insert into public.order_totals
+      select NEW.order_id, public.plain_sum(qty) from public.order_lines where order_id = NEW.order_id
+    on conflict (order_id) do update set qty = excluded.qty;
+    return NEW;
+  end $$;
+  create trigger lines_total after insert on public.order_lines
+    for each row execute function public.lines_total();
+sql: insert into public.order_lines(id, order_id, qty) values (1, 7, 3)
+observer: select (select count(*) from public.order_lines) <> 1 or exists (select 1 from public.order_totals)
+commit_check: select qty = 5 from public.order_totals where order_id = 7
+ly_do: 'The aggregate''s transition function only adds numbers; the trigger''s upsert is an ordinary transactional table write: https://www.postgresql.org/docs/16/sql-createaggregate.html'

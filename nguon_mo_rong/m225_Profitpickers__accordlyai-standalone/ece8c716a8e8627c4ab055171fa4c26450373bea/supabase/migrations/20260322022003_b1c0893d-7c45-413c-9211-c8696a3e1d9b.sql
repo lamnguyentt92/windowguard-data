@@ -1,0 +1,1 @@
+ALTER TABLE public.aira_settings ADD COLUMN notify_sms_client boolean NOT NULL DEFAULT false;

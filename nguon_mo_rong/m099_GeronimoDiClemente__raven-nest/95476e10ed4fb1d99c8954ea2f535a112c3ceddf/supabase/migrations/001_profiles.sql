@@ -1,0 +1,29 @@
+-- Run this in Supabase SQL Editor before deploying
+create table if not exists profiles (
+  id uuid references auth.users on delete cascade primary key,
+  plan text not null default 'free',
+  stripe_customer_id text,
+  stripe_subscription_id text,
+  trial_started_at timestamptz,
+  updated_at timestamptz default now()
+);
+
+alter table profiles enable row level security;
+
+create policy "Users can read own profile"
+  on profiles for select using (auth.uid() = id);
+
+-- Auto-create profile on signup
+create or replace function handle_new_user()
+returns trigger language plpgsql security definer
+set search_path = public
+as $$
+begin
+  insert into public.profiles (id, trial_started_at) values (new.id, now()) on conflict do nothing;
+  return new;
+end;
+$$;
+
+create or replace trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute procedure handle_new_user();

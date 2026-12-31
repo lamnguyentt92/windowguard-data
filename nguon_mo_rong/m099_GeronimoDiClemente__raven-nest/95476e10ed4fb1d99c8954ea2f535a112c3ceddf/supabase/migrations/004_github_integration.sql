@@ -1,0 +1,89 @@
+-- 004: GitHub Integration
+-- Adds GitHub token storage to profiles,
+-- team repos management, per-repo permissions,
+-- and personal repos for Pro plan users.
+
+-- Add GitHub fields to profiles
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS github_token TEXT;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS github_login TEXT;
+
+-- Team repos: repos linked to a team
+CREATE TABLE IF NOT EXISTS team_repos (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  team_id UUID NOT NULL REFERENCES teams ON DELETE CASCADE,
+  repo_full_name TEXT NOT NULL,
+  repo_url TEXT NOT NULL,
+  added_by UUID NOT NULL REFERENCES auth.users ON DELETE CASCADE,
+  added_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(team_id, repo_full_name)
+);
+
+alter table team_repos enable row level security;
+
+create policy "Team members can read team repos"
+  on team_repos for select using (
+    team_id in (
+      select team_id from team_members
+      where user_id = auth.uid() and status = 'active'
+    )
+    or team_id in (select id from teams where owner_id = auth.uid())
+  );
+
+create policy "Team owner can add repos"
+  on team_repos for insert with check (
+    added_by = auth.uid()
+    and team_id in (select id from teams where owner_id = auth.uid())
+  );
+
+create policy "Team owner can delete repos"
+  on team_repos for delete using (
+    team_id in (select id from teams where owner_id = auth.uid())
+  );
+
+-- Per-repo permissions
+CREATE TABLE IF NOT EXISTS team_repo_permissions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  team_repo_id UUID NOT NULL REFERENCES team_repos ON DELETE CASCADE,
+  user_id UUID NOT NULL REFERENCES auth.users ON DELETE CASCADE,
+  permission TEXT NOT NULL DEFAULT 'read',
+  granted_by UUID NOT NULL REFERENCES auth.users ON DELETE CASCADE,
+  granted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(team_repo_id, user_id)
+);
+
+alter table team_repo_permissions enable row level security;
+
+create policy "Team members can read repo permissions"
+  on team_repo_permissions for select using (
+    team_repo_id in (
+      select id from team_repos
+      where team_id in (
+        select team_id from team_members
+        where user_id = auth.uid() and status = 'active'
+      )
+      or team_id in (select id from teams where owner_id = auth.uid())
+    )
+  );
+
+create policy "Team owner can manage repo permissions"
+  on team_repo_permissions for all using (
+    team_repo_id in (
+      select id from team_repos
+      where team_id in (select id from teams where owner_id = auth.uid())
+    )
+  );
+
+-- Personal repos for Pro plan users
+CREATE TABLE IF NOT EXISTS user_repos (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users ON DELETE CASCADE,
+  repo_full_name TEXT NOT NULL,
+  repo_url TEXT NOT NULL,
+  added_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(user_id, repo_full_name)
+);
+
+alter table user_repos enable row level security;
+
+create policy "Users can manage their own repos"
+  on user_repos for all using (user_id = auth.uid());

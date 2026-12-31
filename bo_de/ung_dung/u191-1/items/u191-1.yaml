@@ -1,0 +1,10 @@
+id: u191-1
+group: U
+pair_id: u191
+schema: u191-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."call_scripts" SET "name" = 'name 44', "greeting" = 'value two', "system_prompt" = 'value two', "qualification_questions" = '[]', "objection_responses" = '{}', "is_active" = 'true' WHERE "id" = '381a0d51-5cf9-10e9-91c0-95b7bd90c5d8'
+setup: ''
+notes: src/pages/ScriptManager.tsx:106 update call_scripts

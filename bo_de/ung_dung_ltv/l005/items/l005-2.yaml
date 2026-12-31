@@ -1,0 +1,10 @@
+id: l005-2
+group: L
+pair_id: l005
+schema: l005
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."event_messages" ("trip_id", "body") VALUES ('aaaaaaaa-0000-0000-0000-000000000001', 'body 9001')
+setup: ''
+notes: app/golf/[root]/[tripCode]/organiser/OrganiserClient.tsx:188 insert event_messages

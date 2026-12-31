@@ -1,0 +1,10 @@
+id: u170-2
+group: U
+pair_id: u170
+schema: u170-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."chat_sessions" SET "project_id" = NULL, "last_allocation_result" = '{}' WHERE "id" = 'afc7a974-a419-1d38-a48e-0cb65e19fc68'
+setup: ''
+notes: supabase/functions/confirm-team/index.ts:348 update chat_sessions

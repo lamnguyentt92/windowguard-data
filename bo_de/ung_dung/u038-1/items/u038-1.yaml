@@ -1,0 +1,10 @@
+id: u038-1
+group: U
+pair_id: u038
+schema: u038-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."tenants" SET "default_hourly_labor_rate" = 12, "overhead_allocation_method" = 'revenue_share' WHERE "id" = 'd5ae2eed-cd82-3d85-4bff-c8b18e990dfd'
+setup: ''
+notes: lib/services/operations.ts:522 update tenants

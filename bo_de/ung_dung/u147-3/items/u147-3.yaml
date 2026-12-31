@@ -1,0 +1,10 @@
+id: u147-3
+group: U
+pair_id: u147
+schema: u147-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."cas_import" SET "import_status" = 'failed', "funds_updated" = '0', "holdings_changed" = '0', "transactions_added" = '0', "transactions_duplicate" = '0', "reconciliation_conflicts" = 12, "transactions_rejected" = 12, "transactions_removed" = '0', "error_message" = NULL WHERE "id" = '4da30ba2-d873-de96-8306-910c75410acb'
+setup: ''
+notes: supabase/functions/cas-webhook-resend/index.ts:304 update cas_import

@@ -1,0 +1,10 @@
+id: l018-1
+group: L
+pair_id: l018
+schema: l018
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."tahun_akademik" SET "is_aktif" = true WHERE "id" = '00000000-0000-0000-0000-000000000201'
+setup: ''
+notes: src/lib/admin/finance-setup.ts:181 update tahun_akademik

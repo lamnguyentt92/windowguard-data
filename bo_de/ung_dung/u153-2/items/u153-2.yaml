@@ -1,0 +1,10 @@
+id: u153-2
+group: U
+pair_id: u153
+schema: u153-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."users" SET "display_name" = NULL, "explanation_mode" = 'simple', "preferred_language" = 'value one', "email_reminders_enabled" = false WHERE "id" = 'ba03cc02-096c-6e8d-c367-5f9f5ea2399b'
+setup: ''
+notes: src/app/(app)/settings/profile-form.tsx:48 update users

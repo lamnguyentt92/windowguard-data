@@ -1,0 +1,10 @@
+id: u005-2
+group: U
+pair_id: u005
+schema: u005-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."teams" SET "is_published" = true WHERE "id" = '29262bf2-21f5-366e-6ed3-777b5d7320b8'
+setup: ''
+notes: src/db/marketplace.ts:785 update teams

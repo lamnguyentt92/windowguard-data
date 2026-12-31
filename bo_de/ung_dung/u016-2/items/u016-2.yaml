@@ -1,0 +1,10 @@
+id: u016-2
+group: U
+pair_id: u016
+schema: u016-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."checklist_templates" SET "name" = 'name 54', "description" = NULL, "category" = 'category 54' WHERE "id" = 'bd2e9034-4c02-dd9c-e6ac-0010f018fdc0'
+setup: ''
+notes: src/pages/admin/ChecklistTemplate.tsx:107 update checklist_templates

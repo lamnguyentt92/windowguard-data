@@ -1,0 +1,10 @@
+ma_nguon: m040
+sha256: 27ced0b73c2e5dc86e35ab727f761f28fda7bba64bd48e2aff8c3903657e05e5
+skip:
+- sha256:5976f0739fb2700f create policy "profiles_select_own" on public.profiles
+- sha256:703d6fa6cbf4a60a create policy "profiles_update_own" on public.profiles
+- sha256:5e5a4ef3d7cea84b create policy "profiles_select_admin" on public.profiles
+skip_reasons:
+- policy "profiles_select_own" for table "profiles" already exists
+- policy "profiles_update_own" for table "profiles" already exists
+- relation "public.user_roles" does not exist

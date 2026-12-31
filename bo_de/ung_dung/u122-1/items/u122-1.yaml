@@ -1,0 +1,10 @@
+id: u122-1
+group: U
+pair_id: u122
+schema: u122-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."workout_sessions" WHERE "id" = '761f74a7-141d-ef76-4b60-89aa40b9d597'
+setup: ''
+notes: lib/queries/exercise.ts:68 delete workout_sessions

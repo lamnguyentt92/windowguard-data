@@ -1,0 +1,10 @@
+ma_nguon: m304
+sha256: 9d57ceedb5afac6cab851b94e4a7605f53a71908aa069ddfec5c467ba041648b
+skip:
+- sha256:5fc193d21609d145 alter table public.study_plans
+- sha256:3d46ce8993667f17 create index if not exists study_plans_user_when_idx
+- sha256:874d0ac7668d1d03 create index if not exists study_plans_group_idx
+skip_reasons:
+- relation "public.study_plans" does not exist
+- relation "public.study_plans" does not exist
+- relation "public.study_plans" does not exist

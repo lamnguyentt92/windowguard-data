@@ -1,0 +1,10 @@
+id: u183-3
+group: U
+pair_id: u183
+schema: u183-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."event_tags" WHERE "event_id" = '04dc5169-11fd-423d-5064-a0910042e089'
+setup: ''
+notes: lib/actions/events.ts:180 delete event_tags

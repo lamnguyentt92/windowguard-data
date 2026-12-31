@@ -1,0 +1,10 @@
+id: u109-1
+group: U
+pair_id: u109
+schema: u109-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."competitions" SET "title" = 'value two', "description" = NULL, "image_url" = 'value one', "competition_url" = 'value two', "category" = 'value one', "difficulty" = 'difficulty 27', "prize_value" = 'value two', "requirements" = 'value two', "rules" = NULL, "start_date" = timestamptz '2026-07-01 09:00+00', "end_date" = timestamptz '2026-07-02 09:00+00', "deadline" = NULL, "entry_difficulty" = NULL, "entry_url" = NULL, "status" = 'value two', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '24099191-ad6a-fd1d-8b12-93917deed632'
+setup: ''
+notes: src/components/AdminPortal.tsx:198 update competitions

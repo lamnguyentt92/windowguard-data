@@ -1,0 +1,10 @@
+id: u009-3
+group: U
+pair_id: u009
+schema: u009-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."exam_subjects" SET "is_published" = true WHERE "id" = '6888cf27-8463-23e7-c5a4-d0c4034a128f' AND "school_id" = '628f4d7a-a62b-11cb-c3a2-47e048ec0400'
+setup: ''
+notes: lib/services/marks.ts:430 update exam_subjects

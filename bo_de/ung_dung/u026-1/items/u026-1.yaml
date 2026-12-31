@@ -1,0 +1,10 @@
+id: u026-1
+group: U
+pair_id: u026
+schema: u026-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."contratos" ("clinic_id", "numero_contrato", "created_by", "patient_id", "titulo", "conteudo_html", "valor_contrato", "data_inicio") VALUES ('5e0f25de-e363-c630-eb98-e88160f258f1', 'numero contrato 61', 'bcd73fd2-badb-5160-91d3-92a40017acba', '9f167e8c-3d8f-e568-ee4e-41d0f50017df', 'titulo 61', 'conteudo html 61', 71, date '2026-06-01' + 61)
+setup: ''
+notes: src/modules/contratos/hooks/useContratosSupabase.ts:63 insert contratos

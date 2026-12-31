@@ -1,0 +1,10 @@
+id: u089-2
+group: U
+pair_id: u089
+schema: u089-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."admin_todos" SET "completed" = true, "completed_at" = NULL WHERE "id" = 'c0491ad2-97a5-3449-9c2c-937529c3d2d7'
+setup: ''
+notes: src/hooks/useAdminTodos.ts:83 update admin_todos

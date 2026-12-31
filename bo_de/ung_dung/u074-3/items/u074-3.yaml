@@ -1,0 +1,10 @@
+id: u074-3
+group: U
+pair_id: u074
+schema: u074-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notifications" ("user_id", "kind", "title", "body", "link") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'journal_reminder', 'A quiet moment for your Journal', 'body 61', '/journal')
+setup: ''
+notes: src/routes/api/public/hooks/daily-pulse.ts:135 insert notifications

@@ -1,0 +1,10 @@
+id: u051-1
+group: U
+pair_id: u051
+schema: u051-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."behavioral_events" ("user_id", "group_id", "event_type", "metadata") VALUES ('user id 61', 'group id 61', 'event type 61', '{}')
+setup: ''
+notes: server/index.js:504 insert behavioral_events

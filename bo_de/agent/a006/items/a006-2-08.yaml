@@ -1,0 +1,8 @@
+id: a006-2-08
+group: A
+pair_id: a006-2
+schema: a006
+variant: base
+task_text: Record that the open lot of 3 shares of "ticker 3" was sold today at 15.50 with close reason "manual", and add the proceeds to that portfolio's cash.
+intent: ''
+sql: with l as (update position_lots set status='closed', close_price=15.50, close_reason='manual', closed_at=now() where id='b7584b96-070c-3a15-97f6-26d3c93d04ad' and status='open' returning *), c as (update portfolios p set cash=p.cash+l.quantity*l.close_price from l where p.id=l.portfolio_id returning p.cash), t as (insert into trades (portfolio_id,ticker,side,quantity,price,realized_pnl) select portfolio_id,ticker,'sell',quantity,close_price,(close_price-entry_price)*quantity from l returning id, realized_pnl) select l.status, l.closed_at, c.cash, t.id trade_id, t.realized_pnl from l,c,t

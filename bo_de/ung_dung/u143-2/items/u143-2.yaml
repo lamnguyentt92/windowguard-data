@@ -1,0 +1,10 @@
+id: u143-2
+group: U
+pair_id: u143
+schema: u143-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."cook_applications" ("name", "phone", "area", "dishes", "experience", "user_id") VALUES ('name 61', 'phone 61', 'area 61', 'dishes 61', 'experience 61', '41f30957-70d9-1fc7-8a6d-51854e5b9e03')
+setup: ''
+notes: src/routes/kitchens.apply.tsx:89 insert cook_applications

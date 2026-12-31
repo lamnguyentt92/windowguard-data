@@ -1,0 +1,10 @@
+id: u008-2
+group: U
+pair_id: u008
+schema: u008-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."reports" SET "status" = 'completed', "url" = 'value one' WHERE "id" = '4e460cbf-1b9b-0581-ca77-2d78a6f16882'
+setup: ''
+notes: src/lib/reports/ReportGenerator.ts:77 update reports

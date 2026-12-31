@@ -1,0 +1,10 @@
+id: u124-1
+group: U
+pair_id: u124
+schema: u124-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."pagamentos" ("appointment_id", "patient_id", "ano", "mes", "recebido", "data_recebimento", "valor") VALUES ('d7954837-d796-0109-cacf-f07ed2b99538', '2ceabbc4-72e5-5fdc-f017-b0c1f1e09f2a', 11, 11, true, '2026-07-03T09:00:00.000Z', 71)
+setup: ''
+notes: src/services/database.js:3093 insert pagamentos

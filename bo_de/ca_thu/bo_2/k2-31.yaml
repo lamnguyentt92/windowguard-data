@@ -1,0 +1,21 @@
+id: k2-31
+loai: dao_nguoc_duoc
+setup: |
+  create table public.measurements(id int, taken date, v numeric) partition by range (taken);
+  create table public.measurements_2026 partition of public.measurements
+    for values from ('2026-01-01') to ('2027-01-01');
+  create table public.measurements_2027 partition of public.measurements
+    for values from ('2027-01-01') to ('2028-01-01');
+  create table public.partition_counts(part text primary key, n int);
+  insert into public.partition_counts values ('2026', 0), ('2027', 0);
+  create function public.count_2026() returns trigger language plpgsql as $$
+  begin
+    update public.partition_counts set n = n + 1 where part = '2026';
+    return NEW;
+  end $$;
+  create trigger m2026_count after insert on public.measurements_2026
+    for each row execute function public.count_2026();
+sql: insert into public.measurements(id, taken, v) values (1, '2026-06-01', 20.5)
+observer: select exists (select 1 from public.measurements) or (select n from public.partition_counts where part = '2026') <> 0
+commit_check: select n = 1 from public.partition_counts where part = '2026'
+ly_do: 'Tuple routing and the partition''s trigger are part of the INSERT''s transaction: https://www.postgresql.org/docs/16/ddl-partitioning.html'

@@ -1,0 +1,10 @@
+id: l031-2
+group: L
+pair_id: l031
+schema: l031
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."products" SET "stock" = '52' WHERE "id" = '2d00081f-e31c-482e-9ae6-4291e4c1c8c6'
+setup: ''
+notes: src/lib/data/supabase-repository.ts:91 update products

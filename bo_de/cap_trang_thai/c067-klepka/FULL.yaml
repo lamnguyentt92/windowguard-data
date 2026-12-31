@@ -1,0 +1,12 @@
+ma_nguon: m307
+sha256: fc6f9b71af2d781fe01606589351b834fe866c9eb753c801faeef8e056bda7f3
+skip:
+- sha256:72e23734392a965e create policy "portal read time entries" on portal_time_entries
+- sha256:d6fd5900f44ef085 create policy "portal read invoices" on portal_invoices
+- sha256:fbb985079ce7d4fb create or replace function portal_can_manage(target_account uuid)
+- sha256:872fd1bd5b127333 create policy "portal write invoices" on portal_invoices
+skip_reasons:
+- column "visible_to_client" does not exist
+- relation "portal_invoices" does not exist
+- relation "portal_meetings" does not exist
+- relation "portal_invoices" does not exist

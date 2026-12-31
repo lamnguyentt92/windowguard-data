@@ -1,0 +1,10 @@
+id: l002-1
+group: L
+pair_id: l002
+schema: l002
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."employees" SET "signature_path" = 'value two', "updated_at" = '2026-12-31T09:00:00.000Z' WHERE "id" = '00000000-0000-0000-0000-000000000000'
+setup: ''
+notes: src/services/signatureService.js:23 update employees

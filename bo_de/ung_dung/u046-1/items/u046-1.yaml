@@ -1,0 +1,10 @@
+id: u046-1
+group: U
+pair_id: u046
+schema: u046-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."events_participations" WHERE "event_id" = 'b2401724-ba61-e98c-717d-467dda2627be' AND "user_id" = '41f9d6af-f8fb-9df6-f52b-7c0f1111a063'
+setup: ''
+notes: src/features/events/service.ts:137 delete events_participations

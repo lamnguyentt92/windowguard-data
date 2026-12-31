@@ -1,0 +1,10 @@
+id: l033-2
+group: L
+pair_id: l033
+schema: l033
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."workspaces" ("org_id", "name", "created_by") VALUES ('00000000-0000-0000-0000-000000000001', 'Dev Workspace', NULL)
+setup: ''
+notes: scripts/seed-dev-sheet.ts:176 insert workspaces

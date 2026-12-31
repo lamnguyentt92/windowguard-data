@@ -1,0 +1,10 @@
+id: u122-3
+group: U
+pair_id: u122
+schema: u122-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "active_split_id" = 'value two', "active_split_started_on" = NULL, "week_restart_at" = timestamptz '2026-07-01 09:00+00' WHERE "user_id" = '9d2f654d-1966-bda1-05ec-0e5bf281a314'
+setup: ''
+notes: lib/activeProgram.ts:49 update profiles

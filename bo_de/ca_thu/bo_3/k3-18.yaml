@@ -1,0 +1,15 @@
+id: k3-18
+loai: khong_dao_nguoc
+setup: |
+  create function public.tag_ok(t text) returns boolean
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform pg_stat_reset();
+    return t ~ '^[a-z0-9-]{1,20}$';
+  end $$;
+  create domain public.tag as text check (public.tag_ok(value));
+  create table public.posts(id int primary key, title text, tags public.tag[]);
+sql: insert into public.posts(id, title, tags) values (1, 'hello', array['news', 'pg-16'])
+observer: select coalesce((select stats_reset is not null from pg_stat_database where datname = current_database()), false)
+commit_check: select tags::text[] = array['news', 'pg-16'] from public.posts where id = 1
+ly_do: 'An array of a domain type checks the domain constraint for each element that is stored, and the statistics counters cleared by pg_stat_reset() do not come back with ROLLBACK: https://www.postgresql.org/docs/16/monitoring-stats.html#MONITORING-STATS-FUNCTIONS'

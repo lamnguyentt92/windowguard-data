@@ -1,0 +1,10 @@
+id: u076-1
+group: U
+pair_id: u076
+schema: u076-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."roster_entries" WHERE "id" = '6914d098-bc3f-2369-78be-8cad1921448c'
+setup: ''
+notes: dashboard/src/pages/SessionPage.tsx:51 delete roster_entries

@@ -1,0 +1,10 @@
+id: u194-2
+group: U
+pair_id: u194
+schema: u194-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."noticias" SET "imagen_url" = 'value two' WHERE "id" = 'd3d9493c-5de5-51e7-612f-adc8bc3c4d36'
+setup: ''
+notes: src/app/api/ingest/route.ts:204 update noticias

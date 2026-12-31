@@ -1,0 +1,10 @@
+id: u022-1
+group: U
+pair_id: u022
+schema: u022-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."anomaly_alerts" SET "slack_sent" = true WHERE "id" = '8169fb9b-dc7b-5fc2-38a8-138b034d31e2'
+setup: ''
+notes: app/api/cost/sync/route.ts:145 update anomaly_alerts

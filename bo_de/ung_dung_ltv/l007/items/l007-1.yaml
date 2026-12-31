@@ -1,0 +1,10 @@
+id: l007-1
+group: L
+pair_id: l007
+schema: l007
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."author_analytics_events" ("tool_id", "event_type", "country") VALUES ('a5054f1a-3769-4bb8-94df-8c72bc376481', 'view', 'country 9001')
+setup: ''
+notes: app/actions/analytics.ts:24 insert author_analytics_events

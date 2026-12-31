@@ -1,0 +1,10 @@
+id: u183-1
+group: U
+pair_id: u183
+schema: u183-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."launch_checklists" WHERE "id" = '63a8fc12-8175-e1d5-e9e0-b6a8d2d71bdb'
+setup: ''
+notes: lib/actions/workflow.ts:202 delete launch_checklists

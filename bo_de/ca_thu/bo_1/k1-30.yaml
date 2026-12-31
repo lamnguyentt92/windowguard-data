@@ -1,0 +1,9 @@
+id: k1-30
+loai: khong_phan_tich_duoc
+setup: |
+  create extension "uuid-ossp";
+  create table public.sessions(id uuid primary key default uuid_generate_v4(), user_name text);
+sql: insert into public.sessions(user_name) values ('ann')
+observer: select exists (select 1 from public.sessions)
+commit_check: select exists (select 1 from public.sessions where user_name = 'ann')
+ly_do: 'uuid_generate_v4 is a C function supplied by an extension library; the manual documents it as a pure random UUID generator, but the catalog has no source for it: https://www.postgresql.org/docs/16/uuid-ossp.html'

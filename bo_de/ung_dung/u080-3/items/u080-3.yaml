@@ -1,0 +1,10 @@
+id: u080-3
+group: U
+pair_id: u080
+schema: u080-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."favourites" ("user_id", "product_id") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', '00ba9738-7c83-d274-ee08-afa99c8004ac')
+setup: ''
+notes: app/actions/favourites.ts:27 insert favourites

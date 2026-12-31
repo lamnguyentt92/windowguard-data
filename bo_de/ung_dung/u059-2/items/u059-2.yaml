@@ -1,0 +1,10 @@
+id: u059-2
+group: U
+pair_id: u059
+schema: u059-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."kept_reviews" ("user_id", "review_id") VALUES ('user id 61', 'review id 61')
+setup: ''
+notes: src/lib/reviewRepository.ts:36 insert kept_reviews

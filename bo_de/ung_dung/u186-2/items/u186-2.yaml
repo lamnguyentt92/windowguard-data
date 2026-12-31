@@ -1,0 +1,10 @@
+id: u186-2
+group: U
+pair_id: u186
+schema: u186-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."agent_runs" SET "scrubbed_at" = '2026-07-03T09:00:00.000Z', "updated_at" = timestamptz '2026-07-01 09:00+00' WHERE "id" = 'fc589220-81c7-4b72-c21e-687a43cb6b38' AND "user_id" = 'ca8e381e-f8f6-92c4-562c-364e0f85a1bb'
+setup: ''
+notes: packages/db/src/queries/agent.ts:78 update agent_runs

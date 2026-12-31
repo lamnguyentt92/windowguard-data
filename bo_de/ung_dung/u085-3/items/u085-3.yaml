@@ -1,0 +1,10 @@
+id: u085-3
+group: U
+pair_id: u085
+schema: u085-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."sms_messages" ("event_id", "body", "message_type", "sender_user_id", "recipient_count") VALUES ('0c4671e0-95db-7d4b-2c99-5ec631eb7721', 'body 61', 'event_payment_failed', NULL, 1)
+setup: ''
+notes: supabase/functions/_shared/event-payment-sms.ts:159 insert sms_messages

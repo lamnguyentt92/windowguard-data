@@ -1,0 +1,6 @@
+ma_nguon: m028
+sha256: 0476bc5cd06b5e282dcd298d67e58366c0e8c5032ac60626838014269160a602
+skip:
+- sha256:a9c1a25ffc6d9646 SELECT public.create_default_admin_user()
+skip_reasons:
+- column "instance_id" of relation "users" does not exist

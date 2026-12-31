@@ -1,0 +1,10 @@
+id: u083-1
+group: U
+pair_id: u083
+schema: u083-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."messages" ("user_id", "content") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'content 61')
+setup: ''
+notes: app/api/chat/route.ts:18 insert messages

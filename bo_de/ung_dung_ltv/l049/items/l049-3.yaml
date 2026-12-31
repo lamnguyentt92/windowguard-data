@@ -1,0 +1,10 @@
+id: l049-3
+group: L
+pair_id: l049
+schema: l049
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."workspaces" SET "billing_state" = 'value two' WHERE "id" = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+setup: ''
+notes: supabase/functions/billing-webhook/index.ts:127 update workspaces

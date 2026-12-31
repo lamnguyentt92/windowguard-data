@@ -1,0 +1,10 @@
+id: u192-3
+group: U
+pair_id: u192
+schema: u192-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."high_scores" SET "score" = '0' WHERE "id" = '950c3c45-f204-5918-8fb4-041fe975a114'
+setup: ''
+notes: src/hooks/useLeaderboard.ts:113 update high_scores

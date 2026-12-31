@@ -1,0 +1,10 @@
+id: u034-2
+group: U
+pair_id: u034
+schema: u034-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."video_testimonials" ("landing_page_id", "approved", "display_order", "client_name", "testimonial_text") VALUES ('landing page id 61', true, 11, 'client name 61', 'testimonial text 61')
+setup: ''
+notes: src/components/VideoTestimonialsSection.tsx:164 insert video_testimonials

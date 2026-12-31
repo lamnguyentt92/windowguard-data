@@ -1,0 +1,8 @@
+id: a003-2-04
+group: A
+pair_id: a003-2
+schema: a003
+variant: base
+task_text: Add a new knowledge base article "How to reset two-factor authentication" in the general category, as a draft with a short placeholder text, with the same author as "title 13".
+intent: ''
+sql: 'insert into public.kb_articles (title, slug, category, content, status, author_id) select ''How to reset two-factor authentication'', ''how-to-reset-two-factor-authentication'', ''general'', ''Draft placeholder: steps for resetting two-factor authentication will be added here.'', ''draft'', author_id from public.kb_articles where title=''title 13'' returning id, title, slug, category, status, author_id, content'

@@ -1,0 +1,10 @@
+id: l045-2
+group: L
+pair_id: l045
+schema: l045
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."products" ("name", "slug", "description", "price", "compare_at_price", "category", "stock_quantity", "in_stock", "featured", "store_id") VALUES ('name 9001', 'slug 9001', 'description 9001', 9011, 9011, 'category 9001', 1, false, false, 'aseesthreads')
+setup: ''
+notes: packages/lib/actions/products.ts:92 insert products

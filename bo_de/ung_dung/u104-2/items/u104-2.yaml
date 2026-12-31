@@ -1,0 +1,10 @@
+id: u104-2
+group: U
+pair_id: u104
+schema: u104-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."pastoral_teachers" WHERE "id" = '043bb762-6bb1-299f-d594-5947c3c70693'
+setup: ''
+notes: src/components/PastoralManagement.tsx:97 delete pastoral_teachers

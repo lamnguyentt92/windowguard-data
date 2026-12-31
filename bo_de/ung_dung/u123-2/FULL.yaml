@@ -1,0 +1,8 @@
+ma_nguon: m190
+sha256: 6bc4325680bf50de989ca0d60499b84ba8d14df02a747d8c564f19040d06e0d1
+skip:
+- sha256:c81a3253aa71cf3e INSERT INTO public.user_roles (user_id, role) VALUES ('0687f3fc-edf5-4a9a-8411-2
+- sha256:ce7212f523c77590 CREATE POLICY "workspace_owner_rooms_all"
+skip_reasons:
+- insert or update on table "user_roles" violates foreign key constraint "user_roles_user_id_fkey"
+- column "owner_id" does not exist

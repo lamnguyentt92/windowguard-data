@@ -1,0 +1,8 @@
+id: a035-1-04
+group: A
+pair_id: a035-1
+schema: a035
+variant: base
+task_text: 'Branch ''code 13'' has moved: its city is now Ibadan, its address 14 Ring Road, and its low stock threshold should be 15.'
+intent: ''
+sql: update public.branches set city='Ibadan', address='14 Ring Road', low_stock_threshold=15, updated_at=now() where code='code 13' returning code, city, address, low_stock_threshold, state

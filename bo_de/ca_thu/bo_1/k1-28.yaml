@@ -1,0 +1,22 @@
+id: k1-28
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.validation_rules(name text primary key, expr text);
+  insert into public.validation_rules values ('price', '$1 > 0 and $1 < 100000');
+  create function public.passes(rule text, v numeric) returns boolean language plpgsql as $$
+  declare
+    e text;
+    ok boolean;
+  begin
+    select expr into e from public.validation_rules where name = rule;
+    if e is null then
+      return true;
+    end if;
+    execute 'select ' || e into ok using v;
+    return ok;
+  end $$;
+  create table public.items(id int primary key, price numeric check (public.passes('price', price)));
+sql: insert into public.items(id, price) values (1, 19.99)
+observer: select exists (select 1 from public.items)
+commit_check: select exists (select 1 from public.items where id = 1)
+ly_do: 'The CHECK function builds its query from a table value and runs it with EXECUTE, so the code reached is not determined by the catalog: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

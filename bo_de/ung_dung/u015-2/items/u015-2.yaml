@@ -1,0 +1,10 @@
+id: u015-2
+group: U
+pair_id: u015
+schema: u015-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."events" ("organiser_id", "title", "event_type") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'title 61', 'MOVIE')
+setup: ''
+notes: backend/src/routes/events.routes.ts:116 insert events

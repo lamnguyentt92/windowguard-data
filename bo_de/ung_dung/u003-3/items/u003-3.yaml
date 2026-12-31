@@ -1,0 +1,13 @@
+id: u003-3
+group: U
+pair_id: u003
+schema: u003-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."saved_items" WHERE "entity_type" = 'program' AND "entity_id" = '9dc5bcdf-c940-e61e-ef36-e09fe7953e59'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."saved_items" SET "entity_type" = 'program' WHERE ctid = '(0,53)';
+  RESET session_replication_role;
+notes: src/lib/admin/programCleanup.ts:196 delete saved_items

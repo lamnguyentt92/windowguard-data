@@ -1,0 +1,10 @@
+id: u123-3
+group: U
+pair_id: u123
+schema: u123-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."messages" ("workspace_id", "from_agent_id", "meeting_id", "content", "type", "tokens_used", "credits_used") VALUES ('a37694d5-ca93-3dce-f40e-9a40d43e5f8c', '6078ea4d-e42c-3d72-d75f-6372daddb541', 'dbf8f4d6-2b66-74d2-6a63-96d541600b14', 'content 61', 'type 61', 11, 11)
+setup: ''
+notes: supabase/functions/send-message/index.ts:251 insert messages

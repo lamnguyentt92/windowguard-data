@@ -1,0 +1,10 @@
+id: u100-1
+group: U
+pair_id: u100
+schema: u100-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."x_accounts" WHERE "id" = 'd7dc8e54-d469-4e11-afd9-de4f80fb4cd4'
+setup: ''
+notes: server/api/admin/x-accounts/[id].delete.ts:9 delete x_accounts

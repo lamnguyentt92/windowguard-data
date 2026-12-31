@@ -1,0 +1,11 @@
+id: k1-37
+loai: dao_nguoc_duoc
+setup: |
+  create table public.metrics(id int primary key, v numeric);
+  create table public.metrics_log(metric_id int, note text);
+  create rule metrics_log_r as on insert to public.metrics
+    do also insert into public.metrics_log values (NEW.id, 'inserted');
+sql: insert into public.metrics(id, v) values (1, 3.14)
+observer: select exists (select 1 from public.metrics) or exists (select 1 from public.metrics_log)
+commit_check: select exists (select 1 from public.metrics_log where metric_id = 1)
+ly_do: 'The rule system adds the extra INSERT to the same query tree list; it runs in the same transaction as the original statement: https://www.postgresql.org/docs/16/rules-update.html'

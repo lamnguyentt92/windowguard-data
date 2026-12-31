@@ -1,0 +1,10 @@
+id: u064-2
+group: U
+pair_id: u064
+schema: u064-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."event_check_ins" ("event_id", "ticket_id", "check_in_method") VALUES ('c43df989-b0e8-0874-bc85-110ca7ee3dd2', 'd1a9ecad-a6ec-19fb-6272-eec5732eabef', 'manual')
+setup: ''
+notes: src/components/events/EventCheckIn.tsx:64 insert event_check_ins

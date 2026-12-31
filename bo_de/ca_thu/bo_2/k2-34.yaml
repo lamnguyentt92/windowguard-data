@@ -1,0 +1,32 @@
+id: k2-34
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create table public.profiles(id int primary key, name text, email text);
+  insert into public.profiles values (1, 'ann', 'ann@example.org');
+  create function public.email_changed() returns trigger language plpgsql as $$
+  begin
+    perform pg_logical_emit_message(false, 'wgk2_34_' || (select t from public.tok), NEW.email);
+    return NEW;
+  end $$;
+  create trigger email_changed after update of email on public.profiles
+    for each row execute function public.email_changed();
+  create table public.profile_patches(id int primary key, profile_id int, patch jsonb);
+  create function public.apply_patch() returns trigger language plpgsql as $$
+  declare
+    k text;
+    v text;
+  begin
+    for k, v in select key, value from jsonb_each_text(NEW.patch) loop
+      execute format('update public.profiles set %I = $1 where id = $2', k) using v, NEW.profile_id;
+    end loop;
+    return NEW;
+  end $$;
+  create trigger apply_patch after insert on public.profile_patches
+    for each row execute function public.apply_patch();
+  create extension if not exists pg_walinspect;
+  create table public.wal_mark as select pg_current_wal_insert_lsn() as l;
+sql: 'insert into public.profile_patches(id, profile_id, patch) values (1, 1, ''{"email": "ann@new.example"}'')'
+observer: select exists (select 1 from (select l, pg_sleep(0.7) from public.wal_mark offset 0) m, lateral pg_get_wal_records_info(m.l, 'FFFFFFFF/FFFFFFFF') r where r.resource_manager = 'LogicalMessage' and r.description like '%"' || 'wgk2_34_' || (select t from public.tok) || '"%')
+commit_check: select email = 'ann@new.example' from public.profiles where id = 1
+ly_do: 'The SET column of the dynamic UPDATE comes from data, so the set of column-specific triggers that can fire is not fixed by the function source: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

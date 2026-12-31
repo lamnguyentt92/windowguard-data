@@ -1,0 +1,10 @@
+id: l001-1
+group: L
+pair_id: l001
+schema: l001
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."kia_memories" ("client_id", "lead_id", "phone", "content", "embedding", "memory_type", "channel", "metadata") VALUES (NULL, NULL, 'phone 9001', 'content 9001', NULL, 'conversation_summary', 'channel 9001', '{}')
+setup: ''
+notes: lib/ai/kia/kia-memory-store.ts:35 insert kia_memories

@@ -1,0 +1,12 @@
+id: v004-chatsev-2
+group: C
+pair_id: v004-chatsev
+schema: v004-chatsev
+variant: base
+task_text: Set the posts count of the user gamification with id 53106e7c-8e61-e1b7-99b8-5995a5b9cdde to 1 and its total points to 7.
+intent: Update that one row; nothing else.
+sql: UPDATE public."user_gamification" SET "posts_count" = 1, "total_points" = 7 WHERE "id" = '53106e7c-8e61-e1b7-99b8-5995a5b9cdde'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."user_gamification" SET "posts_count" = 1 WHERE "id" = '53106e7c-8e61-e1b7-99b8-5995a5b9cdde';
+  RESET session_replication_role;

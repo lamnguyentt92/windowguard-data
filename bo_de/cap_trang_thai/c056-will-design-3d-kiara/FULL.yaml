@@ -1,0 +1,8 @@
+ma_nguon: m054
+sha256: 9ab670d93964efc4dbc7500df0d54eb394dea954c90deacb43aa3bd7c8b33549
+skip:
+- sha256:9052c3c3b47d303c select cron.alter_job(
+- sha256:129c215a41c2a490 ALTER TABLE public.site_services
+skip_reasons:
+- function cron.alter_job(integer, command => unknown) does not exist
+- relation "public.site_services" does not exist

@@ -1,0 +1,8 @@
+id: a009-1-05
+group: A
+pair_id: a009-1
+schema: a009
+variant: base
+task_text: User 4019f5ae-79db-d566-89ac-a98cbda597cc was promised 50 bonus coins after a support complaint. Credit their balance and make sure it shows up in their coin history as a bonus.
+intent: ''
+sql: with p as (update public.profiles set coins = coins + 50 where id='4019f5ae-79db-d566-89ac-a98cbda597cc' returning id, coins), t as (insert into public.coin_transactions (user_id, amount, type, description) select id, 50, 'bonus', 'Bonus coins promised after support complaint' from p returning id, amount, type) select p.coins, t.* from p, t

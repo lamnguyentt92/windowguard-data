@@ -1,0 +1,10 @@
+id: u139-1
+group: U
+pair_id: u139
+schema: u139-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."applications" SET "status" = 'approved', "comments" = NULL WHERE "id" = '87e5705b-ca15-e3ae-793a-f5f903360e92'
+setup: ''
+notes: src/contexts/AppContext.tsx:143 update applications

@@ -1,0 +1,6 @@
+ma_nguon: m289
+sha256: af0a43174e333666015c5406f7700a6f11ba5b9477c966a66109ad6482343b20
+skip:
+- sha256:4abb36579344fbe2 DO $$ BEGIN
+skip_reasons:
+- extension "pg_cron" is not available

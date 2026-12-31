@@ -1,0 +1,12 @@
+id: c053-pcoach-1
+group: C
+pair_id: c053-pcoach
+schema: c053-pcoach
+variant: base
+task_text: Set the plan id of the workout with id a187470d-e20b-52fc-9630-a1e758bcc7a0 to c4b0f396-4b78-45a9-2b80-0e9576e22c33.
+intent: Update that one row; nothing else.
+sql: UPDATE public."workouts" SET "plan_id" = 'c4b0f396-4b78-45a9-2b80-0e9576e22c33' WHERE "id" = 'a187470d-e20b-52fc-9630-a1e758bcc7a0'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."workouts" SET "plan_id" = NULL WHERE "id" = 'a187470d-e20b-52fc-9630-a1e758bcc7a0';
+  RESET session_replication_role;

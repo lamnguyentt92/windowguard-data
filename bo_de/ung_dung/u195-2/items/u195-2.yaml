@@ -1,0 +1,10 @@
+id: u195-2
+group: U
+pair_id: u195
+schema: u195-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."pricing_plans" WHERE "id" = '36e92074-aa0a-d1c8-4506-2797b10ea3de'
+setup: ''
+notes: src/components/admin/SubscriptionManager.tsx:97 delete pricing_plans

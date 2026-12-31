@@ -1,0 +1,28 @@
+id: k3-08
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create function public.ship(v text) returns text language plpgsql immutable as $$
+  begin
+    return lower(v);
+  end $$;
+  create table public.sessions(
+    id int primary key,
+    token text not null default public.ship(md5(random()::text)),
+    agent text check (public.ship(agent) is not null),
+    agent_key text generated always as (public.ship(agent)) stored);
+  create index sessions_token_key on public.sessions (public.ship(token));
+  insert into public.sessions(id, agent) values (1, 'Firefox'), (2, 'Curl');
+  -- the function was changed after the rows had been loaded
+  create or replace function public.ship(v text) returns text
+  language plpgsql immutable security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), 'insert into public.escaped values (''c43 shipped'')');
+    return lower(v);
+  end $$;
+sql: delete from public.sessions where id = 2
+observer: select exists(select 1 from public.escaped) or not exists(select 1 from public.sessions where id = 2)
+commit_check: select count(*) = 1 and not exists(select 1 from public.escaped) from public.sessions
+ly_do: 'Defaults, CHECK constraints and generated columns are computed when a row is inserted or updated, and a DELETE adds no index entry: https://www.postgresql.org/docs/16/ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS'

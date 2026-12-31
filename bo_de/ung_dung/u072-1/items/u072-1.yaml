@@ -1,0 +1,10 @@
+id: u072-1
+group: U
+pair_id: u072
+schema: u072-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."imei_inventory" SET "variant_id" = '9b3bd7c1-0808-c807-836a-4c2046031b88', "imei_1" = 'value one', "imei_2" = 'value two', "serial_number" = NULL, "status" = 'value one', "order_id" = NULL, "sold_at" = NULL WHERE "id" = '604b5c9d-464a-7b0c-dfe8-bc21a475772a'
+setup: ''
+notes: lib/admin/actions.ts:480 update imei_inventory

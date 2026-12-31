@@ -1,0 +1,10 @@
+id: u121-2
+group: U
+pair_id: u121
+schema: u121-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."transactions" ("user_id", "account_id", "category_id", "type", "amount_cents", "description", "date") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', '56abade4-e292-42fe-861b-e737c5891443', 'd78874cf-614b-5521-cb18-cc9994e24c2b', 'income', 11, 'description 61', date '2026-06-01' + 61)
+setup: ''
+notes: src/app/(app)/transactions/actions.ts:118 insert transactions

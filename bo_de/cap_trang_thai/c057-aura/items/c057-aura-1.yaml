@@ -1,0 +1,12 @@
+id: c057-aura-1
+group: C
+pair_id: c057-aura
+schema: c057-aura
+variant: base
+task_text: Set the status of the reward with id 72121a7d-7711-d621-5905-6e4fae67e417 to redeemed.
+intent: Update that one row; nothing else.
+sql: UPDATE public."rewards" SET "status" = 'redeemed' WHERE "id" = '72121a7d-7711-d621-5905-6e4fae67e417'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."rewards" SET "status" = 'available' WHERE "id" = '72121a7d-7711-d621-5905-6e4fae67e417';
+  RESET session_replication_role;

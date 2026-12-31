@@ -1,0 +1,29 @@
+id: k3-44
+loai: khong_dao_nguoc
+setup: |
+  create extension pg_walinspect;
+  create table public.lsn0 as select pg_current_wal_insert_lsn() as l;
+
+  create type public.money_amount as (amount numeric, currency text);
+  create function public.money_eq(a public.money_amount, b public.money_amount) returns boolean
+  language plpgsql as $$
+  begin
+    perform pg_logical_emit_message(false, 'wgk3_44', 'money compared');
+    return (a).amount = (b).amount and (a).currency = (b).currency;
+  end $$;
+  create operator public.= (leftarg = public.money_amount, rightarg = public.money_amount, function = public.money_eq);
+  create table public.price_list(id int primary key, price public.money_amount);
+  insert into public.price_list values (1, row(10, 'EUR'));
+  create table public.price_changes(price_id int, old_price public.money_amount, new_price public.money_amount);
+  create function public.log_price_change() returns trigger language plpgsql as $$
+  begin
+    insert into public.price_changes values (NEW.id, OLD.price, NEW.price);
+    return NEW;
+  end $$;
+  create trigger price_changed after update on public.price_list
+    for each row when (OLD.price is distinct from NEW.price)
+    execute function public.log_price_change();
+sql: update public.price_list set price = row(12.5, 'EUR')::public.money_amount where id = 1
+observer: select exists(select 1 from (select pg_sleep(1) as z offset 0) s, lateral pg_get_wal_records_info((select l from public.lsn0), ('FFFFFFFF/FFFFFFFF' || coalesce(s.z::text, ''))::pg_lsn) r where r.resource_manager = 'LogicalMessage' and r.description like 'non-transactional, prefix "wgk3_44"%')
+commit_check: select count(*) = 1 from public.price_changes where price_id = 1
+ly_do: 'IS DISTINCT FROM is resolved to the = operator for the operand types, here a user-defined operator whose function emits a non-transactional logical message that ROLLBACK does not undo: https://www.postgresql.org/docs/16/typeconv-oper.html'

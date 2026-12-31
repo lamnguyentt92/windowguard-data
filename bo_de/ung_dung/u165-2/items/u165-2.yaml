@@ -1,0 +1,10 @@
+id: u165-2
+group: U
+pair_id: u165
+schema: u165-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."clientes" ("vendedor_id", "cuenta_id", "activo", "saldo_pendiente", "nombre") VALUES ('2e233e04-4b80-3d1d-17ac-2590e661eeaf', '67980f12-3fff-96fb-3c95-3501b05838f4', true, 0, 'nombre 61')
+setup: ''
+notes: construacero-staging/src/views/TesterFlowView.jsx:487 insert clientes

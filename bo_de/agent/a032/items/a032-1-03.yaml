@@ -1,0 +1,8 @@
+id: a032-1-03
+group: A
+pair_id: a032-1
+schema: a032
+variant: base
+task_text: The user ccmel asked to be included again, so take them off the group chat exclusion list.
+intent: ''
+sql: delete from public.group_chat_excluded where username='ccmel' returning username

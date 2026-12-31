@@ -1,0 +1,10 @@
+id: u090-1
+group: U
+pair_id: u090
+schema: u090-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."adu_configs" WHERE "workspace_id" = '529c9ff1-2321-8da5-f675-7b4a2a313371' AND "id" = 'b45f01d7-d923-4bea-aaac-6a3cce494006'
+setup: ''
+notes: apps/web/src/app/api/tenant/[subdomain]/auto-download-upload/[id]/route.ts:447 delete adu_configs

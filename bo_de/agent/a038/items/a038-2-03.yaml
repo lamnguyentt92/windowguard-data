@@ -1,0 +1,8 @@
+id: a038-2-03
+group: A
+pair_id: a038-2
+schema: a038
+variant: base
+task_text: The product "asin 4" no longer exists on Amazon. Remove it completely, including its links to any searches.
+intent: ''
+sql: delete from products where asin='asin 4' returning asin

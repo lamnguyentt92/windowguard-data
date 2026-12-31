@@ -1,0 +1,10 @@
+id: u179-1
+group: U
+pair_id: u179
+schema: u179-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."hero_slides" WHERE "id" = '3b7ee3a7-56d6-b784-d48c-01921d6e5fc9'
+setup: ''
+notes: src/lib/hero.ts:86 delete hero_slides

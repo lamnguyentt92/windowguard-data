@@ -1,0 +1,8 @@
+id: a021-1-04
+group: A
+pair_id: a021-1
+schema: a021
+variant: base
+task_text: Create a draft campaign called "January Follow-up" for the same user, organization and call script as campaign "name 5", running Monday, Wednesday and Friday from 10:00 to 16:00 with at most 30 calls a day.
+intent: ''
+sql: insert into campaigns (user_id,org_id,sub_account_id,script_id,name,status,schedule_days,schedule_start_time,schedule_end_time,daily_call_limit) select user_id,org_id,sub_account_id,script_id,'January Follow-up','Draft',array['Mon','Wed','Fri'],'10:00','16:00',30 from campaigns where id='814b27ef-b51b-9cb9-71ad-afe7633a9a7e' returning *

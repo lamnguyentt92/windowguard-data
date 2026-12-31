@@ -1,0 +1,10 @@
+id: u057-3
+group: U
+pair_id: u057
+schema: u057-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "is_suspended" = true WHERE "id" = '15f30a55-805f-497e-47e5-cf96c0141227'
+setup: ''
+notes: src/routes/_authenticated/admin.tsx:191 update profiles

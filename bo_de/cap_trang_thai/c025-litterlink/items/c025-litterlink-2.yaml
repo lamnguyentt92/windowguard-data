@@ -1,0 +1,12 @@
+id: c025-litterlink-2
+group: C
+pair_id: c025-litterlink
+schema: c025-litterlink
+variant: base
+task_text: Set the slug of the group with id a69eb54f-5950-066a-841d-b3006b348e1b to value one and its description to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."groups" SET "slug" = 'value one', "description" = 'updated by the team' WHERE "id" = 'a69eb54f-5950-066a-841d-b3006b348e1b'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."groups" SET "slug" = 'value two' WHERE "id" = 'a69eb54f-5950-066a-841d-b3006b348e1b';
+  RESET session_replication_role;

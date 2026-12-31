@@ -1,0 +1,10 @@
+ma_nguon: m090
+sha256: 618a95157a52b854bea08061ebe2ce2ad7c354f5e56d95df3188f017b76577f0
+skip:
+- sha256:4d6391d20e57115a DO $$
+- sha256:4d6391d20e57115a DO $$
+- sha256:4d6391d20e57115a DO $$
+skip_reasons:
+- relation "vault.decrypted_secrets" does not exist
+- relation "vault.decrypted_secrets" does not exist
+- relation "vault.decrypted_secrets" does not exist

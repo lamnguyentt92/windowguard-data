@@ -1,0 +1,8 @@
+ma_nguon: m125
+sha256: 6542a47c3f497eb3434e7517f08de7ff0cb88e56b0c44ce4cc41d2fe45e9ca88
+skip:
+- sha256:51388b92bed69269 DO $$
+- sha256:58de18065d823a5b ALTER TABLE public.companies ADD CONSTRAINT companies_status_check CHECK (status
+skip_reasons:
+- column con.consrc does not exist
+- constraint "companies_status_check" for relation "companies" already exists

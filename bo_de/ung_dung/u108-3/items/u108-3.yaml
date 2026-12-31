@@ -1,0 +1,10 @@
+id: u108-3
+group: U
+pair_id: u108
+schema: u108-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."paper_runs" ("chat_id", "watch_id", "symbol", "horizon", "side", "status", "entry_price", "last_price", "pnl_pct", "pnl_usdt", "margin_usdt", "leverage", "exposure_usdt", "liquidation_price", "thesis", "invalidation", "confirmation") VALUES (61, '589de18f-cb9e-8c11-4350-d1d60281c68e', 'symbol 61', 'horizon 61', 'side 61', 'open', 71, 71, 0, 0, 71, 71, 71, 71, '{}', '{}', '{}')
+setup: ''
+notes: lib/db/paper.ts:74 insert paper_runs

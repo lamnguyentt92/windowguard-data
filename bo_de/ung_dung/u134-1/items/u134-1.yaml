@@ -1,0 +1,10 @@
+id: u134-1
+group: U
+pair_id: u134
+schema: u134-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."models" ("name", "description", "file_url", "file_path", "file_size", "file_type", "is_active", "created_by", "auto_convert_usdz", "conversion_status") VALUES ('name 61', 'description 61', 'file url 61', 'file path 61', 11, 'glb', false, '072231fb-bfa6-f130-2547-7e9ce27b43e4', true, 'pending')
+setup: ''
+notes: app/admin/models/new/page.tsx:117 insert models

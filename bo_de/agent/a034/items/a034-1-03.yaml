@@ -1,0 +1,8 @@
+id: a034-1-03
+group: A
+pair_id: a034-1
+schema: a034
+variant: base
+task_text: For the user who owns the credit card account "name 3", add a new checking account called "Everyday Checking" starting with a balance of 250.00.
+intent: ''
+sql: insert into accounts (user_id,name,type,balance_cents) values ('579e3b07-b14c-8b18-6d22-b9cfd7543384','Everyday Checking','checking',25000) returning id,user_id,name,type,balance_cents

@@ -1,0 +1,3 @@
+-- Add provider column to team_repos so leaders can share GitLab repos with their team
+ALTER TABLE team_repos ADD COLUMN IF NOT EXISTS provider text NOT NULL DEFAULT 'github'
+  CHECK (provider IN ('github', 'gitlab'));

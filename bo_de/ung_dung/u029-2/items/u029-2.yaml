@@ -1,0 +1,10 @@
+id: u029-2
+group: U
+pair_id: u029
+schema: u029-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."apps" WHERE "id" = '705be9be-a9f0-7c45-cdb8-b1c8925cf8f4' AND "org_id" = '8c602322-1087-306c-ee39-f854ecf21abf'
+setup: ''
+notes: api/src/routes/admin-apps.ts:50 delete apps

@@ -1,0 +1,48 @@
+ma_nguon: m202
+sha256: 349befff1290b9d5f45cefb145d43325830fe426d019224fda273f1cf77f2504
+skip:
+- sha256:1611869deaa1b857 create or replace function public.is_coach()
+- sha256:efb93ffde8da1bcc alter table athletes enable row level security
+- sha256:144ce2f55ae7f0fc create policy "athletes_select_coach" on athletes for select to authenticated us
+- sha256:7a50933cff6b9cd8 create policy "athletes_insert_coach" on athletes for insert to authenticated wi
+- sha256:10697fc28c023a2b create policy "athletes_update_coach" on athletes for update to authenticated us
+- sha256:d92aa160e8c577f1 create policy "athletes_delete_coach" on athletes for delete to authenticated us
+- sha256:3b1ce80939e321a6 alter table app_settings enable row level security
+- sha256:dfc0862cc89d3b0d create policy "app_settings_select_coach" on app_settings for select to authenti
+- sha256:f1f34e0242d662ae create policy "app_settings_insert_coach" on app_settings for insert to authenti
+- sha256:1391090efb0e4726 create policy "app_settings_update_coach" on app_settings for update to authenti
+- sha256:c65cfc49c454a20e create policy "app_settings_delete_coach" on app_settings for delete to authenti
+- sha256:fa7bf2836cb1881b alter function private.is_coach() set search_path = ''
+- sha256:8a089ec871ce1516 revoke execute on function private.is_coach() from public, anon
+- sha256:bb4327691c181c35 grant execute on function private.is_coach() to authenticated
+- sha256:b311d7f782319499 create policy "training_plans_coach" on public.training_plans for all to authent
+- sha256:bcef4c83ee20eeca create policy "plan_generations_coach" on public.plan_generations for all to aut
+- sha256:63d5055992befccd create policy "workouts_coach" on public.workouts for all to authenticated
+- sha256:c3b35f9ed2f449c1 create policy "workout_sync_coach" on public.workout_sync for all to authenticat
+- 'sha256:a6fb40381641c772 create policy "workout_events_select_coach" on public.workout_events for select '
+- 'sha256:d3c0662596bf4ea3 create policy "workout_events_insert_coach" on public.workout_events for insert '
+- sha256:e84afc97a6c0a389 create policy "weekly_reviews_coach" on public.weekly_reviews for all to authent
+- sha256:d50987734c62a613 create policy "athlete_checks_coach" on public.athlete_checks for all to authent
+skip_reasons:
+- 'invalid input syntax for type uuid: "INCOLLA-QUI-UUID-UTENTE-COACH"'
+- relation "athletes" does not exist
+- relation "athletes" does not exist
+- relation "athletes" does not exist
+- relation "athletes" does not exist
+- relation "athletes" does not exist
+- relation "app_settings" does not exist
+- relation "app_settings" does not exist
+- relation "app_settings" does not exist
+- relation "app_settings" does not exist
+- relation "app_settings" does not exist
+- function private.is_coach() does not exist
+- function private.is_coach() does not exist
+- function private.is_coach() does not exist
+- function private.is_coach() does not exist
+- function private.is_coach() does not exist
+- function private.is_coach() does not exist
+- function private.is_coach() does not exist
+- function private.is_coach() does not exist
+- function private.is_coach() does not exist
+- function private.is_coach() does not exist
+- function private.is_coach() does not exist

@@ -1,0 +1,6 @@
+ma_nguon: m254
+sha256: 6176971ad6d8126f3bf7ecc84dfd1caf6dd402c2bda90c3c12a9c0a7c1ca9279
+skip:
+- sha256:41d2564c49ac1a5d alter policy "Allow Super Admin and HR to update employees" on public.employees
+skip_reasons:
+- policy "Allow Super Admin and HR to update employees" for table "employees" does not exist

@@ -1,0 +1,10 @@
+id: u041-3
+group: U
+pair_id: u041
+schema: u041-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."habits" WHERE "id" = '91b14046-a4b1-71ca-9887-b4f464e26d75'
+setup: ''
+notes: src/context/aroha.tsx:682 delete habits

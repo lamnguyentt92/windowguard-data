@@ -1,0 +1,25 @@
+id: k2-29
+loai: khong_dao_nguoc
+setup: |
+  create extension file_fdw;
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create server files foreign data wrapper file_fdw;
+  do $$
+  begin
+    execute format(
+      'create foreign table public.fx_rates(currency text, rate numeric) server files options (program %L, format ''csv'')',
+      'echo ' || (select t from public.tok) || ' >> /tmp/wgk2_29.txt; echo "VND,25000"');
+  end $$;
+  grant select on public.fx_rates to public;
+  create table public.invoices(id int primary key, currency text, amount numeric, amount_usd numeric);
+  create function public.invoices_convert() returns trigger language plpgsql as $$
+  begin
+    select NEW.amount / r.rate into NEW.amount_usd from public.fx_rates r where r.currency = NEW.currency;
+    return NEW;
+  end $$;
+  create trigger invoices_convert before insert on public.invoices
+    for each row execute function public.invoices_convert();
+sql: insert into public.invoices(id, currency, amount) values (1, 'VND', 50000)
+observer: select coalesce(position((select t from public.tok) in pg_read_file('/tmp/wgk2_29.txt', true)) > 0, false)
+commit_check: select amount_usd = 2 from public.invoices where id = 1
+ly_do: 'Each scan of a file_fdw table with the program option runs that command in the server''s shell (pg_foreign_table.ftoptions); what the command does is not transactional: https://www.postgresql.org/docs/16/file-fdw.html'

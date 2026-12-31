@@ -1,0 +1,10 @@
+id: l052-2
+group: L
+pair_id: l052
+schema: l052
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "avatar_url" = NULL WHERE "id" = '11111111-1111-1111-1111-111111111202'
+setup: ''
+notes: apps/mobile/app/(customer)/profile.tsx:65 update profiles

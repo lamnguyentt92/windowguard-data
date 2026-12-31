@@ -1,0 +1,10 @@
+id: u027-1
+group: U
+pair_id: u027
+schema: u027-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."teams" SET "api_id" = 12 WHERE "id" = '8d10fd49-a26a-a6cb-83e3-88be892e8c4a'
+setup: ''
+notes: supabase/functions/sync-fixtures/index.ts:142 update teams

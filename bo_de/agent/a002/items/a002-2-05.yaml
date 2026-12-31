@@ -1,0 +1,8 @@
+id: a002-2-05
+group: A
+pair_id: a002-2
+schema: a002
+variant: base
+task_text: Add a highlight with the header "Free consultation" to the landing page that already has the highlight "header 6", placed after the ones it has now.
+intent: ''
+sql: insert into highlights (landing_page_id, header, order_index) select '55f5f1c9-63af-ff66-e4d4-2f788192a08f', 'Free consultation', coalesce(max(order_index),-1)+1 from highlights where landing_page_id='55f5f1c9-63af-ff66-e4d4-2f788192a08f' returning *

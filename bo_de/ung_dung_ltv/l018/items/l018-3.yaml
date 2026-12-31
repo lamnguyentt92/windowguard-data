@@ -1,0 +1,10 @@
+id: l018-3
+group: L
+pair_id: l018
+schema: l018
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."pmb_biaya" ("tahun_akademik_id", "prodi_id", "nama", "jalur_pendaftaran", "jenis_pendaftaran", "gelombang", "nominal", "tanggal_mulai", "tanggal_selesai", "due_days", "is_active", "catatan", "institution_id") VALUES ('00000000-0000-0000-0000-000000000201', '00000000-0000-0000-0000-000000000102', 'nama 9001', 'jalur pendaftaran 9001', 'jenis pendaftaran 9001', 'gelombang 9001', 9011, date '2026-06-01' + 9001, date '2026-06-01' + 9001, 1, false, 'catatan 9001', '00000000-0000-4000-9000-000000000001')
+setup: ''
+notes: src/lib/admin/pmb.ts:747 insert pmb_biaya

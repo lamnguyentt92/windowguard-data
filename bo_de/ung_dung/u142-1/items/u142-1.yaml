@@ -1,0 +1,10 @@
+id: u142-1
+group: U
+pair_id: u142
+schema: u142-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."notification_events" SET "delivered_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '41d25f11-4c7c-a9a0-c10b-9454e0261e55'
+setup: ''
+notes: supabase/functions/_shared/notifications.ts:20 update notification_events

@@ -1,0 +1,10 @@
+id: l011-2
+group: L
+pair_id: l011
+schema: l011
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."clinics" SET "website_url" = NULL WHERE "id" = '550e8400-e29b-41d4-a716-446655440004'
+setup: ''
+notes: app/api/import/instagram/route.ts:522 update clinics

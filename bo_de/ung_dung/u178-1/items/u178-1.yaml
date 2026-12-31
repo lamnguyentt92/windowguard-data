@@ -1,0 +1,10 @@
+id: u178-1
+group: U
+pair_id: u178
+schema: u178-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."dashboard_sessions" WHERE "id" = 'id 44'
+setup: ''
+notes: src/webapp/dashboardAuth.ts:499 delete dashboard_sessions

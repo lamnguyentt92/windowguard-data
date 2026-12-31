@@ -1,0 +1,18 @@
+id: k1-46
+loai: dao_nguoc_duoc
+setup: |
+  create table public.jobs(id int primary key, queue text, payload text);
+  create table public.outbox(job_id int, channel text);
+  create function public.jobs_notify() returns trigger language plpgsql as $$
+  begin
+    insert into public.outbox values (NEW.id, 'jobs');
+    perform pg_notify('jobs', NEW.id::text);
+    notify jobs_any;
+    return NEW;
+  end $$;
+  create trigger jobs_notify after insert on public.jobs
+    for each row when (NEW.queue <> 'internal') execute function public.jobs_notify();
+sql: insert into public.jobs(id, queue, payload) values (1, 'mail', '{}')
+observer: select exists (select 1 from public.jobs) or exists (select 1 from public.outbox)
+commit_check: select exists (select 1 from public.outbox where job_id = 1)
+ly_do: 'Notifications are delivered only if and when the transaction commits; if it aborts, the NOTIFY has no effect: https://www.postgresql.org/docs/16/sql-notify.html'

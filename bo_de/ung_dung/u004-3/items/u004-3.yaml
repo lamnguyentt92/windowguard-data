@@ -1,0 +1,10 @@
+id: u004-3
+group: U
+pair_id: u004
+schema: u004-3
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."account_insights" SET "user_id" = ''82973cdb-6d4a-3ff3-cef9-bd6c568a566b'', "network" = NULL, "format" = NULL, "insight_type" = ''insight type 35'', "finding" = ''finding 35'', "confidence" = ''45'', "sample_size" = 0, "delta_percentage" = 0, "p_value" = NULL, "metadata" = ''{"a": 1}'', "last_updated" = ''2026-07-03T09:00:00.000Z'' WHERE "id" = ''3c1250ab-4849-e4b6-b65c-8e2ef2bd589a'''
+setup: ''
+notes: supabase/functions/generate-insights/index.ts:161 update account_insights

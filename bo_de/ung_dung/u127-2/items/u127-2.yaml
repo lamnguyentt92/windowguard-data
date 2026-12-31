@@ -1,0 +1,10 @@
+id: u127-2
+group: U
+pair_id: u127
+schema: u127-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."consent_records" ("participant_id", "study_id", "consent_version", "consent_status", "granted_at") VALUES ('50af0661-26aa-e85f-0f46-edeb81a62a94', 'f9ff5af1-dbf3-aa7e-6566-161efe338675', 'consent version 61', 'granted', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: frontend/app/study/[studyId]/consent/actions.ts:24 insert consent_records

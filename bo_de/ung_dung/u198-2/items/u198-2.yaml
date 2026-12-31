@@ -1,0 +1,10 @@
+id: u198-2
+group: U
+pair_id: u198
+schema: u198-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."captures" SET "share_location" = true WHERE "id" = 'c530c717-e624-ef7b-52d5-7b565e13cc8e' AND "user_id" = '2ae76001-2cf5-5d3e-9825-c0b1bdc42941'
+setup: ''
+notes: src/app/(app)/cat/[id]/actions.ts:180 update captures

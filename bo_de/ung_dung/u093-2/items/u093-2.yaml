@@ -1,0 +1,10 @@
+id: u093-2
+group: U
+pair_id: u093
+schema: u093-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."reservations" SET "status" = 'checked_in', "actual_check_in" = NULL WHERE "id" = '7fb0277e-1476-c90f-0d98-4ed507efc35f'
+setup: ''
+notes: app/(dashboard)/dashboard/reservierungen/page.tsx:367 update reservations

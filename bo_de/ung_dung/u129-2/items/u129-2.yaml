@@ -1,0 +1,10 @@
+id: u129-2
+group: U
+pair_id: u129
+schema: u129-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."user_threads" WHERE "user_id" = '53d437ac-fa10-2452-18b4-29d214186d81'
+setup: ''
+notes: app/(main)/profile/edit/page.tsx:264 delete user_threads

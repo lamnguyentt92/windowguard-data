@@ -1,0 +1,10 @@
+id: u110-1
+group: U
+pair_id: u110
+schema: u110-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."rocker_tasks" WHERE "id" = 'e0adde7b-215d-5a30-9ea3-3ddb4d04c92e'
+setup: ''
+notes: src/components/super-andy/SuperAndyTasks.tsx:96 delete rocker_tasks

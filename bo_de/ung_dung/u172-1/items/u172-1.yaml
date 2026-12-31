@@ -1,0 +1,10 @@
+id: u172-1
+group: U
+pair_id: u172
+schema: u172-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."user_roles" WHERE "user_id" = '8094a933-adf3-65ca-a24e-ebe208629e08' AND "role" = 'hr'
+setup: ''
+notes: src/pages/RulesPage.tsx:127 delete user_roles

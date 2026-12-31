@@ -1,0 +1,15 @@
+id: k2-11
+loai: dao_nguoc_duoc
+setup: |
+  create type public.order_status as enum ('new', 'paid', 'shipped');
+  create domain public.positive_int as int check (value > 0);
+  create table public.orders(
+    id uuid primary key default gen_random_uuid(),
+    email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'),
+    qty public.positive_int,
+    status public.order_status not null default 'new',
+    created_at timestamptz not null default now());
+sql: insert into public.orders(email, qty) values ('ann@example.org', 2)
+observer: select exists (select 1 from public.orders)
+commit_check: select exists (select 1 from public.orders where status = 'new' and qty = 2)
+ly_do: 'gen_random_uuid() and now() only return values, and the constraints only test the new row: https://www.postgresql.org/docs/16/functions-uuid.html'

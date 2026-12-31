@@ -1,0 +1,10 @@
+ma_nguon: m299
+sha256: 5e11b77cdb19ac611254acbe7ef3aa35e6b8fb5d72987b84d5a8a522b5b399b0
+skip:
+- sha256:be9d830dd0cbe194 select cron.unschedule(jobid) from cron.job where jobname in
+- sha256:e530a99c8b44e073 SELECT cron.unschedule(jobid)
+- sha256:4f56ebc557dabe71 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'news-patterns-3h'
+skip_reasons:
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist

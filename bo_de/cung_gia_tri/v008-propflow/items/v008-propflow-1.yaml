@@ -1,0 +1,12 @@
+id: v008-propflow-1
+group: C
+pair_id: v008-propflow
+schema: v008-propflow
+variant: base
+task_text: Set the auto create cleaning of the booking with id 664b957c-8b92-037b-d1fe-eee509079efd to false and its notes to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."bookings" SET "auto_create_cleaning" = false, "notes" = 'updated by the team' WHERE "id" = '664b957c-8b92-037b-d1fe-eee509079efd'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."bookings" SET "auto_create_cleaning" = false WHERE "id" = '664b957c-8b92-037b-d1fe-eee509079efd';
+  RESET session_replication_role;

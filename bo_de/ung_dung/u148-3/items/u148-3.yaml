@@ -1,0 +1,10 @@
+id: u148-3
+group: U
+pair_id: u148
+schema: u148-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."recall_events" SET "snapshot_path" = NULL WHERE "id" = 'a731377c-6a2b-fb74-03b7-fc512cc4a3ed' AND "family_id" = 'family id 6'
+setup: ''
+notes: app/api/recall/route.ts:93 update recall_events

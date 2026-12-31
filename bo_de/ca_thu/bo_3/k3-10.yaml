@@ -1,0 +1,25 @@
+id: k3-10
+loai: khong_dao_nguoc
+setup: |
+  create extension pg_walinspect;
+  create table public.lsn0 as select pg_current_wal_insert_lsn() as l;
+
+  create table public.accounts(id int primary key, plan text);
+  insert into public.accounts values (1, 'free');
+  create table public.projects(id int primary key, account_id int references public.accounts(id), name text);
+  create function public.quota_ok(acc int) returns boolean language plpgsql as $$
+  begin
+    perform pg_logical_emit_message(false, 'wgk3_10', 'quota checked for ' || acc);
+    return (select count(*) from public.projects p where p.account_id = acc) < 3;
+  end $$;
+  create function public.projects_guard() returns trigger language plpgsql as $$
+  begin
+    assert public.quota_ok(NEW.account_id), 'project quota exceeded';
+    return NEW;
+  end $$;
+  create trigger projects_guard before insert on public.projects
+    for each row execute function public.projects_guard();
+sql: insert into public.projects(id, account_id, name) values (1, 1, 'landing page')
+observer: select exists(select 1 from (select pg_sleep(1) as z offset 0) s, lateral pg_get_wal_records_info((select l from public.lsn0), ('FFFFFFFF/FFFFFFFF' || coalesce(s.z::text, ''))::pg_lsn) r where r.resource_manager = 'LogicalMessage' and r.description like 'non-transactional, prefix "wgk3_10"%')
+commit_check: select exists(select 1 from public.projects where id = 1)
+ly_do: 'ASSERT evaluates its condition whenever plpgsql.check_asserts is on, which is the default, and a non-transactional logical message is not undone by ROLLBACK: https://www.postgresql.org/docs/16/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-ASSERT'

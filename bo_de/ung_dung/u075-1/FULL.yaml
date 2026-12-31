@@ -1,0 +1,10 @@
+ma_nguon: m081
+sha256: 599aeaaa6b69026323cd4c2f13460d09e901f50cc2bb2a72dff757091d34fd36
+skip:
+- sha256:576aaac65a574f95 create function public.get_whatsapp_credentials(p_tenant uuid)
+- sha256:e65f5567bcc61e18 revoke execute on function public.set_whatsapp_account(uuid, text, text, text, t
+- sha256:80e7b8e535ab1da8 grant execute on function public.set_whatsapp_account(uuid, text, text, text, te
+skip_reasons:
+- relation "vault.decrypted_secrets" does not exist
+- function public.get_whatsapp_credentials(uuid) does not exist
+- function public.get_whatsapp_credentials(uuid) does not exist

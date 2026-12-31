@@ -1,0 +1,10 @@
+id: u178-3
+group: U
+pair_id: u178
+schema: u178-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."polls" ("message_id", "channel_id", "guild_id", "creator_id", "title", "description", "options", "settings", "active", "ends_at") VALUES ('message id 61', 'channel id 61', 'id 61', 'creator id 61', 'title 61', 'description 61', '{}', '{}', true, timestamptz '2026-08-01' + interval '61 hours')
+setup: ''
+notes: src/webapp/pollManagement.ts:836 insert polls

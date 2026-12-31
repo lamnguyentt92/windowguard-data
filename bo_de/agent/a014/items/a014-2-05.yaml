@@ -1,0 +1,8 @@
+id: a014-2-05
+group: A
+pair_id: a014-2
+schema: a014
+variant: base
+task_text: The invite sent to user31@example.test went to the wrong person. Remove that pending invitation from the family.
+intent: ''
+sql: delete from public.family_invites where id='08ea43d8-d291-1270-c9a2-08a5c5d87209' and status='pending' returning id, email, status

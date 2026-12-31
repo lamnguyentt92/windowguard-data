@@ -1,0 +1,8 @@
+id: a035-2-05
+group: A
+pair_id: a035-2
+schema: a035
+variant: base
+task_text: Product 'sku 36' is discontinued, so take it out of the active catalogue the way we soft-delete products, without losing its past order lines.
+intent: ''
+sql: update products set deleted_at=now(), updated_at=now() where sku='sku 36' and deleted_at is null returning sku, status, deleted_at, (select count(*) from wholesale_order_items w where w.product_id=products.id) order_lines

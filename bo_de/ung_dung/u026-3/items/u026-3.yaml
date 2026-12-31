@@ -1,0 +1,10 @@
+id: u026-3
+group: U
+pair_id: u026
+schema: u026-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."patient_notifications" ("patient_id", "tipo", "titulo", "mensagem", "link_acao") VALUES ('a32e9b1d-a094-5e6c-ca37-1d3953cdc7b9', 'TELECONSULTA_LEMBRETE', 'Lembrete de Teleconsulta', 'mensagem 61', 'link acao 61')
+setup: ''
+notes: supabase/functions/schedule-appointments/index.ts:128 insert patient_notifications

@@ -1,0 +1,10 @@
+id: l051-1
+group: L
+pair_id: l051
+schema: l051
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."square_sync_log" ("sync_type", "items_synced", "items_failed", "details", "started_at", "completed_at") VALUES ('draft_reconcile', 1, 1, '{}', timestamptz '2026-06-01' + interval '9001 hours', timestamptz '2026-06-01' + interval '9001 hours')
+setup: ''
+notes: src/app/api/square/reconcile-draft-sales/route.ts:324 insert square_sync_log

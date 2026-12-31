@@ -1,0 +1,10 @@
+id: l016-3
+group: L
+pair_id: l016
+schema: l016
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."team_members" WHERE "id" = '1b841abe-1cdf-4b6c-b520-1bc081902e08'
+setup: ''
+notes: app/actions/team.ts:103 delete team_members

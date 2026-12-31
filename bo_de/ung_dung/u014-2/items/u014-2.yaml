@@ -1,0 +1,10 @@
+id: u014-2
+group: U
+pair_id: u014
+schema: u014-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."player_pool" WHERE "id" = '1ecfce62-25c3-a5c6-0abe-d8fcf695a3b3'
+setup: ''
+notes: src/components/players/PlayerPoolAdmin.tsx:66 delete player_pool

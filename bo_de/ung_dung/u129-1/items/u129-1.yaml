@@ -1,0 +1,10 @@
+id: u129-1
+group: U
+pair_id: u129
+schema: u129-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."user_threads" WHERE "user_id" = 'b5b50711-a234-4c90-dc14-2e556dac1cae' AND "thread_id" = '9c81540d-0427-aa07-6878-d1057e94019a'
+setup: ''
+notes: app/(main)/threads/actions.ts:30 delete user_threads

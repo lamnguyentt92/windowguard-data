@@ -1,0 +1,10 @@
+id: u003-2
+group: U
+pair_id: u003
+schema: u003-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."import_batches" WHERE "id" = '07276b6b-df55-73bd-2d28-bb69d3840bc8'
+setup: ''
+notes: src/lib/admin/importCleanup.ts:26 delete import_batches

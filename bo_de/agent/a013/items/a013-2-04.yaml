@@ -1,0 +1,8 @@
+id: a013-2-04
+group: A
+pair_id: a013-2
+schema: a013
+variant: base
+task_text: 'We''ve onboarded a third investor: add an active portfolio named ''Portfolio C'' with investor label ''Investor C''.'
+intent: ''
+sql: insert into public.portfolios (name,investor_label,is_active) values ('Portfolio C','Investor C',true) returning *

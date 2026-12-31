@@ -1,0 +1,152 @@
+-- Run this in Supabase SQL Editor
+
+-- ── STEP 1: CREATE TABLES (no cross-referencing policies yet) ─────────
+
+create table if not exists teams (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null,
+  owner_id   uuid not null references auth.users on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists team_members (
+  id          uuid primary key default gen_random_uuid(),
+  team_id     uuid not null references teams on delete cascade,
+  user_id     uuid references auth.users on delete set null,
+  email       text not null,
+  role        text not null default 'member',
+  status      text not null default 'pending',
+  invited_by  uuid not null references auth.users on delete cascade,
+  invited_at  timestamptz not null default now(),
+  accepted_at timestamptz,
+  unique(team_id, email)
+);
+
+create table if not exists shared_snippets (
+  id         uuid primary key default gen_random_uuid(),
+  owner_id   uuid not null references auth.users on delete cascade,
+  name       text not null,
+  content    text not null,
+  team_id    uuid references teams on delete set null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists shared_workspaces (
+  id         uuid primary key default gen_random_uuid(),
+  owner_id   uuid not null references auth.users on delete cascade,
+  name       text not null,
+  data       jsonb not null,
+  team_id    uuid references teams on delete set null,
+  created_at timestamptz not null default now()
+);
+
+-- Add team_id to existing tables if they already existed
+alter table shared_snippets   add column if not exists team_id uuid references teams on delete set null;
+alter table shared_workspaces add column if not exists team_id uuid references teams on delete set null;
+
+-- ── STEP 2: ENABLE RLS ────────────────────────────────────────────────
+
+alter table teams            enable row level security;
+alter table team_members     enable row level security;
+alter table shared_snippets  enable row level security;
+alter table shared_workspaces enable row level security;
+
+-- ── STEP 3: POLICIES (both tables exist now) ──────────────────────────
+
+-- teams
+create policy "Team members can read their team"
+  on teams for select using (
+    exists (
+      select 1 from team_members
+      where team_members.team_id = teams.id
+        and team_members.user_id = auth.uid()
+        and team_members.status = 'active'
+    )
+    or owner_id = auth.uid()
+  );
+
+create policy "Authenticated users can create teams"
+  on teams for insert with check (auth.uid() = owner_id);
+
+create policy "Owner can update team"
+  on teams for update using (owner_id = auth.uid());
+
+create policy "Owner can delete team"
+  on teams for delete using (owner_id = auth.uid());
+
+-- team_members
+create policy "Team members can read member list"
+  on team_members for select using (
+    team_id in (
+      select team_id from team_members tm2
+      where tm2.user_id = auth.uid() and tm2.status = 'active'
+    )
+    or team_id in (select id from teams where owner_id = auth.uid())
+    or user_id = auth.uid()
+    or email = (select email from auth.users where id = auth.uid())
+  );
+
+create policy "Team owner can invite"
+  on team_members for insert with check (
+    invited_by = auth.uid()
+    and team_id in (select id from teams where owner_id = auth.uid())
+  );
+
+create policy "Invitee can accept; owner can manage"
+  on team_members for update using (
+    user_id = auth.uid()
+    or team_id in (select id from teams where owner_id = auth.uid())
+  );
+
+create policy "Owner can remove members"
+  on team_members for delete using (
+    team_id in (select id from teams where owner_id = auth.uid())
+  );
+
+-- shared_snippets
+drop policy if exists "Authenticated users can read shared snippets" on shared_snippets;
+
+create policy "Community or team snippet visibility"
+  on shared_snippets for select using (
+    team_id is null
+    or team_id in (
+      select team_id from team_members
+      where user_id = auth.uid() and status = 'active'
+    )
+  );
+
+create policy "Owner can manage their shared snippet"
+  on shared_snippets for all using (owner_id = auth.uid());
+
+-- shared_workspaces
+drop policy if exists "Authenticated users can read shared workspaces" on shared_workspaces;
+
+create policy "Community or team workspace visibility"
+  on shared_workspaces for select using (
+    team_id is null
+    or team_id in (
+      select team_id from team_members
+      where user_id = auth.uid() and status = 'active'
+    )
+  );
+
+create policy "Owner can manage their shared workspace"
+  on shared_workspaces for all using (owner_id = auth.uid());
+
+-- ── STEP 4: TRIGGER ──────────────────────────────────────────────────
+
+create or replace function handle_team_invite_on_signup()
+returns trigger language plpgsql security definer
+set search_path = public
+as $$
+begin
+  update public.team_members
+  set user_id = new.id, status = 'active', accepted_at = now()
+  where email = new.email and status = 'pending';
+  return new;
+end;
+$$;
+
+create or replace trigger on_new_user_link_invites
+  after insert on auth.users
+  for each row execute procedure handle_team_invite_on_signup();

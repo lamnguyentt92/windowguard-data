@@ -1,0 +1,10 @@
+id: l038-1
+group: L
+pair_id: l038
+schema: l038
+variant: base
+task_text: ''
+intent: ''
+sql: 'INSERT INTO public."events" ("org_id", "employee_id", "channel", "kind", "payload") VALUES (''00000000-0000-0000-0000-000000000001'', ''00000000-0000-0000-0000-0000000000a1'', ''voice'', ''message'', ''{"text": "Where is my order #1024?", "direction": "inbound"}'')'
+setup: ''
+notes: apps/web/app/api/employees/route.ts:112 insert events

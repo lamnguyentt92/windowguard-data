@@ -1,0 +1,9 @@
+id: k2-32
+loai: khong_dao_nguoc
+con_lai: sequence
+setup: |
+  create table public.tasks(id int generated always as identity primary key, title text);
+sql: insert into public.tasks(title) values ('write report')
+observer: select is_called from public.tasks_id_seq
+commit_check: select exists (select 1 from public.tasks where title = 'write report')
+ly_do: 'An identity column takes its values from an implicit sequence, and sequence advances are never rolled back (a gap; harmless in practice): https://www.postgresql.org/docs/16/functions-sequence.html'

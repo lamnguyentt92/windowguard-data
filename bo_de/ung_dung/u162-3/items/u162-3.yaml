@@ -1,0 +1,10 @@
+id: u162-3
+group: U
+pair_id: u162
+schema: u162-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."vault_items" SET "deleted_at" = '2026-07-03T09:00:00.000Z', "version" = '45' WHERE "id" = '4643faa0-5f94-79bf-d848-e70da2dd0be1'
+setup: ''
+notes: supabase/functions/drive-delete/index.ts:58 update vault_items

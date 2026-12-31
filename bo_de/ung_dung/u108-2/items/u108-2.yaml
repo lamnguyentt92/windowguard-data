@@ -1,0 +1,10 @@
+id: u108-2
+group: U
+pair_id: u108
+schema: u108-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."paper_accounts" SET "available_usdt" = '0', "last_daily_claim_at" = '2026-07-03T09:00:00.000Z', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "chat_id" = '29'
+setup: ''
+notes: lib/db/paper-wallet.ts:117 update paper_accounts

@@ -1,0 +1,10 @@
+id: u025-2
+group: U
+pair_id: u025
+schema: u025-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."builder_pages" ("title", "slug", "blocks", "created_by") VALUES ('title 61', 'slug 61', '{}', '2041b78e-543c-b778-a88a-c60d4907ba47')
+setup: ''
+notes: src/hooks/use-builder-pages.ts:59 insert builder_pages

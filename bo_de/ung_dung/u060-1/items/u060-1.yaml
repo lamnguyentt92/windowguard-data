@@ -1,0 +1,10 @@
+id: u060-1
+group: U
+pair_id: u060
+schema: u060-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."drake_bot_photo_log" ("source_url") VALUES ('source url 61')
+setup: ''
+notes: supabase/functions/daily-drake/index.ts:226 insert drake_bot_photo_log

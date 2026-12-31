@@ -1,0 +1,10 @@
+id: u038-2
+group: U
+pair_id: u038
+schema: u038-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."project_catalog_links" WHERE "project_id" = '034f1d4e-d8ee-28a9-55dc-046688107a6a'
+setup: ''
+notes: lib/services/project-bridge.ts:66 delete project_catalog_links

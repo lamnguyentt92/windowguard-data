@@ -1,0 +1,27 @@
+-- 014: Restrict team_chat_events INSERT to service role only
+--
+-- Problem: Migration 008 created the policy "Team members can insert events"
+-- which lets any authenticated team member INSERT rows into team_chat_events
+-- with arbitrary values for actor_login, payload, event_type, etc. This makes
+-- it trivial to fabricate GitHub activity in the team timeline:
+--
+--   supabase.from('team_chat_events').insert({
+--     actor_login: 'victim',
+--     payload: { ... forged ... },
+--     ...
+--   })
+--
+-- team_chat_events is a server-managed cache: rows are inserted exclusively
+-- by the server-side GitHub polling job, which runs with the service_role key
+-- and therefore bypasses RLS entirely. No client-side INSERT path exists or
+-- should exist.
+--
+-- Fix: drop the INSERT policy. SELECT / UPDATE / DELETE policies are left
+-- intact so the client can still read the feed.
+
+DROP POLICY IF EXISTS "Team members can insert events" ON team_chat_events;
+
+-- Remaining policies after this migration:
+--   SELECT  "Team members can read events"   (migration 008) — unchanged
+-- No UPDATE or DELETE policies existed for team_chat_events; none are added.
+-- Inserts now require the service_role key (server-side poller only).

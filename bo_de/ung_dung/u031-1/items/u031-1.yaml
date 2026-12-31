@@ -1,0 +1,10 @@
+id: u031-1
+group: U
+pair_id: u031
+schema: u031-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."questions" ("title", "content", "code", "author_id") VALUES ('title 61', 'content 61', 'code 61', 'd9ed8590-5b82-c60c-4949-c7c123a16d4b')
+setup: ''
+notes: app/api/questions/route.ts:62 insert questions

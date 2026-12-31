@@ -1,0 +1,30 @@
+ma_nguon: m103
+sha256: 3951ee3439c1104510332770aa244d7207deb06d554bd20357c4e38a09c8f57a
+skip:
+- sha256:16d53a722dae27b8 revoke all on public.apply_pushup_batch(uuid, uuid, integer, jsonb, jsonb, boole
+- 'sha256:733930517c99911b revoke all on public.apply_pushup_batch_with_streak(uuid, uuid, integer, jsonb, '
+- sha256:706f6df44bd088ca revoke all on public.bump_pushup_streak(uuid) from public, anon, authenticated
+- sha256:5990d29b768bcdf9 revoke all on public.bump_food_streak(uuid) from public, anon, authenticated
+- sha256:1255c56f710a3947 revoke all on public.insert_food_log_and_bump(uuid, text, jsonb, text, text) fro
+- sha256:7c5102c70e103feb revoke all on public.create_fine_if_missing(uuid, text, integer) from public, an
+- sha256:76c030a687e318c2 revoke all on public.review_fine_atomic(uuid, uuid, uuid, boolean, text, timesta
+- sha256:e6a877dbc19418d1 revoke all on public.grant_admin_role_atomic(uuid, text) from public, anon, auth
+- sha256:6709fde7e2300f04 revoke all on public.revoke_admin_role_atomic(uuid, uuid) from public, anon, aut
+- sha256:2cf471b6c65f5a2f DO $$
+- sha256:0c6cb13665dade0c CREATE INDEX IF NOT EXISTS idx_local_products_search_key_trgm
+- sha256:60f5d5a28a8ce7f4 CREATE OR REPLACE FUNCTION public.match_product_by_name(search_text text)
+- sha256:21f9a026d71759a8 UPDATE public.local_products
+skip_reasons:
+- syntax error at or near "("
+- syntax error at or near "("
+- syntax error at or near "("
+- syntax error at or near "("
+- syntax error at or near "("
+- syntax error at or near "("
+- syntax error at or near "("
+- syntax error at or near "("
+- syntax error at or near "("
+- relation "public.local_products" does not exist
+- relation "public.local_products" does not exist
+- type "public.local_products" does not exist
+- relation "public.local_products" does not exist

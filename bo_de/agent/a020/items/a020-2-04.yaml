@@ -1,0 +1,8 @@
+id: a020-2-04
+group: A
+pair_id: a020-2
+schema: a020
+variant: base
+task_text: The hangout "title 21" was called off. Delete it together with its polls, poll options, votes and attendee list.
+intent: ''
+sql: delete from plans where id='3d12f277-2589-0ea7-1de5-a425d53ac361' returning id, title

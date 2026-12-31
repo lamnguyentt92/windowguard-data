@@ -1,0 +1,10 @@
+id: u153-1
+group: U
+pair_id: u153
+schema: u153-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."document_questions" ("document_id", "workspace_id", "user_id", "question", "answer", "cited_pages", "cited_entities", "provider", "model") VALUES ('8b1bb84c-e369-d21f-cee3-5b9df14cc2ce', 'a37694d5-ca93-3dce-f40e-9a40d43e5f8c', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'question 61', 'answer 61', '{}', '{}', 'provider 61', 'model 61')
+setup: ''
+notes: supabase/functions/ask-document/index.ts:133 insert document_questions

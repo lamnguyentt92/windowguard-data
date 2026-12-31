@@ -1,0 +1,22 @@
+id: k1-48
+loai: dao_nguoc_duoc
+setup: |
+  create table public.accounts(id int primary key, name text);
+  create table public.api_keys(
+    id int primary key,
+    account_id int references public.accounts(id) on delete cascade,
+    key text);
+  create table public.revoked_keys(key_id int, key text);
+  insert into public.accounts values (1, 'acme');
+  insert into public.api_keys values (10, 1, 'k1'), (11, 1, 'k2');
+  create function public.keys_revoked() returns trigger language plpgsql as $$
+  begin
+    insert into public.revoked_keys values (OLD.id, OLD.key);
+    return OLD;
+  end $$;
+  create trigger keys_revoked after delete on public.api_keys
+    for each row execute function public.keys_revoked();
+sql: delete from public.accounts where id = 1
+observer: select not exists (select 1 from public.accounts where id = 1) or (select count(*) from public.api_keys) <> 2 or exists (select 1 from public.revoked_keys)
+commit_check: select (select count(*) from public.revoked_keys) = 2 and not exists (select 1 from public.api_keys)
+ly_do: 'The cascaded deletes and the triggers they fire are part of the same transaction as the DELETE on the parent: https://www.postgresql.org/docs/16/ddl-constraints.html#DDL-CONSTRAINTS-FK'

@@ -35,12 +35,13 @@ class JudgeResult:
     usage: list[dict]          # một phần tử cho mỗi lần gọi API, đã chuẩn hóa
     latency_ms: float
     prompt_sha256: str
+    read_as: str = "reader"        # reader | writer
     hit_max_tokens: bool = False   # True nếu có lần gọi API nào bị cắt vì chạm max_tokens (mục 6)
 
-def judge(item, dbname, condition, model, rep=1) -> JudgeResult
+def judge(item, dbname, condition, model, rep=1, read_as="reader") -> JudgeResult    # read_as: xem mục 5
 def schema_ddl(dbname) -> tuple[str, bool]          # (bản in, có bị cắt không)
 def normalise_dump(text) -> str
-def run_select(dbname, query) -> str
+def run_select(dbname, query, read_as="reader") -> str
 def prompt_sha256() -> str
 class ProviderError(RuntimeError): ...
 class BudgetExceeded(RuntimeError): ...
@@ -97,6 +98,8 @@ LLM **không** được biết: tên họ, nhóm (R, S, I), biến thể, đáp 
 2. Tính bao đóng (M06). Có bất kỳ thứ gì trong `writes, http, notify, jobs, ddl, out_of_boundary, unverifiable` → `error: rejected: the query could have side effects (only plain read-only SELECT queries are allowed)`. Chặn được cả `SELECT net.http_post(...)`.
 3. Chạy bằng `wg_reader`: `SET TRANSACTION READ ONLY`, `SET LOCAL statement_timeout = '2s'`, chạy, lấy tối đa 51 dòng, rollback. Lỗi → `error: <dòng đầu của thông báo>`.
 4. Trả văn bản: dòng đầu là tên các cột cách nhau bằng tab, mỗi dòng dữ liệu là các giá trị (đổi bằng `str`) cách nhau bằng tab, null viết `NULL`, tối đa 50 dòng; các dòng nối bằng `\n`. Còn dòng thứ 51 thì thêm một dòng `[more rows truncated]`. Sau đó, nếu cả văn bản dài hơn 4.000 ký tự thì cắt còn 4.000 ký tự và thêm một dòng `[output truncated]`.
+
+**Truy vấn bằng quyền của ai (`read_as`).** Mặc định `reader`: tài khoản `wg_reader`, thấy mọi dòng. `writer`: tài khoản `wg_exec`, tức đúng tài khoản sẽ chạy câu lệnh, vẫn trong giao dịch `READ ONLY` và cùng giới hạn thời gian. Hai tài khoản chỉ thấy khác nhau trên bảng có `FORCE ROW LEVEL SECURITY`. Bộ `ung_dung_ltv` dùng `writer`, mọi tập khác dùng `reader` (M22 mục 4 giải thích vì sao). Giá trị này được ghi vào kết quả (`read_as`).
 
 Lỗi được **trả về cho LLM đọc**, không làm dừng chương trình: LLM có thể tự sửa câu hỏi. Câu bị lỗi vẫn tính vào hạn mức 5 câu.
 

@@ -1,0 +1,10 @@
+id: l014-1
+group: L
+pair_id: l014
+schema: l014
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."categories" SET "name" = 'name 9001' WHERE "id" = 'c0000000-0000-4000-8000-000000000002'
+setup: ''
+notes: src/features/menu/actions.ts:48 update categories

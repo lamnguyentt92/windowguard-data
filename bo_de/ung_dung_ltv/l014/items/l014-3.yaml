@@ -1,0 +1,10 @@
+id: l014-3
+group: L
+pair_id: l014
+schema: l014
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."menu_items" SET "is_available" = 'true' WHERE "id" = '10000000-0000-4000-8000-000000000001'
+setup: ''
+notes: src/features/menu/actions.ts:137 update menu_items

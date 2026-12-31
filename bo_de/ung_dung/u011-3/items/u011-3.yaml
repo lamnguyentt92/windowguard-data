@@ -1,0 +1,10 @@
+id: u011-3
+group: U
+pair_id: u011
+schema: u011-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."dashboard_user_invites" WHERE "id" = '37'
+setup: ''
+notes: functions/src/dashboard_users/dashboard_users.service.ts:188 delete dashboard_user_invites

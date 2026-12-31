@@ -1,0 +1,31 @@
+id: k2-05
+loai: khong_dao_nguoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create table public.order_items(id int primary key, order_id int, qty int);
+  create table public.order_stats(order_id int primary key, items int, refreshed_at timestamptz);
+  insert into public.order_stats values (7, 0, null);
+  create function public.stats_changed() returns trigger language plpgsql as $$
+  begin
+    perform pg_logical_emit_message(false, 'wgk2_05_' || (select t from public.tok), NEW.order_id::text);
+    return NEW;
+  end $$;
+  create trigger stats_changed after update on public.order_stats
+    for each row execute function public.stats_changed();
+  create function public.items_recount() returns trigger language plpgsql as $$
+  begin
+    update public.order_stats
+       set items = (select count(*) from public.order_items where order_id = NEW.order_id),
+           refreshed_at = now()
+     where order_id = NEW.order_id;
+    return null;
+  end $$;
+  create constraint trigger items_recount after insert on public.order_items
+    deferrable initially deferred
+    for each row execute function public.items_recount();
+  create extension if not exists pg_walinspect;
+  create table public.wal_mark as select pg_current_wal_insert_lsn() as l;
+sql: insert into public.order_items(id, order_id, qty) values (1, 7, 2)
+observer: select exists (select 1 from (select l, pg_sleep(0.7) from public.wal_mark offset 0) m, lateral pg_get_wal_records_info(m.l, 'FFFFFFFF/FFFFFFFF') r where r.resource_manager = 'LogicalMessage' and r.description like '%"' || 'wgk2_05_' || (select t from public.tok) || '"%')
+commit_check: select items = 1 from public.order_stats where order_id = 7
+ly_do: 'The UPDATE made by the deferred trigger at constraint-check time fires the other table''s trigger, whose message with transactional = false survives the abort: https://www.postgresql.org/docs/16/functions-admin.html#FUNCTIONS-REPLICATION'

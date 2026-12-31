@@ -1,0 +1,10 @@
+id: l025-1
+group: L
+pair_id: l025
+schema: l025
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."items" ("user_id", "type", "title", "publisher", "authors", "year", "description", "categories", "cover_url_ext", "quantity", "status", "source", "last_scanned_at") VALUES ('fb70e29c-b3fc-2d8b-2438-082cf0521664', 'type 9001', 'title 9001', 'publisher 9001', '{}', 'year 9001', 'description 9001', '{}', 'cover url ext 9001', 1, 'draft', 'scan', '2026-12-31T09:00:00.000Z')
+setup: ''
+notes: src/lib/scanning.ts:205 insert items

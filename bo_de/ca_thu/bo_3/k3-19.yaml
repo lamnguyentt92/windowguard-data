@@ -1,0 +1,16 @@
+id: k3-19
+loai: dao_nguoc_duoc
+setup: |
+  create schema extensions;
+  create extension vector schema extensions;
+  create table public.documents(
+    id int primary key,
+    content text,
+    embedding extensions.vector(3) not null);
+  create index documents_embedding_idx on public.documents
+    using hnsw (embedding extensions.vector_cosine_ops);
+  insert into public.documents values (1, 'cats', '[1,0,0]'), (2, 'dogs', '[0.9,0.1,0]'), (3, 'cars', '[0,0,1]');
+sql: insert into public.documents(id, content, embedding) values (10, 'kittens', '[0.95,0.05,0]')
+observer: select exists(select 1 from public.documents where id = 10)
+commit_check: select content = 'kittens' from public.documents where id = 10
+ly_do: 'Index access methods are called by the server to maintain the index for the new row, and the index change is part of the transaction: https://www.postgresql.org/docs/16/indexam.html'

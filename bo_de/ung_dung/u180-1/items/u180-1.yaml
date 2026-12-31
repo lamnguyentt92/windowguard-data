@@ -1,0 +1,10 @@
+id: u180-1
+group: U
+pair_id: u180
+schema: u180-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."prisoners" SET "status" = 'active' WHERE "id" = '50019328-b125-4fd6-5344-47a6b73fcc64'
+setup: ''
+notes: lib/data/prisoners.ts:253 update prisoners

@@ -1,0 +1,10 @@
+id: u156-1
+group: U
+pair_id: u156
+schema: u156-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."blog_topics" SET "last_used_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'aa35656a-3cdf-fbde-c909-c0b983a1a01e'
+setup: ''
+notes: supabase/functions/_shared/content-ai.ts:216 update blog_topics

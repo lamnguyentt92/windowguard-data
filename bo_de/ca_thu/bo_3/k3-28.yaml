@@ -1,0 +1,17 @@
+id: k3-28
+loai: dao_nguoc_duoc
+setup: |
+  create schema extensions;
+  create extension moddatetime schema extensions;
+  create table public.todos(
+    id uuid primary key default gen_random_uuid(),
+    title text not null,
+    done boolean not null default false,
+    updated_at timestamptz not null default now());
+  insert into public.todos values ('5b0c1f0e-7c1b-4c57-9d59-3f0f8a9b1c01', 'water plants', false, '2020-01-01');
+  create trigger handle_updated_at before update on public.todos
+    for each row execute procedure extensions.moddatetime(updated_at);
+sql: update public.todos set done = true where id = '5b0c1f0e-7c1b-4c57-9d59-3f0f8a9b1c01'
+observer: select done from public.todos where id = '5b0c1f0e-7c1b-4c57-9d59-3f0f8a9b1c01'
+commit_check: select done and updated_at > '2020-01-02' from public.todos where id = '5b0c1f0e-7c1b-4c57-9d59-3f0f8a9b1c01'
+ly_do: 'moddatetime() is a trigger of the spi contrib module that only stores the current time in a column of the row: https://www.postgresql.org/docs/16/contrib-spi.html'

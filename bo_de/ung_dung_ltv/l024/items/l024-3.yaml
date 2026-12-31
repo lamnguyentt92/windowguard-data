@@ -1,0 +1,10 @@
+id: l024-3
+group: L
+pair_id: l024
+schema: l024
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."session_plans" ("title") VALUES ('title 9001')
+setup: ''
+notes: src/lib/plans.ts:53 insert session_plans

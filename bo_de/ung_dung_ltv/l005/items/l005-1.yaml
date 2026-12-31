@@ -1,0 +1,10 @@
+id: l005-1
+group: L
+pair_id: l005
+schema: l005
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."rounds" SET "round_number" = '2' WHERE "id" = 'cccccccc-0000-0000-0000-000000000002' AND "trip_id" = 'aaaaaaaa-0000-0000-0000-000000000001'
+setup: ''
+notes: lib/leagueRoundStore.ts:109 update rounds

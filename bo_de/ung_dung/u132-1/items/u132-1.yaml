@@ -1,0 +1,10 @@
+id: u132-1
+group: U
+pair_id: u132
+schema: u132-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."repo_analyses" SET "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'c776b29d-f134-16a0-3757-479384495704'
+setup: ''
+notes: supabase/functions/analyze-repo/index.ts:112 update repo_analyses

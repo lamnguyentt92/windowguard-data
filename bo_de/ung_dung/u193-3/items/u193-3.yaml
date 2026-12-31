@@ -1,0 +1,10 @@
+id: u193-3
+group: U
+pair_id: u193
+schema: u193-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."tags" ("user_id", "name", "color", "is_event", "is_system", "event_type", "event_date", "budget", "description") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'name 61', 'color 61', false, false, 'birthday', timestamptz '2026-06-01' + interval '61 hours', 71, 'description 61')
+setup: ''
+notes: src/hooks/useTags.ts:93 insert tags

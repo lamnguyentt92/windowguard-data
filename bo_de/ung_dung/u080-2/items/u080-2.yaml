@@ -1,0 +1,10 @@
+id: u080-2
+group: U
+pair_id: u080
+schema: u080-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."addresses" ("user_id", "label", "recipient_name", "phone", "street", "suburb", "city", "province", "postal_code", "country", "is_default") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'label 61', 'recipient name 61', 'phone 61', 'street 61', 'suburb 61', 'city 61', 'province 61', 'postal code 61', 'country 61', false)
+setup: ''
+notes: app/actions/account.ts:32 insert addresses

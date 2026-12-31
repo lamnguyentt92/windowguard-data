@@ -1,0 +1,8 @@
+id: a030-1-03
+group: A
+pair_id: a030-1
+schema: a030
+variant: base
+task_text: 'HappyBeez also wants its brand profile to cover schools: add a content pillar "Schoolprojecten" next to the existing ones.'
+intent: ''
+sql: update public.brand_profiles set pillars = array_append(pillars,'Schoolprojecten'), updated_at=now() where id='d6b4ae4c-058f-411c-ae01-d675b0bfb7f3' and not ('Schoolprojecten' = any(pillars)) returning pillars, pillar_mix

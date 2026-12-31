@@ -1,0 +1,10 @@
+id: u017-2
+group: U
+pair_id: u017
+schema: u017-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."user_dojos" WHERE "id" = 'ae3ee320-034c-7be5-2e9b-75143629aeda'
+setup: ''
+notes: src/pages/MyPage.tsx:912 delete user_dojos

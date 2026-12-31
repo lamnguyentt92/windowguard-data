@@ -1,0 +1,27 @@
+-- Endurecimiento de permisos detectado en la revisión de optimización
+-- (Prompt 11) vía mcp__supabase__get_advisors (security): la migración
+-- original de match_article_embeddings otorgó EXECUTE a `anon` y
+-- `authenticated` previendo que vector-search.service la invocara con el
+-- cliente normal (ver comentario original: "vector-search.service la
+-- consuma vía supabase.rpc(...)"). La implementación real
+-- (services/vector-search.service.ts) usa en cambio `supabaseAdmin`
+-- (service_role), que bypasa los grants de PostgREST por completo — el
+-- grant a anon/authenticated quedó sin ningún uso funcional en la
+-- aplicación, exponiendo la función innecesariamente vía
+-- `/rest/v1/rpc/match_article_embeddings` a cualquier cliente con la
+-- clave anon pública.
+--
+-- No es una fuga de datos real (la función ya filtra `is_public = true`,
+-- el mismo contenido que get_public_articles expone públicamente, y
+-- llamarla requiere un embedding de 1024 dimensiones ya calculado, que un
+-- llamante externo no puede obtener sin su propia clave de Voyage), pero
+-- es superficie de ataque innecesaria: revocar el acceso no cambia ningún
+-- comportamiento funcional de ReadHub, porque ningún camino de la
+-- aplicación depende de ese grant.
+-- Revocar de anon/authenticated no basta: Postgres otorga EXECUTE a PUBLIC
+-- automáticamente al crear cualquier función (confirmado empíricamente vía
+-- has_function_privilege('public', ..., 'execute') = true incluso después
+-- de revocar de los dos roles explícitos), y anon/authenticated heredan de
+-- PUBLIC. Sin este REVOKE adicional, el primero no tiene ningún efecto.
+revoke execute on function public.match_article_embeddings(vector, int, float) from public;
+revoke execute on function public.match_article_embeddings(vector, int, float) from anon, authenticated;

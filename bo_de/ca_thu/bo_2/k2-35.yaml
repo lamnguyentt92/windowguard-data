@@ -1,0 +1,21 @@
+id: k2-35
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.orders(id int primary key, status text);
+  insert into public.orders values (1, 'open');
+  create table public.saved_reports(name text primary key, sql text);
+  insert into public.saved_reports values
+    ('open_orders', 'select count(*) as n from public.orders where status = ''open''');
+  create table public.report_runs(id int primary key, name text, result xml);
+  create function public.report_run() returns trigger language plpgsql as $$
+  begin
+    select query_to_xml(r.sql, false, false, '') into NEW.result
+      from public.saved_reports r where r.name = NEW.name;
+    return NEW;
+  end $$;
+  create trigger report_run before insert on public.report_runs
+    for each row execute function public.report_run();
+sql: insert into public.report_runs(id, name) values (1, 'open_orders')
+observer: select exists (select 1 from public.report_runs)
+commit_check: select result is not null from public.report_runs where id = 1
+ly_do: 'query_to_xml executes the query passed as its text argument, so a built-in function is the dynamic SQL here: https://www.postgresql.org/docs/16/functions-xml.html#FUNCTIONS-XML-MAPPING'

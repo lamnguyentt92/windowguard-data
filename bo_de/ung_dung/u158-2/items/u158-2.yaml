@@ -1,0 +1,10 @@
+id: u158-2
+group: U
+pair_id: u158
+schema: u158-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."amortization_schedules" SET "due_date" = '2026-09-15' WHERE "id" = 'e7cb42d5-ee87-ab23-3230-09aceb38a899'
+setup: ''
+notes: src/app/api/ar/masterlist/[id]/dev-simulate-aging/route.ts:73 update amortization_schedules

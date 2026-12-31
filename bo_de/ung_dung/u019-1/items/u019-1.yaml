@@ -1,0 +1,10 @@
+id: u019-1
+group: U
+pair_id: u019
+schema: u019-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."todo_items" ("project_id", "user_id", "title") VALUES ('8e1ca565-b63e-4efd-4c78-f7d77133d633', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'title 61')
+setup: ''
+notes: src/pages/ProjectDashboard.tsx:198 insert todo_items

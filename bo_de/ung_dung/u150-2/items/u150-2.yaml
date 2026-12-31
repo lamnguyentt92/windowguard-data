@@ -1,0 +1,10 @@
+id: u150-2
+group: U
+pair_id: u150
+schema: u150-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."notifications" SET "read_by" = NULL WHERE "id" = '52a873c2-936f-270b-cf76-0ed97af90046'
+setup: ''
+notes: src/utils/persistence.ts:315 update notifications

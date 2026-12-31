@@ -1,0 +1,10 @@
+id: u140-2
+group: U
+pair_id: u140
+schema: u140-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."position_lots" ("portfolio_id", "ticker", "quantity", "entry_price", "take_profit", "stop_loss") VALUES ('c1aaa394-3a34-156b-b26f-d3d461227f3b', 'ticker 61', 11, 71, 71, 71)
+setup: ''
+notes: src/app/api/orders/route.ts:91 insert position_lots

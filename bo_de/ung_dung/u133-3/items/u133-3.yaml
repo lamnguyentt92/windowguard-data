@@ -1,0 +1,10 @@
+id: u133-3
+group: U
+pair_id: u133
+schema: u133-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."subjects" ("school_id", "name", "code") VALUES ('d6e44fbc-6a7e-9d02-e065-4fb2f7610052', 'name 61', 'code 61')
+setup: ''
+notes: src/app/actions/setup.ts:132 insert subjects

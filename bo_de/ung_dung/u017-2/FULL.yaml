@@ -1,0 +1,14 @@
+ma_nguon: m138
+sha256: 75eb82c6a5ede04381cb4b2c623229cf6d008c307f0cc37a97595e5abe89a633
+skip:
+- sha256:2be4ff576c8f13ba ALTER TABLE plans ENABLE ROW LEVEL SECURITY
+- sha256:baa284ca07f2d18a CREATE POLICY "Everyone can view plans" ON plans
+- sha256:4f9f59db0685f5dd CREATE POLICY "Only admins can manage plans" ON plans
+- sha256:afecf43fb90d5006 CREATE POLICY "Users can view own roles"
+- sha256:baf166290526fe82 CREATE POLICY "Admins can view all trial email logs"
+skip_reasons:
+- relation "plans" does not exist
+- relation "plans" does not exist
+- relation "plans" does not exist
+- policy "Users can view own roles" for table "user_roles" already exists
+- column profiles.is_admin does not exist

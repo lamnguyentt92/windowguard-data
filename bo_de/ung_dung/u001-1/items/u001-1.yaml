@@ -1,0 +1,10 @@
+id: u001-1
+group: U
+pair_id: u001
+schema: u001-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."activities" WHERE "id" = '7'
+setup: ''
+notes: src/shared/repository/activityRepository.ts:29 delete activities

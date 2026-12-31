@@ -1,0 +1,10 @@
+id: l011-1
+group: L
+pair_id: l011
+schema: l011
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."clinic_locations" WHERE "clinic_id" = '550e8400-e29b-41d4-a716-446655440118'
+setup: ''
+notes: app/api/import/google-places/route.ts:196 delete clinic_locations

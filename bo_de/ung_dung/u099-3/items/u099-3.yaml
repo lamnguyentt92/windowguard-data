@@ -1,0 +1,10 @@
+id: u099-3
+group: U
+pair_id: u099
+schema: u099-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."system_health_logs" ("component", "status", "message", "error_details", "execution_time_ms", "parks_processed", "attractions_updated", "records_created") VALUES ('collector', 'success', 'message 61', '{}', 11, 11, 11, 11)
+setup: ''
+notes: supabase/functions/collect-wait-times/index.ts:188 insert system_health_logs

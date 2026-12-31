@@ -1,0 +1,10 @@
+id: u169-3
+group: U
+pair_id: u169
+schema: u169-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."orders" ("inquiry_id", "name", "phone", "email", "event_date", "pickup_date", "pickup_slot", "description", "status") VALUES ('519d8b7d-d6b8-c0c4-2c3d-5cb3832bfaf7', 'name 61', 'phone 61', 'user61@example.test', date '2026-06-01' + 61, date '2026-06-01' + 61, 'pickup slot 61', 'description 61', 'pending')
+setup: ''
+notes: src/admin/lib/ordersDb.ts:104 insert orders

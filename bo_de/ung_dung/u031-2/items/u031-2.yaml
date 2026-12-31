@@ -1,0 +1,10 @@
+id: u031-2
+group: U
+pair_id: u031
+schema: u031-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."question_tags" ("question_id", "tag_id") VALUES ('abb4eba4-583e-f163-24f2-06c47ef2afe3', 'a9debdb6-cc18-e424-96e2-f2607aa7f016')
+setup: ''
+notes: app/api/questions/route.ts:86 insert question_tags

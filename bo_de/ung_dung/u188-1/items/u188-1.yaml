@@ -1,0 +1,10 @@
+id: u188-1
+group: U
+pair_id: u188
+schema: u188-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."neighbor_categories" ("name", "description", "is_for_giving", "is_for_lending", "is_for_exchange", "is_for_help") VALUES ('name 61', 'description 61', false, false, false, false)
+setup: ''
+notes: src/components/CategoryManagement.tsx:133 insert neighbor_categories

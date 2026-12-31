@@ -1,0 +1,10 @@
+id: u022-3
+group: U
+pair_id: u022
+schema: u022-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."budgets" ("user_id", "name", "service", "monthly_limit", "alert_threshold") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'name 61', 'service 61', 71, 71)
+setup: ''
+notes: app/dashboard/budgets/page.tsx:23 insert budgets

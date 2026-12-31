@@ -1,0 +1,12 @@
+id: c024-clauthor-com-1
+group: C
+pair_id: c024-clauthor-com
+schema: c024-clauthor-com
+variant: base
+task_text: Set the status of the agent task with id a7a725ea-f391-0c23-b419-ce3b39322a99 to completed and its description to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."agent_tasks" SET "status" = 'completed', "description" = 'updated by the team' WHERE "id" = 'a7a725ea-f391-0c23-b419-ce3b39322a99'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."agent_tasks" SET "status" = 'completed' WHERE "id" = 'a7a725ea-f391-0c23-b419-ce3b39322a99';
+  RESET session_replication_role;

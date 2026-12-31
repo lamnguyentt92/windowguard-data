@@ -1,0 +1,10 @@
+id: u068-2
+group: U
+pair_id: u068
+schema: u068-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."plans" ("name", "price", "description", "max_vehicles", "max_drivers", "features") VALUES ('name 61', 71, 'description 61', 11, 11, '{}')
+setup: ''
+notes: src/app/admin/plans/page.tsx:141 insert plans

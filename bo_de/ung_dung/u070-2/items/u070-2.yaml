@@ -1,0 +1,10 @@
+id: u070-2
+group: U
+pair_id: u070
+schema: u070-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."kid_designs" WHERE "id" = '4d550aca-4158-3e38-6bd5-9c25e30ad900' AND "kid_id" = 'id 7'
+setup: ''
+notes: src/app/api/kids/[kidId]/designs/route.ts:260 delete kid_designs

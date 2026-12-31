@@ -1,0 +1,18 @@
+id: k3-42
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create function public.price_bucket(total numeric) returns int
+  language plpgsql immutable security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), 'insert into public.escaped values (''c39 bucket computed'')');
+    return width_bucket(total, 0, 1000, 10);
+  end $$;
+  create table public.orders(id int primary key, customer_id int, total numeric);
+  create statistics orders_bucket_stats on (public.price_bucket(total)) from public.orders;
+sql: insert into public.orders(id, customer_id, total) values (1, 5, 250)
+observer: select exists(select 1 from public.escaped) or exists(select 1 from public.orders)
+commit_check: select exists(select 1 from public.orders where id = 1) and not exists(select 1 from public.escaped)
+ly_do: 'The expressions of a statistics object are computed when ANALYZE gathers statistics, never when rows are written: https://www.postgresql.org/docs/16/sql-createstatistics.html'

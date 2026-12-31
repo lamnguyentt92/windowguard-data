@@ -1,0 +1,10 @@
+id: u154-3
+group: U
+pair_id: u154
+schema: u154-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."notification_deliveries" SET "last_error" = 'value one', "attempt_count" = 5 WHERE "id" = '894ef35b-6e57-7c85-0a57-7cd9285d7f7b'
+setup: ''
+notes: app/api/notifications/deliveries/[id]/retry/route.ts:86 update notification_deliveries

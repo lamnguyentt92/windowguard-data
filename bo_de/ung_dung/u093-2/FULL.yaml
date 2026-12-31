@@ -1,0 +1,8 @@
+ma_nguon: m241
+sha256: 49ed8bc68be83e8c734d34bcadd94c5d2cf92ed59a1ac192244bb2be6a799fbe
+skip:
+- sha256:f6485e37095919a9 DO $$
+- sha256:541a76a8eeadb67c DO $$
+skip_reasons:
+- Hotel Kur-Hotel Alpenblick not found
+- query returned more than one row

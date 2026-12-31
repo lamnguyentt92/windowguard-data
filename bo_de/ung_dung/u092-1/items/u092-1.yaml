@@ -1,0 +1,10 @@
+id: u092-1
+group: U
+pair_id: u092
+schema: u092-1
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."nexus_entities" SET "properties" = ''{"a": 1}'' WHERE "id" = ''73b7afb6-65f0-632f-bc6b-fc5f5520881d'''
+setup: ''
+notes: src/pages/DAO.tsx:112 update nexus_entities

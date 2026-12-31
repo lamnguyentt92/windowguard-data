@@ -1,0 +1,10 @@
+id: l021-2
+group: L
+pair_id: l021
+schema: l021
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."team_invitations" ("team_id", "email", "role", "message", "invited_by", "status") VALUES ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'user9001@example.test', 'owner', 'message 9001', '33333333-3333-3333-3333-333333333333', 'pending')
+setup: ''
+notes: src/app/actions.ts:2332 insert team_invitations

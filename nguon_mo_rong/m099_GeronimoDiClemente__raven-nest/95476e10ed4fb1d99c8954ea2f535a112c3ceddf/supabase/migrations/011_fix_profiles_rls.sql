@@ -1,0 +1,26 @@
+-- 011: Fix profiles RLS — add UPDATE policy
+--
+-- Problem: profiles has no UPDATE policy. The client-side `disconnectGitHub`
+-- function calls `.update({ github_token: null, github_login: null })` on the
+-- profiles table, but RLS silently blocks the write — the token is never
+-- actually deleted, leaving a dangling credential.
+--
+-- Fix: add a permissive UPDATE policy so authenticated users can update their
+-- own profile row.
+--
+-- Security note: sensitive billing fields (plan, stripe_customer_id,
+-- stripe_subscription_id) must NOT be set by the client. Because Supabase
+-- does not support column-level RLS in policies, the enforcement boundary is
+-- the application layer: those fields are only ever written by server-side
+-- Edge Functions / webhooks that run with the service_role key (which bypasses
+-- RLS entirely). The client-facing Supabase client is initialized with the
+-- anon/user JWT and will go through this policy, so it can only touch the
+-- fields the app actually sends — but there is no DB-level column guard here.
+-- If stronger isolation is needed, wrap profile writes in a security-definer
+-- function that explicitly rejects changes to billing columns.
+
+DROP POLICY IF EXISTS "Users can update own profile" ON profiles;
+CREATE POLICY "Users can update own profile"
+  ON profiles FOR UPDATE
+  USING (auth.uid() = id)
+  WITH CHECK (auth.uid() = id);

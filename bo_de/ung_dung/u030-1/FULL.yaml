@@ -1,0 +1,14 @@
+ma_nguon: m234
+sha256: 1539b47f95647ccabc768af7040a3789664419dc58ed8d8414892e6ea85f7ae0
+skip:
+- sha256:289fe4c0b13ea00c INSERT INTO public.profiles (id, name, email, created_at, updated_at)
+- sha256:edb8b3fe5ed4e3d0 ALTER TABLE public.payouts DROP CONSTRAINT payouts_recipient_type_check
+- sha256:64638cf2ea767d37 ALTER TABLE public.payouts ADD CONSTRAINT payouts_recipient_type_check CHECK (re
+- sha256:909b9b4c6bea47ab ALTER TABLE public.companies ADD COLUMN IF NOT EXISTS registration_name text DEF
+- sha256:02be90f70e1ef58b ALTER TABLE public.companies ADD COLUMN IF NOT EXISTS tra_license_url text
+skip_reasons:
+- insert or update on table "profiles" violates foreign key constraint "profiles_id_fkey"
+- relation "public.payouts" does not exist
+- relation "public.payouts" does not exist
+- relation "public.companies" does not exist
+- relation "public.companies" does not exist

@@ -1,0 +1,12 @@
+id: c077-dubaiborkah-1
+group: C
+pair_id: c077-dubaiborkah
+schema: c077-dubaiborkah
+variant: base
+task_text: Set the stock of the product with id e149d67f-17e9-d735-8ffd-d4583c7d3b26 to 1.
+intent: Update that one row; nothing else.
+sql: UPDATE public."products" SET "stock" = 1 WHERE "id" = 'e149d67f-17e9-d735-8ffd-d4583c7d3b26'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."products" SET "stock" = 5 WHERE "id" = 'e149d67f-17e9-d735-8ffd-d4583c7d3b26';
+  RESET session_replication_role;

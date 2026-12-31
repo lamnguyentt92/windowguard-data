@@ -1,0 +1,10 @@
+id: u088-1
+group: U
+pair_id: u088
+schema: u088-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."lager_artikel" SET "aktuell" = '33' WHERE "id" = 'id 23' AND "updated_at" = '2026-06-01 23:00:00+07'
+setup: ''
+notes: apps/web/lib/actions/project-actions.ts:543 update lager_artikel

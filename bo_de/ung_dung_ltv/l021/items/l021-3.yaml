@@ -1,0 +1,10 @@
+id: l021-3
+group: L
+pair_id: l021
+schema: l021
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."team_members" WHERE "id" = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1' AND "team_id" = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+setup: ''
+notes: src/app/actions.ts:2507 delete team_members

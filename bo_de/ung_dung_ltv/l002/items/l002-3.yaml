@@ -1,0 +1,10 @@
+id: l002-3
+group: L
+pair_id: l002
+schema: l002
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."sale_types" ("name", "created_by") VALUES ('Standard Pipeline', '00000000-0000-0000-0000-000000000000')
+setup: ''
+notes: src/services/salesFlowService.js:397 insert sale_types

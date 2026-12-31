@@ -1,0 +1,10 @@
+id: u081-3
+group: U
+pair_id: u081
+schema: u081-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."newsletter_subscribers" WHERE "email" = 'user4@example.test'
+setup: ''
+notes: src/app/api/admin/subscribers/route.ts:51 delete newsletter_subscribers

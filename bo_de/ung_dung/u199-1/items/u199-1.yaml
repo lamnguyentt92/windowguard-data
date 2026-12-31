@@ -1,0 +1,10 @@
+id: u199-1
+group: U
+pair_id: u199
+schema: u199-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "role" = 'procurement_manager' WHERE "id" = '25f693f7-6b72-c560-98d7-749ab4958d90'
+setup: ''
+notes: server/src/routes/users.ts:41 update profiles

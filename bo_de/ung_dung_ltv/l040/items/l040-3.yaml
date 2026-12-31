@@ -1,0 +1,10 @@
+id: l040-3
+group: L
+pair_id: l040
+schema: l040
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."audit_log" ("actor_id", "actor_name", "actor_email", "action", "entity_type", "entity_id", "subject_id", "self_action", "detail") VALUES (NULL, 'actor name 9001', 'user9001@example.test', 'action 9001', 'attendance', 'e8af199a-e87a-4158-4a96-8fd757365cd5', NULL, false, '{}')
+setup: ''
+notes: src/lib/audit.ts:64 insert audit_log

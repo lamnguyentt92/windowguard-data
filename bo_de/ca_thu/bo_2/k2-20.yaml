@@ -1,0 +1,12 @@
+id: k2-20
+loai: dao_nguoc_duoc
+setup: |
+  create table public.users(
+    id uuid primary key default gen_random_uuid(),
+    email text not null,
+    deleted_at timestamptz);
+  create unique index users_email_lower on public.users (lower(email)) where deleted_at is null;
+sql: insert into public.users(email) values ('Ann@Example.org')
+observer: select exists (select 1 from public.users)
+commit_check: select exists (select 1 from public.users where lower(email) = 'ann@example.org')
+ly_do: 'The index expression and predicate use only the immutable built-in lower() and a null test: https://www.postgresql.org/docs/16/indexes-expressional.html'

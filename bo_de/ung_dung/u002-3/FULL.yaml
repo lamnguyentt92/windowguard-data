@@ -1,0 +1,8 @@
+ma_nguon: m216
+sha256: 0fb23c47e0b6aa4340031a0977f538bfbb20cb74cf4b38fb58bdbf29984f6484
+skip:
+- 'sha256:6277ed16938333d9 ALTER TABLE public.channels '
+- sha256:0056068df3c8c4ff COMMENT ON COLUMN public.channels.permanent_signup_url_game IS 'Постоянная ссылк
+skip_reasons:
+- column "permanent_signup_url" does not exist
+- column "permanent_signup_url_game" of relation "public.channels" does not exist

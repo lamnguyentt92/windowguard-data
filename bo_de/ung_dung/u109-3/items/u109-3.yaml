@@ -1,0 +1,10 @@
+id: u109-3
+group: U
+pair_id: u109
+schema: u109-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."users" ("id", "email") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'user61@example.test')
+setup: ''
+notes: src/components/AdminLogin.tsx:92 insert users

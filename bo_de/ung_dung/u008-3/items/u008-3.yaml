@@ -1,0 +1,10 @@
+id: u008-3
+group: U
+pair_id: u008
+schema: u008-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."schools" ("name", "type", "parent_id", "address", "latitude", "longitude", "contact_number", "email", "status", "capacity", "principal_name", "website", "established_year", "accreditation_status", "facilities", "operating_hours", "social_media", "emergency_contact", "tax_id", "license_number", "last_inspection_date", "student_count", "staff_count", "classroom_count", "is_boarding", "transportation_provided", "curriculum_type", "languages_offered", "created_at", "updated_at") VALUES ('name 61', 'main', '3d21f701-cd0a-6660-b35a-26112fbc109f', 'address 61', 71, 71, 'contact number 61', 'user61@example.test', 'active', 11, 'principal name 61', 'website 61', 11, 'accreditation status 61', '{}', '{}', '{}', 'emergency contact 61', 'tax id 61', 'license number 61', date '2026-06-01' + 61, 11, 11, 11, false, false, '{}', '{}', '2026-07-03T09:00:00.000Z', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: src/components/school/CreateSchoolForm.tsx:378 insert schools

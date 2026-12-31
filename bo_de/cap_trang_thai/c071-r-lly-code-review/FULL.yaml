@@ -1,0 +1,14 @@
+ma_nguon: m142
+sha256: 6fb44f93012d166218874e3d329115bc953c788c2a802f7d778f63fe73d3dff5
+skip:
+- sha256:b365a80860c63edd INSERT INTO public.squad_members (squad_id, profile_id)
+- sha256:fcd19f117b51a2c0 INSERT INTO public.squad_members (squad_id, profile_id)
+- sha256:4abb36579344fbe2 DO $$ BEGIN
+- sha256:bac1c98620ab0b16 INSERT INTO public.event_attendees (event_id, profile_id, status)
+- sha256:496181551b197724 DO $$
+skip_reasons:
+- insert or update on table "squad_members" violates foreign key constraint "squad_members_squad_id_fkey"
+- insert or update on table "squad_members" violates foreign key constraint "squad_members_squad_id_fkey"
+- extension "pg_cron" is not available
+- insert or update on table "event_attendees" violates foreign key constraint "event_attendees_event_id_fkey"
+- column "instance_id" of relation "users" does not exist

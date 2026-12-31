@@ -1,0 +1,10 @@
+id: u006-3
+group: U
+pair_id: u006
+schema: u006-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "avatar_path" = NULL, "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'a8503505-6f66-4115-959c-ea788cd93c2e'
+setup: ''
+notes: src/app/setting.tsx:262 update profiles

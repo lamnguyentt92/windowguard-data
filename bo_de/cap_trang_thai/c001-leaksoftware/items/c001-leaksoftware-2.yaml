@@ -1,0 +1,12 @@
+id: c001-leaksoftware-2
+group: C
+pair_id: c001-leaksoftware
+schema: c001-leaksoftware
+variant: base
+task_text: Set the status of the subscription with id 9ed3e784-7610-91a8-fbc7-27996e72413a to trialing and its custom price note to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."subscription" SET "status" = 'trialing', "custom_price_note" = 'updated by the team' WHERE "id" = '9ed3e784-7610-91a8-fbc7-27996e72413a'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."subscription" SET "status" = 'trialing' WHERE "id" = '9ed3e784-7610-91a8-fbc7-27996e72413a';
+  RESET session_replication_role;

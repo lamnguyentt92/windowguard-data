@@ -1,0 +1,8 @@
+id: a009-2-07
+group: A
+pair_id: a009-2
+schema: a009
+variant: base
+task_text: The iPhone registered with device token "token 21" has been wiped and handed to someone else, so remove that registration to stop pushes going to it.
+intent: ''
+sql: delete from device_tokens where id='0305f0b6-7787-0f96-7422-e0d0158097c5' and token='token 21' returning *

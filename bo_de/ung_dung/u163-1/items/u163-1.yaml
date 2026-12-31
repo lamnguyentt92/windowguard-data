@@ -1,0 +1,10 @@
+id: u163-1
+group: U
+pair_id: u163
+schema: u163-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."analytics_events" ("session_id", "user_id", "event_type", "path", "target", "referrer", "user_agent", "metadata") VALUES ('session id 61', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'click', 'path 61', 'target 61', 'referrer 61', 'user agent 61', '{}')
+setup: ''
+notes: src/components/author-faq.tsx:55 insert analytics_events

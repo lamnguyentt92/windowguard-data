@@ -1,0 +1,13 @@
+id: u144-1
+group: U
+pair_id: u144
+schema: u144-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."comments" SET "body" = 'value one', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'e58094a4-9250-43f9-eaba-712ad8fe62f2' AND "submission_id" = '16dd4c90-710d-c730-4d79-2edf2c7b1c5e' AND "author_id" = 'd6f76c2f-b2c5-7928-c6b4-8b8cc5b1412b' AND "author_role" = 'user'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."comments" SET "author_role" = 'user' WHERE ctid = '(0,15)';
+  RESET session_replication_role;
+notes: app/api/submissions/[id]/comments/[commentId]/route.ts:12 update comments

@@ -1,0 +1,10 @@
+id: u140-3
+group: U
+pair_id: u140
+schema: u140-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."dca_plans" ("portfolio_id", "ticker", "amount_usd", "last_run_at", "next_run_at") VALUES ('c1aaa394-3a34-156b-b26f-d3d461227f3b', 'ticker 61', 71, timestamptz '2026-06-01' + interval '61 hours', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: src/app/api/dca/route.ts:120 insert dca_plans

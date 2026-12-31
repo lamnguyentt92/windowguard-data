@@ -1,0 +1,10 @@
+id: u100-3
+group: U
+pair_id: u100
+schema: u100-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."articles" SET "image_url" = NULL WHERE "id" = '488ad354-1982-f9b5-0a6d-fdd0e86f4203'
+setup: ''
+notes: scripts/backfill-og-images.ts:89 update articles

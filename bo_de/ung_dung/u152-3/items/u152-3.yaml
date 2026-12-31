@@ -1,0 +1,10 @@
+id: u152-3
+group: U
+pair_id: u152
+schema: u152-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."collections" ("name", "user_id") VALUES ('name 61', '072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: supabase/functions/collections/index.ts:17 insert collections

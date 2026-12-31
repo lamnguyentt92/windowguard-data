@@ -1,0 +1,10 @@
+id: u024-3
+group: U
+pair_id: u024
+schema: u024-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."team_applications" SET "status" = 'New', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'c460a7bd-2c4b-a14d-208d-4ada2926262a'
+setup: ''
+notes: app/src/services/teamApplications.ts:152 update team_applications

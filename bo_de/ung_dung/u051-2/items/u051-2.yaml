@@ -1,0 +1,10 @@
+id: u051-2
+group: U
+pair_id: u051
+schema: u051-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."recurring_expenses" SET "next_run" = timestamptz '2026-07-01 09:00+00' WHERE "recurring_id" = 'recurring id 10'
+setup: ''
+notes: server/lib/recurring.js:67 update recurring_expenses

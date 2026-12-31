@@ -1,0 +1,10 @@
+id: u049-2
+group: U
+pair_id: u049
+schema: u049-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."records" SET "status" = 'verified', "verified_at" = '2026-07-03T09:00:00.000Z', "verified_by" = 'ba03cc02-096c-6e8d-c367-5f9f5ea2399b' WHERE "id" = '7a4646f7-8178-5d3f-7fd0-a89be1299955'
+setup: ''
+notes: src/pages/AdminDashboard.tsx:80 update records

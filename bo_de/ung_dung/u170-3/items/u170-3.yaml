@@ -1,0 +1,10 @@
+id: u170-3
+group: U
+pair_id: u170
+schema: u170-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."employee_resume_parses" SET "employee_id" = NULL, "storage_path" = 'value one', "file_name" = 'file name 7', "extracted_skills" = '[]', "extracted_experiences" = '[]', "extracted_projects" = '[]', "extracted_job_title" = NULL, "extracted_experience_years" = NULL, "extracted_education" = 'value one', "extracted_summary" = NULL, "status" = 'completed' WHERE "id" = 'c43918dd-c085-4ff4-b76d-08505a6a3780'
+setup: ''
+notes: src/pages/employee/EmployeeResumeScreener.tsx:211 update employee_resume_parses

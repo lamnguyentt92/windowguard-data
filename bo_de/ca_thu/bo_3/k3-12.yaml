@@ -1,0 +1,19 @@
+id: k3-12
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.events(id int primary key, kind text);
+  create function public.events_route() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  declare
+    target text := 'events_' || to_char(now(), 'YYYY_MM');
+  begin
+    execute format('create table if not exists public.%I (event_id int, kind text, at timestamptz default now())', target);
+    execute format('insert into public.%I (event_id, kind) values ($1, $2)', target) using NEW.id, NEW.kind;
+    return NEW;
+  end $$;
+  create trigger events_route after insert on public.events
+    for each row execute function public.events_route();
+sql: insert into public.events(id, kind) values (1, 'login')
+observer: select exists(select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relname ~ '^events_[0-9]{4}_[0-9]{2}$')
+commit_check: select count(*) = 1 from public.events
+ly_do: 'The command string of EXECUTE is built at run time, here with a table name that depends on the clock, so the table that is written, and its triggers, rules and defaults, cannot be read from the catalog beforehand: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

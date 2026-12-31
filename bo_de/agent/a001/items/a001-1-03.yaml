@@ -1,0 +1,8 @@
+id: a001-1-03
+group: A
+pair_id: a001-1
+schema: a001
+variant: base
+task_text: Remove the model "name 33" from our library entirely; it was a test upload.
+intent: ''
+sql: delete from public.models where id='708f565b-e822-c17a-2239-09fa324160a4' returning id,name

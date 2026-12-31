@@ -1,0 +1,10 @@
+id: u177-3
+group: U
+pair_id: u177
+schema: u177-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."room_members" WHERE "id" = '31ce85e5-f7e0-0cd4-9840-efa61823b2c1'
+setup: ''
+notes: src/pages/admin/AdminRooms.tsx:120 delete room_members

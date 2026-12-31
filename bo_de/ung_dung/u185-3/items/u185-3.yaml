@@ -1,0 +1,10 @@
+id: u185-3
+group: U
+pair_id: u185
+schema: u185-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."holdings" WHERE "id" = '51accf6a-0d35-75f5-d783-49c578996c3e'
+setup: ''
+notes: src/hooks/useTheses.ts:78 delete holdings

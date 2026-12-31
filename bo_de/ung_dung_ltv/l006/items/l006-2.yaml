@@ -1,0 +1,10 @@
+id: l006-2
+group: L
+pair_id: l006
+schema: l006
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."productos" SET "activo" = false WHERE "id" = 'a6acc938-6cbf-4b43-a961-c75644821788'
+setup: ''
+notes: lib/supabase/actions/productos.ts:354 update productos

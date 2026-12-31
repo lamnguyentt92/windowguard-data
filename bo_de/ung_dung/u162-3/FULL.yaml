@@ -1,0 +1,12 @@
+ma_nguon: m082
+sha256: 771e30be4db3e5e2295892425a8b8a2d162f63ebffbea48c38d993a314a527cc
+skip:
+- sha256:73991793d811b7f4 create or replace function public.drive_refresh_token(p_slot text)
+- sha256:0b7e7f0d3da0b011 revoke execute on function public.drive_refresh_token(text) from public, anon, a
+- sha256:98aae7ff5119248c create or replace function public.backup_auth_rows()
+- sha256:2be79b7edf60a3ba revoke execute on function public.backup_auth_rows() from public, anon, authenti
+skip_reasons:
+- relation "vault.decrypted_secrets" does not exist
+- function public.drive_refresh_token(text) does not exist
+- column u.encrypted_password does not exist
+- function public.backup_auth_rows() does not exist

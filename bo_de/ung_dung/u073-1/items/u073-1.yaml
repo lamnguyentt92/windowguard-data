@@ -1,0 +1,10 @@
+id: u073-1
+group: U
+pair_id: u073
+schema: u073-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."simulations" SET "converted_to_hire" = true WHERE "id" = '3dce2c3b-d90d-bed1-35fd-61f6c4b768e4'
+setup: ''
+notes: src/components/library/SimulationDialog.tsx:80 update simulations

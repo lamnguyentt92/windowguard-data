@@ -1,0 +1,10 @@
+id: u135-3
+group: U
+pair_id: u135
+schema: u135-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "role" = 'admin' WHERE "id" = '53d437ac-fa10-2452-18b4-29d214186d81'
+setup: ''
+notes: src/app/api/admin/users/[id]/action/route.ts:40 update profiles

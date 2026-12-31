@@ -1,0 +1,10 @@
+id: u128-1
+group: U
+pair_id: u128
+schema: u128-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."applicants" ("status", "created_at", "first_name", "last_name", "email") VALUES ('New', '2026-07-03T09:00:00.000Z', 'first name 61', 'last name 61', 'user61@example.test')
+setup: ''
+notes: supabase/functions/jotform-webhook/index.ts:292 insert applicants

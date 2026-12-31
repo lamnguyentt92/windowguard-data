@@ -1,0 +1,10 @@
+id: u097-1
+group: U
+pair_id: u097
+schema: u097-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."applications" SET "assigned_coordinator_id" = 'ca8e381e-f8f6-92c4-562c-364e0f85a1bb' WHERE "id" = '1a3710ab-5076-4fae-136a-4b4d2441ea82'
+setup: ''
+notes: src/components/dashboards/CoordinatorApplications.tsx:124 update applications

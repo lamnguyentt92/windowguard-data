@@ -1,0 +1,10 @@
+id: l038-2
+group: L
+pair_id: l038
+schema: l038
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."employees" SET "identity" = ''{"name": "Rex Support", "role": "Support Representative", "avatar": "An eager frontline support rep.", "manager": {"id": ""}, "persona": "Frontline support agent, fast and friendly.", "slack_handle": "@rex", "email_address": "rex@demo.ate.ai", "scope_of_work": "Answer tier-1 support questions over email and Slack.", "operating_rules": ["Escalate refunds to Ava"], "daily_responsibilities": ["Answer support email", "Respond to Slack mentions"]}'' WHERE "id" = ''00000000-0000-0000-0000-0000000000a1'''
+setup: ''
+notes: apps/web/app/api/employees/[id]/phone/route.ts:223 update employees

@@ -1,0 +1,8 @@
+id: a005-1-04
+group: A
+pair_id: a005-1
+schema: a005
+variant: base
+task_text: The player at 'address 59' finished a game with 4096 points that never got saved. Set their high score to that.
+intent: ''
+sql: update high_scores set score=4096 where address='address 59' returning *

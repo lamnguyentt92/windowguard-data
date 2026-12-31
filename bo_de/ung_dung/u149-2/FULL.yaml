@@ -1,0 +1,14 @@
+ma_nguon: m100
+sha256: b0783d9abdac902e6c3a0dd9b7adde9536c4cd7316d68bd09fcc424c2bcd08a1
+skip:
+- sha256:4d2ad8b5ac3319c6 DO $$
+- sha256:6d2382e0bff10561 CREATE OR REPLACE FUNCTION public.metrics_media_by_kind()
+- sha256:0f4b6efa17062156 CREATE OR REPLACE FUNCTION public.message_media_kind(p_chat_id UUID, p_message_i
+- sha256:9f53bcdc74ca5de2 REVOKE EXECUTE ON FUNCTION public.message_media_kind(uuid, uuid) FROM PUBLIC
+- sha256:7274e88bf39e0e00 REVOKE EXECUTE ON FUNCTION public.message_media_kind(uuid, uuid) FROM anon, auth
+skip_reasons:
+- relation "vault.decrypted_secrets" does not exist
+- column o.user_metadata does not exist
+- column o.user_metadata does not exist
+- function public.message_media_kind(uuid, uuid) does not exist
+- function public.message_media_kind(uuid, uuid) does not exist

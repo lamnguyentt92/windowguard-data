@@ -1,0 +1,10 @@
+id: u091-2
+group: U
+pair_id: u091
+schema: u091-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."user_context" WHERE "id" = 'c7f6230e-8986-3cb6-b5a4-f47bcbce8f99'
+setup: ''
+notes: apps/app/src/lib/memory.js:89 delete user_context

@@ -1,0 +1,10 @@
+id: u009-1
+group: U
+pair_id: u009
+schema: u009-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."parents" ("school_id", "full_name", "phone", "email", "address") VALUES ('d6e44fbc-6a7e-9d02-e065-4fb2f7610052', 'full name 61', 'phone 61', 'user61@example.test', 'address 61')
+setup: ''
+notes: lib/services/parents.ts:84 insert parents

@@ -1,0 +1,6 @@
+ma_nguon: m146
+sha256: 5a4eadfc0a192a86b05d30d046f6ee32eb0402eac70059f25b8107a2cb9db9b4
+skip:
+- sha256:df14fc8c45a5961a INSERT INTO readiness_scores (
+skip_reasons:
+- syntax error at or near "s"

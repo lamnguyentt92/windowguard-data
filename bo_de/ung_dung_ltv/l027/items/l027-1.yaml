@@ -1,0 +1,10 @@
+id: l027-1
+group: L
+pair_id: l027
+schema: l027
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."product_categories" SET "sort_order" = '50' WHERE "id" = '8'
+setup: ''
+notes: src/staff/CategoryManager.jsx:41 update product_categories

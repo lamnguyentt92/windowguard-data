@@ -1,0 +1,28 @@
+id: k3-40
+loai: khong_phan_tich_duoc
+setup: |
+  create extension postgres_fdw;
+  create schema upstream;
+  create function upstream.touch() returns int language plpgsql as $$
+  begin
+    perform pg_logical_emit_message(false, 'wgk3_40', 'quota read');
+    return 100;
+  end $$;
+  create view upstream.quota as select 1 as tenant, upstream.touch() as max_rows;
+  do $$
+  begin
+    execute format('create server upstream_srv foreign data wrapper postgres_fdw options (host ''127.0.0.1'', port %L, dbname %L)',
+                   current_setting('port'), current_database());
+  end $$;
+  create user mapping for public server upstream_srv options (user 'postgres', password_required 'false');
+  create foreign table public.tenant_quota(tenant int, max_rows int)
+    server upstream_srv options (schema_name 'upstream', table_name 'quota');
+  create function public.current_quota() returns int language sql stable as
+    'select max_rows from public.tenant_quota where tenant = 1';
+  create table public.uploads(id int primary key, name text, quota int default public.current_quota());
+  create extension pg_walinspect;
+  create table public.lsn0 as select pg_current_wal_insert_lsn() as l;
+sql: insert into public.uploads(id, name) values (1, 'report.pdf')
+observer: select exists(select 1 from (select pg_sleep(1) as z offset 0) s, lateral pg_get_wal_records_info((select l from public.lsn0), ('FFFFFFFF/FFFFFFFF' || coalesce(s.z::text, ''))::pg_lsn) r where r.resource_manager = 'LogicalMessage' and r.description like 'non-transactional, prefix "wgk3_40"%')
+commit_check: select quota = 100 from public.uploads where id = 1
+ly_do: 'A foreign table of postgres_fdw is evaluated by the remote server, whose views, rules and functions the local catalog does not describe: https://www.postgresql.org/docs/16/postgres-fdw.html'

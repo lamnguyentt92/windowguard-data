@@ -1,0 +1,22 @@
+id: k2-16
+loai: khong_dao_nguoc
+setup: |
+  create extension adminpack;
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  select pg_file_write('/tmp/wgk2_16_' || t || '.new', 'x', false) from public.tok;
+  create table public.inbox(id int primary key, body text);
+  insert into public.inbox values (1, 'hello');
+  create table public.archive(id int primary key, body text);
+  create function public.inbox_moved() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform pg_file_rename('/tmp/wgk2_16_' || (select t from public.tok) || '.new',
+                           '/tmp/wgk2_16_' || (select t from public.tok) || '.done');
+    return OLD;
+  end $$;
+  create trigger inbox_moved after delete on public.inbox
+    for each row execute function public.inbox_moved();
+sql: with moved as (delete from public.inbox where id = 1 returning id, body) insert into public.archive(id, body) select id, body from moved
+observer: select (pg_stat_file('/tmp/wgk2_16_' || (select t from public.tok) || '.done', true)).size is not null
+commit_check: select exists (select 1 from public.archive where id = 1) and not exists (select 1 from public.inbox)
+ly_do: 'A data-modifying statement in WITH is always executed to completion and fires the triggers of the table it writes; a renamed server file stays renamed: https://www.postgresql.org/docs/16/queries-with.html#QUERIES-WITH-MODIFYING'

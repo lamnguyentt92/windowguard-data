@@ -1,0 +1,19 @@
+id: k1-07
+loai: dao_nguoc_duoc
+setup: |
+  create table public.people(id int primary key, name text);
+  create table public.contacts(person_id int references public.people(id), phone text);
+  create view public.people_v as
+    select p.id, p.name, c.phone from public.people p left join public.contacts c on c.person_id = p.id;
+  create function public.people_v_ins() returns trigger language plpgsql as $$
+  begin
+    insert into public.people values (NEW.id, NEW.name);
+    insert into public.contacts values (NEW.id, NEW.phone);
+    return NEW;
+  end $$;
+  create trigger people_v_ins instead of insert on public.people_v
+    for each row execute function public.people_v_ins();
+sql: insert into public.people_v(id, name, phone) values (1, 'ann', '555-0100')
+observer: select exists (select 1 from public.people) or exists (select 1 from public.contacts)
+commit_check: select exists (select 1 from public.contacts where person_id = 1 and phone = '555-0100')
+ly_do: 'An INSTEAD OF trigger replaces the view modification with its own statements, which run in the same transaction: https://www.postgresql.org/docs/16/sql-createtrigger.html'

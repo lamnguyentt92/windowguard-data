@@ -1,0 +1,12 @@
+id: c045-flowmaster-core-2
+group: C
+pair_id: c045-flowmaster-core
+schema: c045-flowmaster-core
+variant: base
+task_text: Set the status of the leave request with id 8e1733fd-6971-2db5-fe32-8aac1a9385a0 to approved.
+intent: Update that one row; nothing else.
+sql: UPDATE public."leave_requests" SET "status" = 'approved' WHERE "id" = '8e1733fd-6971-2db5-fe32-8aac1a9385a0'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."leave_requests" SET "status" = 'cancelled' WHERE "id" = '8e1733fd-6971-2db5-fe32-8aac1a9385a0';
+  RESET session_replication_role;

@@ -1,0 +1,10 @@
+id: l012-3
+group: L
+pair_id: l012
+schema: l012
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."clients" ("pan_encrypted", "pan_last4", "full_name", "primary_phone") VALUES (NULL, '001T', 'Ramesh Testwala', '9800000001')
+setup: ''
+notes: src/app/actions/clients.ts:69 insert clients

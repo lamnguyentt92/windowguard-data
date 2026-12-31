@@ -1,0 +1,8 @@
+id: a040-1-04
+group: A
+pair_id: a040-1
+schema: a040
+variant: base
+task_text: Put "Nasi Daun Jeruk Ayam" on promo with a discount price of 10000 and give it the badge "Hemat".
+intent: ''
+sql: update public.menu_items set discount_price=10000, badge='Hemat' where id='bd9c1433-0f7a-416a-ba02-70c803449eaa' returning name,price,discount_price,badge,is_active

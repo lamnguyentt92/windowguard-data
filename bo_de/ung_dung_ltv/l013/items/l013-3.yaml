@@ -1,0 +1,10 @@
+id: l013-3
+group: L
+pair_id: l013
+schema: l013
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."menu_items" ("category_id", "name_ar", "name_en", "desc_ar", "desc_en", "price", "options", "available", "active", "sort", "image_url", "track_stock", "low_stock_at") VALUES ('295085b9-f5bb-4da4-84a6-11dbee8c9a46', 'سبانيش لاتيه مثلج', 'Iced Spanish latte', '', '', '75.00', '[]', 'true', 'true', '2', NULL, 'false', '0.00')
+setup: ''
+notes: src/staff/owner/MenuAdmin.tsx:139 insert menu_items

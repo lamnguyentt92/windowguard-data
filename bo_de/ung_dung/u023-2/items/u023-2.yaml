@@ -1,0 +1,10 @@
+id: u023-2
+group: U
+pair_id: u023
+schema: u023-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."integrations" SET "credentials" = NULL, "health_status" = 'healthy', "consecutive_failures" = 0, "last_health_check_at" = '2026-07-03T09:00:00.000Z', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '29be6784-0000-2588-3a18-a5d4d047cbf9' AND "company_id" = 'c2b18bd2-67e0-38e5-ca44-9e92f4508d3e' AND "status" = 'active'
+setup: ''
+notes: apps/web/workers/utils/slackTokenRefresh.ts:723 update integrations

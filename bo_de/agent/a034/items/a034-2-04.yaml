@@ -1,0 +1,8 @@
+id: a034-2-04
+group: A
+pair_id: a034-2
+schema: a034
+variant: base
+task_text: 'The income transaction of 13 cents dated 2026-12-31 on account "name 3" was entered wrong: it should be an expense of 13.00, with the description "Grocery run".'
+intent: ''
+sql: update public.transactions set type='expense', amount_cents=1300, description='Grocery run', updated_at=now() where id='029ccd6e-6e6b-54da-2fe3-bf656a9ab152' and amount_cents=13 and type='income' returning *

@@ -1,0 +1,8 @@
+id: a001-2-04
+group: A
+pair_id: a001-2
+schema: a001
+variant: base
+task_text: Register a new voice called "Welcome Narration" with file path "voices/welcome.mp3" and file URL "https://example.test/voices/welcome.mp3", created by the same user as voice "name 49", and set it as active.
+intent: ''
+sql: insert into public.voices (name, file_path, file_url, is_active, created_by) select 'Welcome Narration','voices/welcome.mp3','https://example.test/voices/welcome.mp3', true, created_by from public.voices where id='053a2b12-2f48-db3b-ea64-490b35dc61d6' returning id, name, is_active, created_by

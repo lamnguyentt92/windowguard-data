@@ -1,0 +1,10 @@
+id: u113-2
+group: U
+pair_id: u113
+schema: u113-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."tv_progress" ("user_id", "tmdb_id", "season_number", "episode_number", "title", "watched", "watched_at") VALUES ('a81f5e13-f0b3-f68d-e600-a6e1e6c2bb1d', 11, 11, 11, 'title 61', false, timestamptz '2026-06-01' + interval '61 hours')
+setup: ''
+notes: src/services/SupabaseMovieService.ts:654 insert tv_progress

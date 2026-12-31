@@ -1,0 +1,10 @@
+id: u058-2
+group: U
+pair_id: u058
+schema: u058-2
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."game_state" SET "basra_queue" = ''{"a": 1}'' WHERE "match_id" = ''64d1dcbc-06ee-7640-08eb-71c1ddf80dc5'''
+setup: ''
+notes: supabase/functions/basra-resolve/index.ts:135 update game_state

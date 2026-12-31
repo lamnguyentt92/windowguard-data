@@ -1,0 +1,10 @@
+id: u102-2
+group: U
+pair_id: u102
+schema: u102-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."categories" WHERE "id" = 'c3da3aeb-ebb6-1a0c-8c46-4127ea81cc95'
+setup: ''
+notes: src/pages/admin/Categories.tsx:30 delete categories

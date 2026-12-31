@@ -1,0 +1,10 @@
+id: u045-2
+group: U
+pair_id: u045
+schema: u045-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."tournament_categories" WHERE "id" = '32640cba-d5ca-c576-714e-668edcc66a13'
+setup: ''
+notes: lib/hooks/use-classifications.ts:73 delete tournament_categories

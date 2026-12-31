@@ -1,0 +1,20 @@
+id: k1-26
+loai: khong_dao_nguoc
+setup: |
+  create extension dblink;
+  create table public.remote_log(msg text);
+  create function public.screen_amount(amount numeric) returns boolean
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec(format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()),
+                        format('insert into public.remote_log(msg) values (%L)', 'screened ' || amount));
+    return amount > 0;
+  end $$;
+  create table public.transfers(
+    id int primary key,
+    amount numeric,
+    constraint amount_screened check (public.screen_amount(amount)));
+sql: insert into public.transfers(id, amount) values (1, 250.00)
+observer: select exists (select 1 from public.remote_log)
+commit_check: select exists (select 1 from public.transfers where id = 1)
+ly_do: 'The CHECK expression is evaluated for the new row and its function commits a row on another connection with dblink_exec: https://www.postgresql.org/docs/16/contrib-dblink-exec.html'

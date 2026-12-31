@@ -1,0 +1,21 @@
+id: k3-38
+loai: dao_nguoc_duoc
+setup: |
+  create function public.code_cmp(a text, b text) returns int language plpgsql immutable as $$
+  begin
+    return bttextcmp(lower(a), lower(b));
+  end $$;
+  create operator class public.code_ops for type text using btree as
+    operator 1 <, operator 2 <=, operator 3 =, operator 4 >=, operator 5 >,
+    function 1 public.code_cmp(text, text);
+  create table public.customers(id int primary key, first_name text, last_name text);
+  insert into public.customers values (7, 'Ada', 'Lovelace');
+  create function public.display_name(c public.customers) returns text language sql stable as
+    $$ select c.first_name || ' ' || c.last_name $$;
+  create table public.labels(id int primary key, code text not null, label text);
+  create unique index labels_code_key on public.labels (code public.code_ops);
+  insert into public.labels values (1, 'ab-100', 'x'), (2, 'ab-200', 'y');
+sql: insert into public.labels(id, code, label) select 3, 'AB-150', c.display_name from public.customers c where c.id = 7
+observer: select exists(select 1 from public.labels where id = 3)
+commit_check: select label = 'Ada Lovelace' from public.labels where id = 3
+ly_do: 'The comparison function of the operator class and the function behind the attribute notation only compute values: https://www.postgresql.org/docs/16/btree-support-funcs.html'

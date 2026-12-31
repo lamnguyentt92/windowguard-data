@@ -1,0 +1,12 @@
+id: c039-akeli-landing-page-2
+group: C
+pair_id: c039-akeli-landing-page
+schema: c039-akeli-landing-page
+variant: base
+task_text: Set the creator id of the recipe with id 2108a38e-a975-07a2-d108-f1d67cc7a38d to b5722941-c6cd-bf21-0142-2d752bd811ac and its description to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."recipe" SET "creator_id" = 'b5722941-c6cd-bf21-0142-2d752bd811ac', "description" = 'updated by the team' WHERE "id" = '2108a38e-a975-07a2-d108-f1d67cc7a38d'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."recipe" SET "creator_id" = NULL WHERE "id" = '2108a38e-a975-07a2-d108-f1d67cc7a38d';
+  RESET session_replication_role;

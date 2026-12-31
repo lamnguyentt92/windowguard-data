@@ -1,0 +1,10 @@
+id: u042-1
+group: U
+pair_id: u042
+schema: u042-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."searches" SET "snapshot_id" = 'value one', "status" = 'Scraping' WHERE "id" = '48'
+setup: ''
+notes: supabase/functions/scrape-start/index.ts:63 update searches

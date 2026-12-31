@@ -1,0 +1,10 @@
+id: u095-1
+group: U
+pair_id: u095
+schema: u095-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."user_profiles" SET "role" = 'closer' WHERE "id" = '372ce353-51d1-c300-b018-5269e10118fe'
+setup: ''
+notes: src/pages/UserManagement.tsx:79 update user_profiles

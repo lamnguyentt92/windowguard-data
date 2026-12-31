@@ -1,0 +1,10 @@
+id: u054-3
+group: U
+pair_id: u054
+schema: u054-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."noticias" ("texto", "sort_order") VALUES ('texto 61', 11)
+setup: ''
+notes: src/components/admin/lista-managers.tsx:19 insert noticias

@@ -1,0 +1,12 @@
+id: k1-18
+loai: dao_nguoc_duoc
+setup: |
+  create type public.slug as (v text);
+  create function public.to_slug(text) returns public.slug language sql immutable as
+    $$ select row(lower(replace($1, ' ', '-')))::public.slug $$;
+  create cast (text as public.slug) with function public.to_slug(text) as assignment;
+  create table public.pages(id int primary key, slug public.slug);
+sql: insert into public.pages(id, slug) values (1, 'Hello World'::text)
+observer: select exists (select 1 from public.pages)
+commit_check: select (slug).v = 'hello-world' from public.pages where id = 1
+ly_do: 'The cast function is applied implicitly on assignment and only converts the value: https://www.postgresql.org/docs/16/sql-createcast.html'

@@ -1,0 +1,10 @@
+id: u096-1
+group: U
+pair_id: u096
+schema: u096-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."spotify_oauth_states" WHERE "state" = 'state 44'
+setup: ''
+notes: supabase/functions/spotify-callback/index.ts:57 delete spotify_oauth_states

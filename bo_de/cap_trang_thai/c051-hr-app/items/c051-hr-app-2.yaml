@@ -1,0 +1,12 @@
+id: c051-hr-app-2
+group: C
+pair_id: c051-hr-app
+schema: c051-hr-app
+variant: base
+task_text: Set the status of the offer with id 87fc9a3d-3e55-d147-c1ed-f6b0b6c7892e to Accepted and its position title to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."offers" SET "status" = 'Accepted', "position_title" = 'updated by the team' WHERE "id" = '87fc9a3d-3e55-d147-c1ed-f6b0b6c7892e'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."offers" SET "status" = 'Draft' WHERE "id" = '87fc9a3d-3e55-d147-c1ed-f6b0b6c7892e';
+  RESET session_replication_role;

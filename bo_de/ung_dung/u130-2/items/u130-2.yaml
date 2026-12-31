@@ -1,0 +1,10 @@
+id: u130-2
+group: U
+pair_id: u130
+schema: u130-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."campaigns" ("org_id", "name", "description", "start_date", "end_date", "posts_per_week", "channels") VALUES ('5707e967-09df-4ba2-e500-1dfe101aea85', 'name 61', 'description 61', date '2026-06-01' + 61, date '2026-08-01' + 61, 11, '{}')
+setup: ''
+notes: src/components/StandaloneCampaigns.tsx:79 insert campaigns

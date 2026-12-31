@@ -1,0 +1,12 @@
+id: c029-bovenkamer-events-1
+group: C
+pair_id: c029-bovenkamer-events
+schema: c029-bovenkamer-events
+variant: base
+task_text: Set the registration status of the user with id 57004c30-6b9d-8592-048e-53a116591918 to approved.
+intent: Update that one row; nothing else.
+sql: UPDATE public."users" SET "registration_status" = 'approved' WHERE "id" = '57004c30-6b9d-8592-048e-53a116591918'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."users" SET "registration_status" = 'pending' WHERE "id" = '57004c30-6b9d-8592-048e-53a116591918';
+  RESET session_replication_role;

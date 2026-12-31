@@ -1,0 +1,10 @@
+id: u175-3
+group: U
+pair_id: u175
+schema: u175-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."agent_traces" ("member_id", "channel", "skill", "prompt_version", "model_class", "model", "effort", "user_message", "agent_message", "capacity_denied", "latency_ms") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'web_text', 'skill 61', 'prompt version 61', 'none', 'none', 'none', 'user message 61', 'agent message 61', true, 11)
+setup: ''
+notes: src/lib/ai/agent.ts:125 insert agent_traces

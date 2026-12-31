@@ -1,0 +1,10 @@
+id: l054-1
+group: L
+pair_id: l054
+schema: l054
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."exercises" ("name", "muscle_group", "equipment", "created_by") VALUES ('Front Squat', 'quads', 'barbell', NULL)
+setup: ''
+notes: src/features/exercises/api.ts:24 insert exercises

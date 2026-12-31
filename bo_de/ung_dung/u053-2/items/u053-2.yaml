@@ -1,0 +1,10 @@
+id: u053-2
+group: U
+pair_id: u053
+schema: u053-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."link_overrides" SET "link_check" = NULL, "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "client_domain_id" = 'ec8245ce-6e6a-b55f-896e-0c21a1a2728b' AND "source" = 'progress' AND "kind" = 'placement' AND "item_key" = 'item key 4'
+setup: ''
+notes: src/lib/links/override.ts:149 update link_overrides

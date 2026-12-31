@@ -1,0 +1,10 @@
+id: u182-2
+group: U
+pair_id: u182
+schema: u182-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."orgs" SET "tier" = 'tier 26' WHERE "id" = '22bdf348-dc00-89aa-392d-96cf28b4a8a6'
+setup: ''
+notes: packages/gateway/src/cli/admin-cmd.ts:63 update orgs

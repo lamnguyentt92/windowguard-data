@@ -1,0 +1,10 @@
+id: l010-3
+group: L
+pair_id: l010
+schema: l010
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."categories" SET "below_min_topup" = NULL WHERE "id" = '3810ae3a-fca1-4228-acd3-dc6755c0ee8f'
+setup: ''
+notes: lib/actions/categories.ts:64 update categories

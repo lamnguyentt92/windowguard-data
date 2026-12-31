@@ -1,0 +1,10 @@
+id: u037-1
+group: U
+pair_id: u037
+schema: u037-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."pdf_downloads" ("name", "email", "title", "pdf_url", "download_type") VALUES ('name 61', 'user61@example.test', 'Corporate Training Course List', 'pdf url 61', 'Course List')
+setup: ''
+notes: src/components/Corporate/Training/Services.tsx:177 insert pdf_downloads

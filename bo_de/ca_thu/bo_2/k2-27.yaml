@@ -1,0 +1,30 @@
+id: k2-27
+loai: khong_dao_nguoc
+setup: |
+  create extension dblink;
+  create table public.remote_log(msg text);
+  create function public.next_ref() returns text
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec(format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()),
+                        'insert into public.remote_log(msg) values (''reference issued'')');
+    return 'R-' || substr(md5(random()::text), 1, 8);
+  end $$;
+  create table public.orders(id int primary key, total numeric);
+  create table public.notes(order_id int, body text, ref text);
+  create function public.add_note(p_order int, p_text text, p_ref text default public.next_ref())
+  returns void language plpgsql as $$
+  begin
+    insert into public.notes values (p_order, p_text, p_ref);
+  end $$;
+  create function public.orders_note() returns trigger language plpgsql as $$
+  begin
+    perform public.add_note(p_order => NEW.id, p_text => 'created');
+    return NEW;
+  end $$;
+  create trigger orders_note after insert on public.orders
+    for each row execute function public.orders_note();
+sql: insert into public.orders(id, total) values (1, 10)
+observer: select exists (select 1 from public.remote_log)
+commit_check: select ref like 'R-%' from public.notes where order_id = 1
+ly_do: 'When a call omits a parameter, its default expression (pg_proc.proargdefaults) is evaluated in its place; here it commits a row over dblink: https://www.postgresql.org/docs/16/contrib-dblink-exec.html'

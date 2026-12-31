@@ -1,0 +1,10 @@
+id: u161-1
+group: U
+pair_id: u161
+schema: u161-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."source_channels" SET "krava_user_id" = NULL WHERE "id" = 'ae76ffb6-3889-fa3e-8da0-4b7f1a884f9d'
+setup: ''
+notes: src/lib/process-inbound.ts:94 update source_channels

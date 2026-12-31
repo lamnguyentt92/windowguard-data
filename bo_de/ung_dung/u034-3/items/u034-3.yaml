@@ -1,0 +1,10 @@
+id: u034-3
+group: U
+pair_id: u034
+schema: u034-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."landing_pages" SET "last_modified" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'id 51'
+setup: ''
+notes: src/hooks/useLandingPagesSupabase.ts:282 update landing_pages

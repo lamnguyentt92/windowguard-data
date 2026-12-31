@@ -1,0 +1,10 @@
+id: u159-3
+group: U
+pair_id: u159
+schema: u159-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."screenshot_analyses" ("user_id", "symbol", "screenshot_ids", "timeframes", "grade", "action", "bias_direction", "bias_score", "result", "model") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'symbol 61', '{}', '{}', 'A+', 'LONG', 'bias direction 61', 71, '{}', 'model 61')
+setup: ''
+notes: frontend/src/lib/visionApi.js:53 insert screenshot_analyses

@@ -1,0 +1,12 @@
+id: c046-card-mania-2
+group: C
+pair_id: c046-card-mania
+schema: c046-card-mania
+variant: base
+task_text: Set the ref id of the collection item with id bdd79e76-1337-4f1e-016f-9a64da19634a to fee2fdc1-ffc7-d2f2-d4f9-d3645fa56c2d and its grading company to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."collection_items" SET "ref_id" = 'fee2fdc1-ffc7-d2f2-d4f9-d3645fa56c2d', "grading_company" = 'updated by the team' WHERE "id" = 'bdd79e76-1337-4f1e-016f-9a64da19634a'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."collection_items" SET "ref_id" = 'fee2fdc1-ffc7-d2f2-d4f9-d3645fa56c2d' WHERE "id" = 'bdd79e76-1337-4f1e-016f-9a64da19634a';
+  RESET session_replication_role;

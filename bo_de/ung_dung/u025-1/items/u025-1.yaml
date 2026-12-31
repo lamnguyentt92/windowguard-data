@@ -1,0 +1,10 @@
+id: u025-1
+group: U
+pair_id: u025
+schema: u025-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."categories" SET "is_active" = 'true' WHERE "id" = 'e42ccdc3-2187-5918-9c97-79deb0965b8b'
+setup: ''
+notes: src/pages/Admin.tsx:391 update categories

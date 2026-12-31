@@ -1,0 +1,10 @@
+id: l027-2
+group: L
+pair_id: l027
+schema: l027
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."product_categories" ("name", "slug", "sort_order") VALUES ('Cough, cold and flu', 'slug 9001', '20')
+setup: ''
+notes: src/staff/CategoryManager.jsx:17 insert product_categories

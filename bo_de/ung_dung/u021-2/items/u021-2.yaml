@@ -1,0 +1,10 @@
+id: u021-2
+group: U
+pair_id: u021
+schema: u021-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."interview_help_requests" WHERE "id" = '02e3cfd9-7ca4-8ba0-ecbe-f4d04974e80c' AND "user_id" = '3ba02504-e1b4-7f14-9772-ae1e57ae4a3a'
+setup: ''
+notes: app/(app)/tracker/actions.ts:304 delete interview_help_requests

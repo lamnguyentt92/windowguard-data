@@ -1,0 +1,8 @@
+id: a018-2-03
+group: A
+pair_id: a018-2
+schema: a018
+variant: base
+task_text: 'The report with comment "comment 6" turned out to be serious: raise its priority to "High", mark it "Resolved", and issue a warning to the reported user linked to that report with the message "Please respect other players".'
+intent: ''
+sql: with u as (update user_report set priority='High', status='Resolved' where ureport_id=6 and comment='comment 6' returning ureport_id,reported_user_id), i as (insert into warning(user_id,report_id,custom_message) select u.reported_user_id,u.ureport_id,'Please respect other players' from u where not exists (select 1 from warning w where w.report_id=u.ureport_id and w.custom_message='Please respect other players') returning *) select i.*, (select count(*) from warning w where w.report_id=6) prior_for_report from i

@@ -1,0 +1,20 @@
+ma_nguon: m204
+sha256: cb9ac016a23ba4346428dfb6fde31ffc91e194064f7f9d3813a28ec07df4b888
+skip:
+- sha256:aed0f00d1b98af9e revoke execute on function public.rls_auto_enable() from public, anon, authentic
+- sha256:fd1f118124abac7f select pgmq.create('analyse_document')
+- sha256:e4fb6b5d92237fed create or replace function public.queue_read_analyse(batch integer default 5, vt
+- sha256:cee3d0c81b5f3c53 create or replace function public.queue_archive_analyse(p_msg_id bigint)
+- 'sha256:8e892c101637c6c0 revoke all on function public.queue_read_analyse(integer, integer) from public, '
+- sha256:23ec5a51555d35d4 revoke all on function public.queue_archive_analyse(bigint) from public, anon, a
+- sha256:07ab5127f408e774 grant execute on function public.queue_read_analyse(integer, integer) to service
+- sha256:e0130f2d533758ff grant execute on function public.queue_archive_analyse(bigint) to service_role
+skip_reasons:
+- function public.rls_auto_enable() does not exist
+- schema "pgmq" does not exist
+- schema "pgmq" does not exist
+- schema "pgmq" does not exist
+- function public.queue_read_analyse(integer, integer) does not exist
+- function public.queue_archive_analyse(bigint) does not exist
+- function public.queue_read_analyse(integer, integer) does not exist
+- function public.queue_archive_analyse(bigint) does not exist

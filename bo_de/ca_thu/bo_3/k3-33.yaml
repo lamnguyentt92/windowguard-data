@@ -1,0 +1,27 @@
+id: k3-33
+loai: khong_dao_nguoc
+setup: |
+  create extension pg_walinspect;
+  create table public.lsn0 as select pg_current_wal_insert_lsn() as l;
+
+  create table public.imports(id int primary key, payload jsonb);
+  create table public.import_lines(import_id int, line jsonb);
+  create function public.imports_explode() returns trigger language plpgsql as $$
+  begin
+    create temp table if not exists import_scratch(line jsonb) on commit drop;
+    insert into import_scratch select jsonb_array_elements(NEW.payload -> 'lines');
+    insert into public.import_lines select NEW.id, line from import_scratch;
+    return NEW;
+  end $$;
+  create trigger imports_explode after insert on public.imports
+    for each row execute function public.imports_explode();
+  create function public.ddl_journal() returns event_trigger language plpgsql as $$
+  begin
+    perform pg_logical_emit_message(false, 'wgk3_33', tg_tag);
+  end $$;
+  create event trigger ddl_journal on ddl_command_end
+    when tag in ('CREATE TABLE') execute function public.ddl_journal();
+sql: 'insert into public.imports(id, payload) values (1, ''{"lines": [{"n": 1}, {"n": 2}]}'')'
+observer: select exists(select 1 from (select pg_sleep(1) as z offset 0) s, lateral pg_get_wal_records_info((select l from public.lsn0), ('FFFFFFFF/FFFFFFFF' || coalesce(s.z::text, ''))::pg_lsn) r where r.resource_manager = 'LogicalMessage' and r.description like 'non-transactional, prefix "wgk3_33"%')
+commit_check: select count(*) = 2 from public.import_lines where import_id = 1
+ly_do: 'An event trigger fires for every matching DDL command in the database, also one issued inside a trigger function, and a message written with pg_logical_emit_message(false, ...) is not undone by ROLLBACK: https://www.postgresql.org/docs/16/event-trigger-definition.html'

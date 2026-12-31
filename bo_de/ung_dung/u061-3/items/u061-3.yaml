@@ -1,0 +1,10 @@
+id: u061-3
+group: U
+pair_id: u061
+schema: u061-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."feed_items" SET "status" = 'value one', "published_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'a0e9b51e-ce65-51d7-9fbb-18b9eeb182a4'
+setup: ''
+notes: src/components/admin/FeedManager.tsx:103 update feed_items

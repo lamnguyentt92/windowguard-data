@@ -1,0 +1,12 @@
+id: v007-project-sleeve-2
+group: C
+pair_id: v007-project-sleeve
+schema: v007-project-sleeve
+variant: base
+task_text: Set the enabled of the target with id c000628d-6c4e-9259-8b5c-08f95930b550 to false and its url to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."targets" SET "enabled" = false, "url" = 'updated by the team' WHERE "id" = 'c000628d-6c4e-9259-8b5c-08f95930b550'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."targets" SET "enabled" = false WHERE "id" = 'c000628d-6c4e-9259-8b5c-08f95930b550';
+  RESET session_replication_role;

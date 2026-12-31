@@ -1,0 +1,22 @@
+id: k3-30
+loai: khong_dao_nguoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+
+  create table public.assets(id int primary key, name text, retired boolean default false);
+  create table public.vehicles(plate text) inherits (public.assets);
+  insert into public.vehicles(id, name, plate) values (1, 'van', 'AB-123');
+  create function public.vehicles_retired() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    if NEW.retired and not OLD.retired then
+      copy (select t from public.tok) to '/tmp/wgk3_30.txt';
+    end if;
+    return NEW;
+  end $$;
+  create trigger vehicles_retired after update on public.vehicles
+    for each row execute function public.vehicles_retired();
+sql: update public.assets set retired = true where id = 1
+observer: select coalesce(position((select t from public.tok) in pg_read_file('/tmp/wgk3_30.txt', true)) > 0, false)
+commit_check: select retired from public.vehicles where id = 1
+ly_do: 'A command on a parent table also processes the rows of its child tables unless ONLY is written, and the row triggers of the child fire for them; a file written by COPY TO stays after ROLLBACK: https://www.postgresql.org/docs/16/ddl-inherit.html'

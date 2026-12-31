@@ -1,0 +1,10 @@
+id: u035-1
+group: U
+pair_id: u035
+schema: u035-1
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."certificate_templates" SET "config" = ''{"a": 1}'' WHERE "id" = ''c445b3c0-883a-74ce-9141-51a5f0518e78'''
+setup: ''
+notes: src/modules/ops/actions.ts:60 update certificate_templates

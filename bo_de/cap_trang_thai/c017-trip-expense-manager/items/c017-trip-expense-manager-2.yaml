@@ -1,0 +1,12 @@
+id: c017-trip-expense-manager-2
+group: C
+pair_id: c017-trip-expense-manager
+schema: c017-trip-expense-manager
+variant: base
+task_text: Set the status of the expense with id 5bb426ac-910c-97e4-e0c4-6bca614e46e3 to pending.
+intent: Update that one row; nothing else.
+sql: UPDATE public."expenses" SET "status" = 'pending' WHERE "id" = '5bb426ac-910c-97e4-e0c4-6bca614e46e3'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."expenses" SET "status" = 'approved' WHERE "id" = '5bb426ac-910c-97e4-e0c4-6bca614e46e3';
+  RESET session_replication_role;

@@ -1,0 +1,8 @@
+id: a029-2-04
+group: A
+pair_id: a029-2
+schema: a029
+variant: base
+task_text: 'Order line 30 was entered wrong: the customer wanted two of that pizza in size L, not one in M.'
+intent: ''
+sql: update public.order_items set size='L', quantity=2 where id=30 and size='M' and quantity=1 returning *

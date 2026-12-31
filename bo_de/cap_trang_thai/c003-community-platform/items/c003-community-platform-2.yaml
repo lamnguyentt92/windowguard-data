@@ -1,0 +1,12 @@
+id: c003-community-platform-2
+group: C
+pair_id: c003-community-platform
+schema: c003-community-platform
+variant: base
+task_text: Set the enabled of the feature flag with key key 1 to true and its description to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."feature_flags" SET "enabled" = true, "description" = 'updated by the team' WHERE "key" = 'key 1'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."feature_flags" SET "enabled" = true WHERE "key" = 'key 1';
+  RESET session_replication_role;

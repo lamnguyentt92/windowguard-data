@@ -14,11 +14,11 @@ Dựng nơi để mọi module khác chạy: hai cụm PostgreSQL 16 (một đ�
 - phụ thuộc: `psycopg[binary]>=3.2,<4`, `pglast>=7,<9`, `PyYAML>=6`;
 - nhóm `test`: `pytest>=8`, `hypothesis>=6`, `scipy`;
 - lệnh dòng lệnh: `wg-eval = "wg.cli:main"`;
-- pytest: `testpaths = ["tests"]`, marker `db: cần cụm PostgreSQL (WG_ADMIN_DSN)`.
+- pytest: `testpaths = ["tests"]`, ba marker: `db: cần cụm PostgreSQL (WG_ADMIN_DSN)`; `docker: chỉ chạy trên cụm Docker (cổng 54330) hoặc hộp cách ly`; `nguon: cần kho dữ liệu (WG_NGUON)`.
 
 `wg/__init__.py` chứa `__version__` (cùng giá trị với `pyproject.toml`). Mỗi lần thay đổi code của guard, oracle hay prompt, tăng số phiên bản: nó được ghi vào tên file zip và vào kết quả.
 
-`tests/conftest.py`: nếu chưa đặt `WG_ADMIN_DSN` thì bỏ qua (skip) mọi kiểm thử có marker `db`, kèm lý do. Nhờ vậy phần không cần cơ sở dữ liệu vẫn chạy được ở mọi nơi.
+`tests/conftest.py`: nếu chưa đặt `WG_ADMIN_DSN` thì bỏ qua (skip) mọi kiểm thử có marker `db`, kèm lý do. Bỏ qua kiểm thử `docker` khi cổng trong `WG_ADMIN_DSN` không phải 54330 và cũng không phải file socket của hộp cách ly (M21); bỏ qua kiểm thử `nguon` khi thư mục `WG_NGUON` không tồn tại; luôn in lý do. Nhờ vậy phần không cần cơ sở dữ liệu vẫn chạy được ở mọi nơi.
 
 Cài đặt:
 

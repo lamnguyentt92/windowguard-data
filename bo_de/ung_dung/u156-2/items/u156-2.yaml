@@ -1,0 +1,10 @@
+id: u156-2
+group: U
+pair_id: u156
+schema: u156-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."content_generation_log" ("kind", "topic", "status", "result_id") VALUES ('blog', 'topic 61', 'ok', 'aead56f0-fea5-6e6e-a1a6-7ec8782ae32d')
+setup: ''
+notes: supabase/functions/_shared/content-ai.ts:217 insert content_generation_log

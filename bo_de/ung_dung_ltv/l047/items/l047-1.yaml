@@ -1,0 +1,10 @@
+id: l047-1
+group: L
+pair_id: l047
+schema: l047
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."sandbox_gamification_events" ("id", "user_id", "kind", "payload", "created_at") VALUES ('id 9001', '00000000-0000-0000-0000-000000000001', 'kind 9001', '{}', '2026-12-31T09:00:00.000Z')
+setup: ''
+notes: src/lib/sandbox/service.ts:709 insert sandbox_gamification_events

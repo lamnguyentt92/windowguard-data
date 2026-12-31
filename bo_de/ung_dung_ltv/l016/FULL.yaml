@@ -1,0 +1,16 @@
+ma_nguon: m244
+sha256: a8f35cb85b2eea1e02808a77f25fdb1b8e5e64c7c1317a3040a6a5c45724a744
+skip:
+- 'sha256:9d3590176e7986b4 UPDATE public.projects '
+- 'sha256:c23fb37a8f96cbda UPDATE public.projects '
+- 'sha256:2351dfb98fe7d06a UPDATE public.projects '
+- 'sha256:05b6d761bba20ecb UPDATE public.projects '
+- 'sha256:4ce296836e9336e8 UPDATE public.projects '
+- 'sha256:66180a5c2c83b873 UPDATE public.projects '
+skip_reasons:
+- column "slug" does not exist
+- column "slug" does not exist
+- column "slug" does not exist
+- column "slug" does not exist
+- column "slug" does not exist
+- column "slug" does not exist

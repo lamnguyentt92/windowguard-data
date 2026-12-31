@@ -1,0 +1,10 @@
+id: l022-1
+group: L
+pair_id: l022
+schema: l022
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."saved_replies" ("created_by", "title", "body") VALUES (NULL, 'شکریہ، ہم دیکھ رہے ہیں', 'رابطہ کرنے کا شکریہ۔ ہم اس معاملے کو دیکھ رہے ہیں اور جلد آپ کو جواب دیں گے۔')
+setup: ''
+notes: features/admin/actions.ts:190 insert saved_replies

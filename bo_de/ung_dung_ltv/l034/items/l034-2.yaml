@@ -1,0 +1,10 @@
+id: l034-2
+group: L
+pair_id: l034
+schema: l034
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."promotions" ("starts_at", "ends_at", "body", "cta_label", "cta_url", "image_url", "slot", "title") VALUES ('2026-12-31T09:00:00.000Z', '2026-12-31T09:00:00.000Z', 'body 9001', 'cta label 9001', 'cta url 9001', 'image url 9001', 'dashboard', 'title 9001')
+setup: ''
+notes: src/pages/Admin.jsx:43 insert promotions

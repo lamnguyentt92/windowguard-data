@@ -1,0 +1,10 @@
+id: u086-3
+group: U
+pair_id: u086
+schema: u086-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."notices" SET "main_content" = NULL, "proposal_reason" = NULL WHERE "id" = 'b3883885-56e7-7ed3-fb55-db16b30b6a7c'
+setup: ''
+notes: api/_lib/runGetNoticeDetail.ts:89 update notices

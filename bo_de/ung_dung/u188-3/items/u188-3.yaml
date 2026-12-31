@@ -1,0 +1,10 @@
+id: u188-3
+group: U
+pair_id: u188
+schema: u188-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."neighbor_categories" SET "name" = 'value two', "description" = 'value two', "is_for_giving" = true, "is_for_lending" = 'false', "is_for_exchange" = 'false', "is_for_help" = 'false' WHERE "id" = 'edd4e8bf-e6f9-c9d6-95b1-115e2b6891fe'
+setup: ''
+notes: src/components/CategoryManagement.tsx:120 update neighbor_categories

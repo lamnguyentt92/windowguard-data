@@ -1,0 +1,10 @@
+id: u190-1
+group: U
+pair_id: u190
+schema: u190-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."oauth_flow_states" ("state", "brand_id", "user_id", "platform", "return_origin", "expires_at") VALUES ('state 61', '3b1d6c7b-f545-6af4-3711-df310ece1192', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'facebook', 'return origin 61', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: supabase/functions/facebook-oauth/index.ts:48 insert oauth_flow_states

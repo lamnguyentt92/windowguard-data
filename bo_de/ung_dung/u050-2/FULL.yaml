@@ -1,0 +1,14 @@
+ma_nguon: m290
+sha256: d9695944b14c954430928de6b56d6367df59d3ea7868368fe4d3bb6f0ebe6ec3
+skip:
+- sha256:dfb1ad7045cea0f1 DO $$
+- sha256:17641206ca878a46 GRANT USAGE ON SCHEMA public TO postgres, cli_login_postgres, anon, authenticate
+- sha256:d0796f93f93657d5 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO postgres, cli_login_postg
+- sha256:4ca3dcf74abac773 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO postgres, cli_login_po
+- sha256:b6201a0f1de09adf GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO postgres, cli_login_postgres,
+skip_reasons:
+- function storage.create_bucket(unknown, public => boolean, file_size_limit => integer, allowed_mime_types => text[]) does not exist
+- role "cli_login_postgres" does not exist
+- role "cli_login_postgres" does not exist
+- role "cli_login_postgres" does not exist
+- role "cli_login_postgres" does not exist

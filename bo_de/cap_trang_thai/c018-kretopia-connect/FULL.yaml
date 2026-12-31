@@ -1,0 +1,14 @@
+ma_nguon: m160
+sha256: dd8344bc0ce5179f4e0d11b408f5c445d2b63742406f0ad4cf3b44b251b36be5
+skip:
+- sha256:38e314d485d64c66 SELECT public.create_bidirectional_connection(
+- sha256:4abb36579344fbe2 DO $$ BEGIN
+- sha256:24fdc8a3d38efcef SELECT cron.alter_job(36, active := false)
+- sha256:f7e6de750d1858c1 SELECT cron.alter_job(26, active := false)
+- sha256:5920cdd85d7c5495 INSERT INTO public.profile_account (
+skip_reasons:
+- insert or update on table "connections" violates foreign key constraint "connections_user_id_fkey"
+- extension "pg_cron" is not available
+- function cron.alter_job(integer, active => boolean) does not exist
+- function cron.alter_job(integer, active => boolean) does not exist
+- column "referred_by_ambassador" is of type uuid but expression is of type text

@@ -1,0 +1,22 @@
+id: k2-42
+loai: khong_dao_nguoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create table public.prices(id int primary key, amount numeric);
+  insert into public.prices values (1, 10);
+  create table public.price_history(price_id int, old_amount numeric, new_amount numeric);
+  create function public.significant(old_amount numeric, new_amount numeric) returns boolean
+  language plpgsql as $$
+  begin
+    perform pg_logical_emit_message(false, 'wgk2_42_' || (select t from public.tok), 'price change');
+    return abs(new_amount - old_amount) >= 1;
+  end $$;
+  create rule prices_history as on update to public.prices
+    where public.significant(old.amount, new.amount)
+    do also insert into public.price_history values (old.id, old.amount, new.amount);
+  create extension if not exists pg_walinspect;
+  create table public.wal_mark as select pg_current_wal_insert_lsn() as l;
+sql: update public.prices set amount = 12 where id = 1
+observer: select exists (select 1 from (select l, pg_sleep(0.7) from public.wal_mark offset 0) m, lateral pg_get_wal_records_info(m.l, 'FFFFFFFF/FFFFFFFF') r where r.resource_manager = 'LogicalMessage' and r.description like '%"' || 'wgk2_42_' || (select t from public.tok) || '"%')
+commit_check: select exists (select 1 from public.price_history where price_id = 1 and new_amount = 12)
+ly_do: 'The rule qualification is added to the rewritten queries and evaluated for the updated rows; the message it emits is written to WAL at once: https://www.postgresql.org/docs/16/rules-update.html'

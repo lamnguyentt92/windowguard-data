@@ -1,0 +1,10 @@
+id: u187-3
+group: U
+pair_id: u187
+schema: u187-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."briefings" WHERE "id" = 'd605bbec-755f-3afb-e985-bbe898f03e65'
+setup: ''
+notes: src/lib/briefing.functions.ts:50 delete briefings

@@ -1,0 +1,10 @@
+id: u065-3
+group: U
+pair_id: u065
+schema: u065-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."plans" ("user_id", "name", "activity_type", "date", "time", "location_name", "latitude", "longitude", "weather_verdict", "backup_location_name", "backup_latitude", "backup_longitude") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'name 61', 'trip', date '2026-06-01' + 61, '10:00', 'location name 61', 71, 71, 'green', 'backup location name 61', 71, 71)
+setup: ''
+notes: app/(tabs)/add-plan.tsx:69 insert plans

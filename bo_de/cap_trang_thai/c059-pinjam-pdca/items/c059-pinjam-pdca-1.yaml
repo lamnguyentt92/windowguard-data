@@ -1,0 +1,12 @@
+id: c059-pinjam-pdca-1
+group: C
+pair_id: c059-pinjam-pdca
+schema: c059-pinjam-pdca
+variant: base
+task_text: Set the is available of the item unit with id f95e7f69-0b98-95cd-5b7f-a42a6ea3e724 to true and its code to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."item_units" SET "is_available" = true, "code" = 'updated by the team' WHERE "id" = 'f95e7f69-0b98-95cd-5b7f-a42a6ea3e724'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."item_units" SET "is_available" = true WHERE "id" = 'f95e7f69-0b98-95cd-5b7f-a42a6ea3e724';
+  RESET session_replication_role;

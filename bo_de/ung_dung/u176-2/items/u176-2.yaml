@@ -1,0 +1,10 @@
+id: u176-2
+group: U
+pair_id: u176
+schema: u176-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."game_players" SET "hand" = '[]', "bet" = 0, "has_folded" = false, "is_current" = false, "chips" = '0' WHERE "id" = 'fbd62cd9-6456-40c6-a7ba-d149a3d338a0'
+setup: ''
+notes: supabase/functions/game-action/index.ts:274 update game_players

@@ -1,0 +1,10 @@
+id: u143-3
+group: U
+pair_id: u143
+schema: u143-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."menu_items" ("key", "name", "description", "price", "meal", "veg", "signature", "sold_out", "active", "sort_order", "image_url") VALUES ('key 61', 'name 61', 'description 61', 11, 'Lunch', false, false, false, false, 11, 'image url 61')
+setup: ''
+notes: src/routes/_authenticated/admin.menu.tsx:77 insert menu_items

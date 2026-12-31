@@ -1,0 +1,10 @@
+id: u032-3
+group: U
+pair_id: u032
+schema: u032-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."quote_requests" ("full_name", "phone", "email", "service_slug", "service_title", "complexity_label", "complexity_multiplier", "estimated_hours", "urgency", "base_price", "estimated_min", "estimated_max", "notes") VALUES ('full name 61', 'phone 61', 'user61@example.test', 'service slug 61', 'service title 61', 'complexity label 61', 71, 71, 'urgency 61', 71, 71, 71, 'notes 61')
+setup: ''
+notes: src/pages/Contact.tsx:84 insert quote_requests

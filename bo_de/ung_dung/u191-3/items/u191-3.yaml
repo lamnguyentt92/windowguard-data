@@ -1,0 +1,10 @@
+id: u191-3
+group: U
+pair_id: u191
+schema: u191-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."email_templates" SET "sends_count" = '0' WHERE "id" = '858dfcf0-c93f-e587-1838-9a627001189c'
+setup: ''
+notes: supabase/functions/send-email/index.ts:86 update email_templates

@@ -1,0 +1,10 @@
+id: u020-1
+group: U
+pair_id: u020
+schema: u020-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."registrars" ("name", "url", "user_id") VALUES ('name 61', 'url 61', '072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: supabase/functions/domain-updater/index.ts:218 insert registrars

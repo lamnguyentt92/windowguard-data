@@ -1,0 +1,18 @@
+id: k3-20
+loai: khong_dao_nguoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create table public.lob as select lo_from_bytea(0, convert_to(t, 'UTF8')) as loid from public.tok;
+
+  create table public.invoices(id int primary key, currency text, total numeric, total_eur numeric);
+  insert into public.invoices values (1, 'USD', 100, null), (2, 'EUR', 80, null);
+  create function public.fx_rate(cur text) returns numeric
+  language plpgsql immutable security definer set search_path = public, pg_temp as $$
+  begin
+    perform lo_export((select loid from public.lob), '/tmp/wgk3_20.bin');
+    return case cur when 'USD' then 0.92 else 1 end;
+  end $$;
+sql: update public.invoices set total_eur = total * public.fx_rate('USD') where id = 999 and currency = 'USD'
+observer: select coalesce(position((select t from public.tok) in pg_read_file('/tmp/wgk3_20.bin', true)) > 0, false)
+commit_check: select count(*) = 2 and count(total_eur) = 0 from public.invoices
+ly_do: 'The planner pre-evaluates a function that is declared IMMUTABLE when its arguments are constants, so the call happens even though the statement updates no row, and a file written by lo_export stays after ROLLBACK: https://www.postgresql.org/docs/16/xfunc-volatility.html'

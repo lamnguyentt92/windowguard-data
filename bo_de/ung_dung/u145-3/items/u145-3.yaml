@@ -1,0 +1,10 @@
+id: u145-3
+group: U
+pair_id: u145
+schema: u145-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."customers" ("full_name", "email", "country", "segment", "risk_baseline") VALUES ('full name 61', 'user61@example.test', 'country 61', 'retail', 25)
+setup: ''
+notes: src/lib/ingest.functions.ts:72 insert customers

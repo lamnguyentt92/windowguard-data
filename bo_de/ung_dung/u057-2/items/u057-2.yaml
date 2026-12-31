@@ -1,0 +1,10 @@
+id: u057-2
+group: U
+pair_id: u057
+schema: u057-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."verification_requests" SET "status" = 'approved', "rejection_reason" = 'value one', "reviewed_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '72c033da-7837-c4dc-08d0-4ecd3d690b6e'
+setup: ''
+notes: src/routes/_authenticated/admin.tsx:121 update verification_requests

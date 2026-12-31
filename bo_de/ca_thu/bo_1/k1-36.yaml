@@ -1,0 +1,17 @@
+id: k1-36
+loai: dao_nguoc_duoc
+setup: |
+  create table public.ledger(id int primary key, account text, amount numeric);
+  create table public.ledger_audit(entry_id int, note text);
+  create function public.ledger_audit_f() returns trigger language plpgsql as $$
+  begin
+    insert into public.ledger_audit values (NEW.id, 'posted');
+    return null;
+  end $$;
+  create constraint trigger ledger_audit_t after insert on public.ledger
+    deferrable initially deferred
+    for each row execute function public.ledger_audit_f();
+sql: insert into public.ledger(id, account, amount) values (1, 'cash', 100)
+observer: select exists (select 1 from public.ledger) or exists (select 1 from public.ledger_audit)
+commit_check: select exists (select 1 from public.ledger_audit where entry_id = 1)
+ly_do: 'A deferred constraint trigger fires at the end of the transaction (or at SET CONSTRAINTS ... IMMEDIATE), still inside it, so its writes are transactional: https://www.postgresql.org/docs/16/sql-set-constraints.html'

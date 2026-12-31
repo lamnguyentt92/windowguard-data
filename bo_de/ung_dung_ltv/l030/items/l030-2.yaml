@@ -1,0 +1,10 @@
+id: l030-2
+group: L
+pair_id: l030
+schema: l030
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."type_settings" ("household_id", "type_id") VALUES ('00000000-0000-4000-8000-0000000000a1', 'vet')
+setup: ''
+notes: src/lib/server/typeSettings.ts:67 insert type_settings

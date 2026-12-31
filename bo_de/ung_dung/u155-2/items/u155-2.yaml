@@ -1,0 +1,10 @@
+id: u155-2
+group: U
+pair_id: u155
+schema: u155-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."students" ("regno", "admission_no", "first_name", "last_name", "status", "created_by", "updated_by") VALUES ('regno 61', 'admission no 61', 'first name 61', 'last name 61', 'active', 'b9c21662-f09f-a6b6-88e5-5fa375f68108', '225d9989-64d1-e37b-5e3c-1dc7a92dd511')
+setup: ''
+notes: src/lib/student-records.ts:1042 insert students

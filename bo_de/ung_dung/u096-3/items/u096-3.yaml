@@ -1,0 +1,10 @@
+id: u096-3
+group: U
+pair_id: u096
+schema: u096-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."push_tokens" WHERE "device_token" = 'device token 41'
+setup: ''
+notes: supabase/functions/notify-partner/index.ts:374 delete push_tokens

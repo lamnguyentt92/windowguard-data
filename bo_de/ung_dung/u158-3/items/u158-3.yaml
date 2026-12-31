@@ -1,0 +1,10 @@
+id: u158-3
+group: U
+pair_id: u158
+schema: u158-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."remedial_turnovers" ("masterlist_id", "from_collector_id", "to_remedial_user_id", "confirmed_by", "confirmed_at", "turnover_reason") VALUES ('3dcad27c-32dd-1d90-c9a3-c9a510a888c5', 'a6eea8ec-1bbe-56b3-3d5b-6222d7d09cbc', 'f07cc13d-e28f-001b-4941-78c1b58be3da', 'f74a1600-c7cf-9d05-71ab-13327500a56d', '2026-07-03T09:00:00.000Z', 'aging_91_plus')
+setup: ''
+notes: src/lib/ar/masterlist.ts:571 insert remedial_turnovers

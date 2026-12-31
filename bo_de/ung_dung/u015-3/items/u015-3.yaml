@@ -1,0 +1,10 @@
+id: u015-3
+group: U
+pair_id: u015
+schema: u015-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."waitlist_entries" SET "status" = 'CANCELLED', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '344bf635-9b6f-8b98-2688-f025b15b230c'
+setup: ''
+notes: backend/src/routes/waitlist.routes.ts:101 update waitlist_entries

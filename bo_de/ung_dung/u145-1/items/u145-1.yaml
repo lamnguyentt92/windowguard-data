@@ -1,0 +1,10 @@
+id: u145-1
+group: U
+pair_id: u145
+schema: u145-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."analyst_feedback" ("investigation_id", "signal_id", "verdict", "notes", "user_id") VALUES ('249ea5f9-f417-71be-7223-18e8dcc18c99', 'signal id 61', 'true_positive', 'notes 61', '072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: src/lib/correlation.functions.ts:131 insert analyst_feedback

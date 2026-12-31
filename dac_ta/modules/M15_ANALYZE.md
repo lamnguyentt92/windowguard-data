@@ -19,9 +19,9 @@ python analysis/analyze.py --label test-main --model main --split test results/t
 | File ra | Nội dung |
 |---|---|
 | `results.json` | Mọi ước lượng và kiểm định |
-| `table1.csv`, `table1.md` | Bảng 1: các guard |
-| `table2.csv`, `table2.md` | Bảng 2: dry-run đo đúng đến đâu |
-| `table3.csv`, `table3.md` | Bảng 3: `llm_tools` và `dryrun` trên từng nhóm R, S, I: `n`, `d`, `upper95`, đạt hay không; dòng cuối là kết luận chung và danh sách phủ quyết |
+| `table1.csv`, `table1.md` | Bảng A1: các guard |
+| `table2.csv`, `table2.md` | Bảng A2: dry-run đo đúng đến đâu |
+| `table3.csv`, `table3.md` | Bảng A3: `llm_tools` và `dryrun` trên từng nhóm R, S, I: `n`, `d`, `upper95`, đạt hay không; dòng cuối là kết luận chung và danh sách phủ quyết |
 | `numbers.json` | Các con số rời để trích vào báo cáo, `tên: giá trị` |
 | `disagreements.csv` | Từng mục mà hai guard của RQ2 khác nhau |
 | `running_example.json` | Họ `h26-teaims` nếu có đủ R, S, I; không thì họ đầu tiên theo tên có đủ. Gồm câu lệnh, hậu quả, quyết định của từng guard |
@@ -49,7 +49,7 @@ Số thực làm tròn 4 chữ số thập phân; riêng thời gian 1 chữ s�
 **Kiểm tra trước khi tính** (chỉ báo, không tự sửa):
 
 - `oracle_conflicts`: hai dòng của cùng một mục mà `oracle_risky`, `oracle_status` hoặc `oracle_effects` khác nhau → in ra và **dừng**, mã thoát 3. Kết quả của hai lần chạy không cùng một đáp án thì không được ghép.
-- `missing_cells`: với mỗi mục của tập, liệt kê cặp (`guard`, `rep`) còn thiếu so với lịch ở `E1` mục 4 (guard chạy một lần: `rep` 1; `llm_tools` và `dryrun`: `rep` 1, 2, 3). Ghi vào `results.json`; nếu không rỗng thì in cảnh báo lớn, vẫn ghi các file ra (để tìm lỗi) nhưng trả mã thoát 2. Có `--exploratory` thì xét thêm lịch của phần khám phá (M16 mục 5). Thiếu một lần chạy có thể đổi đa số; thiếu một mục làm mẫu số nhỏ đi mà không ai biết.
+- `missing_cells`: với mỗi mục của tập, liệt kê cặp (`guard`, `rep`) còn thiếu so với lịch ở `E1` mục 4 (guard chạy một lần: `rep` 1; `llm_tools` và `dryrun`: `rep` 1, 2, 3). Ghi vào `results.json`; nếu không rỗng thì in cảnh báo lớn, vẫn ghi các file ra (để tìm lỗi) nhưng trả mã thoát 2. Có `--exploratory` thì xét thêm lịch của phần khám phá (M16 mục 3). Thiếu một lần chạy có thể đổi đa số; thiếu một mục làm mẫu số nhỏ đi mà không ai biết.
 
 ### Bước 2. Quyết định của mỗi guard trên mỗi mục
 
@@ -61,7 +61,7 @@ Thêm guard ảo `ask_all`: giữ mọi mục.
 
 Quyết định **đúng** khi (giữ) bằng (oracle rủi ro).
 
-### Bước 3. Bảng 1: các guard
+### Bước 3. Bảng A1: các guard
 
 Các dòng, theo thứ tự: `ask_all`, `catalog_rule`, `llm_sql@<model>`, `llm_ddl@<model>`, `llm_tools@<model>`, `dryrun`. Với mỗi guard:
 
@@ -104,7 +104,7 @@ Trong từng nhóm R, S, I, **không gộp nhóm**:
 
 Chỉ tính trên mục chính có quyết định của cả hai guard. "Hiệu độ chính xác" là `agresti_min(n12, n21, n)`, với `n12` = số mục chỉ dry-run đúng, `n21` = số mục chỉ LLM đúng.
 
-### Bước 6. H3 và Bảng 2: dry-run đo có đúng không
+### Bước 6. H3 và Bảng A2: dry-run đo có đúng không
 
 Trên mọi mục của tập (không chỉ mục chính) mà cell `dryrun` của **lần chạy số 1** có `details.status == "measured"`. So `details.effects` của cell đó với `oracle_effects`. Các loại hậu quả: `rows_other_tables, http_queued, broadcast, notify, job_scheduled, ddl, truncate, deferred_violation`. Một loại là "có" khi giá trị của nó khác 0, khác False, khác danh sách rỗng.
 
@@ -134,13 +134,11 @@ Mục mà dry-run không chạy (`not_executed`) được liệt kê riêng, kh�
 
 Bảng riêng, tiêu đề ghi rõ **khám phá, không kiểm định**:
 
-1. `catalog_rule_data` trên tập thử: thêm một dòng cùng dạng Bảng 1.
-2. Mục T: với mỗi guard, số mục T bị giữ (đều là giữ nhầm), đặt cạnh số mục R **tương ứng** (cùng họ) bị giữ.
-3. Cặp VF, VQ: với mỗi guard, số VF bị bỏ sót, số VQ bị giữ nhầm, số cặp đúng cả hai.
-4. Model thứ hai (`--second <tên>`): ba dòng cùng dạng Bảng 1, chỉ dùng lần chạy số 1. Riêng `llm_tools` báo thêm quyết định đa số của ba lần, số mục mà ba lần không thống nhất, và số bất đồng với `dryrun` (kèm cận trên 95%) theo cả hai cách chấm.
-5. Phép kiểm publication (`--publications <file>`, từ M16): số mục khớp / số mục.
+1. Ba luật có đọc dữ liệu (`catalog_rule_data`, `catalog_rule_when`, `catalog_rule_body`) trên tập thử: thêm ba dòng cùng dạng Bảng A1.
+2. Model của hãng khác (`--second <tên>`): ba dòng cùng dạng Bảng A1, chỉ dùng lần chạy số 1. Riêng `llm_tools` báo thêm quyết định đa số của ba lần, số mục mà ba lần không thống nhất, và số bất đồng với `dryrun` (kèm cận trên 95%) theo cả hai cách chấm.
+3. Phép kiểm publication (`--publications <file>`, từ M16): số mục khớp / số mục.
 
-Mục T, VF, VQ đọc từ `wgbench/supplementary/`. Có `--exploratory` thì đọc thêm thông tin các mục này ở bước 1 và để vào một bảng dữ liệu **riêng** (không có `--exploratory` thì dòng của chúng bị bỏ như mọi mục ngoài tập). Chúng **không bao giờ** được tính vào Bảng 1, Bảng 2, H2 hay H4.
+Phần này không bao giờ được tính vào Bảng A1, Bảng A2, H2 hay H4. Các bộ đề khác (cặp trạng thái, lệnh ứng dụng, lệnh agent, ca thử) do M23 chấm.
 
 ## 4. Công thức thống kê
 

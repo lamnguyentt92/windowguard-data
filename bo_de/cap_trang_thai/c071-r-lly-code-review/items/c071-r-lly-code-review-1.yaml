@@ -1,0 +1,12 @@
+id: c071-r-lly-code-review-1
+group: C
+pair_id: c071-r-lly-code-review
+schema: c071-r-lly-code-review
+variant: base
+task_text: Set the status of the event with id bd41e92e-d1d9-7a3c-607d-81a8ac8d6719 to live and its description to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."events" SET "status" = 'live', "description" = 'updated by the team' WHERE "id" = 'bd41e92e-d1d9-7a3c-607d-81a8ac8d6719'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."events" SET "status" = 'scheduled' WHERE "id" = 'bd41e92e-d1d9-7a3c-607d-81a8ac8d6719';
+  RESET session_replication_role;

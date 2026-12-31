@@ -1,0 +1,12 @@
+ma_nguon: m280
+sha256: 8beddb4cf1a02b90d17de388559b5803b1b3e34b657a2bd98b71a27f1544487f
+skip:
+- sha256:6be653b9398e967b create or replace view public.leaderboard_public_view as
+- sha256:96b1bc979cf1b9d4 create or replace function public.tierly_accept_member_consent(target_guild text
+- sha256:3c5f31270c300b4f create or replace function public.tierly_decline_member_consent(target_guild tex
+- sha256:4ef95f8022240b50 create or replace function public.tierly_request_member_deletion(target_guild te
+skip_reasons:
+- cannot drop columns from view
+- syntax error at or near "if"
+- syntax error at or near "if"
+- syntax error at or near "if"

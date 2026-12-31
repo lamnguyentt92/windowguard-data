@@ -1,0 +1,48 @@
+ma_nguon: m115
+sha256: e54dc8e77b381359ef07146408a4d594d968074c206495b7ace969a29139438d
+skip:
+- sha256:e1585de4c2228f22 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-nav-hourly'
+- sha256:cfd2f4703b8d4689 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-index-hourly'
+- sha256:597a6f5498029f6f SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-portfolio-comp
+- sha256:ffea3cb522d56014 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-fund-meta-dail
+- sha256:e1585de4c2228f22 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-nav-hourly'
+- sha256:cfd2f4703b8d4689 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-index-hourly'
+- sha256:597a6f5498029f6f SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-portfolio-comp
+- sha256:ffea3cb522d56014 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-fund-meta-dail
+- sha256:d9fd8ad4181c655d SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'regenerate-index-sn
+- sha256:e1585de4c2228f22 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-nav-hourly'
+- sha256:1aaa8b4e3303370d SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'openfolio-compositi
+- sha256:b229ca6dee3fee17 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-stock-market-c
+- sha256:e1585de4c2228f22 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-nav-hourly'
+- sha256:4eb5139f092b20ac SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'nav-retention-weekl
+- sha256:597a6f5498029f6f SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-portfolio-comp
+- sha256:49bc8988a87c853d SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sync-portfolio-comp
+- sha256:c92d2fa4614da95f CREATE OR REPLACE FUNCTION public.recent_cron_failures(hours int DEFAULT 24)
+- sha256:a7de3f0278a2c487 COMMENT ON FUNCTION public.recent_cron_failures(int) IS
+- sha256:762827e1619ed01d GRANT EXECUTE ON FUNCTION public.recent_cron_failures(int) TO service_role
+- sha256:ae4a48f8335cf642 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'freshness-check-dai
+- sha256:83063329d5f1e3fe SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'freshness-check-mon
+- sha256:1a686fc995abee3a SELECT cron.unschedule(jobid)
+skip_reasons:
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- relation "cron.job_run_details" does not exist
+- function public.recent_cron_failures(integer) does not exist
+- function public.recent_cron_failures(integer) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist

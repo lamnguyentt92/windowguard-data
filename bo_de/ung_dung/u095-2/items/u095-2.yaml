@@ -1,0 +1,10 @@
+id: u095-2
+group: U
+pair_id: u095
+schema: u095-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."motivos_perda" SET "ativo" = 'true' WHERE "id" = 'ac936fe8-4c3f-b414-eadc-69a6bc5402f0'
+setup: ''
+notes: src/hooks/useMotivosPerda.ts:44 update motivos_perda

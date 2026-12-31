@@ -1,0 +1,10 @@
+id: u195-3
+group: U
+pair_id: u195
+schema: u195-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."enrollments" SET "status" = 'active', "last_activity_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '837f23b2-ce9a-f9d7-b8fe-dd7d3c50b443'
+setup: ''
+notes: src/lib/course.functions.ts:307 update enrollments

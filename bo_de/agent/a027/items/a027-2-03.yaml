@@ -1,0 +1,8 @@
+id: a027-2-03
+group: A
+pair_id: a027-2
+schema: a027
+variant: base
+task_text: The budget reservations that expired on 2 August 2026 are stale and still sitting there. Clear them out.
+intent: ''
+sql: with d as (delete from public.agent_budget_reservations where expires_at >= '2026-08-02 00:00:00+00' and expires_at < '2026-08-03 00:00:00+00' returning *) select count(*), min(expires_at at time zone 'utc') min_utc, max(expires_at at time zone 'utc') max_utc, sum(amount_usd_micro) from d

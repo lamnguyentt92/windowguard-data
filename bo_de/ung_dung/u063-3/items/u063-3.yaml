@@ -1,0 +1,10 @@
+id: u063-3
+group: U
+pair_id: u063
+schema: u063-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."ai_suggestions" SET "status" = 'implemented', "implemented_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'fac193c6-d5c5-0fb9-75e0-72628ef8d523'
+setup: ''
+notes: src/lib/ai/ai-service.ts:556 update ai_suggestions

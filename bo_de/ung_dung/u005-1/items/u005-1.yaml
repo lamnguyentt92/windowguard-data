@@ -1,0 +1,10 @@
+id: u005-1
+group: U
+pair_id: u005
+schema: u005-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."knowledge_documents" WHERE "id" = '5beb8fd9-fd94-b6ba-5c95-fe32e8900eb7'
+setup: ''
+notes: src/db/knowledgeBase.ts:122 delete knowledge_documents

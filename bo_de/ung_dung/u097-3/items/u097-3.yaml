@@ -1,0 +1,10 @@
+id: u097-3
+group: U
+pair_id: u097
+schema: u097-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."supervisor_student_links" SET "status" = 'value two', "reviewed_by" = '16a7e5ff-1c09-84ec-b7fb-79d69a388277', "reviewed_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'b7323412-b83c-814b-0edd-bfae2148fb78'
+setup: ''
+notes: src/components/dashboards/CoordinatorApplications.tsx:176 update supervisor_student_links

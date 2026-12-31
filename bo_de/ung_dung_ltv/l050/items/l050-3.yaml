@@ -1,0 +1,10 @@
+id: l050-3
+group: L
+pair_id: l050
+schema: l050
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notificacion_log" ("perfil_id", "tipo", "titulo", "resultado") VALUES ('00000000-0000-0000-0000-000000000003', 'campana', 'titulo 9001', 'error')
+setup: ''
+notes: supabase/functions/enviar-campana/index.ts:141 insert notificacion_log

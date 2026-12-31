@@ -1,0 +1,28 @@
+ma_nguon: m070
+sha256: dad8f451a15a6d7aa09531ff6a89a52b4af7e76b1301f106bf31539ccd255357
+skip:
+- sha256:faef00d9e4c5a6f4 CREATE TABLE public.inventory_transfer_items (
+- sha256:4475b4b7ff24ec25 CREATE INDEX idx_transfer_items_transfer ON public.inventory_transfer_items(tran
+- sha256:cf155a4b0b776e33 CREATE INDEX idx_transfer_items_product ON public.inventory_transfer_items(produ
+- sha256:be2f8a2a1c8edd62 CREATE INDEX idx_transfer_items_batch ON public.inventory_transfer_items(batch_i
+- sha256:56ab5011a3184ecb CREATE TABLE public.inventory_transfer_batches (
+- sha256:dded643e391115c8 CREATE INDEX idx_transfer_batches_item ON public.inventory_transfer_batches(tran
+- sha256:315ea2fa02060047 CREATE INDEX idx_transfer_batches_batch ON public.inventory_transfer_batches(bat
+- sha256:1120a7d8b84c010c ALTER TABLE public.inventory_transfer_items ENABLE ROW LEVEL SECURITY
+- sha256:a16eafbc53d1f02b ALTER TABLE public.inventory_transfer_batches ENABLE ROW LEVEL SECURITY
+- sha256:7ac9f6a29801fd70 CREATE POLICY "view_transfer_items" ON public.inventory_transfer_items
+- sha256:42df062561e3f5af CREATE POLICY "manage_transfer_items" ON public.inventory_transfer_items
+- sha256:4ae9b24b234a6a32 CREATE POLICY "view_transfer_batches" ON public.inventory_transfer_batches
+skip_reasons:
+- relation "public.inventory_batches" does not exist
+- relation "public.inventory_transfer_items" does not exist
+- relation "public.inventory_transfer_items" does not exist
+- relation "public.inventory_transfer_items" does not exist
+- relation "public.inventory_transfer_items" does not exist
+- relation "public.inventory_transfer_batches" does not exist
+- relation "public.inventory_transfer_batches" does not exist
+- relation "public.inventory_transfer_items" does not exist
+- relation "public.inventory_transfer_batches" does not exist
+- relation "public.inventory_transfer_items" does not exist
+- relation "public.inventory_transfer_items" does not exist
+- relation "public.inventory_transfer_batches" does not exist

@@ -1,0 +1,10 @@
+id: u033-3
+group: U
+pair_id: u033
+schema: u033-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."workspaces" ("id", "owner_user_id", "slug", "name_ar", "created_at") VALUES ('a37694d5-ca93-3dce-f40e-9a40d43e5f8c', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'slug 61', 'name ar 61', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: src/infrastructure/persistence/supabase/sb-workspace-repository.ts:27 insert workspaces

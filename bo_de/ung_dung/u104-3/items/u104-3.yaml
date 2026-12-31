@@ -1,0 +1,10 @@
+id: u104-3
+group: U
+pair_id: u104
+schema: u104-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."ceal_photos" ("photo_url", "photo_name", "order_index") VALUES ('photo url 61', 'photo name 61', 11)
+setup: ''
+notes: src/components/CEALManagement.tsx:88 insert ceal_photos

@@ -1,0 +1,10 @@
+id: l001-3
+group: L
+pair_id: l001
+schema: l001
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."kia_sessions" ("phone_number", "client_id", "lang", "flow", "step", "service_id", "precal_step", "data", "name", "email", "priority", "escalated") VALUES ('phone number 9001', NULL, 'es', 'welcome', 'init', NULL, 0, '{}', NULL, NULL, 'normal', false)
+setup: ''
+notes: app/api/webhooks/whatsapp/route.ts:143 insert kia_sessions

@@ -1,0 +1,10 @@
+id: u195-1
+group: U
+pair_id: u195
+schema: u195-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."user_subscriptions" SET "grace_notified_at" = '2026-07-03T09:00:00.000Z' WHERE "user_id" = '0d285b5f-1ed3-ba2a-2764-35e1468ee65d'
+setup: ''
+notes: src/routes/api/cron/renewal-dunning.ts:114 update user_subscriptions

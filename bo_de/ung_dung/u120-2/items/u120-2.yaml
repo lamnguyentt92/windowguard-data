@@ -1,0 +1,10 @@
+id: u120-2
+group: U
+pair_id: u120
+schema: u120-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."patrimonio_ativos" WHERE "id" = '39bea846-7977-dfcc-9bd7-2cb89c3716a7'
+setup: ''
+notes: app/patrimonio/page.tsx:187 delete patrimonio_ativos

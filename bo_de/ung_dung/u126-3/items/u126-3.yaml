@@ -1,0 +1,10 @@
+id: u126-3
+group: U
+pair_id: u126
+schema: u126-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."document_categories" ("org_id", "workspace_id", "name", "color") VALUES ('5707e967-09df-4ba2-e500-1dfe101aea85', 'a37694d5-ca93-3dce-f40e-9a40d43e5f8c', 'name 61', 'color 61')
+setup: ''
+notes: src/app/api/document-categories/route.ts:31 insert document_categories

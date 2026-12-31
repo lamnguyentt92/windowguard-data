@@ -1,0 +1,10 @@
+id: u198-3
+group: U
+pair_id: u198
+schema: u198-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "streak_count" = 12, "last_capture_date" = NULL WHERE "id" = '56943f81-700c-f425-8572-2aa82f10528e'
+setup: ''
+notes: src/lib/retention.ts:43 update profiles

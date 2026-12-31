@@ -1,0 +1,10 @@
+id: u049-1
+group: U
+pair_id: u049
+schema: u049-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."reactions" WHERE "record_id" = 'd6b34eb0-53a7-5fea-d683-89e495abaa0c' AND "user_id" = '76be4f19-abe6-cc4b-db77-84bfdc6206b0'
+setup: ''
+notes: src/components/ReactionButtons.tsx:119 delete reactions

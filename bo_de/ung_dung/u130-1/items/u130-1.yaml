@@ -1,0 +1,10 @@
+id: u130-1
+group: U
+pair_id: u130
+schema: u130-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."agent_conversations" SET "ended_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '7341d8a4-15c6-4458-7805-4fa4bb409ce6'
+setup: ''
+notes: src/routes/agent.tsx:273 update agent_conversations

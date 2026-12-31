@@ -1,0 +1,10 @@
+id: u153-3
+group: U
+pair_id: u153
+schema: u153-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."document_analyses" SET "status" = 'pending' WHERE "id" = '22364bce-96a8-ca75-1b68-a6476d7d2509'
+setup: ''
+notes: supabase/functions/analyse-document/pipeline.ts:82 update document_analyses

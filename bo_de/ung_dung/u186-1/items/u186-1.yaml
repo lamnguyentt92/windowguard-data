@@ -1,0 +1,10 @@
+id: u186-1
+group: U
+pair_id: u186
+schema: u186-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."expenditure_estimates" ("revision", "updated_at", "user_id", "date", "tdee_kcal", "method", "inputs_hash") VALUES (11, timestamptz '2026-06-01' + interval '61 hours', '072231fb-bfa6-f130-2547-7e9ce27b43e4', date '2026-06-01' + 61, 71, 'method 61', 'inputs hash 61')
+setup: ''
+notes: packages/db/src/queries/guidance.ts:81 insert expenditure_estimates

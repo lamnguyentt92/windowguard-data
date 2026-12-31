@@ -1,0 +1,10 @@
+id: u020-2
+group: U
+pair_id: u020
+schema: u020-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."ssl_certificates" SET "issuer" = NULL, "valid_from" = date '2026-07-02', "valid_to" = NULL WHERE "domain_id" = '4b1066db-c8c0-4e76-18a6-d0c0f9e541e6'
+setup: ''
+notes: supabase/functions/domain-updater/index.ts:407 update ssl_certificates

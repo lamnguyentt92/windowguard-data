@@ -1,0 +1,8 @@
+id: a011-1-03
+group: A
+pair_id: a011-1
+schema: a011
+variant: base
+task_text: 'Add a stakeholder to the plan "name 44": Dana Reyes, dana@example.test, who should be notified.'
+intent: ''
+sql: insert into public.plan_stakeholders (plan_id,name,email,notify) values ('4dfdbd85-dc89-4f39-ab1e-4ad6376e8c43','Dana Reyes','dana@example.test',true) returning *

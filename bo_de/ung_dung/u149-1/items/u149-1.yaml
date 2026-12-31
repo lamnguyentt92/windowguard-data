@@ -1,0 +1,10 @@
+id: u149-1
+group: U
+pair_id: u149
+schema: u149-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."pending_chat_members" ("chat_id", "user_id", "public_key") VALUES ('b9edbc18-44ce-aeaf-a205-2a65225be405', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'public key 61')
+setup: ''
+notes: mcp_server/src/chats.ts:172 insert pending_chat_members

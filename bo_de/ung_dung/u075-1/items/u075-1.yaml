@@ -1,0 +1,10 @@
+id: u075-1
+group: U
+pair_id: u075
+schema: u075-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."stripe_events" ("event_id", "type") VALUES ('event id 61', 'type 61')
+setup: ''
+notes: app/api/webhooks/stripe/route.ts:58 insert stripe_events

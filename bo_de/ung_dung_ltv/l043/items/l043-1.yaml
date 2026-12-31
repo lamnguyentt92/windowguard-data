@@ -1,0 +1,10 @@
+id: l043-1
+group: L
+pair_id: l043
+schema: l043
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."batons" ("task_name", "user_id", "current_state", "open_questions", "author", "confidence_score", "summary", "next_steps", "ai_open_questions", "handoff_note", "slug") VALUES ('task name 9001', NULL, 'current state 9001', 'open questions 9001', 'author 9001', 1, 'summary 9001', '{}', '{}', 'handoff note 9001', 'slug 9001')
+setup: ''
+notes: src/lib/db/queries/batons.ts:22 insert batons

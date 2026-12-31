@@ -1,0 +1,10 @@
+id: l051-2
+group: L
+pair_id: l051
+schema: l051
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."vessel_transfers" ("batch_id", "from_vessel_id", "to_vessel_id", "volume_bbl", "transferred_at", "notes", "idempotency_key", "empties_source") VALUES ('00000000-0000-0000-0002-000000000003', '00000000-0000-0000-000b-000000000002', '00000000-0000-0000-000b-000000000002', 9011, '2026-12-31T09:00:00.000Z', 'notes 9001', '316b89a1-472d-6bc2-84cf-a234cc386037', false)
+setup: ''
+notes: src/components/domain/batch/vessel-transfer-dialog.tsx:262 insert vessel_transfers

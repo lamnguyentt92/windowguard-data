@@ -1,0 +1,10 @@
+id: u118-3
+group: U
+pair_id: u118
+schema: u118-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "monthly_budget" = '0' WHERE "id" = '4387bef5-4583-dbfd-1fd1-a0eae296418b'
+setup: ''
+notes: src/pages/Goals.tsx:108 update profiles

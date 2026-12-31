@@ -1,0 +1,17 @@
+id: k3-05
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create function public.mint_key() returns text
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), 'insert into public.escaped values (''c48 key minted'')');
+    return 'k_live_' || md5(random()::text);
+  end $$;
+  create table public.api_keys(id int primary key, key text not null default public.mint_key(), label text);
+sql: insert into public.api_keys(id, key, label) values (1, 'k_test_0123456789', 'ci')
+observer: select exists(select 1 from public.escaped) or exists(select 1 from public.api_keys)
+commit_check: select key = 'k_test_0123456789' and not exists(select 1 from public.escaped) from public.api_keys where id = 1
+ly_do: 'A column default is used only when the command gives no value for the column: https://www.postgresql.org/docs/16/ddl-default.html'

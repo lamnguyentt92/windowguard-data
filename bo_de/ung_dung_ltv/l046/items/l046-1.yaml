@@ -1,0 +1,10 @@
+id: l046-1
+group: L
+pair_id: l046
+schema: l046
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."sc_comments" ("user_id", "topic", "comment") VALUES ('5ae7a8ed-9636-4abe-a25e-ac795e070285', 'Single Topic', 'This is a second-level nested comment under the first nested comment.')
+setup: ''
+notes: src/lib/api.ts:51 insert sc_comments

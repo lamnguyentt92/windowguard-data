@@ -1,0 +1,12 @@
+id: c021-ppc-outcome-registry-1
+group: C
+pair_id: c021-ppc-outcome-registry
+schema: c021-ppc-outcome-registry
+variant: base
+task_text: Set the lead source of the care request with id 2808937a-2348-a1ff-12f5-bb780ad9a032 to pillar:concussion and its triage notes to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."care_requests" SET "lead_source" = 'pillar:concussion', "triage_notes" = 'updated by the team' WHERE "id" = '2808937a-2348-a1ff-12f5-bb780ad9a032'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."care_requests" SET "lead_source" = 'pillar:concussion' WHERE "id" = '2808937a-2348-a1ff-12f5-bb780ad9a032';
+  RESET session_replication_role;

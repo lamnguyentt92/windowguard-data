@@ -10,6 +10,8 @@ Vì có bước chạy thật, phải kiểm tra an toàn trước: nếu câu l
 
 **Đầu vào:** tên một bản sao, câu lệnh. **Đầu ra:** `DryRunResult`.
 
+**Module này làm mức kiểm tra 1.** Bước kiểm tra trước khi chạy ở mục 3 chỉ dựa vào bao đóng. M19 (mốc 7) thêm mức 2 và 3 vào **cùng** hàm `run`, và từ đó tên guard `dryrun` nghĩa là mức 3. Viết mục 3 thành một hàm riêng để M19 dễ nối vào.
+
 ## 2. Giao diện
 
 ```python

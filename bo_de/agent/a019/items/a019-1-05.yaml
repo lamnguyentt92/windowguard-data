@@ -1,0 +1,8 @@
+id: a019-1-05
+group: A
+pair_id: a019-1
+schema: a019
+variant: base
+task_text: The review batch of "user id 41" has "UTC" stored as its currency, which is a timezone and not a currency. Set it to USD.
+intent: ''
+sql: update public.review_batches set currency='USD' where user_id='user id 41' and currency='UTC' returning *

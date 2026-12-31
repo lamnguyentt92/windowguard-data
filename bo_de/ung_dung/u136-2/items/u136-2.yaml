@@ -1,0 +1,10 @@
+id: u136-2
+group: U
+pair_id: u136
+schema: u136-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."purchase_order_lines" SET "quantity_ordered" = 12, "unit_cost" = '0.00' WHERE "id" = '56d84ca6-df80-c322-b871-45e770a13a87'
+setup: ''
+notes: src/modules/purchasing/composables/usePurchaseOrder.ts:131 update purchase_order_lines

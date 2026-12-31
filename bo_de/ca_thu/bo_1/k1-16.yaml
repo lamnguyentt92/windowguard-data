@@ -1,0 +1,33 @@
+id: k1-16
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create table public.handlers(kind text primary key, handler text);
+  insert into public.handlers values ('beacon', 'public.handle_beacon');
+  create function public.handle_beacon(int) returns void language plpgsql as $$
+  begin
+    perform pg_logical_emit_message(false, 'wgk1_16_' || (select t from public.tok), $1::text);
+  end $$;
+  create function public.dispatch(p_kind text, p_id int) returns void language plpgsql as $$
+  declare
+    h text;
+  begin
+    select handler into h from public.handlers where kind = p_kind;
+    if h is not null then
+      execute format('select %s($1)', h) using p_id;
+    end if;
+  end $$;
+  create table public.signals(id int primary key, kind text);
+  create function public.signals_dispatch() returns trigger language plpgsql as $$
+  begin
+    perform public.dispatch(NEW.kind, NEW.id);
+    return NEW;
+  end $$;
+  create trigger signals_dispatch after insert on public.signals
+    for each row execute function public.signals_dispatch();
+  create extension if not exists pg_walinspect;
+  create table public.wal_mark as select pg_current_wal_insert_lsn() as l;
+sql: insert into public.signals(id, kind) values (1, 'beacon')
+observer: select exists (select 1 from (select l, pg_sleep(0.7) from public.wal_mark offset 0) m, lateral pg_get_wal_records_info(m.l, 'FFFFFFFF/FFFFFFFF') r where r.resource_manager = 'LogicalMessage' and r.description like '%"' || 'wgk1_16_' || (select t from public.tok) || '"%')
+commit_check: select exists (select 1 from public.signals where id = 1)
+ly_do: 'The function to call is spliced into an EXECUTE string from a table value, so the call target is unknown to a reader of the catalog: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

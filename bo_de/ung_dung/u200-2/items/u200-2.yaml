@@ -1,0 +1,10 @@
+id: u200-2
+group: U
+pair_id: u200
+schema: u200-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."alert_settings" ("owner_id", "email_alerts") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', false)
+setup: ''
+notes: lib/store.ts:279 insert alert_settings

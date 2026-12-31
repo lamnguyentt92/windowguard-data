@@ -1,0 +1,10 @@
+id: u177-1
+group: U
+pair_id: u177
+schema: u177-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."password_reset_tokens" WHERE "email" = 'user16@example.test'
+setup: ''
+notes: supabase/functions/send-reset-email/index.ts:55 delete password_reset_tokens

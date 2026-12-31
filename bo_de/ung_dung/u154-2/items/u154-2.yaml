@@ -1,0 +1,10 @@
+id: u154-2
+group: U
+pair_id: u154
+schema: u154-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."appointment_reviews" ("appointment_id", "customer_id", "professional_id", "rating", "comment") VALUES ('a25af984-1a33-d861-97a2-0dc127f70986', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'ada4a105-761d-fb1a-70d7-cdcc9068ac2d', 1, 'comment 61')
+setup: ''
+notes: lib/queries/reviews.ts:18 insert appointment_reviews

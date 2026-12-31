@@ -1,0 +1,10 @@
+id: u098-2
+group: U
+pair_id: u098
+schema: u098-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."body_areas_config" SET "is_active" = false WHERE "id" = '20716030-12ad-8daf-e8f7-488f3a09141b'
+setup: ''
+notes: src/components/settings/AreasTab.tsx:43 update body_areas_config

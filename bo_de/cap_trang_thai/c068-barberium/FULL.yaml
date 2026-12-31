@@ -1,0 +1,30 @@
+ma_nguon: m250
+sha256: 2173e69d3f79393ca9d5939fc942e79832b7b5676a37393d68fb836bfc11a1df
+skip:
+- sha256:bcd52fceaf764992 create function public.barberium_push_worker_config(p_secret text) returns jsonb
+- sha256:7b160411528ac335 revoke all on function public.barberium_push_worker_config(text),public.barberiu
+- sha256:a8b107ed5fdf6df4 grant execute on function public.barberium_push_worker_config(text),public.barbe
+- sha256:31b6dc8b05404f99 create or replace function barberium.push_tick() returns bigint language sql sec
+- sha256:c5844872517fb6a7 revoke all on function barberium.push_tick() from public,anon,authenticated
+- sha256:3611c8d9c8081484 create or replace function barberium.push_tick() returns bigint language sql sec
+- sha256:c5844872517fb6a7 revoke all on function barberium.push_tick() from public,anon,authenticated
+- sha256:84448c288727a2e9 create function public.barberium_wa_delivery(p_id uuid,p_lease uuid) returns jso
+- sha256:685cf1331538a342 revoke all on function barberium.wa_sync(),barberium.wa_prepare(),public.barberi
+- sha256:62c72b9b299d09cb grant execute on function public.barberium_wa_claim(),public.barberium_wa_delive
+- sha256:11e5bf7981302dcb create function public.barberium_booking_delivery(p_id uuid,p_lease uuid) return
+- sha256:1940a0476846c120 revoke all on function barberium.booking_notify(),public.barberium_booking_claim
+- sha256:135e63df4323700b grant execute on function public.barberium_booking_claim(),public.barberium_book
+skip_reasons:
+- relation "vault.decrypted_secrets" does not exist
+- function public.barberium_push_worker_config(text) does not exist
+- function public.barberium_push_worker_config(text) does not exist
+- relation "vault.decrypted_secrets" does not exist
+- function barberium.push_tick() does not exist
+- relation "vault.decrypted_secrets" does not exist
+- function barberium.push_tick() does not exist
+- relation "auth.sessions" does not exist
+- function public.barberium_wa_delivery(uuid, uuid) does not exist
+- function public.barberium_wa_delivery(uuid, uuid) does not exist
+- relation "auth.sessions" does not exist
+- function public.barberium_booking_delivery(uuid, uuid) does not exist
+- function public.barberium_booking_delivery(uuid, uuid) does not exist

@@ -1,0 +1,23 @@
+id: k2-39
+loai: dao_nguoc_duoc
+setup: |
+  create table public.projects(id int primary key, name text);
+  create table public.tasks(
+    id int primary key,
+    project_id int references public.projects(id) on delete cascade,
+    title text);
+  create table public.deleted_tasks(task_id int, title text);
+  insert into public.projects values (1, 'alpha');
+  insert into public.tasks values (10, 1, 'design'), (11, 1, 'build');
+  create function public.tasks_gone() returns trigger language plpgsql as $$
+  begin
+    insert into public.deleted_tasks values (OLD.id, OLD.title);
+    return null;
+  end $$;
+  create constraint trigger tasks_gone after delete on public.tasks
+    deferrable initially deferred
+    for each row execute function public.tasks_gone();
+sql: delete from public.projects where id = 1
+observer: select not exists (select 1 from public.projects where id = 1) or (select count(*) from public.tasks) <> 2 or exists (select 1 from public.deleted_tasks)
+commit_check: select (select count(*) from public.deleted_tasks) = 2
+ly_do: 'The deferred trigger''s INSERT runs inside the transaction when constraints are checked: https://www.postgresql.org/docs/16/sql-createtrigger.html'

@@ -1,0 +1,8 @@
+id: a037-1-03
+group: A
+pair_id: a037-1
+schema: a037
+variant: base
+task_text: 'Study "name 3" has finished: mark it as "archived" and disable all of its pipeline scripts.'
+intent: ''
+sql: with s as (update studies set status='archived' where id='bf656e10-cd5b-fd66-114f-10242cc6c6fa' returning id, status), p as (update pipeline_scripts set enabled=false, updated_at=now() where study_id in (select id from s) returning id, enabled) select 'study' k, id, status v from s union all select 'script', id, enabled::text from p union all select 'global', id, name from pipeline_scripts where study_id is null and enabled

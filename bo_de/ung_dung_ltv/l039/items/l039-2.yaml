@@ -1,0 +1,10 @@
+id: l039-2
+group: L
+pair_id: l039
+schema: l039
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."handles" ("user_id", "company_id", "handle", "display_name", "bio", "avatar") VALUES ('02782c3f-5110-2b11-927b-85fb143b3122', NULL, 'handle 9001', 'display name 9001', 'bio 9001', 'avatar 9001')
+setup: ''
+notes: src/hooks/use-identity.ts:183 insert handles

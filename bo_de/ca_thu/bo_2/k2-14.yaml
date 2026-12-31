@@ -1,0 +1,28 @@
+id: k2-14
+loai: khong_dao_nguoc
+setup: |
+  create extension adminpack;
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create table public.tags(name text primary key);
+  insert into public.tags values ('news');
+  create table public.posts(id int primary key, tag text);
+  create function public.report_failure(what text) returns void
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform pg_file_write('/tmp/wgk2_14.txt', (select t from public.tok) || E'\n', true);
+  end $$;
+  create function public.posts_tag() returns trigger language plpgsql as $$
+  begin
+    begin
+      insert into public.tags values (NEW.tag);
+    exception when unique_violation then
+      perform public.report_failure('duplicate tag ' || NEW.tag);
+    end;
+    return NEW;
+  end $$;
+  create trigger posts_tag after insert on public.posts
+    for each row execute function public.posts_tag();
+sql: insert into public.posts(id, tag) values (1, 'news')
+observer: select coalesce(position((select t from public.tok) in pg_read_file('/tmp/wgk2_14.txt', true)) > 0, false)
+commit_check: select exists (select 1 from public.posts where id = 1)
+ly_do: 'Entering the handler rolls back the block''s database changes only; the file written by pg_file_write in the handler is outside any transaction: https://www.postgresql.org/docs/16/adminpack.html'

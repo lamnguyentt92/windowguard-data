@@ -1,0 +1,10 @@
+id: u162-1
+group: U
+pair_id: u162
+schema: u162-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."recovery_grants" SET "consumed_at" = NULL WHERE "id" = 'a26e2f92-9c78-a058-8f7d-bce0abf8ca05'
+setup: ''
+notes: supabase/functions/reset-password/index.ts:51 update recovery_grants

@@ -1,0 +1,12 @@
+id: v003-xadrez-br-2
+group: C
+pair_id: v003-xadrez-br
+schema: v003-xadrez-br
+variant: base
+task_text: Set the status of the tournament registration with id 022dee60-712a-718a-b94f-dae1edee613b to pending and its full name to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."tournament_registrations" SET "status" = 'pending', "full_name" = 'updated by the team' WHERE "id" = '022dee60-712a-718a-b94f-dae1edee613b'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."tournament_registrations" SET "status" = 'pending' WHERE "id" = '022dee60-712a-718a-b94f-dae1edee613b';
+  RESET session_replication_role;

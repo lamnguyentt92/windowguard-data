@@ -1,0 +1,8 @@
+id: a031-1-04
+group: A
+pair_id: a031-1
+schema: a031
+variant: base
+task_text: The invite to user40@example.test for dashboard 40 was sent to the wrong person. Please revoke it.
+intent: ''
+sql: delete from public.dashboard_user_invites where id=40 and dashboard_id=40 and email_address='user40@example.test' returning *

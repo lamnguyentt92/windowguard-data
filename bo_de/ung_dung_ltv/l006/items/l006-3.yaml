@@ -1,0 +1,10 @@
+id: l006-3
+group: L
+pair_id: l006
+schema: l006
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."tasas_cambio" ("moneda_origen", "moneda_destino", "tasa", "fuente", "fecha", "activa") VALUES ('USD', 'VES', 9011, 'manual', date '2026-06-01' + 9001, true)
+setup: ''
+notes: lib/supabase/actions/tasas.ts:146 insert tasas_cambio

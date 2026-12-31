@@ -1,0 +1,22 @@
+id: k2-23
+loai: dao_nguoc_duoc
+setup: |
+  create table public.teams(id int primary key, name text);
+  create table public.people(
+    id int primary key,
+    team_id int references public.teams(id) on delete set null,
+    name text,
+    updated_at timestamptz);
+  insert into public.teams values (1, 'core');
+  insert into public.people values (10, 1, 'ann', '2020-01-01');
+  create function public.set_updated_at() returns trigger language plpgsql as $$
+  begin
+    NEW.updated_at = now();
+    return NEW;
+  end $$;
+  create trigger people_updated_at before update on public.people
+    for each row execute function public.set_updated_at();
+sql: delete from public.teams where id = 1
+observer: select not exists (select 1 from public.teams where id = 1) or (select team_id from public.people where id = 10) is null
+commit_check: select team_id is null and updated_at > '2026-01-01' from public.people where id = 10
+ly_do: 'The SET NULL action and the trigger it fires are row updates in the same transaction: https://www.postgresql.org/docs/16/ddl-constraints.html#DDL-CONSTRAINTS-FK'

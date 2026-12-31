@@ -1,0 +1,10 @@
+id: u123-1
+group: U
+pair_id: u123
+schema: u123-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."transactions" ("workspace_id", "type", "amount", "agent_id", "model", "description") VALUES ('a37694d5-ca93-3dce-f40e-9a40d43e5f8c', 'consumption', 11, 'b375dd52-6ef7-551d-81e6-22529e93671a', 'model 61', 'description 61')
+setup: ''
+notes: supabase/functions/autonomous-ceo/index.ts:223 insert transactions

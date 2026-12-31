@@ -1,0 +1,58 @@
+ma_nguon: m172
+sha256: 448b5f3fa67fa7e714ebea8920d4f305bbfd9f4c60c1b3dc15768e30cc01dba6
+skip:
+- sha256:5a3b08e35318ed2d alter table public.inventory_items
+- sha256:d08184050565f8c8 create policy "inv select own"  on public.inventory_items for select using (auth
+- 'sha256:a3c3f1dbff496e5d create policy "inv insert own"  on public.inventory_items for insert with check '
+- sha256:b1dff0b6be416e84 create policy "inv update own"  on public.inventory_items for update using (auth
+- sha256:5b9b29383ab072d0 create policy "inv delete own"  on public.inventory_items for delete using (auth
+- 'sha256:64aebbe906ff0563 create policy "photos select own" on public.photos for select using (auth.uid() '
+- sha256:9600156f91a849af create policy "photos insert own" on public.photos for insert with check (auth.u
+- 'sha256:b0f9d42af0bd8409 create policy "photos update own" on public.photos for update using (auth.uid() '
+- 'sha256:4a2d1a074d1599be create policy "photos delete own" on public.photos for delete using (auth.uid() '
+- sha256:864a6750a31836fe create policy "batches select own" on public.processing_batches for select using
+- 'sha256:3072afcceeab034a create policy "batches insert own" on public.processing_batches for insert with '
+- sha256:2299ba6830453525 create policy "batches update own" on public.processing_batches for update using
+- sha256:203fb0d5dba14b2e create policy "batches delete own" on public.processing_batches for delete using
+- sha256:f40aae3f90662349 create policy "bundles select own" on public.bundles for select using (auth.uid(
+- sha256:b247d4b39d989e88 create policy "bundles insert own" on public.bundles for insert with check (auth
+- sha256:50248337c11ae9b5 create policy "bundles update own" on public.bundles for update using (auth.uid(
+- sha256:719e8dcbe559a5bc create policy "bundles delete own" on public.bundles for delete using (auth.uid(
+- sha256:140b5f800b3a16fe create policy "queues select own" on public.listing_queues for select using (aut
+- sha256:be803dfc0ea5b82f create policy "queues insert own" on public.listing_queues for insert with check
+- sha256:915faa7bb7d0e850 create policy "queues update own" on public.listing_queues for update using (aut
+- sha256:d9ef2ceb94a05c67 create policy "queues delete own" on public.listing_queues for delete using (aut
+- sha256:7d361188070dcb79 create policy "exports select own" on public.csv_exports for select using (auth.
+- sha256:355be2d05a07a87a create policy "exports insert own" on public.csv_exports for insert with check (
+- sha256:93a7cccc9843c18f create policy "exports update own" on public.csv_exports for update using (auth.
+- sha256:7c7f1329642827d8 create policy "exports delete own" on public.csv_exports for delete using (auth.
+- sha256:f3df69bc310eae1c ALTER TABLE public.inventory_items
+- sha256:2617026c91754fa0 create unique index concurrently if not exists inventory_items_user_photo_uidx
+skip_reasons:
+- relation "inventory_items_user_photo_key" already exists
+- policy "inv select own" for table "inventory_items" already exists
+- policy "inv insert own" for table "inventory_items" already exists
+- policy "inv update own" for table "inventory_items" already exists
+- policy "inv delete own" for table "inventory_items" already exists
+- policy "photos select own" for table "photos" already exists
+- policy "photos insert own" for table "photos" already exists
+- policy "photos update own" for table "photos" already exists
+- policy "photos delete own" for table "photos" already exists
+- policy "batches select own" for table "processing_batches" already exists
+- policy "batches insert own" for table "processing_batches" already exists
+- policy "batches update own" for table "processing_batches" already exists
+- policy "batches delete own" for table "processing_batches" already exists
+- policy "bundles select own" for table "bundles" already exists
+- policy "bundles insert own" for table "bundles" already exists
+- policy "bundles update own" for table "bundles" already exists
+- policy "bundles delete own" for table "bundles" already exists
+- policy "queues select own" for table "listing_queues" already exists
+- policy "queues insert own" for table "listing_queues" already exists
+- policy "queues update own" for table "listing_queues" already exists
+- policy "queues delete own" for table "listing_queues" already exists
+- policy "exports select own" for table "csv_exports" already exists
+- policy "exports insert own" for table "csv_exports" already exists
+- policy "exports update own" for table "csv_exports" already exists
+- policy "exports delete own" for table "csv_exports" already exists
+- relation "inventory_items_user_photo_key" already exists
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block

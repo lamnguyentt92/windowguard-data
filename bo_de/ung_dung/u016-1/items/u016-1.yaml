@@ -1,0 +1,10 @@
+id: u016-1
+group: U
+pair_id: u016
+schema: u016-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."gbp_seo_links" WHERE "id" = 'f6df5102-65f2-4bee-83d4-e0fdd5d42154'
+setup: ''
+notes: src/components/admin/gbp/GBPSeoLinkSection.tsx:154 delete gbp_seo_links

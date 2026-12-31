@@ -1,0 +1,22 @@
+ma_nguon: m079
+sha256: 1ff3ab1a7c66fe48a0b65338c6ec4689f45ffba13f4c69bd34476386dffcd0f4
+skip:
+- sha256:f40a9134929da2a8 CREATE OR REPLACE FUNCTION public.anonymous_phones_to_forget(as_of timestamptz D
+- sha256:788d99fc6f37b802 REVOKE ALL ON FUNCTION public.anonymous_phones_to_forget(timestamptz) FROM PUBLI
+- sha256:47aa8de7c95ad090 GRANT EXECUTE ON FUNCTION public.anonymous_phones_to_forget(timestamptz) TO serv
+- sha256:879e9d1517fbc52c CREATE OR REPLACE FUNCTION public.anonymous_phones_to_forget(as_of timestamptz D
+- sha256:788d99fc6f37b802 REVOKE ALL ON FUNCTION public.anonymous_phones_to_forget(timestamptz) FROM PUBLI
+- sha256:47aa8de7c95ad090 GRANT EXECUTE ON FUNCTION public.anonymous_phones_to_forget(timestamptz) TO serv
+- sha256:1b4e6afc03330ed4 CREATE OR REPLACE FUNCTION public.account_has_password(uid uuid)
+- sha256:12b37716b88f4b73 REVOKE ALL ON FUNCTION public.account_has_password(uuid) FROM PUBLIC, anon, auth
+- sha256:ddce61a901e349b0 GRANT EXECUTE ON FUNCTION public.account_has_password(uuid) TO service_role
+skip_reasons:
+- relation "auth.sessions" does not exist
+- function public.anonymous_phones_to_forget(timestamp with time zone) does not exist
+- function public.anonymous_phones_to_forget(timestamp with time zone) does not exist
+- relation "auth.sessions" does not exist
+- function public.anonymous_phones_to_forget(timestamp with time zone) does not exist
+- function public.anonymous_phones_to_forget(timestamp with time zone) does not exist
+- column u.encrypted_password does not exist
+- function public.account_has_password(uuid) does not exist
+- function public.account_has_password(uuid) does not exist

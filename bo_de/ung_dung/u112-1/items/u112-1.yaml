@@ -1,0 +1,10 @@
+id: u112-1
+group: U
+pair_id: u112
+schema: u112-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."testimonials" SET "name" = 'name 57', "role" = 'role 57', "organization" = 'value one', "content" = 'content 57', "rating" = '5', "is_visible" = 'true' WHERE "id" = '6ad79f27-f853-30a2-d119-0e68274e896d'
+setup: ''
+notes: src/components/TestimonialForm.tsx:35 update testimonials

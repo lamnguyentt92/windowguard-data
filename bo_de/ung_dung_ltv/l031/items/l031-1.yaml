@@ -1,0 +1,10 @@
+id: l031-1
+group: L
+pair_id: l031
+schema: l031
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."products" WHERE "id" = '618230e2-48e5-4494-9ac5-5a7565009148'
+setup: ''
+notes: src/lib/data/supabase-repository.ts:59 delete products

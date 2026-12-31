@@ -1,0 +1,10 @@
+id: u169-1
+group: U
+pair_id: u169
+schema: u169-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."blocked_dates" WHERE "day" = '2026-06-23'
+setup: ''
+notes: src/admin/lib/availabilityDb.ts:45 delete blocked_dates

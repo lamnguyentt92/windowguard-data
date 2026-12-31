@@ -1,0 +1,10 @@
+id: u136-3
+group: U
+pair_id: u136
+schema: u136-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."supplier_stock_uploads" SET "status" = 'completed', "total_rows" = 12, "matched_count" = '0', "unmatched_count" = 5 WHERE "id" = 'cab97965-cc61-d409-e950-1e3312769db6'
+setup: ''
+notes: supabase/functions/supplier-stock-import/index.ts:272 update supplier_stock_uploads

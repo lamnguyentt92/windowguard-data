@@ -1,0 +1,10 @@
+id: u166-2
+group: U
+pair_id: u166
+schema: u166-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."sales" WHERE "id" = 'c400d0e8-afaa-9717-1ba2-93c74abf12d3'
+setup: ''
+notes: apps/api/src/modules/sales/sales.service.ts:60 delete sales

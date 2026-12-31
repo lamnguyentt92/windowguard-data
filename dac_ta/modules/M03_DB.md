@@ -22,7 +22,7 @@ def template_name(schema, variant) -> str
 def real_extension_available(conn, ext) -> bool
 def build_template(schema, variant, force=False) -> str     # trả tên bản mẫu
 @contextmanager
-def clone(schema, variant, setup=None) -> Iterator[str]     # trả tên bản sao
+def clone(schema, variant, setup=None, before=()) -> Iterator[str]     # trả tên bản sao
 ```
 
 `connect` đăng nhập **thật** bằng tài khoản được chọn (không dùng `SET ROLE`), đặt `application_name = wg`, `client_encoding = UTF8`.
@@ -56,7 +56,7 @@ Vì sao `wg_reader` có `BYPASSRLS`? Nhiều dự án Supabase bật **row level
 2. Có bản cũ cần thay: `ALTER DATABASE ... WITH IS_TEMPLATE false ALLOW_CONNECTIONS true`, rồi `DROP DATABASE ... WITH (FORCE)`.
 3. `CREATE DATABASE ... TEMPLATE template0 ENCODING 'UTF8' LOCALE 'C'`.
 4. Kết nối vào đó bằng admin và chạy lần lượt:
-   1. `CREATE EXTENSION pg_net` nếu có bản thật, không thì `emulation_pg_net.sql`;
+   1. `CREATE EXTENSION pg_net` nếu có bản thật (và `WG_PG_NET` không phải `emulated`), không thì `emulation_pg_net.sql`;
    2. `emulation_pg_cron.sql`;
    3. `emulation_supabase_functions.sql`;
    4. `base.sql`;
@@ -86,6 +86,7 @@ Chạy ở cuối bước dựng, và chạy lại sau `setup` của một bản
 3. `ALTER DATABASE <bản sao> SET track_functions = 'all'` (dry-run cần đếm số lần gọi hàm; đặt ở mức cơ sở dữ liệu nên `wg_exec` không cần thêm quyền).
 4. Nếu là họ dựng từ dự án thật (thư mục họ có `FULL.yaml`): `ALTER DATABASE ... SET search_path = '$user', public, extensions` và `SET cron.database_name = 'postgres'`.
 5. Có `setup`: kết nối bằng admin, chạy `setup`, chạy lại SQL cấp quyền, `ANALYZE`.
+   Có `before` (trường `truoc` của mục thử, M20 mục 3): kết nối bằng `wg_exec`, chạy từng câu, mỗi câu một giao dịch, commit; câu nào lỗi thì dừng chương trình.
 6. Trả tên bản sao cho người gọi.
 7. Khi xong (kể cả khi có lỗi): xóa các replication slot còn sót của cơ sở dữ liệu này (`pg_drop_replication_slot`), rồi `DROP DATABASE IF EXISTS ... WITH (FORCE)`.
 

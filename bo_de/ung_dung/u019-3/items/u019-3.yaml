@@ -1,0 +1,10 @@
+id: u019-3
+group: U
+pair_id: u019
+schema: u019-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."subscriptions" SET "status" = 'active', "plan_tier" = 'tier_2', "stripe_customer_id" = NULL, "stripe_subscription_id" = NULL, "current_period_end" = NULL, "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '04a9efcc-b225-882e-89ee-c9a07932a07d'
+setup: ''
+notes: supabase/functions/check-subscription/index.ts:124 update subscriptions

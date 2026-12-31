@@ -1,0 +1,10 @@
+id: u187-2
+group: U
+pair_id: u187
+schema: u187-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."oracle_threads" ("user_id", "title") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'New conversation')
+setup: ''
+notes: src/lib/oracle.functions.ts:19 insert oracle_threads

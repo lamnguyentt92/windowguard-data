@@ -1,0 +1,12 @@
+ma_nguon: m179
+sha256: affd08a5f3df3972bcafe8bac29341ac18d1a75a371eaa77bff5ed7645d9f6e1
+skip:
+- sha256:2797180d9aaa188e DO $$
+- sha256:4b388918c9e90484 CREATE POLICY auditoria_supervisor_select ON public.auditoria
+- sha256:fe0c3142ea60ac79 CREATE OR REPLACE FUNCTION public.obtener_productos_vendedor(
+- sha256:29b3d152ee4d57b7 INSERT INTO public.configuracion_negocio (
+skip_reasons:
+- column "instance_id" does not exist
+- policy "auditoria_supervisor_select" for table "auditoria" already exists
+- cannot change return type of existing function
+- duplicate key value violates unique constraint "configuracion_negocio_pkey"

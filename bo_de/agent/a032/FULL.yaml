@@ -1,0 +1,12 @@
+ma_nguon: m127
+sha256: ded8899362b8f4ca8a6d1fec3b007ce913d891fdd22158dc8db6be3b7f65e316
+skip:
+- sha256:f01a0cd84322a952 create function public.cron_health(lim int default 30)
+- sha256:6747d5231b7e38b5 revoke all on function public.cron_health(int) from public, anon, authenticated
+- sha256:3df0e87ff59675a0 grant execute on function public.cron_health(int) to service_role
+- sha256:318804f623533fda do $$
+skip_reasons:
+- relation "cron.job_run_details" does not exist
+- function public.cron_health(integer) does not exist
+- function public.cron_health(integer) does not exist
+- function cron.alter_job(job_id => bigint, active => boolean) does not exist

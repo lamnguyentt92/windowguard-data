@@ -1,0 +1,10 @@
+id: u115-3
+group: U
+pair_id: u115
+schema: u115-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."app_settings" SET "active_token_theme_id" = NULL WHERE "id" = 'af62587f-9bd3-87d3-dd9f-08eebfc8b9e1'
+setup: ''
+notes: src/contexts/CoinThemeContext.tsx:129 update app_settings

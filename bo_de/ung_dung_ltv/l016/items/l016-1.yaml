@@ -1,0 +1,10 @@
+id: l016-1
+group: L
+pair_id: l016
+schema: l016
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."projects" ("id", "title") VALUES ('e2087a5a-953e-6202-7942-9492a32cb3da', 'title 9001')
+setup: ''
+notes: app/actions/projects.ts:204 insert projects

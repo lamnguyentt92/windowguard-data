@@ -1,0 +1,10 @@
+id: u146-2
+group: U
+pair_id: u146
+schema: u146-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."documents" SET "storage_path" = 'value two' WHERE "id" = 'ca59cffd-04c8-6ab9-f46c-50acaafeee60'
+setup: ''
+notes: src/app/api/documents/route.ts:133 update documents

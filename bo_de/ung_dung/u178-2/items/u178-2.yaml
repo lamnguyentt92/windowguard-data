@@ -1,0 +1,10 @@
+id: u178-2
+group: U
+pair_id: u178
+schema: u178-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."dashboard_sessions" SET "access_token" = 'access token 18', "refresh_token" = NULL, "expires_at" = '2026-07-03T09:00:00.000Z', "access_token_expires_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'id 18'
+setup: ''
+notes: src/webapp/dashboardAuth.ts:151 update dashboard_sessions

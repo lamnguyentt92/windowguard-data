@@ -1,0 +1,10 @@
+id: u151-2
+group: U
+pair_id: u151
+schema: u151-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."gaming_bot_notifications" ("kind", "ref_id") VALUES ('event', '79c34e69-bfcb-0ba9-13c0-d66f34a15f9f')
+setup: ''
+notes: discord-bot/index.js:258 insert gaming_bot_notifications

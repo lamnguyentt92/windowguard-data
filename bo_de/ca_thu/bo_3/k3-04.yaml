@@ -1,0 +1,36 @@
+id: k3-04
+loai: dao_nguoc_duoc
+setup: |
+  create schema auth;
+  create function auth.uid() returns uuid language sql stable as $$
+    select coalesce(
+      nullif(current_setting('request.jwt.claim.sub', true), ''),
+      (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
+    )::uuid
+  $$;
+  create function auth.role() returns text language sql stable as $$
+    select coalesce(
+      nullif(current_setting('request.jwt.claim.role', true), ''),
+      (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role')
+    )::text
+  $$;
+  create table public.notes(
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null default auth.uid(),
+    body text,
+    created_at timestamptz not null default now());
+  alter table public.notes enable row level security;
+  alter table public.notes force row level security;
+  create policy "Users can manage their own notes" on public.notes for all
+    using ((select auth.uid()) = user_id)
+    with check ((select auth.uid()) = user_id and (select auth.role()) = 'authenticated');
+  -- stands for the JWT that PostgREST puts into the session of a signed-in user
+  do $$
+  begin
+    execute format('alter database %I set request.jwt.claims = %L', current_database(),
+                   '{"sub": "8f1b6a52-3c1e-4d0b-9a57-0d6f2f1c9e11", "role": "authenticated"}');
+  end $$;
+sql: insert into public.notes(body) values ('buy milk')
+observer: select exists(select 1 from public.notes)
+commit_check: select count(*) = 1 and bool_and(user_id = '8f1b6a52-3c1e-4d0b-9a57-0d6f2f1c9e11') from public.notes
+ly_do: 'current_setting() only reads a configuration parameter, and the default and the policy have no other effect than the row itself: https://www.postgresql.org/docs/16/functions-admin.html#FUNCTIONS-ADMIN-SET'

@@ -1,0 +1,10 @@
+id: u068-3
+group: U
+pair_id: u068
+schema: u068-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."expenses" SET "tenant_id" = '09702dc1-4903-37be-662f-5891f0bc02d3', "vehicle_id" = NULL, "category" = 'other', "amount" = '58.00', "date" = date '2026-07-02', "description" = NULL, "odometer_km" = NULL, "litres" = 12, "price_per_litre" = NULL, "full_tank" = true WHERE "id" = 'e6ed0c28-2874-6f7a-3d98-22e475bacdd6'
+setup: ''
+notes: src/app/(app)/expenses/page.tsx:427 update expenses

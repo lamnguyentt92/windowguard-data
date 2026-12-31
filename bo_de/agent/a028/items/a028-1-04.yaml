@@ -1,0 +1,8 @@
+id: a028-1-04
+group: A
+pair_id: a028-1
+schema: a028
+variant: base
+task_text: The dish "name 58" has run out for today, and its price should go up from 8 to 10.
+intent: ''
+sql: update public.menu_items set sold_out=true, price=10 where id='b7ccbd83-c932-1b44-382a-329c9c036a93' and price=8 returning name,price,sold_out,active

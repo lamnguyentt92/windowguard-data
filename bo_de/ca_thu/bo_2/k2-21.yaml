@@ -1,0 +1,20 @@
+id: k2-21
+loai: khong_dao_nguoc
+setup: |
+  create table public.measurements(id int, taken date, v numeric) partition by range (taken);
+  create table public.measurements_2026 partition of public.measurements
+    for values from ('2026-01-01') to ('2027-01-01');
+  create table public.measurements_2027 partition of public.measurements
+    for values from ('2027-01-01') to ('2028-01-01');
+  create function public.partition_touched() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform pg_stat_reset();
+    return NEW;
+  end $$;
+  create trigger m2026_touched after insert on public.measurements_2026
+    for each row execute function public.partition_touched();
+sql: insert into public.measurements(id, taken, v) values (1, '2026-06-01', 20.5)
+observer: select stats_reset is not null from pg_stat_database where datname = current_database()
+commit_check: select exists (select 1 from public.measurements_2026 where id = 1)
+ly_do: 'A row inserted through the parent is routed to the matching partition and fires that partition''s row triggers; pg_stat_reset is not transactional: https://www.postgresql.org/docs/16/ddl-partitioning.html'

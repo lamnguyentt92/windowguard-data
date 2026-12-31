@@ -1,0 +1,8 @@
+ma_nguon: m111
+sha256: 5a016c84acd9a8ca7d7541b1f40af0d49bb70fc03f36cb58dd3bbefd9f438104
+skip:
+- sha256:cab685dbbf776d29 CREATE POLICY IF NOT EXISTS "anon_read_by_application_token"
+- sha256:914e10ddecfb12b3 CREATE POLICY IF NOT EXISTS "anon_read_by_concierge_token"
+skip_reasons:
+- syntax error at or near "NOT"
+- syntax error at or near "NOT"

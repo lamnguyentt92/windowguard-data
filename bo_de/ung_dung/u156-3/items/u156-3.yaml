@@ -1,0 +1,10 @@
+id: u156-3
+group: U
+pair_id: u156
+schema: u156-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."blog_posts" ("slug", "title", "excerpt", "body_markdown", "cover_image_url", "category", "tags", "seo_title", "seo_description", "status", "published_at") VALUES ('slug 61', 'title 61', 'excerpt 61', 'body markdown 61', 'cover image url 61', 'category 61', '{}', 'seo title 61', 'seo description 61', 'published', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: supabase/functions/_shared/content-ai.ts:197 insert blog_posts

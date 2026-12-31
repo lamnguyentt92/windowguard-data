@@ -1,0 +1,30 @@
+-- 010: Per-user local paths for team repos
+-- team_repos.local_path is a single shared value — it only matches the machine
+-- of whoever added the repo.  Each team member needs their own local path.
+
+CREATE TABLE IF NOT EXISTS team_repo_local_paths (
+  team_repo_id UUID NOT NULL REFERENCES team_repos(id) ON DELETE CASCADE,
+  user_id      UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  local_path   TEXT NOT NULL,
+  updated_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (team_repo_id, user_id)
+);
+
+ALTER TABLE team_repo_local_paths ENABLE ROW LEVEL SECURITY;
+
+-- Each user can only read and write their own paths.
+-- Team members can read each other's paths so the UI can fall back
+-- to a colleague's path when the current user has none set.
+CREATE POLICY "Users can manage their own repo paths"
+  ON team_repo_local_paths FOR ALL
+  USING  (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Team members can read peer paths"
+  ON team_repo_local_paths FOR SELECT USING (
+    team_repo_id IN (
+      SELECT tr.id FROM team_repos tr
+      JOIN team_members tm ON tm.team_id = tr.team_id
+      WHERE tm.user_id = auth.uid() AND tm.status = 'active'
+    )
+  );

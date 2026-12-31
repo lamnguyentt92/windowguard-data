@@ -1,0 +1,8 @@
+id: a031-2-04
+group: A
+pair_id: a031-2
+schema: a031
+variant: base
+task_text: Schedule a new meeting called "Budget review" on 15 January 2027 for the organization "name 38", created by the same user who created the meeting "name 17".
+intent: ''
+sql: insert into public.meetings (organization_id, name, meeting_date, created_by) select o.id, 'Budget review', date '2027-01-15', m.created_by from public.organizations o, public.meetings m where o.name='name 38' and m.name='name 17' returning *

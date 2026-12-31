@@ -1,0 +1,8 @@
+id: a013-1-04
+group: A
+pair_id: a013-1
+schema: a013
+variant: base
+task_text: The seafarer OFFICER loan type gets a new monthly interest rate of 2.25% from 1 January 2027. Close the current OFFICER entry on 31 December 2026 and add the new one with the same PF rate, so the old rate stays on record.
+intent: ''
+sql: with old as (update loan_types set effective_to='2026-12-31', is_active=false where id='19d02946-b8a1-4ad8-bd35-3f8c73f85ab3' and effective_to is null returning name,pf_rate,segment), ins as (insert into loan_types(name,interest_rate,pf_rate,is_active,effective_from,segment) select name,0.0225,pf_rate,true,date '2027-01-01',segment from old returning *) select * from ins

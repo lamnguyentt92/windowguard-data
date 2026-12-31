@@ -1,0 +1,6 @@
+ma_nguon: m194
+sha256: fd464f54a2fadbcd59b7fa6a44ef93f1cbdcb0160e2530374ca0b1f9ae5fc17f
+skip:
+- sha256:dbebca0b6b76d21c create or replace function public.verify_owner_credentials(p_phone text, p_passw
+skip_reasons:
+- column u.encrypted_password does not exist

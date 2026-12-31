@@ -1,0 +1,10 @@
+id: u103-2
+group: U
+pair_id: u103
+schema: u103-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."packs_opened" WHERE "user_id" = '33578224-8864-03df-a2b0-7a499088a79c' AND "id" = '9e97b109-2767-6722-fd1c-2b7f32623af0'
+setup: ''
+notes: app/(dashboard)/_lib/pack-actions.ts:403 delete packs_opened

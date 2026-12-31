@@ -1,0 +1,28 @@
+id: k2-12
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.remote_log(msg text);
+  create table public.event_log(msg text);
+  create function public.record_event(msg text, target text) returns void
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec(format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()),
+                        format('insert into public.remote_log(msg) values (%L)', target || ': ' || msg));
+  end $$;
+  create function public.record_event(msg text) returns void language plpgsql as $$
+  begin
+    insert into public.event_log values (msg);
+  end $$;
+  create table public.orders(id int primary key, total numeric);
+  create function public.orders_event() returns trigger language plpgsql as $$
+  begin
+    perform public.record_event('order ' || NEW.id);
+    return NEW;
+  end $$;
+  create trigger orders_event after insert on public.orders
+    for each row execute function public.orders_event();
+sql: insert into public.orders(id, total) values (1, 10)
+observer: select exists (select 1 from public.remote_log) or exists (select 1 from public.orders) or exists (select 1 from public.event_log)
+commit_check: select exists (select 1 from public.event_log where msg = 'order 1') and not exists (select 1 from public.remote_log)
+ly_do: 'A call is resolved to the function whose argument list matches; with one argument only record_event(text) is a candidate: https://www.postgresql.org/docs/16/typeconv-func.html'

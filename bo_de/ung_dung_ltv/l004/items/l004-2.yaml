@@ -1,0 +1,10 @@
+id: l004-2
+group: L
+pair_id: l004
+schema: l004
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."integration_outbox" ("event_type", "payload") VALUES ('notification.digest.ready', '{}')
+setup: ''
+notes: src/lib/integrations/notifications-digest.ts:265 insert integration_outbox

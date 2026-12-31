@@ -1,0 +1,6 @@
+ma_nguon: m245
+sha256: cffce1b286bbd603cb4196d400ec0aa5a864d9a34ce3dc3184aa3ec23c59adb9
+skip:
+- sha256:5ab1bb30204e1298 CREATE OR REPLACE FUNCTION get_competition_finishers(
+skip_reasons:
+- cannot change return type of existing function

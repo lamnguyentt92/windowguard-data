@@ -1,0 +1,10 @@
+id: u018-1
+group: U
+pair_id: u018
+schema: u018-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."habit_state" SET "completion_rate_ema" = '0.5', "volatility" = 12, "difficulty_level" = '0.3', "streak" = '0', "best_streak" = 12, "total_completions" = '0', "consecutive_misses" = '0', "restart_win_pending" = 'false', "last_adjusted_at" = NULL WHERE "habit_id" = '75315ba4-6e79-0455-67cf-c0500822a22d'
+setup: ''
+notes: supabase/functions/recalculate-difficulty/index.ts:126 update habit_state

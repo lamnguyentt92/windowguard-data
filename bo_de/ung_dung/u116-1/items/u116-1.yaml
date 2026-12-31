@@ -1,0 +1,10 @@
+id: u116-1
+group: U
+pair_id: u116
+schema: u116-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."issue_reports" WHERE "id" = 'd0ed20b7-0b14-9a9a-65d7-60d63fe0f397'
+setup: ''
+notes: src/pages/AdminIssueReports.tsx:69 delete issue_reports

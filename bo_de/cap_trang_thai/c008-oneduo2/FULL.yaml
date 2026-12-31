@@ -1,0 +1,6 @@
+ma_nguon: m122
+sha256: 974efa6dc92ca646e371a2fd65698243f0e7f731cc5b07a34649096f7a3b75f8
+skip:
+- sha256:eb08d891641929a8 SET transaction_timeout = 0
+skip_reasons:
+- unrecognized configuration parameter "transaction_timeout"

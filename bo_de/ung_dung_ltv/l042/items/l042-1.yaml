@@ -1,0 +1,10 @@
+id: l042-1
+group: L
+pair_id: l042
+schema: l042
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."member_profiles" ("address", "birth_date", "branch_name", "district_or_urbanization", "email", "external_code", "full_name", "gender", "join_date", "legacy_notes", "member_number", "notes", "occupation", "phone", "preferred_schedule", "profile_completed", "status", "supabase_user_id", "trainer_user_id") VALUES ('address 9001', date '2026-06-01' + 9001, 'branch name 9001', 'district or urbanization 9001', 'user9001@example.test', 'external code 9001', 'full name 9001', 'gender 9001', date '2026-06-01' + 9001, 'legacy notes 9001', 'member number 9001', 'notes 9001', 'occupation 9001', 'phone 9001', 'preferred schedule 9001', false, 'expired', 'supabase user id 9001', 'trainer user id 9001')
+setup: ''
+notes: src/lib/data/gym-management.ts:1439 insert member_profiles

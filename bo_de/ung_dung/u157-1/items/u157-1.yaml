@@ -1,0 +1,10 @@
+id: u157-1
+group: U
+pair_id: u157
+schema: u157-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."learning_events" ("user_id", "activity_id", "event_type", "payload") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'c3ccdf06-8467-37d2-ad1b-17758dc80626', 'started', '{}')
+setup: ''
+notes: lib/db/events.ts:24 insert learning_events

@@ -1,0 +1,12 @@
+ma_nguon: m214
+sha256: 3c2a0c03b53f2c84ae1dc65eda87190398014f649267f310c30cee9df5e2bd03
+skip:
+- sha256:dc9485f372e1ac30 CREATE OR REPLACE FUNCTION public.get_matching_profiles(p_viewer_id uuid)
+- sha256:2d91a58555dc8ef6 CREATE INDEX IF NOT EXISTS idx_profiles_geo
+- sha256:5cc1c1fb1e2e019d CREATE OR REPLACE FUNCTION public.get_matching_profiles(p_viewer_id uuid)
+- sha256:653543e4644038c8 ALTER TABLE public.coin_transactions
+skip_reasons:
+- type "geography" does not exist
+- type "geography" does not exist
+- type "geography" does not exist
+- constraint "coin_transactions_user_id_fkey" for relation "coin_transactions" already exists

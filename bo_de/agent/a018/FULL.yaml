@@ -1,0 +1,16 @@
+ma_nguon: m260
+sha256: c24d3d597befdd6a581da1ffe577b4e8c35322262788328cac7693111888077a
+skip:
+- sha256:c177af33cd8da4d7 CREATE OR REPLACE FUNCTION "public"."get_lakers_players"() RETURNS SETOF "simula
+- sha256:95e55039f7d11531 ALTER FUNCTION "public"."get_lakers_players"() OWNER TO "postgres"
+- sha256:bdabec4f6849cf44 ALTER TABLE ONLY "public"."minigame_match"
+- sha256:71121bfec579d81b GRANT ALL ON FUNCTION "public"."get_lakers_players"() TO "anon"
+- sha256:605b63555b7e9285 GRANT ALL ON FUNCTION "public"."get_lakers_players"() TO "authenticated"
+- sha256:cfcebf523cd04745 GRANT ALL ON FUNCTION "public"."get_lakers_players"() TO "service_role"
+skip_reasons:
+- schema "simulacion_juego" does not exist
+- function public.get_lakers_players() does not exist
+- schema "simulacion_juego" does not exist
+- function public.get_lakers_players() does not exist
+- function public.get_lakers_players() does not exist
+- function public.get_lakers_players() does not exist

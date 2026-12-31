@@ -1,0 +1,10 @@
+id: u171-2
+group: U
+pair_id: u171
+schema: u171-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."freelancer_services" SET "active" = false WHERE "freelancer_id" = 'bff55cd0-1cc6-346b-9960-7d202ceccfd3' AND "service_id" = 'e868c7c1-bd5d-14a9-96d1-75393cb7f6de'
+setup: ''
+notes: src/lib/serviceCatalog.ts:86 update freelancer_services

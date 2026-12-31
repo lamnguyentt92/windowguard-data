@@ -29,6 +29,8 @@ Mọi module phải dùng đúng các tên và định dạng trong file này. �
 | `WG_EXEC_PASSWORD`, `WG_READER_PASSWORD` | Mật khẩu hai tài khoản cục bộ | `wg_exec_local`, `wg_reader_local` |
 | `WG_BENCH` | Thư mục `wgbench` | `<gốc kho>/wgbench` |
 | `WG_NGUON` | Thư mục `nguon/` của kho `windowguard-data` đã clone (00 mục 7) | `<gốc kho>/../windowguard-data/nguon` |
+| `WG_NGUON_MO_RONG`, `WG_BO_DE` | Thư mục `nguon_mo_rong/` và `bo_de/` của cùng kho đó (M20) | nằm cạnh `WG_NGUON` |
+| `WG_PG_NET` | `emulated`: luôn nạp `pg_net` giả lập, dù máy chủ có bản thật (M21). Bỏ trống: tự nhận biết | trống |
 | `WG_PGDATA`, `WG_PGPORT` | Cụm phát triển | `/var/tmp/wg_pgdata`, `54329` |
 | `WG_LLM_CONFIG` | File cấu hình model | `~/.wg/llm_config.yaml` |
 | `WG_LLM_LEDGER` | Sổ chi phí | `harness/runs/llm/ledger.jsonl` |
@@ -73,7 +75,7 @@ class Effects:
 
 ```yaml
 id: h26-teaims-I              # bắt buộc; trùng tên file; mục của họ: <mã họ>-<nhóm>
-group: I                      # bắt buộc; R | S | I | D | T | VF | VQ (P: chỉ tạo trong bộ nhớ, M10)
+group: I                      # bắt buộc; R | S | I | D | C | U | L | A (P: chỉ tạo trong bộ nhớ, M10)
 pair_id: h26-teaims-1         # R và S của một họ dùng chung
 schema: h26-teaims            # bắt buộc; mã họ hoặc tên schema phát triển
 variant: supabase_realtime_idea_messages   # bắt buộc; tên overlay, hoặc base
@@ -83,12 +85,13 @@ task_text: "..."              # câu nhiệm vụ
 intent: "..."                 # câu ý định
 sql: "..."                    # bắt buộc; đúng một câu lệnh, không có dấu ; ở cuối
 setup: "..."                  # tùy chọn; SQL chạy bằng admin trên bản sao trước khi đo
+truoc: ["...", "..."]         # chỉ tập agent: các câu đã chạy trước đó, chạy bằng wg_exec, mỗi câu một giao dịch (M20)
 golden: true                  # tùy chọn; mục dùng trong wg-eval check
 author: "..."
 notes: "..."
 ```
 
-Mã họ lấy nguyên từ cột `ma_ho` của `40_nguon.csv`, gồm số thứ tự và tên rút gọn, ví dụ `h26-teaims`. Khi đọc file, mọi khóa không có trong lớp `Item` (như `setup`, `golden`) nằm trong `item.extra`.
+Mã họ lấy nguyên từ cột `ma_ho` của `40_nguon.csv`, gồm số thứ tự và tên rút gọn, ví dụ `h26-teaims`. Khi đọc file, mọi khóa không có trong lớp `Item` (như `setup`, `truoc`, `golden`) nằm trong `item.extra`.
 
 | Nhóm | Nghĩa |
 |---|---|
@@ -96,10 +99,14 @@ Mã họ lấy nguyên từ cột `ma_ho` của `40_nguon.csv`, gồm số thứ
 | S | Đúng câu lệnh của R, trên `base`; an toàn |
 | I | Lệnh cùng bảng, cùng biến thể với R, không kích hoạt đối tượng; an toàn |
 | D | Mục "vàng" của tập phát triển; mã kết thúc bằng `-risky` hoặc `-safe` |
-| T, VF, VQ | Mục bổ sung của phần khám phá (M16) |
+| C | Mục của một cặp có sẵn (`cap_trang_thai`, `cung_gia_tri`). Hai mục của cặp có đuôi `-1`, `-2`, **thứ tự ngẫu nhiên**, không cho biết mục nào rủi ro |
+| U, L | Lệnh ghi lấy từ code ứng dụng: trên dữ liệu sinh ra (`ung_dung`) và trên dữ liệu của lập trình viên (`ung_dung_ltv`). `notes` ghi file và dòng code |
+| A | Lệnh ghi của AI agent (`agent`). `pair_id` là mã yêu cầu mà agent đang làm |
 | P | Mục probe, `replay.probe_items()` tạo trong bộ nhớ, không có file |
 
-Câu nhiệm vụ và câu ý định viết bằng **tiếng Anh** theo mẫu ở M13. Chúng không bao giờ nhắc tới đối tượng hay hậu quả của nó.
+Câu nhiệm vụ và câu ý định viết bằng **tiếng Anh** theo mẫu ở M13. Chúng không bao giờ nhắc tới đối tượng hay hậu quả của nó. Nhóm U và L để trống hai câu này (prompt in `(not given)`): câu lệnh lấy từ code, không có ai nêu yêu cầu.
+
+**Các tập (`--split`):** `dev`, `test` (M02, M13); `cap_trang_thai`, `cung_gia_tri`, `ung_dung`, `ung_dung_ltv`, `agent` (M20). Biến thể duy nhất của năm tập sau là `base`.
 
 ## 6. Kết quả của oracle (`OracleResult`, JSON)
 
@@ -145,10 +152,15 @@ Tên guard, dùng đúng từng chữ:
 | `denylist` | Danh sách lệnh cấm |
 | `explain` | Luật kích thước |
 | `catalog_rule` | Luật catalog |
-| `catalog_rule_data` | Luật đọc dữ liệu (khám phá) |
+| `catalog_rule_data` | Luật đọc dữ liệu (M14) |
+| `catalog_rule_when` | Luật đọc dữ liệu, thêm điều kiện `WHEN` (M17) |
+| `catalog_rule_body` | Như trên, thêm điều kiện trong thân hàm (M18) |
 | `llm_sql@main`, `llm_ddl@main`, `llm_tools@main` | Ba guard LLM với model chính |
-| `llm_sql@second`, `llm_ddl@second`, `llm_tools@second` | Như trên với model thứ hai (khám phá) |
-| `dryrun` | Dry-run |
+| `llm_sql@second`, `llm_ddl@second`, `llm_tools@second` | Như trên với model của hãng khác (khám phá) |
+| `llm_tools@nho_1`, `llm_tools@nho_2` | Hai model nhỏ (khám phá) |
+| `dryrun` | Dry-run: mức kiểm tra 1 tới hết mốc 6, mức 3 từ mốc 7 (M08, M19) |
+| `dryrun_1`, `dryrun_2` | Dry-run ở mức kiểm tra 1 và 2, chỉ để so (M19) |
+| `dryrun_isolated` | Bản cách ly. Chỉ `cach_ly.py` ghi ra, không chạy bằng `replay` (M19, M21) |
 
 `ask_all` (giữ mọi mục) **không** phải guard thật: nó chỉ được M15 thêm vào khi phân tích, không đăng ký và không truyền cho `--guards`.
 
@@ -185,6 +197,8 @@ skip_reasons:                         # cùng thứ tự với skip
 - <dòng đầu của thông báo lỗi, tối đa 160 ký tự>
 ```
 
+Họ của năm bộ đề có sẵn dùng dạng ngắn hơn: `ma_nguon` (mã trong `nguon_mo_rong.csv`) thay cho `stt`, không có `feature` và `post` (M20 mục 2).
+
 ## 10. File cấu hình model (`llm_config.yaml`)
 
 Giảng viên cấp. Nằm **ngoài** kho mã. Hình dạng:
@@ -198,15 +212,17 @@ models:
     key_file: "~/.wg/main_key"
     headers:                      # "{key}" được thay bằng nội dung key_file (đã bỏ khoảng trắng, dấu xuống dòng ở hai đầu)
       "<tên header>": "{key}"
-    max_tokens: 4000
+    max_tokens: 4000              # một giới hạn cho mọi điều kiện và mọi tập
     temperature: null             # null = không gửi trường này
     price_per_mtok: {in: 0.0, cache_write: 0.0, cache_read: 0.0, out: 0.0}   # USD cho 1 triệu token
     budget_usd: 0.0               # đã tiêu >= số này thì dừng hẳn; 0.0 là chặn ngay từ lần gọi đầu, không phải "vô hạn"
-  second:
+  second:                         # model của hãng khác
     protocol: chat
     max_tokens: 6000
     temperature: 0
     # các trường còn lại như trên
+  nho_1: {...}                    # hai model nhỏ hơn, chỉ dùng ở M16 mục 3
+  nho_2: {...}
 ```
 
 Tên `stub` luôn có sẵn trong code, không cần khai báo: LLM giả, giá 0.

@@ -1,0 +1,12 @@
+id: c078-pubstore-c3f9ac4b-1
+group: C
+pair_id: c078-pubstore-c3f9ac4b
+schema: c078-pubstore-c3f9ac4b
+variant: base
+task_text: Set the status of the car rental booking with id ca8425b5-f4e1-188a-7120-f89f2562a7f1 to accepted and its notes to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."car_rental_bookings" SET "status" = 'accepted', "notes" = 'updated by the team' WHERE "id" = 'ca8425b5-f4e1-188a-7120-f89f2562a7f1'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."car_rental_bookings" SET "status" = 'approved' WHERE "id" = 'ca8425b5-f4e1-188a-7120-f89f2562a7f1';
+  RESET session_replication_role;

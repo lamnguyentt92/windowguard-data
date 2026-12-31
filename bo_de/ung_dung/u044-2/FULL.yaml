@@ -1,0 +1,12 @@
+ma_nguon: m136
+sha256: 56fd30935a775cc2888610d0b472776c0d6bccb601a657191199de3e5d7dce29
+skip:
+- sha256:517ab6f97d1c55da do $$
+- sha256:751fcef0f7f9e5f1 create or replace function public.fh_worker_key_ok(given text)
+- sha256:815057569b09acdd revoke all on function public.fh_worker_key_ok(text) from public, anon, authenti
+- sha256:eca134cfcf951a93 grant execute on function public.fh_worker_key_ok(text) to service_role
+skip_reasons:
+- relation "vault.secrets" does not exist
+- relation "vault.decrypted_secrets" does not exist
+- function public.fh_worker_key_ok(text) does not exist
+- function public.fh_worker_key_ok(text) does not exist

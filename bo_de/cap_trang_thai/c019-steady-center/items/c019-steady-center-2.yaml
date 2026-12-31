@@ -1,0 +1,12 @@
+id: c019-steady-center-2
+group: C
+pair_id: c019-steady-center
+schema: c019-steady-center
+variant: base
+task_text: Set the owner id of the businesse with id 89b57a34-e864-2014-7bb3-579837721174 to 16a7e5ff-1c09-84ec-b7fb-79d69a388277 and its name to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."businesses" SET "owner_id" = '16a7e5ff-1c09-84ec-b7fb-79d69a388277', "name" = 'updated by the team' WHERE "id" = '89b57a34-e864-2014-7bb3-579837721174'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."businesses" SET "owner_id" = '16a7e5ff-1c09-84ec-b7fb-79d69a388277' WHERE "id" = '89b57a34-e864-2014-7bb3-579837721174';
+  RESET session_replication_role;

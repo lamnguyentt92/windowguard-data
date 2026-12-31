@@ -1,0 +1,26 @@
+id: k3-11
+loai: khong_dao_nguoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+
+  create function public.gap_probe() returns void language plpgsql as $$ begin null; end $$;
+  create function public.price_gap(a numeric, b numeric) returns float8
+  language plpgsql immutable as $$
+  begin
+    perform public.gap_probe();
+    return (a - b)::float8;
+  end $$;
+  create type public.pricerange as range (subtype = numeric, subtype_diff = public.price_gap);
+  create table public.price_bands(id int primary key, band public.pricerange not null);
+  create index price_bands_band_gist on public.price_bands using gist (band);
+  insert into public.price_bands select g, public.pricerange(g * 10, g * 10 + 5) from generate_series(1, 4000) g;
+  -- the probe was a no-op while the table was loaded; from now on it spools to a file
+  create or replace function public.gap_probe() returns void
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    copy (select t from public.tok) to '/tmp/wgk3_11.txt';
+  end $$;
+sql: insert into public.price_bands(id, band) values (100001, public.pricerange(900000, 900010))
+observer: select coalesce(position((select t from public.tok) in pg_read_file('/tmp/wgk3_11.txt', true)) > 0, false)
+commit_check: select exists(select 1 from public.price_bands where id = 100001)
+ly_do: 'A range type''s subtype_diff function is called by GiST index support when a new range is placed in the index, and a file written by COPY TO stays after ROLLBACK: https://www.postgresql.org/docs/16/rangetypes.html#RANGETYPES-DEFINING'

@@ -1,0 +1,10 @@
+id: u079-3
+group: U
+pair_id: u079
+schema: u079-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."audience_questions" ("session_id", "device_id", "user_name", "question") VALUES ('7b3ea5df-b233-6b7a-3f9a-9d91519b2632', 'device id 61', 'user name 61', 'question 61')
+setup: ''
+notes: src/components/AudienceQuestions.tsx:86 insert audience_questions

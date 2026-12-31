@@ -1,0 +1,10 @@
+id: u072-2
+group: U
+pair_id: u072
+schema: u072-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."checkout_recovery_history" ("checkout_session_id", "actor_admin_user_id", "action", "notes", "linked_order_id") VALUES ('de0a6398-b2be-bd23-9090-a61a78178300', '87894ac4-9663-e95f-d73a-1cfb2dd8d527', 'RECOVERED', 'notes 61', '67c28154-d265-bbf7-75c1-a6ea21dbd540')
+setup: ''
+notes: lib/commerce/checkout-recovery-actions.ts:182 insert checkout_recovery_history

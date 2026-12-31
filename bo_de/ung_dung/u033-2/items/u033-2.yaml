@@ -1,0 +1,10 @@
+id: u033-2
+group: U
+pair_id: u033
+schema: u033-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."agent_messages" WHERE "company_id" = 'c2b18bd2-67e0-38e5-ca44-9e92f4508d3e'
+setup: ''
+notes: scripts/migrate-fs-to-supabase.ts:386 delete agent_messages

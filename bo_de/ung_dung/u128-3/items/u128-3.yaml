@@ -1,0 +1,10 @@
+id: u128-3
+group: U
+pair_id: u128
+schema: u128-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "role" = 'staff' WHERE "id" = '0eff73ac-2032-dc32-c1b2-88aae383b781'
+setup: ''
+notes: src/services/userService.ts:43 update profiles

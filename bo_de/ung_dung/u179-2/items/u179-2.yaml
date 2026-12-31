@@ -1,0 +1,10 @@
+id: u179-2
+group: U
+pair_id: u179
+schema: u179-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."distributor_applications" ("business_name", "business_address", "website", "business_phone", "contact_name", "contact_title", "contact_phone", "contact_email", "linkedin", "year_established", "employees", "territory", "markets", "company_profile", "us_confirmed") VALUES ('business name 61', 'business address 61', 'website 61', 'business phone 61', 'contact name 61', 'contact title 61', 'contact phone 61', 'user61@example.test', 'linkedin 61', 'year established 61', 'employees 61', 'territory 61', '{}', 'company profile 61', true)
+setup: ''
+notes: src/pages/Distributors.tsx:154 insert distributor_applications

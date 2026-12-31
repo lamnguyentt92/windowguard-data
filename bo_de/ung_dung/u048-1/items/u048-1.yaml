@@ -1,0 +1,10 @@
+id: u048-1
+group: U
+pair_id: u048
+schema: u048-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."negotiations" SET "status" = 'signed', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "loan_application_id" = '4d9b5d5f-bea8-b277-ab18-b128c8191bae'
+setup: ''
+notes: src/lib/negotiation/service.ts:327 update negotiations

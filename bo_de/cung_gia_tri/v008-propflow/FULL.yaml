@@ -1,0 +1,26 @@
+ma_nguon: m276
+sha256: cc629a2569475a680eafa2aad55746b5ae5ac6c7c3c9d26e3f23145e3bcf845a
+skip:
+- sha256:2218aba0d45cc12c create policy bookings_select_workspace_scoped
+- sha256:b53f10c28c0d37f0 create policy bookings_insert_authorized
+- sha256:a5b43e4cec78fee5 create policy bookings_update_authorized
+- sha256:0c81c8e8dac5e12e create index if not exists contacts_workspace_owner_status_idx
+- sha256:9d235787cd52a633 create index if not exists contacts_workspace_type_status_created_idx
+- sha256:d9e3cacc7ab9d40a alter table public.report_schedules add column if not exists owner_id uuid refer
+- sha256:48f1a420ab90b3ea create policy workspace_files_select on public.workspace_files
+- sha256:12896075225f47c5 create policy workspace_files_insert on public.workspace_files
+- sha256:8acc5de2c09a51e5 create policy workspace_files_update on public.workspace_files
+- sha256:3a95d7d90c66f26b create or replace view public.file_assets as
+- sha256:3c828468aabf80f3 create or replace function public.can_view_billing(target_workspace_id uuid)
+skip_reasons:
+- column assignment.status does not exist
+- function public.workspace_property_belongs_to_workspace(uuid, uuid) does not exist
+- function public.workspace_property_belongs_to_workspace(uuid, uuid) does not exist
+- column "status" does not exist
+- column "status" does not exist
+- relation "public.owners" does not exist
+- function public.is_workspace_member_active(uuid) does not exist
+- function public.is_workspace_member_active(uuid) does not exist
+- function public.is_workspace_member_active(uuid) does not exist
+- column "status" does not exist
+- function public.is_platform_admin(uuid) does not exist

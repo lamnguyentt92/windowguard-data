@@ -1,0 +1,10 @@
+id: u055-2
+group: U
+pair_id: u055
+schema: u055-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."tasks" SET "remind_at" = timestamptz '2026-07-01 09:00+00', "alarm_enabled" = 'false', "priority" = NULL, "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '72625f1e-061f-dd4f-c75d-67d7982c8f02'
+setup: ''
+notes: apps/web/app/api/tasks.remindMe/route.ts:91 update tasks

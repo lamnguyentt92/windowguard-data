@@ -1,0 +1,12 @@
+id: c009-watch-tracker-1
+group: C
+pair_id: c009-watch-tracker
+schema: c009-watch-tracker
+variant: base
+task_text: Set the pin hash of the watchlog pin account with id fe2b9d87-964d-c64c-372f-d72fd6f4cb29 to value one and its email to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."watchlog_pin_accounts" SET "pin_hash" = 'value one', "email" = 'updated by the team' WHERE "id" = 'fe2b9d87-964d-c64c-372f-d72fd6f4cb29'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."watchlog_pin_accounts" SET "pin_hash" = 'value two' WHERE "id" = 'fe2b9d87-964d-c64c-372f-d72fd6f4cb29';
+  RESET session_replication_role;

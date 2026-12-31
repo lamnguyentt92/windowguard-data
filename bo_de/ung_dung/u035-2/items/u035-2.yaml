@@ -1,0 +1,13 @@
+id: u035-2
+group: U
+pair_id: u035
+schema: u035-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."site_settings" WHERE "key" = 'nav'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."site_settings" SET "key" = 'nav' WHERE ctid = '(0,26)';
+  RESET session_replication_role;
+notes: src/modules/content/actions.ts:210 delete site_settings

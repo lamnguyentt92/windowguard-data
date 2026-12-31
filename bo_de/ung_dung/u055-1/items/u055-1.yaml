@@ -1,0 +1,10 @@
+id: u055-1
+group: U
+pair_id: u055
+schema: u055-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."task_nagging_state" SET "step_index" = '0', "last_notified_at" = '2026-07-03T09:00:00.000Z', "scheduled_times" = NULL, "notification_count" = '0', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "task_id" = 'e0be1852-1dd2-5153-74e2-92c2c32f71f3'
+setup: ''
+notes: apps/web/app/api/cron/nag/route.ts:187 update task_nagging_state

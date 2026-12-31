@@ -1,0 +1,10 @@
+id: u010-3
+group: U
+pair_id: u010
+schema: u010-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."users" WHERE "id" = '33578224-8864-03df-a2b0-7a499088a79c'
+setup: ''
+notes: src/components/UserManagement.tsx:154 delete users

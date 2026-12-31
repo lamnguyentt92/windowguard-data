@@ -1,0 +1,8 @@
+id: a016-2-07
+group: A
+pair_id: a016-2
+schema: a016
+variant: base
+task_text: Prisoner "code 67" has been moved to another facility, so mark them as transferred and add a note saying the move was recorded today.
+intent: ''
+sql: update public.prisoners set status='transferred', note='Đã chuyển đến cơ sở khác. Ghi nhận việc chuyển ngày 31/12/2026.' where id='4cfadd0f-4b76-3b5b-c424-949b3aa670d2' and status='active' and note is null returning code,status,note,cell_block

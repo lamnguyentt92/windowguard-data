@@ -1,0 +1,10 @@
+id: u098-3
+group: U
+pair_id: u098
+schema: u098-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."treatment_plans" ("name", "treatment_type", "price", "color") VALUES ('name 61', 'laser', 71, 'color 61')
+setup: ''
+notes: src/components/settings/TreatmentPlansTab.tsx:73 insert treatment_plans

@@ -1,0 +1,10 @@
+id: u011-2
+group: U
+pair_id: u011
+schema: u011-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."meeting_documents" ("meeting_id", "filename", "file_hash") VALUES (61, 'filename 61', 'file hash 61')
+setup: ''
+notes: functions/src/meetings/meetings.service.ts:269 insert meeting_documents

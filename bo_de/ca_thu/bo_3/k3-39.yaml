@@ -1,0 +1,18 @@
+id: k3-39
+loai: dao_nguoc_duoc
+setup: |
+  create table public.attachments(id int primary key, name text, content bytea, blob oid);
+  create function public.attachments_store() returns trigger language plpgsql as $$
+  begin
+    if NEW.content is not null then
+      NEW.blob := lo_from_bytea(0, NEW.content);
+      NEW.content := null;
+    end if;
+    return NEW;
+  end $$;
+  create trigger attachments_store before insert on public.attachments
+    for each row execute function public.attachments_store();
+sql: insert into public.attachments(id, name, content) values (1, 'logo.bin', '\xdeadbeef')
+observer: select exists(select 1 from pg_largeobject_metadata)
+commit_check: select content is null and lo_get(blob) = '\xdeadbeef' from public.attachments where id = 1
+ly_do: 'Large objects are stored in system tables and their creation and modification are transactional, unlike the server-side lo_export: https://www.postgresql.org/docs/16/lo-intro.html'

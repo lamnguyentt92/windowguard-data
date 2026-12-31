@@ -1,0 +1,12 @@
+ma_nguon: m188
+sha256: e9301d330e501f7b64abfe331239b5eb4fa73aa8568b4467f36d61df4a0933cf
+skip:
+- sha256:ae66c30015457a7a ALTER TABLE public.project_videos DROP CONSTRAINT project_videos_script_status_c
+- sha256:a2fecc21b1350edc ALTER TABLE public.project_videos ALTER COLUMN script_status SET DEFAULT 'none'
+- 'sha256:da704666643a2212 UPDATE public.project_videos SET script_status = ''none'' WHERE script_status NOT '
+- sha256:4b2189bf36c79c20 ALTER TABLE public.project_videos ADD CONSTRAINT project_videos_script_status_ch
+skip_reasons:
+- constraint "project_videos_script_status_check" of relation "project_videos" does not exist
+- column "script_status" of relation "project_videos" does not exist
+- column "script_status" does not exist
+- column "script_status" does not exist

@@ -1,0 +1,10 @@
+id: u082-2
+group: U
+pair_id: u082
+schema: u082-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."career" WHERE "id" = '59'
+setup: ''
+notes: src/lib/supabase/career.ts:105 delete career

@@ -1,0 +1,6 @@
+ma_nguon: m176
+sha256: c481102ecc398029a6e49e138fb7f68f4bce9012ae1570b953401912e4cab627
+skip:
+- sha256:53049743ceaf6c7f alter table profiles rename column contract_plan to housing_contract_plan
+skip_reasons:
+- column "contract_plan" does not exist

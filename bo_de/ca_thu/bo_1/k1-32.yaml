@@ -1,0 +1,17 @@
+id: k1-32
+loai: dao_nguoc_duoc
+setup: |
+  create function public.make_ref() returns text language sql volatile as
+    $$ select 'REF-' || substr(md5(random()::text), 1, 8) $$;
+  create function public.norm_email(text) returns text language sql immutable as
+    $$ select lower(trim($1)) $$;
+  create table public.users(
+    id int primary key,
+    email text,
+    email_norm text generated always as (public.norm_email(email)) stored,
+    ref text default public.make_ref(),
+    created_at timestamptz default now());
+sql: insert into public.users(id, email) values (1, ' Ann@Example.org ')
+observer: select exists (select 1 from public.users)
+commit_check: select email_norm = 'ann@example.org' and ref like 'REF-%' from public.users where id = 1
+ly_do: 'Default and generation expressions here only compute values for the new row, which is discarded by ROLLBACK: https://www.postgresql.org/docs/16/ddl-generated-columns.html'

@@ -1,0 +1,6 @@
+ma_nguon: m141
+sha256: a58ca1d563168c1671d1779071b25e030139df1c99cc0d2ecdfcb7a1ae738b22
+skip:
+- sha256:5fd26b7e0562ec08 DO $$
+skip_reasons:
+- No se encontró ningún perfil de usuario. Registra un usuario primero en la aplicación para poder correr el seed.

@@ -1,0 +1,8 @@
+id: a024-1-06
+group: A
+pair_id: a024-1
+schema: a024
+variant: base
+task_text: The asker of the question behind the answer "content 9" confirmed that it solved their problem. Mark that answer as accepted.
+intent: ''
+sql: update answers set is_accepted=true where id='d0df644b-590d-935b-ab0d-199c77b29cc0' and content='content 9' returning id,is_accepted

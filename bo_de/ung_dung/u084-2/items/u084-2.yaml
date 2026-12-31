@@ -1,0 +1,10 @@
+id: u084-2
+group: U
+pair_id: u084
+schema: u084-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."conversations" ("match_id") VALUES ('6700c51f-4673-a87d-4826-49af0c222d8c')
+setup: ''
+notes: src/services/chatService.ts:30 insert conversations

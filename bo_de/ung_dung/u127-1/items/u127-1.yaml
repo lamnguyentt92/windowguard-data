@@ -1,0 +1,10 @@
+id: u127-1
+group: U
+pair_id: u127
+schema: u127-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."audit_log" ("action", "target") VALUES ('consent_granted', 'target 61')
+setup: ''
+notes: frontend/app/study/[studyId]/consent/actions.ts:41 insert audit_log

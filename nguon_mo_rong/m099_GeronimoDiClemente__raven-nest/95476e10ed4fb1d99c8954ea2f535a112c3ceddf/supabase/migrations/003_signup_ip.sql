@@ -1,0 +1,5 @@
+-- Add signup_ip column to profiles for abuse prevention
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS signup_ip text;
+
+-- Index for fast IP lookups
+CREATE INDEX IF NOT EXISTS profiles_signup_ip_idx ON profiles (signup_ip);

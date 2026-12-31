@@ -1,0 +1,10 @@
+id: u047-2
+group: U
+pair_id: u047
+schema: u047-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."agents" ("owner_id", "label", "ens_name", "skill", "model", "price_atomic", "price_unit", "daily_cap_usd_micro", "status") VALUES ('74b1bb0f-5f6d-ce29-0ca2-d84217f6b5da', 'label 61', 'ens name 61', 'skill 61', 'model 61', 11, 'price unit 61', 71, 'pending')
+setup: ''
+notes: server/src/agents/launch.ts:116 insert agents

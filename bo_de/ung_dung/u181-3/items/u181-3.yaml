@@ -1,0 +1,10 @@
+id: u181-3
+group: U
+pair_id: u181
+schema: u181-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."couples" SET "status" = 'dissolved' WHERE "id" = 'b7820c29-1b18-317c-7ff6-8a4437c8e4e0'
+setup: ''
+notes: actions/couple.ts:110 update couples

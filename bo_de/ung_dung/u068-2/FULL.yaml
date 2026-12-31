@@ -1,0 +1,6 @@
+ma_nguon: m155
+sha256: 75822952feee3ae85a2ab750d9a7269cc7880c714b762ae3cfa617977d277013
+skip:
+- sha256:ef2ac526e5078cf9 create policy "Fuel pump photos scoped read"
+skip_reasons:
+- column "owner_id" does not exist

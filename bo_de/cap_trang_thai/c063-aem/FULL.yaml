@@ -1,0 +1,16 @@
+ma_nguon: m084
+sha256: 897d2dabe405cf836548bc03eb526527e374e06d8c2b2b87572f38346b2ec48b
+skip:
+- sha256:ae70689c5cd3486a create policy "downloads client insert" on public.downloads for insert to anon,a
+- sha256:816072070626016c create policy "downloads client update" on public.downloads for update to anon,a
+- sha256:bd5bf4048c2589af create policy "downloads client read" on public.downloads for select to anon,aut
+- sha256:d3fac0c77e5c3d54 create or replace function public.aem_get_sync_secret()
+- sha256:ed1c0c0e55860ff2 revoke all on function public.aem_get_sync_secret() from public,anon,authenticat
+- sha256:f574dd4a9aafaaef grant execute on function public.aem_get_sync_secret() to service_role
+skip_reasons:
+- policy "downloads client insert" for table "downloads" already exists
+- policy "downloads client update" for table "downloads" already exists
+- policy "downloads client read" for table "downloads" already exists
+- relation "vault.decrypted_secrets" does not exist
+- function public.aem_get_sync_secret() does not exist
+- function public.aem_get_sync_secret() does not exist

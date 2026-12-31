@@ -1,0 +1,10 @@
+id: u138-3
+group: U
+pair_id: u138
+schema: u138-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."trip_recommendations" ("trip_id", "participant_id", "place_name", "note") VALUES ('72feca43-0bbe-bd04-5847-cfb0dc2a843f', '50af0661-26aa-e85f-0f46-edeb81a62a94', 'place name 61', 'note 61')
+setup: ''
+notes: app/api/trips/[slug]/recommendations/route.ts:44 insert trip_recommendations

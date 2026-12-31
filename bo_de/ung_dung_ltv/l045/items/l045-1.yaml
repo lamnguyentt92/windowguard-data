@@ -1,0 +1,10 @@
+id: l045-1
+group: L
+pair_id: l045
+schema: l045
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."orders" ("user_id", "customer_email", "customer_name", "customer_phone", "shipping_address", "city", "region", "total_amount", "status", "paystack_reference", "store_id", "admin_created") VALUES (NULL, 'user9001@example.test', 'customer name 9001', 'customer phone 9001', 'shipping address 9001', 'city 9001', 'region 9001', 9011, 'pending', 'paystack reference 9001', 'amalshades', true)
+setup: ''
+notes: packages/lib/actions/orders.ts:1137 insert orders

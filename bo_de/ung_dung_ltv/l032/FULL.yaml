@@ -1,0 +1,34 @@
+ma_nguon: m301
+sha256: b667f17c4c1c9dece9f1600c925ef8c5a4738456c3fa62c6ab0220ed2251440d
+skip:
+- sha256:103f3e7486abb986 INSERT INTO auth.users (
+- sha256:f60e8f99befd989a INSERT INTO public.bot_profiles (id, owner_id, name, role, is_active)
+- sha256:0fde1024ad966c60 INSERT INTO auth.users (
+- sha256:cebaa945ed05e17e INSERT INTO bot_profiles (
+- sha256:dca88deddd6b9a28 INSERT INTO featured_teams (id, name, icon, description, display_order, is_activ
+- sha256:1c05a56337546998 INSERT INTO featured_team_agents (team_id, bot_id, display_order) VALUES
+- sha256:b025c8cf7c868434 INSERT INTO auth.users (
+- sha256:a931b77f76f6de54 INSERT INTO bot_profiles (
+- sha256:4c828fc328ec2d91 grant select (
+- sha256:85749beedf8b4ab4 grant select (
+- sha256:46ed0b2d03fcef4f INSERT INTO auth.users (
+- sha256:f3b2527b18916b47 INSERT INTO bot_profiles (
+- sha256:4fac6c10d29f4543 INSERT INTO auth.users (
+- sha256:b7ac6f7db19a02cf INSERT INTO bot_profiles (
+- sha256:a0998fc6f0ae2d3a INSERT INTO public.featured_team_agents (team_id, bot_id, display_description, d
+skip_reasons:
+- column "instance_id" of relation "users" does not exist
+- insert or update on table "bot_profiles" violates foreign key constraint "bot_profiles_id_fkey"
+- column "instance_id" of relation "users" does not exist
+- insert or update on table "bot_profiles" violates foreign key constraint "bot_profiles_id_fkey"
+- insert or update on table "featured_teams" violates foreign key constraint "featured_teams_created_by_fkey"
+- insert or update on table "featured_team_agents" violates foreign key constraint "featured_team_agents_team_id_fkey"
+- column "instance_id" of relation "users" does not exist
+- insert or update on table "bot_profiles" violates foreign key constraint "bot_profiles_id_fkey"
+- column "default_board_columns" of relation "users" does not exist
+- column "default_board_columns" of relation "users" does not exist
+- column "instance_id" of relation "users" does not exist
+- insert or update on table "bot_profiles" violates foreign key constraint "bot_profiles_id_fkey"
+- column "instance_id" of relation "users" does not exist
+- insert or update on table "bot_profiles" violates foreign key constraint "bot_profiles_id_fkey"
+- insert or update on table "featured_team_agents" violates foreign key constraint "featured_team_agents_bot_id_fkey"

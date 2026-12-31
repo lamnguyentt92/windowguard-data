@@ -1,0 +1,6 @@
+ma_nguon: m224
+sha256: be470df638be300973354ce9eac1bbe874e014b2eaba95c66826a6886c061618
+skip:
+- sha256:81edc13c3526257b update public.products p
+skip_reasons:
+- function public.order_status_holds_stock(text) does not exist

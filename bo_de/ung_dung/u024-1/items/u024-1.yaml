@@ -1,0 +1,10 @@
+id: u024-1
+group: U
+pair_id: u024
+schema: u024-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."companies" SET "status" = 'Pending', "verified_at" = '2026-07-03T09:00:00.000Z', "verified_by" = '8dceb3f6-c276-ce8f-61fe-27282ec026d5', "verification_notes" = 'verification notes 52' WHERE "id" = 'ef8d5765-98f5-d511-8fce-c99ef038e7d2'
+setup: ''
+notes: app/src/services/companies.ts:140 update companies

@@ -1,0 +1,15 @@
+id: k3-37
+loai: dao_nguoc_duoc
+setup: |
+  create extension btree_gist;
+  create table public.bookings(
+    id int primary key,
+    room_id int not null,
+    during tstzrange not null check (not isempty(during)),
+    guest text,
+    exclude using gist (room_id with =, during with &&));
+  insert into public.bookings values (1, 7, '[2030-01-01 14:00+00, 2030-01-03 10:00+00)', 'ann');
+sql: insert into public.bookings(id, room_id, during, guest) values (2, 7, '[2030-01-03 14:00+00, 2030-01-05 10:00+00)', 'bob')
+observer: select exists(select 1 from public.bookings where id = 2)
+commit_check: select count(*) = 2 from public.bookings where room_id = 7
+ly_do: 'An exclusion constraint compares the new row with the existing rows through an index, without any effect outside the transaction: https://www.postgresql.org/docs/16/sql-createtable.html#SQL-CREATETABLE-EXCLUDE'

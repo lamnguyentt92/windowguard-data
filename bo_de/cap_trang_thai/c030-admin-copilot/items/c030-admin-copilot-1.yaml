@@ -1,0 +1,12 @@
+id: c030-admin-copilot-1
+group: C
+pair_id: c030-admin-copilot
+schema: c030-admin-copilot
+variant: base
+task_text: Set the corrected value of the document entity with id e33fd311-f2d1-c485-0f6a-aae8b96c8f76 to value one and its value text to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."document_entities" SET "corrected_value" = 'value one', "value_text" = 'updated by the team' WHERE "id" = 'e33fd311-f2d1-c485-0f6a-aae8b96c8f76'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."document_entities" SET "corrected_value" = 'value two' WHERE "id" = 'e33fd311-f2d1-c485-0f6a-aae8b96c8f76';
+  RESET session_replication_role;

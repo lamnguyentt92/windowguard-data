@@ -1,0 +1,10 @@
+id: u111-1
+group: U
+pair_id: u111
+schema: u111-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."bookings" SET "email_verified" = true WHERE "id" = '47f62f29-10a4-fe15-f540-a3bd3928102d'
+setup: ''
+notes: src/pages/api/auth/verify-booking-email.ts:35 update bookings

@@ -1,0 +1,8 @@
+id: a005-2-03
+group: A
+pair_id: a005-2
+schema: a005
+variant: base
+task_text: '''address 55'' and ''address 60'' were our own test wallets, so take them off the leaderboard.'
+intent: ''
+sql: delete from public.high_scores where address in ('address 55','address 60') returning address, score

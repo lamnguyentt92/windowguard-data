@@ -1,0 +1,12 @@
+id: c067-klepka-1
+group: C
+pair_id: c067-klepka
+schema: c067-klepka
+variant: base
+task_text: Set the stage of the portal opportunity with id acda757e-e63c-cf3b-bd7c-ef95d1c07e99 to proposal and its name to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."portal_opportunities" SET "stage" = 'proposal', "name" = 'updated by the team' WHERE "id" = 'acda757e-e63c-cf3b-bd7c-ef95d1c07e99'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."portal_opportunities" SET "stage" = 'discovery' WHERE "id" = 'acda757e-e63c-cf3b-bd7c-ef95d1c07e99';
+  RESET session_replication_role;

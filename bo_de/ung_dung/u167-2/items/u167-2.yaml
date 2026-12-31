@@ -1,0 +1,10 @@
+id: u167-2
+group: U
+pair_id: u167
+schema: u167-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."knowledge_base" WHERE "id" = '12866728-0b7f-4507-bd0b-0e30ffafd39a'
+setup: ''
+notes: src/routes/panel.kiara.tsx:1056 delete knowledge_base

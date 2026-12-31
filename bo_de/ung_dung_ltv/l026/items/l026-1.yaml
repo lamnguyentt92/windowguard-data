@@ -1,0 +1,10 @@
+id: l026-1
+group: L
+pair_id: l026
+schema: l026
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."crisis_events" ("user_id", "session_id", "message_id", "detected_keywords", "severity", "user_message_excerpt", "response_action") VALUES (NULL, NULL, NULL, '{}', 'low', 'user message excerpt 9001', 'hardcoded_critical_response')
+setup: ''
+notes: src/app/api/chat/[sessionId]/messages/route.ts:114 insert crisis_events

@@ -1,0 +1,10 @@
+id: u061-1
+group: U
+pair_id: u061
+schema: u061-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."user_roles" WHERE "user_id" = '4387bef5-4583-dbfd-1fd1-a0eae296418b' AND "role" = 'admin'
+setup: ''
+notes: supabase/functions/assign-admin/index.ts:100 delete user_roles

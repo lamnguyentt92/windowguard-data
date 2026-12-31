@@ -1,0 +1,10 @@
+id: u095-3
+group: U
+pair_id: u095
+schema: u095-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."lead_history" ("lead_id", "tipo", "descricao", "valor_anterior", "valor_novo", "usuario_nome") VALUES ('1f1d2e35-8792-0db8-7d8e-07638ba0b3a4', 'campo', 'descricao 61', NULL, 'valor novo 61', 'usuario nome 61')
+setup: ''
+notes: src/components/pipeline/usePipelineData.ts:569 insert lead_history

@@ -1,0 +1,13 @@
+id: u166-1
+group: U
+pair_id: u166
+schema: u166-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."notifications" SET "is_read" = true, "read_at" = '2026-07-03T09:00:00.000Z' WHERE "user_id" = '4dd8e352-eb46-f52b-3429-95971a6a4866' AND "is_read" = false
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."notifications" SET "is_read" = false WHERE ctid = '(0,6)';
+  RESET session_replication_role;
+notes: apps/web/src/app/(customer)/notifications/page.tsx:59 update notifications

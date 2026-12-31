@@ -1,0 +1,10 @@
+id: u190-2
+group: U
+pair_id: u190
+schema: u190-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."tasks" SET "client_visible" = true WHERE "id" = '703a9351-d894-908a-9a19-cba81b7175f6'
+setup: ''
+notes: src/services/clientOs.ts:119 update tasks

@@ -1,0 +1,10 @@
+id: u155-1
+group: U
+pair_id: u155
+schema: u155-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."staff" ("employee_no", "full_name", "email", "phone", "designation", "meta", "status") VALUES ('employee no 61', 'full name 61', 'user61@example.test', 'phone 61', 'designation 61', '{}', 'active')
+setup: ''
+notes: src/lib/import-engine/adapters/hr-adapter.ts:67 insert staff

@@ -1,0 +1,10 @@
+id: l008-3
+group: L
+pair_id: l008
+schema: l008
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."direct_messages" ("sender_id", "receiver_id", "content", "is_read") VALUES ('00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000019', 'content 9001', false)
+setup: ''
+notes: frontend/src/features/messages/chat.js:95 insert direct_messages

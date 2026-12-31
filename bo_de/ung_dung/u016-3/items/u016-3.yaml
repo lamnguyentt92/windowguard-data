@@ -1,0 +1,10 @@
+id: u016-3
+group: U
+pair_id: u016
+schema: u016-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."video_page_access" WHERE "page_id" = '3d611a4a-76d4-8c8d-3780-fac91c5a9692'
+setup: ''
+notes: src/pages/admin/AdminVideoPages.tsx:482 delete video_page_access

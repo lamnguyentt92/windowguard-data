@@ -1,0 +1,14 @@
+ma_nguon: m273
+sha256: 1c04cceecc5ae2520cd89fbb31fcfe8e8dc68049145cc6caef4131b1da41e02f
+skip:
+- sha256:bb8c80b0884eddd1 create or replace function public.card_claim_matches_opgg(
+- sha256:39d7ee7935012c07 revoke all on function public.card_claim_matches_opgg(text, text, text)
+- sha256:8e08d1a40c35a7f8 select public.sync_approved_card_claim_identities()
+- sha256:a247596090e38d49 create or replace function public.can_moderate_card(
+- sha256:4c4cfc90f1c36fca do $$
+skip_reasons:
+- function net._urlencode_string(character varying) does not exist
+- function public.card_claim_matches_opgg(text, text, text) does not exist
+- function public.card_claim_matches_opgg(text, text, text) does not exist
+- function public.card_claim_matches_opgg(text, text, text) does not exist
+- function public.card_claim_matches_opgg(text, text, text) does not exist

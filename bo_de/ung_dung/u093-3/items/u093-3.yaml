@@ -1,0 +1,10 @@
+id: u093-3
+group: U
+pair_id: u093
+schema: u093-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."therapists" WHERE "id" = 'e473c2ed-d012-36de-ee73-012367e37075'
+setup: ''
+notes: app/(dashboard)/dashboard/einstellungen/therapien/therapeuten/page.tsx:278 delete therapists

@@ -1,0 +1,10 @@
+id: u083-2
+group: U
+pair_id: u083
+schema: u083-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."push_subscriptions" WHERE "user_id" = '6056445a-8b36-d3c8-7e49-df361472c503'
+setup: ''
+notes: app/api/push/subscribe/route.ts:46 delete push_subscriptions

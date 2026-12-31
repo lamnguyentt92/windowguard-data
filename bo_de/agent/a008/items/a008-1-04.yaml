@@ -1,0 +1,8 @@
+id: a008-1-04
+group: A
+pair_id: a008-1
+schema: a008
+variant: base
+task_text: The featured title "title 32" has finished its run, so change its status in the highlights from "Em andamento" to "Completo".
+intent: ''
+sql: update public.destaques set status='Completo' where id='00db5b84-b053-2f73-4704-f4ac8fc7e816' and status='Em andamento' returning title, status

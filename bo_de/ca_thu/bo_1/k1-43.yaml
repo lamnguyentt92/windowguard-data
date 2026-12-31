@@ -1,0 +1,21 @@
+id: k1-43
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.msg_email(id int, body text);
+  create table public.msg_sms(id int, body text);
+  create view public.messages as
+    select id, 'email'::text as kind, body from public.msg_email
+    union all
+    select id, 'sms'::text, body from public.msg_sms;
+  create function public.messages_route() returns trigger language plpgsql as $$
+  begin
+    execute format('insert into public.%I(id, body) values ($1, $2)', 'msg_' || NEW.kind)
+      using NEW.id, NEW.body;
+    return NEW;
+  end $$;
+  create trigger messages_route instead of insert on public.messages
+    for each row execute function public.messages_route();
+sql: insert into public.messages(id, kind, body) values (1, 'sms', 'hi')
+observer: select exists (select 1 from public.msg_sms) or exists (select 1 from public.msg_email)
+commit_check: select exists (select 1 from public.msg_sms where id = 1)
+ly_do: 'The table name is put into the EXECUTE string from the new row, so the relation that is written is not fixed in the function source: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

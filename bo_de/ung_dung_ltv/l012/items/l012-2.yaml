@@ -1,0 +1,10 @@
+id: l012-2
+group: L
+pair_id: l012
+schema: l012
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."audit_logs" ("actor_id", "actor_role", "action", "entity_type", "entity_id", "case_id", "before", "after", "ip_hash") VALUES (NULL, 'actor role 9001', 'action 9001', 'entity type 9001', 'entity id 9001', '3e3dc469-0e70-e7b2-baeb-3f107c2d3113', '{}', '{}', 'ip hash 9001')
+setup: ''
+notes: src/lib/audit.ts:53 insert audit_logs

@@ -1,0 +1,10 @@
+id: u045-1
+group: U
+pair_id: u045
+schema: u045-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."tournament_players" SET "category_id" = NULL WHERE "id" = 'c7430bd1-05f9-0feb-725b-d0c96bd6abbb'
+setup: ''
+notes: lib/hooks/use-tournament.ts:453 update tournament_players

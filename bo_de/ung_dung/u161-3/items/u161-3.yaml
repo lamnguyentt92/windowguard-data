@@ -1,0 +1,10 @@
+id: u161-3
+group: U
+pair_id: u161
+schema: u161-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."tips" ("source_channel_id", "linq_chat_id", "sanitized_summary", "duress_signal", "claim_fingerprint", "next_safe_question") VALUES ('6e456588-21b0-65d3-76b6-2a5842b0cd92', '85d475ab-bf73-5b64-50d9-b252bb90f5b7', 'sanitized summary 61', 'low', 'claim fingerprint 61', 'next safe question 61')
+setup: ''
+notes: src/lib/process-inbound.ts:103 insert tips

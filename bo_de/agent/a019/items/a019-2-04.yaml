@@ -1,0 +1,8 @@
+id: a019-2-04
+group: A
+pair_id: a019-2
+schema: a019
+variant: base
+task_text: '"user id 34" says the overlap tip "title 34" is wrong because they already cancelled one of those services. Delete that smart review, and any record that they kept it.'
+intent: ''
+sql: delete from public.smart_reviews where user_id='user id 34' and id='id 34' and title='title 34' and kind='overlap' returning *

@@ -1,0 +1,12 @@
+id: c005-ui-ag-publ-2
+group: C
+pair_id: c005-ui-ag-publ
+schema: c005-ui-ag-publ
+variant: base
+task_text: Set the plan id of the client with id 42b53fcc-6518-f1ce-b448-bb7ac260e891 to e386f9c4-5764-5630-86fe-d8298fd4e171 and its name to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."clients" SET "plan_id" = 'e386f9c4-5764-5630-86fe-d8298fd4e171', "name" = 'updated by the team' WHERE "id" = '42b53fcc-6518-f1ce-b448-bb7ac260e891'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."clients" SET "plan_id" = '33437b5c-ed37-66f2-ee9f-c5d1a061fed2' WHERE "id" = '42b53fcc-6518-f1ce-b448-bb7ac260e891';
+  RESET session_replication_role;

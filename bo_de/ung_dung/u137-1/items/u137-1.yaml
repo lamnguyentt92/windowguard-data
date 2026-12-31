@@ -1,0 +1,10 @@
+id: u137-1
+group: U
+pair_id: u137
+schema: u137-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."order_items" SET "fulfilled" = 'false' WHERE "id" = 'id 43' AND "seller_id" = '72fa1fdf-683a-4776-72fb-d13878c89eac'
+setup: ''
+notes: supabase/functions/order-notifications/index.ts:130 update order_items

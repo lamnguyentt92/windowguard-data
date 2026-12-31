@@ -1,0 +1,10 @@
+id: u168-3
+group: U
+pair_id: u168
+schema: u168-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."courses" WHERE "id" = '590eda04-814e-d2d0-b740-3d97d7537943'
+setup: ''
+notes: apps/admin/src/services/coursesService.ts:415 delete courses

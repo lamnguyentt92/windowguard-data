@@ -1,0 +1,10 @@
+id: l009-1
+group: L
+pair_id: l009
+schema: l009
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."views" ("article_id", "user_id") VALUES ('a1111111-1111-1111-1111-111111111111', '55555555-5555-5555-5555-555555555555')
+setup: ''
+notes: apps/web/services/article.service.ts:95 insert views

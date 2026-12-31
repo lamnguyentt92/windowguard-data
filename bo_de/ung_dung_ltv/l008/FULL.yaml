@@ -1,0 +1,10 @@
+ma_nguon: m110
+sha256: 744d3f4208a9ca4f940a6950d3670710042e5d2b8a5e754d4d4bb37869fac60f
+skip:
+- sha256:1bbe08ce1ca1ba33 CREATE TRIGGER "on_auth_user_password_changed"
+- sha256:ba7f41a4d169719e CREATE POLICY "minh_chung_tep_xoa" ON "storage"."objects" FOR DELETE TO "authent
+- sha256:53e37606c15c17a7 CREATE POLICY "nvq_tep_xoa" ON "storage"."objects" FOR DELETE TO "authenticated"
+skip_reasons:
+- column old.encrypted_password does not exist
+- column "owner_id" does not exist
+- column "owner_id" does not exist

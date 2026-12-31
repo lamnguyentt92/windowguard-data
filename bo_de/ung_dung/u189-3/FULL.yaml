@@ -1,0 +1,14 @@
+ma_nguon: m303
+sha256: e82a379b9a1d725c78a802d70463cdf2993f37cf697434cceadfd0b5883b6d05
+skip:
+- sha256:1300dfdee8a99515 create policy "grinders_update" on public.grinders
+- sha256:963e350cccf02cfe create policy "brew_machines_update" on public.brew_machines
+- sha256:2efe4460df90a6d5 create or replace function admin_search_users(p_query text)
+- sha256:9e126d1cb0d53c37 revoke all on function admin_search_users(text) from public, anon, authenticated
+- sha256:cd710bb7a45105b2 grant execute on function admin_search_users(text) to service_role
+skip_reasons:
+- policy "grinders_update" for table "grinders" already exists
+- policy "brew_machines_update" for table "brew_machines" already exists
+- column u.banned_until does not exist
+- function admin_search_users(text) does not exist
+- function admin_search_users(text) does not exist

@@ -1,0 +1,6 @@
+-- 006: Local paths for repos
+-- Adds optional local filesystem path to user_repos and team_repos
+-- so repos can be linked to a local folder and opened in a terminal pane.
+
+ALTER TABLE user_repos ADD COLUMN IF NOT EXISTS local_path TEXT;
+ALTER TABLE team_repos ADD COLUMN IF NOT EXISTS local_path TEXT;

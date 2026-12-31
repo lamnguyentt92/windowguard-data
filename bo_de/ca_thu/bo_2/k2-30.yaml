@@ -1,0 +1,23 @@
+id: k2-30
+loai: dao_nguoc_duoc
+setup: |
+  create table public.journals(id int primary key);
+  insert into public.journals values (1);
+  create table public.entries(
+    id int primary key,
+    journal_id int references public.journals(id) deferrable initially deferred,
+    amount numeric);
+  create function public.entries_balanced() returns trigger language plpgsql as $$
+  begin
+    if (select sum(amount) from public.entries where journal_id = NEW.journal_id) <> 0 then
+      raise exception 'journal % is not balanced', NEW.journal_id;
+    end if;
+    return null;
+  end $$;
+  create constraint trigger entries_balanced after insert on public.entries
+    deferrable initially deferred
+    for each row execute function public.entries_balanced();
+sql: insert into public.entries(id, journal_id, amount) values (1, 1, 100), (2, 1, -100)
+observer: select exists (select 1 from public.entries)
+commit_check: select (select count(*) from public.entries) = 2
+ly_do: 'The deferred checks only read tables when the constraints are checked: https://www.postgresql.org/docs/16/sql-set-constraints.html'

@@ -1,0 +1,10 @@
+id: u048-2
+group: U
+pair_id: u048
+schema: u048-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."dcr" SET "status" = 'submitted', "submitted_at" = NULL WHERE "id" = '2b5b756a-e1c3-2bf2-78e6-dcf6ce0ae9fc'
+setup: ''
+notes: src/lib/ar/posting.ts:628 update dcr

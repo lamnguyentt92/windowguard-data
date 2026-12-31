@@ -1,0 +1,10 @@
+id: u163-3
+group: U
+pair_id: u163
+schema: u163-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."leads" SET "confirmed" = true WHERE "confirm_token" = '4e446e1c-be0a-4fc5-8476-9c3067e7ed58'
+setup: ''
+notes: src/lib/leads.functions.ts:70 update leads

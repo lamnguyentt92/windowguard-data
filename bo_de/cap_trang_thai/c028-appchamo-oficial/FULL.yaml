@@ -1,0 +1,8 @@
+ma_nguon: m025
+sha256: 0650a9c290f343c8b5be90b5344a6f590953a61ba942e7a42f8e3110f4edde7b
+skip:
+- sha256:982ef6a4679111e4 create policy "wa_messages_admin_select" on public.wa_messages
+- sha256:387088f6be6b8b0d create policy "wa_inbound_admin_select" on public.wa_inbound
+skip_reasons:
+- relation "public.wa_messages" does not exist
+- relation "public.wa_inbound" does not exist

@@ -1,0 +1,10 @@
+id: u130-3
+group: U
+pair_id: u130
+schema: u130-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."library_photos" ("org_id", "title", "caption", "tags", "suggested_channels", "storage_path", "image_url") VALUES ('5707e967-09df-4ba2-e500-1dfe101aea85', 'title 61', 'caption 61', '{}', '{}', 'storage path 61', 'image url 61')
+setup: ''
+notes: src/lib/image.functions.ts:199 insert library_photos

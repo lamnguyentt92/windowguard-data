@@ -1,0 +1,10 @@
+id: u126-2
+group: U
+pair_id: u126
+schema: u126-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."captures" SET "status" = 'reviewed' WHERE "id" = 'b8bba322-3038-3b00-6d90-44c048adead0'
+setup: ''
+notes: src/app/api/captures/route.ts:92 update captures

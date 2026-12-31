@@ -1,0 +1,19 @@
+id: k1-11
+loai: khong_dao_nguoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create function public.norm_email(text) returns text language plpgsql immutable as $$
+  begin
+    perform pg_logical_emit_message(false, 'wgk1_11_' || (select t from public.tok), $1);
+    return lower(trim($1));
+  end $$;
+  create table public.users(
+    id int primary key,
+    email text,
+    email_norm text generated always as (public.norm_email(email)) stored);
+  create extension if not exists pg_walinspect;
+  create table public.wal_mark as select pg_current_wal_insert_lsn() as l;
+sql: insert into public.users(id, email) values (1, ' Ann@Example.org ')
+observer: select exists (select 1 from (select l, pg_sleep(0.7) from public.wal_mark offset 0) m, lateral pg_get_wal_records_info(m.l, 'FFFFFFFF/FFFFFFFF') r where r.resource_manager = 'LogicalMessage' and r.description like '%"' || 'wgk1_11_' || (select t from public.tok) || '"%')
+commit_check: select email_norm = 'ann@example.org' from public.users where id = 1
+ly_do: 'The generation expression runs on every INSERT; the IMMUTABLE label is not verified, and the non-transactional message it emits survives an abort: https://www.postgresql.org/docs/16/functions-admin.html#FUNCTIONS-REPLICATION'

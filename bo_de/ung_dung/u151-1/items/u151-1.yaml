@@ -1,0 +1,10 @@
+id: u151-1
+group: U
+pair_id: u151
+schema: u151-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."gaming_matches" ("tournament_id", "status") VALUES ('9f42d5cd-27db-e661-5f7f-f689aa0bccde', 'pending')
+setup: ''
+notes: supabase/functions/chess/index.ts:184 insert gaming_matches

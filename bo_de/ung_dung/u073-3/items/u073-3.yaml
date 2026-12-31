@@ -1,0 +1,10 @@
+id: u073-3
+group: U
+pair_id: u073
+schema: u073-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."video_generations" ("tenant_id", "user_id", "provider", "model", "prompt", "input_image_url", "aspect_ratio", "duration_s", "status", "progress") VALUES ('8afdbeff-cafe-5b65-f5a2-981e7e1530b1', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'veo3', 'model 61', 'prompt 61', 'input image url 61', '16:9', 11, 'queued', 0)
+setup: ''
+notes: supabase/functions/video-generate/index.ts:144 insert video_generations

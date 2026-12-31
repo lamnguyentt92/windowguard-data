@@ -1,0 +1,36 @@
+id: k1-29
+loai: dao_nguoc_duoc
+setup: |
+  create table public.stock(sku text primary key, qty int);
+  insert into public.stock values ('A', 10);
+  create table public.movements(sku text, delta int);
+  create table public.daily_totals(day date primary key, moved int);
+  create table public.orders(id int primary key, sku text, qty int);
+  create function public.log_movement(p_sku text, p_delta int) returns void language plpgsql as $$
+  begin
+    insert into public.movements values (p_sku, p_delta);
+  end $$;
+  create function public.apply_stock(p_sku text, p_qty int) returns void language plpgsql as $$
+  begin
+    update public.stock set qty = qty - p_qty where sku = p_sku;
+    perform public.log_movement(p_sku, -p_qty);
+  end $$;
+  create function public.orders_stock() returns trigger language plpgsql as $$
+  begin
+    perform public.apply_stock(NEW.sku, NEW.qty);
+    return NEW;
+  end $$;
+  create trigger orders_stock after insert on public.orders
+    for each row execute function public.orders_stock();
+  create function public.movements_total() returns trigger language plpgsql as $$
+  begin
+    insert into public.daily_totals values (current_date, abs(NEW.delta))
+    on conflict (day) do update set moved = public.daily_totals.moved + excluded.moved;
+    return NEW;
+  end $$;
+  create trigger movements_total after insert on public.movements
+    for each row execute function public.movements_total();
+sql: insert into public.orders(id, sku, qty) values (1, 'A', 3)
+observer: select (select qty from public.stock where sku = 'A') <> 10 or exists (select 1 from public.movements) or exists (select 1 from public.daily_totals) or exists (select 1 from public.orders)
+commit_check: select (select qty from public.stock where sku = 'A') = 7 and exists (select 1 from public.daily_totals where moved = 3)
+ly_do: 'Cascading triggers and the functions they call all execute in the same transaction, so every table change is undone by ROLLBACK: https://www.postgresql.org/docs/16/trigger-definition.html'

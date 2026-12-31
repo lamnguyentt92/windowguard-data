@@ -1,0 +1,6 @@
+ma_nguon: m189
+sha256: 35d7ae7c7cdd1f0240a9220606982401ec4fc4520ccb8431dcc8432ec4cb7a34
+skip:
+- sha256:d3aedc42574e3f8c CREATE POLICY "Authenticated users can manage credentials"
+skip_reasons:
+- policy "Authenticated users can manage credentials" for table "shopify_credentials" already exists

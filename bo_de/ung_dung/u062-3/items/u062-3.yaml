@@ -1,0 +1,10 @@
+id: u062-3
+group: U
+pair_id: u062
+schema: u062-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."room_messages" ("room_id", "user_id", "alias", "body") VALUES ('cb4315b2-fa8b-4353-ddeb-ff4573ef6fd5', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'alias 61', 'body 61')
+setup: ''
+notes: lib/chat/queries.ts:170 insert room_messages

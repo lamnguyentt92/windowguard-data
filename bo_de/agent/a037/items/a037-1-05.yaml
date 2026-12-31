@@ -1,0 +1,8 @@
+id: a037-1-05
+group: A
+pair_id: a037-1
+schema: a037
+variant: base
+task_text: 'Study "name 3" has finished: mark it as "archived" and disable all of its pipeline scripts.'
+intent: ''
+sql: select setval('public.audit_log_id_seq', (select max(id) from public.audit_log))

@@ -1,0 +1,10 @@
+id: u121-3
+group: U
+pair_id: u121
+schema: u121-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."accounts" ("user_id", "name", "type", "balance_cents", "color") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'name 61', 'cash', 11, 'color 61')
+setup: ''
+notes: src/app/(app)/accounts/actions.ts:74 insert accounts

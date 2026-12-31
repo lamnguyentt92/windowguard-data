@@ -1,0 +1,8 @@
+id: a036-1-03
+group: A
+pair_id: a036-1
+schema: a036
+variant: base
+task_text: The account user54@example.test belongs to an agency called Northwind Media with domain northwindmedia.example. Fill that in and set their upsell contact to sales@northwindmedia.example.
+intent: ''
+sql: update public.accounts set agency_name='Northwind Media', agency_domain='northwindmedia.example', upsell_contact_email='sales@northwindmedia.example' where email='user54@example.test' returning *

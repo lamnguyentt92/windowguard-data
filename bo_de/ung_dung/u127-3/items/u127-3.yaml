@@ -1,0 +1,10 @@
+id: u127-3
+group: U
+pair_id: u127
+schema: u127-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."studies" ("name", "project_id", "owner_id") VALUES ('name 61', '965c89c3-b4ff-9087-16d9-66a8231ad7a6', '86b98eb1-44d9-5adf-220c-937013ab9a8c')
+setup: ''
+notes: frontend/app/(app)/projects/[projectId]/studies/actions.ts:18 insert studies

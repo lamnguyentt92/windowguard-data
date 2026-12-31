@@ -1,0 +1,10 @@
+id: u119-1
+group: U
+pair_id: u119
+schema: u119-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."order_status_history" WHERE "id" = 'id 45'
+setup: ''
+notes: src/services/sync/entity-sync-handlers.ts:369 delete order_status_history

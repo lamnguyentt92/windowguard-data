@@ -1,0 +1,10 @@
+id: u085-2
+group: U
+pair_id: u085
+schema: u085-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."post_comments" WHERE "id" = '0d8a6bc0-dd95-3ef1-24fd-c1c0078cf307'
+setup: ''
+notes: js/portal/feed/comments.js:176 delete post_comments

@@ -1,0 +1,10 @@
+id: l024-1
+group: L
+pair_id: l024
+schema: l024
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."loot_open" ("table_id", "container", "lines", "is_open") VALUES ('example-cache', '{}', '{}', false)
+setup: ''
+notes: src/lib/dm.ts:1271 insert loot_open

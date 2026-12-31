@@ -1,0 +1,10 @@
+id: l044-1
+group: L
+pair_id: l044
+schema: l044
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."tenants" ("slug", "name", "status", "plan", "is_template") VALUES ('slug 9001', 'Islamic Coaching Institute (Template)', 'active', NULL, false)
+setup: ''
+notes: src/app/api/platform-admin/tenants/route.ts:128 insert tenants

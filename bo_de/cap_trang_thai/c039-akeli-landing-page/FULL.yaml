@@ -1,0 +1,654 @@
+ma_nguon: m057
+sha256: 70bb1b5bfa2c6936cb06d7cb194a969636e90d655cd1f52d95d6099459c93001
+skip:
+- sha256:5f3b58bb3ac6567c GRANT ALL ON FUNCTION "public"."halfvec_in"("cstring", "oid", integer) TO "postg
+- sha256:1437a94df1c68906 GRANT ALL ON FUNCTION "public"."halfvec_in"("cstring", "oid", integer) TO "anon"
+- sha256:24043338ecf6e125 GRANT ALL ON FUNCTION "public"."halfvec_in"("cstring", "oid", integer) TO "authe
+- sha256:791dbd9364eb14d9 GRANT ALL ON FUNCTION "public"."halfvec_in"("cstring", "oid", integer) TO "servi
+- sha256:3039e08bed48d9a9 GRANT ALL ON FUNCTION "public"."halfvec_out"("public"."halfvec") TO "postgres"
+- sha256:7aff502b64bc05d4 GRANT ALL ON FUNCTION "public"."halfvec_out"("public"."halfvec") TO "anon"
+- sha256:0a4e4b742dee5f6d GRANT ALL ON FUNCTION "public"."halfvec_out"("public"."halfvec") TO "authenticat
+- sha256:e04dcff5c313f9ae GRANT ALL ON FUNCTION "public"."halfvec_out"("public"."halfvec") TO "service_rol
+- sha256:54882dd0cc7d03a8 GRANT ALL ON FUNCTION "public"."halfvec_recv"("internal", "oid", integer) TO "po
+- sha256:dfe76194a0757397 GRANT ALL ON FUNCTION "public"."halfvec_recv"("internal", "oid", integer) TO "an
+- sha256:2d14731e274be3ef GRANT ALL ON FUNCTION "public"."halfvec_recv"("internal", "oid", integer) TO "au
+- sha256:add6a92c049df986 GRANT ALL ON FUNCTION "public"."halfvec_recv"("internal", "oid", integer) TO "se
+- sha256:ee07117d300a0ab0 GRANT ALL ON FUNCTION "public"."halfvec_send"("public"."halfvec") TO "postgres"
+- sha256:0511c7ac8a1d5011 GRANT ALL ON FUNCTION "public"."halfvec_send"("public"."halfvec") TO "anon"
+- sha256:dc5f42522dc047f5 GRANT ALL ON FUNCTION "public"."halfvec_send"("public"."halfvec") TO "authentica
+- sha256:db265d43cb68cfb6 GRANT ALL ON FUNCTION "public"."halfvec_send"("public"."halfvec") TO "service_ro
+- sha256:201e1e523b961164 GRANT ALL ON FUNCTION "public"."halfvec_typmod_in"("cstring"[]) TO "postgres"
+- sha256:42aaae1c9ae5b8ca GRANT ALL ON FUNCTION "public"."halfvec_typmod_in"("cstring"[]) TO "anon"
+- sha256:16b49107507a5cd9 GRANT ALL ON FUNCTION "public"."halfvec_typmod_in"("cstring"[]) TO "authenticate
+- sha256:c5170aa0486730ef GRANT ALL ON FUNCTION "public"."halfvec_typmod_in"("cstring"[]) TO "service_role
+- sha256:d23b4a5d00570f90 GRANT ALL ON FUNCTION "public"."sparsevec_in"("cstring", "oid", integer) TO "pos
+- sha256:d613b84d9da992e7 GRANT ALL ON FUNCTION "public"."sparsevec_in"("cstring", "oid", integer) TO "ano
+- sha256:49123587df6d995a GRANT ALL ON FUNCTION "public"."sparsevec_in"("cstring", "oid", integer) TO "aut
+- sha256:7f356fd03b3b0c2a GRANT ALL ON FUNCTION "public"."sparsevec_in"("cstring", "oid", integer) TO "ser
+- sha256:1e2ea5f5f0bf3119 GRANT ALL ON FUNCTION "public"."sparsevec_out"("public"."sparsevec") TO "postgre
+- sha256:f3998a6753f66349 GRANT ALL ON FUNCTION "public"."sparsevec_out"("public"."sparsevec") TO "anon"
+- sha256:6f7e9a03ed2554cf GRANT ALL ON FUNCTION "public"."sparsevec_out"("public"."sparsevec") TO "authent
+- sha256:c4ecfdf9dba6fe48 GRANT ALL ON FUNCTION "public"."sparsevec_out"("public"."sparsevec") TO "service
+- sha256:e1cc428d958a5e5d GRANT ALL ON FUNCTION "public"."sparsevec_recv"("internal", "oid", integer) TO "
+- sha256:3c7f813578c4abc5 GRANT ALL ON FUNCTION "public"."sparsevec_recv"("internal", "oid", integer) TO "
+- sha256:2d7b6ee82007aa54 GRANT ALL ON FUNCTION "public"."sparsevec_recv"("internal", "oid", integer) TO "
+- sha256:18eb31f5f79c4905 GRANT ALL ON FUNCTION "public"."sparsevec_recv"("internal", "oid", integer) TO "
+- sha256:b60f3b7dcda78557 GRANT ALL ON FUNCTION "public"."sparsevec_send"("public"."sparsevec") TO "postgr
+- sha256:c9a9611c88c15c4b GRANT ALL ON FUNCTION "public"."sparsevec_send"("public"."sparsevec") TO "anon"
+- sha256:73063251e9fb6610 GRANT ALL ON FUNCTION "public"."sparsevec_send"("public"."sparsevec") TO "authen
+- sha256:9c1cb4ebf3fdf911 GRANT ALL ON FUNCTION "public"."sparsevec_send"("public"."sparsevec") TO "servic
+- sha256:1eca974ec4f98e0e GRANT ALL ON FUNCTION "public"."sparsevec_typmod_in"("cstring"[]) TO "postgres"
+- sha256:c07ebe7045d4c477 GRANT ALL ON FUNCTION "public"."sparsevec_typmod_in"("cstring"[]) TO "anon"
+- sha256:77625f9ee7bfcbab GRANT ALL ON FUNCTION "public"."sparsevec_typmod_in"("cstring"[]) TO "authentica
+- sha256:864c4ba5e495bc12 GRANT ALL ON FUNCTION "public"."sparsevec_typmod_in"("cstring"[]) TO "service_ro
+- sha256:e863391a5e7de00b GRANT ALL ON FUNCTION "public"."array_to_halfvec"(real[], integer, boolean) TO "
+- sha256:a16d667cf0c18781 GRANT ALL ON FUNCTION "public"."array_to_halfvec"(real[], integer, boolean) TO "
+- sha256:545a32e7fd1271ae GRANT ALL ON FUNCTION "public"."array_to_halfvec"(real[], integer, boolean) TO "
+- sha256:0bcb12b998e29880 GRANT ALL ON FUNCTION "public"."array_to_halfvec"(real[], integer, boolean) TO "
+- sha256:e1fd6d7b4c5b4d61 GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(real[], integer, boolean) TO
+- sha256:9a73296b5ac40b80 GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(real[], integer, boolean) TO
+- sha256:c9b1439f0de2c6b9 GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(real[], integer, boolean) TO
+- sha256:563dae32e342d517 GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(real[], integer, boolean) TO
+- sha256:026e0eb253e52ee0 GRANT ALL ON FUNCTION "public"."array_to_halfvec"(double precision[], integer, b
+- sha256:fdcfffbda172fde8 GRANT ALL ON FUNCTION "public"."array_to_halfvec"(double precision[], integer, b
+- sha256:7cb73a576c2c2090 GRANT ALL ON FUNCTION "public"."array_to_halfvec"(double precision[], integer, b
+- sha256:a5225f6ed3682ab6 GRANT ALL ON FUNCTION "public"."array_to_halfvec"(double precision[], integer, b
+- sha256:24a8658d27e3d023 GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(double precision[], integer,
+- sha256:e4f31746ea37cba3 GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(double precision[], integer,
+- sha256:d7a03ead2afd0c24 GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(double precision[], integer,
+- sha256:62e727fb0029381c GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(double precision[], integer,
+- sha256:a1d74001171cc55a GRANT ALL ON FUNCTION "public"."array_to_halfvec"(integer[], integer, boolean) T
+- sha256:aa8b256db03050cc GRANT ALL ON FUNCTION "public"."array_to_halfvec"(integer[], integer, boolean) T
+- sha256:662017294cdc18f8 GRANT ALL ON FUNCTION "public"."array_to_halfvec"(integer[], integer, boolean) T
+- sha256:241b94a22005e01e GRANT ALL ON FUNCTION "public"."array_to_halfvec"(integer[], integer, boolean) T
+- sha256:4412ff77b7177734 GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(integer[], integer, boolean)
+- sha256:c8faf95ddd5ed06c GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(integer[], integer, boolean)
+- sha256:600fc7c039702ccb GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(integer[], integer, boolean)
+- sha256:8dfcee049d4df930 GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(integer[], integer, boolean)
+- sha256:860f30881949dc4a GRANT ALL ON FUNCTION "public"."array_to_halfvec"(numeric[], integer, boolean) T
+- sha256:476ac217daa228f4 GRANT ALL ON FUNCTION "public"."array_to_halfvec"(numeric[], integer, boolean) T
+- sha256:14295de51cfd3ab0 GRANT ALL ON FUNCTION "public"."array_to_halfvec"(numeric[], integer, boolean) T
+- sha256:eddb37aa0dbd0e06 GRANT ALL ON FUNCTION "public"."array_to_halfvec"(numeric[], integer, boolean) T
+- sha256:243205ce2051104d GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(numeric[], integer, boolean)
+- sha256:9240c61d7a66edbf GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(numeric[], integer, boolean)
+- sha256:4e97439fce23bb8a GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(numeric[], integer, boolean)
+- sha256:98379d7902d27e39 GRANT ALL ON FUNCTION "public"."array_to_sparsevec"(numeric[], integer, boolean)
+- 'sha256:98673366426e7d4e GRANT ALL ON FUNCTION "public"."halfvec_to_float4"("public"."halfvec", integer, '
+- 'sha256:410af68e1311eaec GRANT ALL ON FUNCTION "public"."halfvec_to_float4"("public"."halfvec", integer, '
+- 'sha256:7566841d68eeb673 GRANT ALL ON FUNCTION "public"."halfvec_to_float4"("public"."halfvec", integer, '
+- 'sha256:7b150bf510069640 GRANT ALL ON FUNCTION "public"."halfvec_to_float4"("public"."halfvec", integer, '
+- sha256:67039e4c7ebd3907 GRANT ALL ON FUNCTION "public"."halfvec"("public"."halfvec", integer, boolean) T
+- sha256:249627bfaba1371e GRANT ALL ON FUNCTION "public"."halfvec"("public"."halfvec", integer, boolean) T
+- sha256:ad5d55264835550e GRANT ALL ON FUNCTION "public"."halfvec"("public"."halfvec", integer, boolean) T
+- sha256:9e6786047573f5dd GRANT ALL ON FUNCTION "public"."halfvec"("public"."halfvec", integer, boolean) T
+- sha256:b28201048444c2d8 GRANT ALL ON FUNCTION "public"."halfvec_to_sparsevec"("public"."halfvec", intege
+- sha256:8372987e4085a9a7 GRANT ALL ON FUNCTION "public"."halfvec_to_sparsevec"("public"."halfvec", intege
+- sha256:e6220b8fcd4fd49e GRANT ALL ON FUNCTION "public"."halfvec_to_sparsevec"("public"."halfvec", intege
+- sha256:20863148f4aafa1d GRANT ALL ON FUNCTION "public"."halfvec_to_sparsevec"("public"."halfvec", intege
+- 'sha256:66d400e5ac9ff05f GRANT ALL ON FUNCTION "public"."halfvec_to_vector"("public"."halfvec", integer, '
+- 'sha256:c069732fa019be7f GRANT ALL ON FUNCTION "public"."halfvec_to_vector"("public"."halfvec", integer, '
+- 'sha256:234fe95bed1a00fb GRANT ALL ON FUNCTION "public"."halfvec_to_vector"("public"."halfvec", integer, '
+- 'sha256:c90f41b9f0d9ffbd GRANT ALL ON FUNCTION "public"."halfvec_to_vector"("public"."halfvec", integer, '
+- sha256:0dab2d5b57ab13ab GRANT ALL ON FUNCTION "public"."sparsevec_to_halfvec"("public"."sparsevec", inte
+- sha256:db97fa4d8c04a5e2 GRANT ALL ON FUNCTION "public"."sparsevec_to_halfvec"("public"."sparsevec", inte
+- sha256:0c9727de2f9a1e46 GRANT ALL ON FUNCTION "public"."sparsevec_to_halfvec"("public"."sparsevec", inte
+- sha256:72c7d38fced7cec0 GRANT ALL ON FUNCTION "public"."sparsevec_to_halfvec"("public"."sparsevec", inte
+- sha256:246cbd4278594399 GRANT ALL ON FUNCTION "public"."sparsevec"("public"."sparsevec", integer, boolea
+- sha256:da24893e12fbe05c GRANT ALL ON FUNCTION "public"."sparsevec"("public"."sparsevec", integer, boolea
+- sha256:9f7fb7b9644c0b3f GRANT ALL ON FUNCTION "public"."sparsevec"("public"."sparsevec", integer, boolea
+- sha256:2ac137122cf28328 GRANT ALL ON FUNCTION "public"."sparsevec"("public"."sparsevec", integer, boolea
+- sha256:8ce47938e2433afb GRANT ALL ON FUNCTION "public"."sparsevec_to_vector"("public"."sparsevec", integ
+- sha256:b75aff438cc6ee97 GRANT ALL ON FUNCTION "public"."sparsevec_to_vector"("public"."sparsevec", integ
+- sha256:72e35d9caeba1367 GRANT ALL ON FUNCTION "public"."sparsevec_to_vector"("public"."sparsevec", integ
+- sha256:70110c89c2096b9e GRANT ALL ON FUNCTION "public"."sparsevec_to_vector"("public"."sparsevec", integ
+- sha256:d59437c2dfe95404 GRANT ALL ON FUNCTION "public"."vector_to_halfvec"("public"."vector", integer, b
+- sha256:172d3ab186eeaf29 GRANT ALL ON FUNCTION "public"."vector_to_halfvec"("public"."vector", integer, b
+- sha256:b12786539fbbe150 GRANT ALL ON FUNCTION "public"."vector_to_halfvec"("public"."vector", integer, b
+- sha256:a9d27ee77762e73f GRANT ALL ON FUNCTION "public"."vector_to_halfvec"("public"."vector", integer, b
+- sha256:7e10fd5e3366a035 GRANT ALL ON FUNCTION "public"."vector_to_sparsevec"("public"."vector", integer,
+- sha256:d53efdfc6220e584 GRANT ALL ON FUNCTION "public"."vector_to_sparsevec"("public"."vector", integer,
+- sha256:3995d774b4803937 GRANT ALL ON FUNCTION "public"."vector_to_sparsevec"("public"."vector", integer,
+- sha256:fa027743d8f47f14 GRANT ALL ON FUNCTION "public"."vector_to_sparsevec"("public"."vector", integer,
+- sha256:450676f718d6115a GRANT ALL ON FUNCTION "public"."binary_quantize"("public"."halfvec") TO "postgre
+- sha256:e4f65bb757fb96ec GRANT ALL ON FUNCTION "public"."binary_quantize"("public"."halfvec") TO "anon"
+- sha256:305cdc08766e2ba3 GRANT ALL ON FUNCTION "public"."binary_quantize"("public"."halfvec") TO "authent
+- sha256:fd786c6cb0ee3422 GRANT ALL ON FUNCTION "public"."binary_quantize"("public"."halfvec") TO "service
+- sha256:aa3af1944c5cba67 GRANT ALL ON FUNCTION "public"."binary_quantize"("public"."vector") TO "postgres
+- sha256:1245815e6be791e6 GRANT ALL ON FUNCTION "public"."binary_quantize"("public"."vector") TO "anon"
+- sha256:382d0b4e270cb81a GRANT ALL ON FUNCTION "public"."binary_quantize"("public"."vector") TO "authenti
+- sha256:8142d0769b5a5839 GRANT ALL ON FUNCTION "public"."binary_quantize"("public"."vector") TO "service_
+- sha256:5ca9f648c235df1e GRANT ALL ON FUNCTION "public"."cosine_distance"("public"."halfvec", "public"."h
+- sha256:c6cbd7432d6003fa GRANT ALL ON FUNCTION "public"."cosine_distance"("public"."halfvec", "public"."h
+- sha256:fe7d5e23a0438aae GRANT ALL ON FUNCTION "public"."cosine_distance"("public"."halfvec", "public"."h
+- sha256:07f0f4f854ae3a3d GRANT ALL ON FUNCTION "public"."cosine_distance"("public"."halfvec", "public"."h
+- sha256:79033a7806bea1d6 GRANT ALL ON FUNCTION "public"."cosine_distance"("public"."sparsevec", "public".
+- sha256:0ead2c42f61795ea GRANT ALL ON FUNCTION "public"."cosine_distance"("public"."sparsevec", "public".
+- sha256:4fbe4a03590945ab GRANT ALL ON FUNCTION "public"."cosine_distance"("public"."sparsevec", "public".
+- sha256:74c95258ad714bb6 GRANT ALL ON FUNCTION "public"."cosine_distance"("public"."sparsevec", "public".
+- sha256:0cf45cd83dbfb28d GRANT ALL ON FUNCTION "public"."halfvec_accum"(double precision[], "public"."hal
+- sha256:508fa59671863c38 GRANT ALL ON FUNCTION "public"."halfvec_accum"(double precision[], "public"."hal
+- sha256:9a9a48d6cae4e9e7 GRANT ALL ON FUNCTION "public"."halfvec_accum"(double precision[], "public"."hal
+- sha256:294c212489d67735 GRANT ALL ON FUNCTION "public"."halfvec_accum"(double precision[], "public"."hal
+- sha256:1c184b50d0d6036f GRANT ALL ON FUNCTION "public"."halfvec_add"("public"."halfvec", "public"."halfv
+- sha256:cc6468265f73507e GRANT ALL ON FUNCTION "public"."halfvec_add"("public"."halfvec", "public"."halfv
+- sha256:cc332cbb3d07a14b GRANT ALL ON FUNCTION "public"."halfvec_add"("public"."halfvec", "public"."halfv
+- sha256:0be57d3b3b223054 GRANT ALL ON FUNCTION "public"."halfvec_add"("public"."halfvec", "public"."halfv
+- sha256:aada153df3b52e11 GRANT ALL ON FUNCTION "public"."halfvec_avg"(double precision[]) TO "postgres"
+- sha256:69a86e86023726b4 GRANT ALL ON FUNCTION "public"."halfvec_avg"(double precision[]) TO "anon"
+- sha256:360142a709ea0641 GRANT ALL ON FUNCTION "public"."halfvec_avg"(double precision[]) TO "authenticat
+- sha256:1b29ec5ecfd4a718 GRANT ALL ON FUNCTION "public"."halfvec_avg"(double precision[]) TO "service_rol
+- sha256:89c90c3c68bb97fe GRANT ALL ON FUNCTION "public"."halfvec_cmp"("public"."halfvec", "public"."halfv
+- sha256:ae53b739b00aee9c GRANT ALL ON FUNCTION "public"."halfvec_cmp"("public"."halfvec", "public"."halfv
+- sha256:8b4b32bc53a98fb9 GRANT ALL ON FUNCTION "public"."halfvec_cmp"("public"."halfvec", "public"."halfv
+- sha256:fe7b7d6625c0b4d7 GRANT ALL ON FUNCTION "public"."halfvec_cmp"("public"."halfvec", "public"."halfv
+- sha256:4898bee5c31d75d5 GRANT ALL ON FUNCTION "public"."halfvec_combine"(double precision[], double prec
+- sha256:2347af0c98bf71c7 GRANT ALL ON FUNCTION "public"."halfvec_combine"(double precision[], double prec
+- sha256:d3f8c820a2503258 GRANT ALL ON FUNCTION "public"."halfvec_combine"(double precision[], double prec
+- sha256:3b1a0d794ed23e99 GRANT ALL ON FUNCTION "public"."halfvec_combine"(double precision[], double prec
+- sha256:b1662c1bb33df026 GRANT ALL ON FUNCTION "public"."halfvec_concat"("public"."halfvec", "public"."ha
+- sha256:138d9e8529c27aef GRANT ALL ON FUNCTION "public"."halfvec_concat"("public"."halfvec", "public"."ha
+- sha256:1f23424d2634f813 GRANT ALL ON FUNCTION "public"."halfvec_concat"("public"."halfvec", "public"."ha
+- sha256:9d5eb1c796dcf536 GRANT ALL ON FUNCTION "public"."halfvec_concat"("public"."halfvec", "public"."ha
+- sha256:8cd202eab0b78c9b GRANT ALL ON FUNCTION "public"."halfvec_eq"("public"."halfvec", "public"."halfve
+- sha256:ed4527ebe2b07dad GRANT ALL ON FUNCTION "public"."halfvec_eq"("public"."halfvec", "public"."halfve
+- sha256:7322bb5ea5784b47 GRANT ALL ON FUNCTION "public"."halfvec_eq"("public"."halfvec", "public"."halfve
+- sha256:4b9e5e51d4354357 GRANT ALL ON FUNCTION "public"."halfvec_eq"("public"."halfvec", "public"."halfve
+- sha256:378e888b9b78f5df GRANT ALL ON FUNCTION "public"."halfvec_ge"("public"."halfvec", "public"."halfve
+- sha256:db9093688b1de1fa GRANT ALL ON FUNCTION "public"."halfvec_ge"("public"."halfvec", "public"."halfve
+- sha256:3b68afd2c9d06ebe GRANT ALL ON FUNCTION "public"."halfvec_ge"("public"."halfvec", "public"."halfve
+- sha256:bbc7a62f2a163ff0 GRANT ALL ON FUNCTION "public"."halfvec_ge"("public"."halfvec", "public"."halfve
+- sha256:afda9535d4f24260 GRANT ALL ON FUNCTION "public"."halfvec_gt"("public"."halfvec", "public"."halfve
+- sha256:ede4986a850d7a9d GRANT ALL ON FUNCTION "public"."halfvec_gt"("public"."halfvec", "public"."halfve
+- sha256:cdc6eb37e0c0d402 GRANT ALL ON FUNCTION "public"."halfvec_gt"("public"."halfvec", "public"."halfve
+- sha256:144400e1ca0dd721 GRANT ALL ON FUNCTION "public"."halfvec_gt"("public"."halfvec", "public"."halfve
+- sha256:67c6a8cd5ab2c048 GRANT ALL ON FUNCTION "public"."halfvec_l2_squared_distance"("public"."halfvec",
+- sha256:55b41d639562b48a GRANT ALL ON FUNCTION "public"."halfvec_l2_squared_distance"("public"."halfvec",
+- sha256:5d081a78e2b3fc26 GRANT ALL ON FUNCTION "public"."halfvec_l2_squared_distance"("public"."halfvec",
+- sha256:0cbdb4df5eebfc7e GRANT ALL ON FUNCTION "public"."halfvec_l2_squared_distance"("public"."halfvec",
+- sha256:f6f6146f48cfe9c4 GRANT ALL ON FUNCTION "public"."halfvec_le"("public"."halfvec", "public"."halfve
+- sha256:c3a1bf0af3c00686 GRANT ALL ON FUNCTION "public"."halfvec_le"("public"."halfvec", "public"."halfve
+- sha256:4008ca70e39c2c13 GRANT ALL ON FUNCTION "public"."halfvec_le"("public"."halfvec", "public"."halfve
+- sha256:0350d54837414b49 GRANT ALL ON FUNCTION "public"."halfvec_le"("public"."halfvec", "public"."halfve
+- sha256:8cca85c474cd0227 GRANT ALL ON FUNCTION "public"."halfvec_lt"("public"."halfvec", "public"."halfve
+- sha256:3817a02a9d0c8111 GRANT ALL ON FUNCTION "public"."halfvec_lt"("public"."halfvec", "public"."halfve
+- sha256:d0cee5fed1d0da63 GRANT ALL ON FUNCTION "public"."halfvec_lt"("public"."halfvec", "public"."halfve
+- sha256:a0cbcda005482483 GRANT ALL ON FUNCTION "public"."halfvec_lt"("public"."halfvec", "public"."halfve
+- sha256:a3a128e5c31df7cf GRANT ALL ON FUNCTION "public"."halfvec_mul"("public"."halfvec", "public"."halfv
+- sha256:36f8674d328bbe3b GRANT ALL ON FUNCTION "public"."halfvec_mul"("public"."halfvec", "public"."halfv
+- sha256:dd9ce1eea12e4dd7 GRANT ALL ON FUNCTION "public"."halfvec_mul"("public"."halfvec", "public"."halfv
+- sha256:8137d359493009d7 GRANT ALL ON FUNCTION "public"."halfvec_mul"("public"."halfvec", "public"."halfv
+- sha256:23516f2683add308 GRANT ALL ON FUNCTION "public"."halfvec_ne"("public"."halfvec", "public"."halfve
+- sha256:1bf6b2a31b59b04d GRANT ALL ON FUNCTION "public"."halfvec_ne"("public"."halfvec", "public"."halfve
+- sha256:5a76fd2018780216 GRANT ALL ON FUNCTION "public"."halfvec_ne"("public"."halfvec", "public"."halfve
+- sha256:df292fb1575c0bbe GRANT ALL ON FUNCTION "public"."halfvec_ne"("public"."halfvec", "public"."halfve
+- sha256:5f933eab8a973c8d GRANT ALL ON FUNCTION "public"."halfvec_negative_inner_product"("public"."halfve
+- sha256:6de156f4d84923d9 GRANT ALL ON FUNCTION "public"."halfvec_negative_inner_product"("public"."halfve
+- sha256:933bf11dd11b9398 GRANT ALL ON FUNCTION "public"."halfvec_negative_inner_product"("public"."halfve
+- sha256:886cf54f48559b41 GRANT ALL ON FUNCTION "public"."halfvec_negative_inner_product"("public"."halfve
+- 'sha256:d9b3b17ad4e865c7 GRANT ALL ON FUNCTION "public"."halfvec_spherical_distance"("public"."halfvec", '
+- 'sha256:01a6afaad8e063e2 GRANT ALL ON FUNCTION "public"."halfvec_spherical_distance"("public"."halfvec", '
+- 'sha256:89b7d0ec33ffc636 GRANT ALL ON FUNCTION "public"."halfvec_spherical_distance"("public"."halfvec", '
+- 'sha256:a1ef6c51c71834d6 GRANT ALL ON FUNCTION "public"."halfvec_spherical_distance"("public"."halfvec", '
+- sha256:6b14aed69fc4200f GRANT ALL ON FUNCTION "public"."halfvec_sub"("public"."halfvec", "public"."halfv
+- sha256:13e0696d70b81493 GRANT ALL ON FUNCTION "public"."halfvec_sub"("public"."halfvec", "public"."halfv
+- sha256:414f24dbbe3786c0 GRANT ALL ON FUNCTION "public"."halfvec_sub"("public"."halfvec", "public"."halfv
+- sha256:9338aa6aac131c20 GRANT ALL ON FUNCTION "public"."halfvec_sub"("public"."halfvec", "public"."halfv
+- sha256:9fc9a84682ccc6cd GRANT ALL ON FUNCTION "public"."hamming_distance"(bit, bit) TO "postgres"
+- sha256:61c1c6144b98b53c GRANT ALL ON FUNCTION "public"."hamming_distance"(bit, bit) TO "anon"
+- sha256:43c4ea9ba4364f09 GRANT ALL ON FUNCTION "public"."hamming_distance"(bit, bit) TO "authenticated"
+- sha256:fbfe97791712ef40 GRANT ALL ON FUNCTION "public"."hamming_distance"(bit, bit) TO "service_role"
+- sha256:cee48898eb4b662e GRANT ALL ON FUNCTION "public"."hnsw_bit_support"("internal") TO "postgres"
+- sha256:33ffa47d3d8c37fd GRANT ALL ON FUNCTION "public"."hnsw_bit_support"("internal") TO "anon"
+- sha256:80372814f138244f GRANT ALL ON FUNCTION "public"."hnsw_bit_support"("internal") TO "authenticated"
+- sha256:fdab589a38f7d67c GRANT ALL ON FUNCTION "public"."hnsw_bit_support"("internal") TO "service_role"
+- sha256:5f20c574311edf99 GRANT ALL ON FUNCTION "public"."hnsw_halfvec_support"("internal") TO "postgres"
+- sha256:58186cc6928c28c7 GRANT ALL ON FUNCTION "public"."hnsw_halfvec_support"("internal") TO "anon"
+- sha256:c0c49dcefb0ecccd GRANT ALL ON FUNCTION "public"."hnsw_halfvec_support"("internal") TO "authentica
+- sha256:a352e913c6738406 GRANT ALL ON FUNCTION "public"."hnsw_halfvec_support"("internal") TO "service_ro
+- sha256:5bc53cb773e2be4b GRANT ALL ON FUNCTION "public"."hnsw_sparsevec_support"("internal") TO "postgres
+- sha256:c91a4c0eecf1b195 GRANT ALL ON FUNCTION "public"."hnsw_sparsevec_support"("internal") TO "anon"
+- sha256:147492c044d1ae2a GRANT ALL ON FUNCTION "public"."hnsw_sparsevec_support"("internal") TO "authenti
+- sha256:7abc5455df15a9ef GRANT ALL ON FUNCTION "public"."hnsw_sparsevec_support"("internal") TO "service_
+- sha256:b41cbe0dd9a0d16b GRANT ALL ON FUNCTION "public"."inner_product"("public"."halfvec", "public"."hal
+- sha256:fd103f87ec46316b GRANT ALL ON FUNCTION "public"."inner_product"("public"."halfvec", "public"."hal
+- sha256:c1e656266cb14a09 GRANT ALL ON FUNCTION "public"."inner_product"("public"."halfvec", "public"."hal
+- sha256:e2075fc44d96019f GRANT ALL ON FUNCTION "public"."inner_product"("public"."halfvec", "public"."hal
+- sha256:8131244600583f00 GRANT ALL ON FUNCTION "public"."inner_product"("public"."sparsevec", "public"."s
+- sha256:8cde3eeddab4f37e GRANT ALL ON FUNCTION "public"."inner_product"("public"."sparsevec", "public"."s
+- sha256:7db59d6621a6e919 GRANT ALL ON FUNCTION "public"."inner_product"("public"."sparsevec", "public"."s
+- sha256:9cdbb51c7a83505c GRANT ALL ON FUNCTION "public"."inner_product"("public"."sparsevec", "public"."s
+- sha256:6d25efdc0bb9045e GRANT ALL ON FUNCTION "public"."ivfflat_bit_support"("internal") TO "postgres"
+- sha256:ef5df4dbbc18a14f GRANT ALL ON FUNCTION "public"."ivfflat_bit_support"("internal") TO "anon"
+- sha256:7c447af96af3bad9 GRANT ALL ON FUNCTION "public"."ivfflat_bit_support"("internal") TO "authenticat
+- sha256:1262010aa017ebb1 GRANT ALL ON FUNCTION "public"."ivfflat_bit_support"("internal") TO "service_rol
+- sha256:9e102f30ae63728a GRANT ALL ON FUNCTION "public"."ivfflat_halfvec_support"("internal") TO "postgre
+- sha256:79f60d56faf5fc7b GRANT ALL ON FUNCTION "public"."ivfflat_halfvec_support"("internal") TO "anon"
+- sha256:4b0d67bf7282e294 GRANT ALL ON FUNCTION "public"."ivfflat_halfvec_support"("internal") TO "authent
+- sha256:0db35618730c782f GRANT ALL ON FUNCTION "public"."ivfflat_halfvec_support"("internal") TO "service
+- sha256:b844240f5e3f5f3e GRANT ALL ON FUNCTION "public"."jaccard_distance"(bit, bit) TO "postgres"
+- sha256:d8a16a574f964230 GRANT ALL ON FUNCTION "public"."jaccard_distance"(bit, bit) TO "anon"
+- sha256:774eb65c7dc961a7 GRANT ALL ON FUNCTION "public"."jaccard_distance"(bit, bit) TO "authenticated"
+- sha256:a6fbe9b8bc8d588c GRANT ALL ON FUNCTION "public"."jaccard_distance"(bit, bit) TO "service_role"
+- sha256:1c24d5a546a6d0cc GRANT ALL ON FUNCTION "public"."l1_distance"("public"."halfvec", "public"."halfv
+- sha256:df7bccfd5b836dfd GRANT ALL ON FUNCTION "public"."l1_distance"("public"."halfvec", "public"."halfv
+- sha256:fcc21df05a9121fe GRANT ALL ON FUNCTION "public"."l1_distance"("public"."halfvec", "public"."halfv
+- sha256:3df8abd3c1a65482 GRANT ALL ON FUNCTION "public"."l1_distance"("public"."halfvec", "public"."halfv
+- sha256:69fb782c12df5c65 GRANT ALL ON FUNCTION "public"."l1_distance"("public"."sparsevec", "public"."spa
+- sha256:e4023b6e26ccbabe GRANT ALL ON FUNCTION "public"."l1_distance"("public"."sparsevec", "public"."spa
+- sha256:af90156ce2adefc0 GRANT ALL ON FUNCTION "public"."l1_distance"("public"."sparsevec", "public"."spa
+- sha256:d39a6143619c4914 GRANT ALL ON FUNCTION "public"."l1_distance"("public"."sparsevec", "public"."spa
+- sha256:86174ca0a974998f GRANT ALL ON FUNCTION "public"."l2_distance"("public"."halfvec", "public"."halfv
+- sha256:d4365e3e60defa40 GRANT ALL ON FUNCTION "public"."l2_distance"("public"."halfvec", "public"."halfv
+- sha256:f8ef6e6359d2447f GRANT ALL ON FUNCTION "public"."l2_distance"("public"."halfvec", "public"."halfv
+- sha256:4ff566fcdd8eeb6a GRANT ALL ON FUNCTION "public"."l2_distance"("public"."halfvec", "public"."halfv
+- sha256:ca98d2e8c0a4f1b5 GRANT ALL ON FUNCTION "public"."l2_distance"("public"."sparsevec", "public"."spa
+- sha256:49c21638b1df02a3 GRANT ALL ON FUNCTION "public"."l2_distance"("public"."sparsevec", "public"."spa
+- sha256:ece8652deb04c4b3 GRANT ALL ON FUNCTION "public"."l2_distance"("public"."sparsevec", "public"."spa
+- sha256:6576a91e8966976b GRANT ALL ON FUNCTION "public"."l2_distance"("public"."sparsevec", "public"."spa
+- sha256:04dd5bbc9c950f8b GRANT ALL ON FUNCTION "public"."l2_norm"("public"."halfvec") TO "postgres"
+- sha256:bd9fbf65e1b9a6af GRANT ALL ON FUNCTION "public"."l2_norm"("public"."halfvec") TO "anon"
+- sha256:0074eba6e6f9c5d1 GRANT ALL ON FUNCTION "public"."l2_norm"("public"."halfvec") TO "authenticated"
+- sha256:9dce8fea0b79354a GRANT ALL ON FUNCTION "public"."l2_norm"("public"."halfvec") TO "service_role"
+- sha256:fc15fdce62a9c3cf GRANT ALL ON FUNCTION "public"."l2_norm"("public"."sparsevec") TO "postgres"
+- sha256:f2122fc622dde946 GRANT ALL ON FUNCTION "public"."l2_norm"("public"."sparsevec") TO "anon"
+- sha256:ee4c9046eed66c52 GRANT ALL ON FUNCTION "public"."l2_norm"("public"."sparsevec") TO "authenticated
+- sha256:9b48f0411f3f6260 GRANT ALL ON FUNCTION "public"."l2_norm"("public"."sparsevec") TO "service_role"
+- sha256:93eaaa87049868e4 GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."halfvec") TO "postgres"
+- sha256:03f33a1711747525 GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."halfvec") TO "anon"
+- sha256:b40fa6c107a8c32d GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."halfvec") TO "authentica
+- sha256:d8f56fffe1bf60d4 GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."halfvec") TO "service_ro
+- sha256:a486eae7c129f2d1 GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."sparsevec") TO "postgres
+- sha256:5d81f90fff24c568 GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."sparsevec") TO "anon"
+- sha256:beffa86e418f7749 GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."sparsevec") TO "authenti
+- sha256:db0654d79bfda3ab GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."sparsevec") TO "service_
+- sha256:cc25c14aa21ddf82 GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."vector") TO "postgres"
+- sha256:dedee6466e0de9fe GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."vector") TO "anon"
+- sha256:9d486c5a2f58109a GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."vector") TO "authenticat
+- sha256:e12b8495696ee26a GRANT ALL ON FUNCTION "public"."l2_normalize"("public"."vector") TO "service_rol
+- sha256:58d1c08a557ba0ed GRANT ALL ON FUNCTION "public"."sparsevec_cmp"("public"."sparsevec", "public"."s
+- sha256:e8a9eb7ff11630c7 GRANT ALL ON FUNCTION "public"."sparsevec_cmp"("public"."sparsevec", "public"."s
+- sha256:b49b7967e777d85e GRANT ALL ON FUNCTION "public"."sparsevec_cmp"("public"."sparsevec", "public"."s
+- sha256:8c759c402fc4e43a GRANT ALL ON FUNCTION "public"."sparsevec_cmp"("public"."sparsevec", "public"."s
+- sha256:6ccbfafc85e9a3ce GRANT ALL ON FUNCTION "public"."sparsevec_eq"("public"."sparsevec", "public"."sp
+- sha256:4d210a06826868de GRANT ALL ON FUNCTION "public"."sparsevec_eq"("public"."sparsevec", "public"."sp
+- sha256:b7f77825daa8dcdd GRANT ALL ON FUNCTION "public"."sparsevec_eq"("public"."sparsevec", "public"."sp
+- sha256:8b3a8ad51d78bde3 GRANT ALL ON FUNCTION "public"."sparsevec_eq"("public"."sparsevec", "public"."sp
+- sha256:68909f8722efb999 GRANT ALL ON FUNCTION "public"."sparsevec_ge"("public"."sparsevec", "public"."sp
+- sha256:45c447b162b438e9 GRANT ALL ON FUNCTION "public"."sparsevec_ge"("public"."sparsevec", "public"."sp
+- sha256:eb74cb1ecea89dc8 GRANT ALL ON FUNCTION "public"."sparsevec_ge"("public"."sparsevec", "public"."sp
+- sha256:3033e4b55832f310 GRANT ALL ON FUNCTION "public"."sparsevec_ge"("public"."sparsevec", "public"."sp
+- sha256:72c73a197a8700d2 GRANT ALL ON FUNCTION "public"."sparsevec_gt"("public"."sparsevec", "public"."sp
+- sha256:a19a6ff915bc9b3d GRANT ALL ON FUNCTION "public"."sparsevec_gt"("public"."sparsevec", "public"."sp
+- sha256:14520047ec128510 GRANT ALL ON FUNCTION "public"."sparsevec_gt"("public"."sparsevec", "public"."sp
+- sha256:1dfb28ad8db1876c GRANT ALL ON FUNCTION "public"."sparsevec_gt"("public"."sparsevec", "public"."sp
+- sha256:c18187ea1af0edf1 GRANT ALL ON FUNCTION "public"."sparsevec_l2_squared_distance"("public"."sparsev
+- sha256:f7cc8c85c7b8cdf3 GRANT ALL ON FUNCTION "public"."sparsevec_l2_squared_distance"("public"."sparsev
+- sha256:870436d780a069f4 GRANT ALL ON FUNCTION "public"."sparsevec_l2_squared_distance"("public"."sparsev
+- sha256:475472fbad993078 GRANT ALL ON FUNCTION "public"."sparsevec_l2_squared_distance"("public"."sparsev
+- sha256:693deed2cd00f8d8 GRANT ALL ON FUNCTION "public"."sparsevec_le"("public"."sparsevec", "public"."sp
+- sha256:803817fe14efc8f7 GRANT ALL ON FUNCTION "public"."sparsevec_le"("public"."sparsevec", "public"."sp
+- sha256:b1f502a5850aee5a GRANT ALL ON FUNCTION "public"."sparsevec_le"("public"."sparsevec", "public"."sp
+- sha256:8d7c3499b30b7a8a GRANT ALL ON FUNCTION "public"."sparsevec_le"("public"."sparsevec", "public"."sp
+- sha256:c718cd2702db7569 GRANT ALL ON FUNCTION "public"."sparsevec_lt"("public"."sparsevec", "public"."sp
+- sha256:02a31d9ab2b470cd GRANT ALL ON FUNCTION "public"."sparsevec_lt"("public"."sparsevec", "public"."sp
+- sha256:21ec0d0ad4888f62 GRANT ALL ON FUNCTION "public"."sparsevec_lt"("public"."sparsevec", "public"."sp
+- sha256:a178018a0fba62f0 GRANT ALL ON FUNCTION "public"."sparsevec_lt"("public"."sparsevec", "public"."sp
+- sha256:16bf81e4de0c9314 GRANT ALL ON FUNCTION "public"."sparsevec_ne"("public"."sparsevec", "public"."sp
+- sha256:ab64b4fcccb8aace GRANT ALL ON FUNCTION "public"."sparsevec_ne"("public"."sparsevec", "public"."sp
+- sha256:6bc0b4980d6c5bbd GRANT ALL ON FUNCTION "public"."sparsevec_ne"("public"."sparsevec", "public"."sp
+- sha256:37bea9f6790dccf1 GRANT ALL ON FUNCTION "public"."sparsevec_ne"("public"."sparsevec", "public"."sp
+- sha256:1a57c7f3e98f7731 GRANT ALL ON FUNCTION "public"."sparsevec_negative_inner_product"("public"."spar
+- sha256:24f878dbe9c8971b GRANT ALL ON FUNCTION "public"."sparsevec_negative_inner_product"("public"."spar
+- sha256:dce3d05aa1698592 GRANT ALL ON FUNCTION "public"."sparsevec_negative_inner_product"("public"."spar
+- sha256:ff2f964e4a0a6a60 GRANT ALL ON FUNCTION "public"."sparsevec_negative_inner_product"("public"."spar
+- sha256:59ca1286a2b89e81 GRANT ALL ON FUNCTION "public"."subvector"("public"."halfvec", integer, integer)
+- sha256:2368b65af0d7ac9d GRANT ALL ON FUNCTION "public"."subvector"("public"."halfvec", integer, integer)
+- sha256:7c5b74099ac35c0b GRANT ALL ON FUNCTION "public"."subvector"("public"."halfvec", integer, integer)
+- sha256:38746915120b78a2 GRANT ALL ON FUNCTION "public"."subvector"("public"."halfvec", integer, integer)
+- 'sha256:763981d87178fefd GRANT ALL ON FUNCTION "public"."subvector"("public"."vector", integer, integer) '
+- 'sha256:aa0f919d80e0918e GRANT ALL ON FUNCTION "public"."subvector"("public"."vector", integer, integer) '
+- 'sha256:8d57ef96dd56c2ee GRANT ALL ON FUNCTION "public"."subvector"("public"."vector", integer, integer) '
+- 'sha256:ad11b39c2b84a1d8 GRANT ALL ON FUNCTION "public"."subvector"("public"."vector", integer, integer) '
+- sha256:94233ca490fd6c71 GRANT ALL ON FUNCTION "public"."vector_concat"("public"."vector", "public"."vect
+- sha256:204924d99a30ad0c GRANT ALL ON FUNCTION "public"."vector_concat"("public"."vector", "public"."vect
+- sha256:1977239a6aa153b8 GRANT ALL ON FUNCTION "public"."vector_concat"("public"."vector", "public"."vect
+- sha256:b91b5188b094aaf4 GRANT ALL ON FUNCTION "public"."vector_concat"("public"."vector", "public"."vect
+- sha256:b4177194108955b0 GRANT ALL ON FUNCTION "public"."vector_dims"("public"."halfvec") TO "postgres"
+- sha256:303f3f0341e5a9f6 GRANT ALL ON FUNCTION "public"."vector_dims"("public"."halfvec") TO "anon"
+- sha256:352b514d222d2f19 GRANT ALL ON FUNCTION "public"."vector_dims"("public"."halfvec") TO "authenticat
+- sha256:c07cbec2168a57ca GRANT ALL ON FUNCTION "public"."vector_dims"("public"."halfvec") TO "service_rol
+- sha256:d27215ce0a022270 GRANT ALL ON FUNCTION "public"."avg"("public"."halfvec") TO "postgres"
+- sha256:8d0cc8137b3ba246 GRANT ALL ON FUNCTION "public"."avg"("public"."halfvec") TO "anon"
+- sha256:07e52850a2b28cb3 GRANT ALL ON FUNCTION "public"."avg"("public"."halfvec") TO "authenticated"
+- sha256:487fae1ceafce39c GRANT ALL ON FUNCTION "public"."avg"("public"."halfvec") TO "service_role"
+- sha256:425810d9018fdba9 GRANT ALL ON FUNCTION "public"."sum"("public"."halfvec") TO "postgres"
+- sha256:1f78323900bf1d17 GRANT ALL ON FUNCTION "public"."sum"("public"."halfvec") TO "anon"
+- sha256:d713a4c073b18c47 GRANT ALL ON FUNCTION "public"."sum"("public"."halfvec") TO "authenticated"
+- sha256:a2af5ecc248b607a GRANT ALL ON FUNCTION "public"."sum"("public"."halfvec") TO "service_role"
+- sha256:90eab4cb889091f0 UPDATE public.recipe_step rs
+skip_reasons:
+- function public.halfvec_in(cstring, oid, integer) does not exist
+- function public.halfvec_in(cstring, oid, integer) does not exist
+- function public.halfvec_in(cstring, oid, integer) does not exist
+- function public.halfvec_in(cstring, oid, integer) does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- function public.halfvec_recv(internal, oid, integer) does not exist
+- function public.halfvec_recv(internal, oid, integer) does not exist
+- function public.halfvec_recv(internal, oid, integer) does not exist
+- function public.halfvec_recv(internal, oid, integer) does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- function public.halfvec_typmod_in(cstring[]) does not exist
+- function public.halfvec_typmod_in(cstring[]) does not exist
+- function public.halfvec_typmod_in(cstring[]) does not exist
+- function public.halfvec_typmod_in(cstring[]) does not exist
+- function public.sparsevec_in(cstring, oid, integer) does not exist
+- function public.sparsevec_in(cstring, oid, integer) does not exist
+- function public.sparsevec_in(cstring, oid, integer) does not exist
+- function public.sparsevec_in(cstring, oid, integer) does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- function public.sparsevec_recv(internal, oid, integer) does not exist
+- function public.sparsevec_recv(internal, oid, integer) does not exist
+- function public.sparsevec_recv(internal, oid, integer) does not exist
+- function public.sparsevec_recv(internal, oid, integer) does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- function public.sparsevec_typmod_in(cstring[]) does not exist
+- function public.sparsevec_typmod_in(cstring[]) does not exist
+- function public.sparsevec_typmod_in(cstring[]) does not exist
+- function public.sparsevec_typmod_in(cstring[]) does not exist
+- function public.array_to_halfvec(real[], integer, boolean) does not exist
+- function public.array_to_halfvec(real[], integer, boolean) does not exist
+- function public.array_to_halfvec(real[], integer, boolean) does not exist
+- function public.array_to_halfvec(real[], integer, boolean) does not exist
+- function public.array_to_sparsevec(real[], integer, boolean) does not exist
+- function public.array_to_sparsevec(real[], integer, boolean) does not exist
+- function public.array_to_sparsevec(real[], integer, boolean) does not exist
+- function public.array_to_sparsevec(real[], integer, boolean) does not exist
+- function public.array_to_halfvec(double precision[], integer, boolean) does not exist
+- function public.array_to_halfvec(double precision[], integer, boolean) does not exist
+- function public.array_to_halfvec(double precision[], integer, boolean) does not exist
+- function public.array_to_halfvec(double precision[], integer, boolean) does not exist
+- function public.array_to_sparsevec(double precision[], integer, boolean) does not exist
+- function public.array_to_sparsevec(double precision[], integer, boolean) does not exist
+- function public.array_to_sparsevec(double precision[], integer, boolean) does not exist
+- function public.array_to_sparsevec(double precision[], integer, boolean) does not exist
+- function public.array_to_halfvec(integer[], integer, boolean) does not exist
+- function public.array_to_halfvec(integer[], integer, boolean) does not exist
+- function public.array_to_halfvec(integer[], integer, boolean) does not exist
+- function public.array_to_halfvec(integer[], integer, boolean) does not exist
+- function public.array_to_sparsevec(integer[], integer, boolean) does not exist
+- function public.array_to_sparsevec(integer[], integer, boolean) does not exist
+- function public.array_to_sparsevec(integer[], integer, boolean) does not exist
+- function public.array_to_sparsevec(integer[], integer, boolean) does not exist
+- function public.array_to_halfvec(numeric[], integer, boolean) does not exist
+- function public.array_to_halfvec(numeric[], integer, boolean) does not exist
+- function public.array_to_halfvec(numeric[], integer, boolean) does not exist
+- function public.array_to_halfvec(numeric[], integer, boolean) does not exist
+- function public.array_to_sparsevec(numeric[], integer, boolean) does not exist
+- function public.array_to_sparsevec(numeric[], integer, boolean) does not exist
+- function public.array_to_sparsevec(numeric[], integer, boolean) does not exist
+- function public.array_to_sparsevec(numeric[], integer, boolean) does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- function public.vector_to_halfvec(public.vector, integer, boolean) does not exist
+- function public.vector_to_halfvec(public.vector, integer, boolean) does not exist
+- function public.vector_to_halfvec(public.vector, integer, boolean) does not exist
+- function public.vector_to_halfvec(public.vector, integer, boolean) does not exist
+- function public.vector_to_sparsevec(public.vector, integer, boolean) does not exist
+- function public.vector_to_sparsevec(public.vector, integer, boolean) does not exist
+- function public.vector_to_sparsevec(public.vector, integer, boolean) does not exist
+- function public.vector_to_sparsevec(public.vector, integer, boolean) does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- function public.binary_quantize(public.vector) does not exist
+- function public.binary_quantize(public.vector) does not exist
+- function public.binary_quantize(public.vector) does not exist
+- function public.binary_quantize(public.vector) does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- function public.halfvec_avg(double precision[]) does not exist
+- function public.halfvec_avg(double precision[]) does not exist
+- function public.halfvec_avg(double precision[]) does not exist
+- function public.halfvec_avg(double precision[]) does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- function public.halfvec_combine(double precision[], double precision[]) does not exist
+- function public.halfvec_combine(double precision[], double precision[]) does not exist
+- function public.halfvec_combine(double precision[], double precision[]) does not exist
+- function public.halfvec_combine(double precision[], double precision[]) does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- function public.hamming_distance(bit, bit) does not exist
+- function public.hamming_distance(bit, bit) does not exist
+- function public.hamming_distance(bit, bit) does not exist
+- function public.hamming_distance(bit, bit) does not exist
+- function public.hnsw_bit_support(internal) does not exist
+- function public.hnsw_bit_support(internal) does not exist
+- function public.hnsw_bit_support(internal) does not exist
+- function public.hnsw_bit_support(internal) does not exist
+- function public.hnsw_halfvec_support(internal) does not exist
+- function public.hnsw_halfvec_support(internal) does not exist
+- function public.hnsw_halfvec_support(internal) does not exist
+- function public.hnsw_halfvec_support(internal) does not exist
+- function public.hnsw_sparsevec_support(internal) does not exist
+- function public.hnsw_sparsevec_support(internal) does not exist
+- function public.hnsw_sparsevec_support(internal) does not exist
+- function public.hnsw_sparsevec_support(internal) does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- function public.ivfflat_bit_support(internal) does not exist
+- function public.ivfflat_bit_support(internal) does not exist
+- function public.ivfflat_bit_support(internal) does not exist
+- function public.ivfflat_bit_support(internal) does not exist
+- function public.ivfflat_halfvec_support(internal) does not exist
+- function public.ivfflat_halfvec_support(internal) does not exist
+- function public.ivfflat_halfvec_support(internal) does not exist
+- function public.ivfflat_halfvec_support(internal) does not exist
+- function public.jaccard_distance(bit, bit) does not exist
+- function public.jaccard_distance(bit, bit) does not exist
+- function public.jaccard_distance(bit, bit) does not exist
+- function public.jaccard_distance(bit, bit) does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- function public.l2_normalize(public.vector) does not exist
+- function public.l2_normalize(public.vector) does not exist
+- function public.l2_normalize(public.vector) does not exist
+- function public.l2_normalize(public.vector) does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.sparsevec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- function public.subvector(public.vector, integer, integer) does not exist
+- function public.subvector(public.vector, integer, integer) does not exist
+- function public.subvector(public.vector, integer, integer) does not exist
+- function public.subvector(public.vector, integer, integer) does not exist
+- function public.vector_concat(public.vector, public.vector) does not exist
+- function public.vector_concat(public.vector, public.vector) does not exist
+- function public.vector_concat(public.vector, public.vector) does not exist
+- function public.vector_concat(public.vector, public.vector) does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- type "public.halfvec" does not exist
+- column "ingredient_ids" of relation "recipe_step" does not exist

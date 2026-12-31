@@ -1,0 +1,37 @@
+-- 005: User Preferences
+-- Stores per-account preferences in the cloud instead of localStorage.
+-- Ensures data isolation between accounts on the same device.
+
+CREATE TABLE IF NOT EXISTS user_preferences (
+  user_id UUID PRIMARY KEY REFERENCES auth.users ON DELETE CASCADE,
+  active_team_id UUID REFERENCES teams ON DELETE SET NULL,
+  active_workspace_id UUID,
+  ui_settings JSONB NOT NULL DEFAULT '{}',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+alter table user_preferences enable row level security;
+
+create policy "Users can read own preferences"
+  on user_preferences for select using (auth.uid() = user_id);
+
+create policy "Users can insert own preferences"
+  on user_preferences for insert with check (auth.uid() = user_id);
+
+create policy "Users can update own preferences"
+  on user_preferences for update using (auth.uid() = user_id);
+
+-- Auto-create preferences row on user signup
+create or replace function handle_new_user_preferences()
+returns trigger language plpgsql security definer
+set search_path = public
+as $$
+begin
+  insert into public.user_preferences (user_id) values (new.id) on conflict do nothing;
+  return new;
+end;
+$$;
+
+create or replace trigger on_auth_user_created_preferences
+  after insert on auth.users
+  for each row execute procedure handle_new_user_preferences();

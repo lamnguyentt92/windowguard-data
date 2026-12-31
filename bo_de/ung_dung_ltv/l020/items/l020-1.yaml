@@ -1,0 +1,10 @@
+id: l020-1
+group: L
+pair_id: l020
+schema: l020
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."audit_log" ("actor_id", "action", "subject_id") VALUES ('220c9d6b-da4c-4c13-c5eb-81bb89c98678', 'action 9001', 'ee2ede2b-aebc-ba0f-c837-5ac10cb1514b')
+setup: ''
+notes: supabase/functions/_shared/http.ts:83 insert audit_log

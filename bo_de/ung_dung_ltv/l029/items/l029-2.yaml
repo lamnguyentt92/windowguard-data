@@ -1,0 +1,10 @@
+id: l029-2
+group: L
+pair_id: l029
+schema: l029
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."calls" SET "duration" = '240', "caller_name" = 'Sarah Johnson', "status" = NULL, "ended_at" = '2026-12-31T09:00:00.000Z' WHERE "external_id" = 'seed-call-1'
+setup: ''
+notes: lib/api/calls.ts:44 update calls

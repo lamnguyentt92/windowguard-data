@@ -1,0 +1,32 @@
+ma_nguon: m026
+sha256: 07de23301aab3b2e212f69a9e1b087ad906878dbd9b17716be5972e280dbd7a7
+skip:
+- sha256:31a7cefa58123289 insert into demo_id_map values
+- sha256:994979aa2291e297 do $$ begin
+- sha256:a644cb9cd9805a97 update public.memories m set contributor_id=x.new_id from demo_id_map x where m.
+- 'sha256:dcc26255a454f661 update public.provenance p set contributor_id=x.new_id from demo_id_map x where '
+- sha256:b8e4e0b87a1532ce update public.face_embeddings f set contributor_id=x.new_id from demo_id_map x w
+- sha256:21177ab6a1a99557 update public.weaver_questions q set target_relative_id=x.new_id from demo_id_ma
+- sha256:67b5a98b52fd36be update public.provenance p set node_id=x.new_id from demo_id_map x where p.node_
+- sha256:941e3e3ad0f24ca7 update public.provenance p set edge_id=x.new_id from demo_id_map x where p.edge_
+- sha256:b53ccff3de08bf13 update public.face_embeddings f set person_node_id=x.new_id from demo_id_map x w
+- sha256:e174f368e12fb9b2 update public.weaver_questions q set gap_node_id=x.new_id from demo_id_map x whe
+- sha256:ef2d0ec7bd409ed9 delete from public.graph_edges where id in (select old_id from demo_id_map)
+- sha256:7ad2a81d88c864c8 update public.graph_edges e set from_node=x.new_id from demo_id_map x where e.fr
+- sha256:f9075eb8fcf5af12 update public.graph_edges e set to_node=x.new_id from demo_id_map x where e.to_n
+- sha256:0ee5461b70ae8900 delete from public.graph_nodes where id in (select old_id from demo_id_map)
+skip_reasons:
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist
+- relation "demo_id_map" does not exist

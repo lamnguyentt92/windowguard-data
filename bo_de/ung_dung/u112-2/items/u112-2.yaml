@@ -1,0 +1,10 @@
+id: u112-2
+group: U
+pair_id: u112
+schema: u112-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."featured_quotes" SET "quote_text" = 'quote text 6', "author_name" = 'author name 6', "author_role" = 'value two', "author_organization" = NULL, "display_order" = 5, "is_featured" = true, "is_visible" = 'true' WHERE "id" = '81e4948d-c27a-3260-377d-d2bf3d1462b7'
+setup: ''
+notes: src/components/QuoteForm.tsx:67 update featured_quotes

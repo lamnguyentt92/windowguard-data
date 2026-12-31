@@ -1,0 +1,10 @@
+id: u052-1
+group: U
+pair_id: u052
+schema: u052-1
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."report_definitions" SET "name" = ''name 27'', "description" = ''value one'', "dimensions" = ''{"a": 1}'', "measures" = ''[]'', "filters" = ''{}'', "chart_type" = ''table'', "schedule" = ''{"a": 1}'', "is_widget" = true, "role_access" = ''{"a": 1}'', "updated_at" = ''2026-07-03T09:00:00.000Z'' WHERE "id" = ''1ce4da27-db92-a79d-9b24-d75aa9b18695'''
+setup: ''
+notes: src/app/(portal)/performance/reports/actions.ts:44 update report_definitions

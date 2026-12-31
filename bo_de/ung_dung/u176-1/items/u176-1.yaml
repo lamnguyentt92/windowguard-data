@@ -1,0 +1,10 @@
+id: u176-1
+group: U
+pair_id: u176
+schema: u176-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."game_sessions" SET "status" = 'finished', "ended_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '7142eda6-b02e-0965-47e0-3a36c682596c'
+setup: ''
+notes: supabase/functions/game-action/index.ts:228 update game_sessions

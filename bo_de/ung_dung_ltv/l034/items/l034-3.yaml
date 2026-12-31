@@ -1,0 +1,10 @@
+id: l034-3
+group: L
+pair_id: l034
+schema: l034
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."matches" ("grp", "kickoff", "points_multiplier", "home_team", "away_team") VALUES (NULL, '2026-12-31T09:00:00.000Z', '2', 'TBD', 'TBD')
+setup: ''
+notes: src/pages/Admin.jsx:212 insert matches

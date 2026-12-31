@@ -1,0 +1,86 @@
+ma_nguon: m300
+sha256: a0be10e8fec662210c8cb7677260af782e1acd67d285a2c916635089e96ffbfc
+skip:
+- sha256:f3993512a6c89f86 DO $$
+- sha256:1eace477dc5efcee /*
+- sha256:58f5f78832d54893 INSERT INTO auth.users (
+- 'sha256:262a3799a92c19eb UPDATE auth.users '
+- sha256:383974c39e5120b9 INSERT INTO auth.users (
+- 'sha256:262a3799a92c19eb UPDATE auth.users '
+- sha256:53b618f2456a311f /*
+- sha256:044e3e83d325a907 CREATE POLICY "staff_view_policy"
+- sha256:5daa3ef119567b26 CREATE POLICY "staff_manage_policy"
+- sha256:79319d781601eabd CREATE INDEX idx_staff_user_id ON staff(user_id)
+- sha256:54e8ab0f66922c8f CREATE INDEX idx_staff_school_id ON staff(school_id)
+- sha256:2d600cd30ca252b6 CREATE INDEX idx_staff_role ON staff(role)
+- sha256:513cc60a2bd0af40 CREATE INDEX idx_staff_email ON staff(email)
+- sha256:a2eb9ef3b3f86251 CREATE TRIGGER set_timestamp
+- sha256:df9f373d6a7d3771 CREATE POLICY "audit_logs_insert_policy"
+- sha256:66b8c9428a011d4d CREATE POLICY "audit_logs_select_policy"
+- sha256:97131ac789d6ec94 CREATE INDEX idx_audit_logs_user_id ON audit_logs(user_id)
+- sha256:eb568d201c6b88db CREATE INDEX idx_audit_logs_action ON audit_logs(action)
+- sha256:b5a443edcb0e82a1 CREATE INDEX idx_audit_logs_created_at ON audit_logs(created_at)
+- sha256:df9f373d6a7d3771 CREATE POLICY "audit_logs_insert_policy"
+- sha256:66b8c9428a011d4d CREATE POLICY "audit_logs_select_policy"
+- sha256:97131ac789d6ec94 CREATE INDEX idx_audit_logs_user_id ON audit_logs(user_id)
+- sha256:eb568d201c6b88db CREATE INDEX idx_audit_logs_action ON audit_logs(action)
+- sha256:b5a443edcb0e82a1 CREATE INDEX idx_audit_logs_created_at ON audit_logs(created_at)
+- sha256:692866e7c77b4221 CREATE INDEX idx_audit_logs_user_id ON _audit_logs(user_id)
+- sha256:657a876e97f9ae5f CREATE INDEX idx_audit_logs_action ON _audit_logs(action)
+- sha256:1928b8f86345a17e CREATE INDEX idx_audit_logs_created_at ON _audit_logs(created_at)
+- sha256:d5306d0ea16ac613 CREATE INDEX idx_audit_logs_status ON _audit_logs(status)
+- sha256:6291a1ab74ecd7b2 ALTER TABLE branches
+- sha256:9a32c992d0b2b596 COMMENT ON COLUMN branches.academic_year_start IS 'Start date of the academic ye
+- sha256:ff4d2d55e47df0cb COMMENT ON COLUMN branches.academic_year_end IS 'End date of the academic year'
+- sha256:de95244f30187182 COMMENT ON COLUMN branches.school_timings IS 'Branch timing configuration for di
+- sha256:c40757a55e9512cc COMMENT ON COLUMN branches.academic_calendar IS 'Branch academic calendar includ
+- 'sha256:f2ce30d173ffb958 COMMENT ON COLUMN branches.grade_structure IS ''Structure of grades and sections '
+- sha256:90b0c880d58a5a78 COMMENT ON COLUMN branches.supported_languages IS 'Languages supported for instr
+- sha256:3aff0adaa107e735 COMMENT ON COLUMN branches.academic_programs IS 'Types of academic programs offe
+- sha256:41f4eefce9a3315d COMMENT ON COLUMN branches.assessment_system IS 'Branch assessment and grading s
+- sha256:c7c7f7df49f352dc COMMENT ON COLUMN branches.teaching_methodologies IS 'Teaching methodologies emp
+- sha256:66ab7f429cd4045b COMMENT ON COLUMN branches.academic_policies IS 'Branch academic policies and ru
+- sha256:93dff9bd3876375d COMMENT ON COLUMN branches.class_size_limits IS 'Branch minimum and maximum clas
+- sha256:9f7198d3e4637173 CREATE INDEX IF NOT EXISTS idx_branches_academic_year ON branches(academic_year_
+skip_reasons:
+- column "encrypted_password" of relation "users" does not exist
+- column "instance_id" of relation "users" does not exist
+- column "instance_id" of relation "users" does not exist
+- column "encrypted_password" of relation "users" does not exist
+- column "instance_id" of relation "users" does not exist
+- column "encrypted_password" of relation "users" does not exist
+- column "instance_id" of relation "users" does not exist
+- policy "staff_view_policy" for table "staff" already exists
+- policy "staff_manage_policy" for table "staff" already exists
+- relation "idx_staff_user_id" already exists
+- relation "idx_staff_school_id" already exists
+- relation "idx_staff_role" already exists
+- relation "idx_staff_email" already exists
+- trigger "set_timestamp" for relation "staff" already exists
+- policy "audit_logs_insert_policy" for table "audit_logs" already exists
+- policy "audit_logs_select_policy" for table "audit_logs" already exists
+- relation "idx_audit_logs_user_id" already exists
+- relation "idx_audit_logs_action" already exists
+- relation "idx_audit_logs_created_at" already exists
+- policy "audit_logs_insert_policy" for table "audit_logs" already exists
+- policy "audit_logs_select_policy" for table "audit_logs" already exists
+- relation "idx_audit_logs_user_id" already exists
+- relation "idx_audit_logs_action" already exists
+- relation "idx_audit_logs_created_at" already exists
+- relation "idx_audit_logs_user_id" already exists
+- relation "idx_audit_logs_action" already exists
+- relation "idx_audit_logs_created_at" already exists
+- relation "idx_audit_logs_status" already exists
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist
+- relation "branches" does not exist

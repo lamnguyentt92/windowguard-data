@@ -1,0 +1,6 @@
+ma_nguon: m118
+sha256: 5abe2c60a437d38ec6f170d9682cfed9b566f728234155d1747458ec13bdff69
+skip:
+- sha256:a987ff36776a57aa INSERT INTO project_settings (project_id, settings)
+skip_reasons:
+- insert or update on table "project_settings" violates foreign key constraint "project_settings_project_id_fkey"

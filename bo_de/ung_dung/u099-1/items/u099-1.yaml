@@ -1,0 +1,10 @@
+id: u099-1
+group: U
+pair_id: u099
+schema: u099-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."marker_icon_config" SET "icon_url" = 'value one', "fallback_emoji" = '📍', "marker_color" = 'value two' WHERE "id" = '02d3dece-8bd0-617e-27f3-d1b65dea6917'
+setup: ''
+notes: src/components/admin/MarkerIconManager.tsx:47 update marker_icon_config

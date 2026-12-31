@@ -1,0 +1,26 @@
+ma_nguon: m225
+sha256: 11f5e1a8a53d1ef75d5da3a92f21e8f7bc7bd818573fcb028dad6855761345de
+skip:
+- sha256:04df17f80eb62305 CREATE TYPE IF NOT EXISTS public.proposal_status AS ENUM ('bozza', 'inviata', 'f
+- sha256:b1e62a805cbebd2d CREATE POLICY "Users can view their own proposals"
+- sha256:415cecf78dbe65fb CREATE POLICY "Users can insert their own proposals"
+- sha256:1f5df671f7ec584a CREATE POLICY "Users can update their own proposals"
+- sha256:361f5bbc7c3bb378 CREATE POLICY "Users can delete their own proposals"
+- sha256:b4b65844d881a471 CREATE POLICY "Users can view their own proposal_products"
+- sha256:e5f759c13131cc7b CREATE POLICY "Users can insert their own proposal_products"
+- sha256:bbe95e15210dda7c CREATE POLICY "Users can update their own proposal_products"
+- sha256:6fa31eb057fbbc58 CREATE POLICY "Users can delete their own proposal_products"
+- sha256:b249a0ecc68dbf5f CREATE POLICY "Users can view their own signatures"
+- sha256:ce724701c183efbc CREATE POLICY "Users can insert their own signatures"
+skip_reasons:
+- syntax error at or near "NOT"
+- column "user_id" does not exist
+- column "user_id" does not exist
+- column "user_id" does not exist
+- column "user_id" does not exist
+- column "user_id" does not exist
+- column "user_id" does not exist
+- column "user_id" does not exist
+- column "user_id" does not exist
+- column "user_id" does not exist
+- column "user_id" does not exist

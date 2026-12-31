@@ -1,0 +1,10 @@
+id: u074-1
+group: U
+pair_id: u074
+schema: u074-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."comments" WHERE "author_id" = '3fb3f21d-dd26-4a19-58fb-bb1aea791c48'
+setup: ''
+notes: src/lib/account.functions.ts:165 delete comments

@@ -1,0 +1,12 @@
+ma_nguon: m184
+sha256: 07086e3f1607b56208cc3fc8397992126faf71d1b863cf41b485276e43347280
+skip:
+- sha256:bf3c97242964641c create policy "collab_files_storage_delete" on storage.objects for delete to aut
+- sha256:1d2d51cb1e5bd5b2 create or replace view public.admin_users_view as
+- sha256:18ac550069867828 revoke all on public.admin_users_view, public.admin_reports_view, public.admin_d
+- sha256:8ea5b5106976e8d6 grant select on public.admin_users_view, public.admin_reports_view, public.admin
+skip_reasons:
+- column "owner_id" does not exist
+- column u.banned_until does not exist
+- relation "public.admin_users_view" does not exist
+- relation "public.admin_users_view" does not exist

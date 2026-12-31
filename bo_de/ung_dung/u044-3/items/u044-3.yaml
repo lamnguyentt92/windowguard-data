@@ -1,0 +1,10 @@
+id: u044-3
+group: U
+pair_id: u044
+schema: u044-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."companies" WHERE "id" = '2fdd6929-36af-3f33-7cf3-912bda584465'
+setup: ''
+notes: apps/web/src/lib/jobs/companies.ts:98 delete companies

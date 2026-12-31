@@ -1,0 +1,10 @@
+id: u038-3
+group: U
+pair_id: u038
+schema: u038-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."project_attachments" ("project_id", "journal_entry_id", "file_name", "storage_path", "mime_type", "size_bytes", "uploaded_by") VALUES ('8e1ca565-b63e-4efd-4c78-f7d77133d633', '0a9af71d-1b77-d236-3da5-72585af6a6b9', 'file name 61', 'storage path 61', 'mime type 61', 11, '072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: lib/services/project-documentation.ts:381 insert project_attachments

@@ -1,0 +1,10 @@
+id: u007-1
+group: U
+pair_id: u007
+schema: u007-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."follow_ups" ("lead_id", "lead_name", "contact_person", "phone", "whatsapp", "date", "type", "notes", "completed") VALUES ('bff3db5d-5794-6b60-c99a-0f7acb131d26', 'lead name 61', 'contact person 61', 'phone 61', 'whatsapp 61', timestamptz '2026-06-01' + interval '61 hours', 'type 61', 'notes 61', false)
+setup: ''
+notes: src/services/followUpService.ts:35 insert follow_ups

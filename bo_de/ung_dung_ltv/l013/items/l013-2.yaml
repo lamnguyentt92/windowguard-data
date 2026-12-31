@@ -1,0 +1,10 @@
+id: l013-2
+group: L
+pair_id: l013
+schema: l013
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."room_modes" SET "name_ar" = 'بلايستيشن فردي', "name_en" = 'PlayStation multiplayer', "hourly_rate" = '150.00', "sort" = '3', "active" = false, "place_scope" = 'room' WHERE "id" = 'd0327b90-dd14-4b72-89c3-6178feefd2c3'
+setup: ''
+notes: src/staff/owner/SettingsAdmin.tsx:288 update room_modes

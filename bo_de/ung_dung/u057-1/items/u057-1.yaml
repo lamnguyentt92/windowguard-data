@@ -1,0 +1,10 @@
+id: u057-1
+group: U
+pair_id: u057
+schema: u057-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notifications" ("user_id", "type", "title", "body") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'type 61', 'Verification approved', 'body 61')
+setup: ''
+notes: src/routes/_authenticated/admin.tsx:123 insert notifications

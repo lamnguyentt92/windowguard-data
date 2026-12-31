@@ -1,0 +1,10 @@
+id: u020-3
+group: U
+pair_id: u020
+schema: u020-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."domain_statuses" ("domain_id", "status_code") VALUES ('31ab58b5-8f7f-b133-9290-313365338d2f', 'status code 61')
+setup: ''
+notes: supabase/functions/domain-updater/index.ts:430 insert domain_statuses

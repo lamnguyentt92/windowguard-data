@@ -1,0 +1,10 @@
+id: u002-3
+group: U
+pair_id: u002
+schema: u002-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."locations" WHERE "id" = '5dcaeee6-f6c5-6c1d-dc1f-635fbdcda9de'
+setup: ''
+notes: src/components/LocationList.tsx:63 delete locations

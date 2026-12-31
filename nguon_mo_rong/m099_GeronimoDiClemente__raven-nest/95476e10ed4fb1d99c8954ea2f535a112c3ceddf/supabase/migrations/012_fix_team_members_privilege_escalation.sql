@@ -1,0 +1,37 @@
+-- 012: Fix team_members privilege escalation
+--
+-- Problem: Migration 002 created the broad policy "Invitee can accept; owner
+-- can manage" which allows any row where `user_id = auth.uid()` to be updated
+-- with no field restrictions. Migration 007 added "Team leader can update
+-- members" but never dropped the 002 policy. Both policies coexist, meaning
+-- any regular member can self-promote by calling:
+--
+--   supabase.from('team_members').update({ role: 'leader' })
+--
+-- on their own row — a classic horizontal privilege escalation.
+--
+-- Fix:
+--   1. DROP the broad 002 policy.
+--   2. CREATE a new narrow "invitee accept" policy that ONLY allows a pending
+--      invitee to flip their own status to 'active'. The WITH CHECK enforces
+--      that `role` cannot change during acceptance.
+--   3. The "Team leader can update members" policy from 007 is left intact —
+--      leaders still have full UPDATE power on all member rows in their team.
+
+-- Step 1: drop the overly broad policy from migration 002
+DROP POLICY IF EXISTS "Invitee can accept; owner can manage" ON team_members;
+
+-- Step 2: narrow replacement — invitee can accept their own invitation only
+-- USING:      the row being updated must be their own pending invite
+-- WITH CHECK: after the update, status must be 'active' and role must be
+--             unchanged (reads the current DB value to compare)
+CREATE POLICY "Invitee can accept invitation"
+  ON team_members FOR UPDATE
+  USING (user_id = auth.uid() AND status = 'pending')
+  WITH CHECK (
+    status = 'active'
+    AND role = (SELECT role FROM team_members WHERE id = team_members.id LIMIT 1)
+  );
+
+-- Note: "Team leader can update members" (added in 007) remains and covers
+-- all legitimate leader-driven updates (promote, demote, remove, etc.).

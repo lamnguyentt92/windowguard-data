@@ -1,0 +1,10 @@
+id: u086-2
+group: U
+pair_id: u086
+schema: u086-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."cards" WHERE "id" = 'c1910dcc-7827-c0c1-219b-dd7e3e513c3f'
+setup: ''
+notes: api/_lib/runMakeCard.ts:189 delete cards

@@ -1,0 +1,12 @@
+id: c031-cash-flow-2
+group: C
+pair_id: c031-cash-flow
+schema: c031-cash-flow
+variant: base
+task_text: Set the amount minor of the budget with id 27ac5376-e833-6aeb-8616-2adccc97b7d4 to 5 and its notes to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."budgets" SET "amount_minor" = 5, "notes" = 'updated by the team' WHERE "id" = '27ac5376-e833-6aeb-8616-2adccc97b7d4'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."budgets" SET "amount_minor" = 5 WHERE "id" = '27ac5376-e833-6aeb-8616-2adccc97b7d4';
+  RESET session_replication_role;

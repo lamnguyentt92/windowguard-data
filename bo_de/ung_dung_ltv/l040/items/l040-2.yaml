@@ -1,0 +1,10 @@
+id: l040-2
+group: L
+pair_id: l040
+schema: l040
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."branch_calendar_days" ("branch_id", "date", "kind", "label") VALUES (NULL, date '2026-06-01' + 9001, 'holiday', 'label 9001')
+setup: ''
+notes: src/app/api/hr/calendar/route.ts:65 insert branch_calendar_days

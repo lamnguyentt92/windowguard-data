@@ -1,0 +1,6 @@
+ma_nguon: m193
+sha256: ef7a51f704cd47cdad91b681d079a4edc887ae57350e0c7c74cb7d89bf62348d
+skip:
+- sha256:79e44eb146c0a843 select vault.create_secret(
+skip_reasons:
+- function vault.create_secret(unknown, unknown, unknown) does not exist

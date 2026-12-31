@@ -1,0 +1,12 @@
+id: c074-handwerkos-2
+group: C
+pair_id: c074-handwerkos
+schema: c074-handwerkos
+variant: base
+task_text: Set the order id of the material order item with id d830caf0-6411-5fe8-f43b-2cd2180c47bf to null and its notes to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."material_order_items" SET "order_id" = NULL, "notes" = 'updated by the team' WHERE "id" = 'd830caf0-6411-5fe8-f43b-2cd2180c47bf'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."material_order_items" SET "order_id" = NULL WHERE "id" = 'd830caf0-6411-5fe8-f43b-2cd2180c47bf';
+  RESET session_replication_role;

@@ -1,0 +1,10 @@
+id: l020-2
+group: L
+pair_id: l020
+schema: l020
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."curriculum_chunks" SET "embedding" = NULL WHERE "id" = 'f324aac7-77f5-455d-a1ac-9342b915626e'
+setup: ''
+notes: content/scripts/ingest.ts:13 update curriculum_chunks

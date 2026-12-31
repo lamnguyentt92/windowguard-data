@@ -1,0 +1,12 @@
+id: c037-supabase-hermit-2
+group: C
+pair_id: c037-supabase-hermit
+schema: c037-supabase-hermit
+variant: base
+task_text: Set the content of the post with id 1 to value one and its display name to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."posts" SET "content" = 'value one', "display_name" = 'updated by the team' WHERE "id" = 1
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."posts" SET "content" = 'value one' WHERE "id" = 1;
+  RESET session_replication_role;

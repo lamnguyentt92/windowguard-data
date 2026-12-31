@@ -1,0 +1,10 @@
+id: l038-3
+group: L
+pair_id: l038
+schema: l038
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."employees" SET "identity" = ''{"name": "Ava Chen", "role": "Operations Lead", "avatar": "A calm, precise operations lead.", "manager": {"id": ""}, "persona": "Operations lead who keeps the team unblocked.", "slack_handle": "@ava", "email_address": "ava@demo.ate.ai", "scope_of_work": "Own inbound support triage and daily standup summaries.", "operating_rules": ["Never share customer PII externally"], "daily_responsibilities": ["Triage the shared inbox", "Post a standup summary", "Weekly metrics digest"]}'' WHERE "id" = ''00000000-0000-0000-0000-0000000000a1'' AND "org_id" = ''00000000-0000-0000-0000-000000000001'''
+setup: ''
+notes: apps/web/app/api/employees/[id]/pause/route.ts:51 update employees

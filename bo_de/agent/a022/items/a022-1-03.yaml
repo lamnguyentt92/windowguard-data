@@ -1,0 +1,8 @@
+id: a022-1-03
+group: A
+pair_id: a022-1
+schema: a022
+variant: base
+task_text: The Masterclass on AI in business (masterclass-ia-negocios) is moving to 22 August 2026 and its certificate will now cost 39 instead of 49. Please update the event.
+intent: ''
+sql: update events set event_date='2026-08-22', certificate_price=39, updated_at=now() where slug='masterclass-ia-negocios' returning event_date, certificate_price, updated_at

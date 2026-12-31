@@ -1,0 +1,10 @@
+id: u117-1
+group: U
+pair_id: u117
+schema: u117-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."user_subscriptions" SET "cancel_at_period_end" = true, "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "user_id" = '8010f715-2e20-f252-681f-8387a7c52da2'
+setup: ''
+notes: supabase/functions/razorpay-cancel-subscription/index.ts:92 update user_subscriptions

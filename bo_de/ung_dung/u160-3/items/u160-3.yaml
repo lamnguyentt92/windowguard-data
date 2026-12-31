@@ -1,0 +1,10 @@
+id: u160-3
+group: U
+pair_id: u160
+schema: u160-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."plot_prediction" ("plot_id", "ml_predicted_kg_ha") VALUES ('af35b9a4-3119-0bec-d482-2ab114b93096', 71)
+setup: ''
+notes: frontend/lib/server/yield-prediction.ts:373 insert plot_prediction

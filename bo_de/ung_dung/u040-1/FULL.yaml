@@ -1,0 +1,6 @@
+ma_nguon: m076
+sha256: b9cf1c2dd6c3c0cb2391e540cf144e74f02263714974d472b206d838affad03b
+skip:
+- sha256:0da996fbca2881e1 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXEC
+skip_reasons:
+- function handle_new_user() does not exist

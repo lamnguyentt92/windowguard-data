@@ -1,0 +1,10 @@
+id: u090-2
+group: U
+pair_id: u090
+schema: u090-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."adu_posting_jobs" SET "graph_post_id" = 'value one' WHERE "id" = 'f431c9f6-db5e-65b5-9c10-cb06bf903113'
+setup: ''
+notes: apps/worker/src/adu-tick.ts:1375 update adu_posting_jobs

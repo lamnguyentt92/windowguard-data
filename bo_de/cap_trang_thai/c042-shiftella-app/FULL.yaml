@@ -1,0 +1,8 @@
+ma_nguon: m209
+sha256: 8daed67a14ddc5f8dafc710060567d7ae0cfd6aa6ba880bce9c63244f5a7b9fa
+skip:
+- sha256:f4c737e1d1301f81 SELECT cron.alter_job(jobid, schedule => '0 23 * * *')
+- sha256:3bc644196ee0d204 CREATE POLICY member_documents_objects_delete ON storage.objects FOR DELETE TO a
+skip_reasons:
+- function cron.alter_job(bigint, schedule => unknown) does not exist
+- column "owner_id" does not exist

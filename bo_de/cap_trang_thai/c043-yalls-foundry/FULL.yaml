@@ -1,0 +1,12 @@
+ma_nguon: m156
+sha256: d64fae45e0c723f9118eacd57660afe6cba52bf98d3f8e46f147bad3b2fbd6fc
+skip:
+- sha256:063b5af02dd6431b INSERT INTO public.user_pins (
+- sha256:0f0e36ed7ed90c8e INSERT INTO user_pins (user_id, pin_type, ref_id, section, sort_index, is_public
+- sha256:75d8601b8026b0f7 INSERT INTO voice_preferences (
+- sha256:d045756c46b11fb5 INSERT INTO super_admin_settings (
+skip_reasons:
+- there is no unique or exclusion constraint matching the ON CONFLICT specification
+- there is no unique or exclusion constraint matching the ON CONFLICT specification
+- insert or update on table "voice_preferences" violates foreign key constraint "voice_preferences_user_id_fkey"
+- insert or update on table "super_admin_settings" violates foreign key constraint "super_admin_settings_user_id_fkey"

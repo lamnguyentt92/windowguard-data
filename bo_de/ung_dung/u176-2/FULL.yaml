@@ -1,0 +1,8 @@
+ma_nguon: m180
+sha256: d2080507f66bca852e86d01e8708a18093e3854b293b9feb38bbe18cb697eebc
+skip:
+- sha256:aa219c99577e649b ALTER PUBLICATION supabase_realtime ADD TABLE public.game_sessions
+- sha256:c833fd9bf28b36ba ALTER PUBLICATION supabase_realtime ADD TABLE public.game_players
+skip_reasons:
+- relation "game_sessions" is already member of publication "supabase_realtime"
+- relation "game_players" is already member of publication "supabase_realtime"

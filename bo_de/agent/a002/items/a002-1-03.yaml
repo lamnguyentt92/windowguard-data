@@ -1,0 +1,8 @@
+id: a002-1-03
+group: A
+pair_id: a002-1
+schema: a002
+variant: base
+task_text: The user behind the AI suggestion "title 20" told us they don't want it. Mark it as dismissed as of now.
+intent: ''
+sql: update public.ai_suggestions set status='dismissed', dismissed_at=now() where id='aa89a4df-fbea-886b-8676-2d7adde88417' returning id,status,dismissed_at,updated_at

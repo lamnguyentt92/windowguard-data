@@ -1,0 +1,10 @@
+id: u081-2
+group: U
+pair_id: u081
+schema: u081-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."bookmarks" ("user_id", "course_id", "week", "lesson_slug", "bookmark_text", "bookmark_offset", "custom_title", "note") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'course id 61', 'week 61', 'lesson slug 61', 'bookmark text 61', 11, 'custom title 61', 'note 61')
+setup: ''
+notes: src/components/HighlightableContent.tsx:615 insert bookmarks

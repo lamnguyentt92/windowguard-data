@@ -1,0 +1,12 @@
+id: c012-orthomais-1
+group: C
+pair_id: c012-orthomais
+schema: c012-orthomais
+variant: base
+task_text: Set the status of the lgpd data request with id 1ff015b6-4ec9-5c74-c996-6efda1f0ba7e to value one and its description to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."lgpd_data_requests" SET "status" = 'value one', "description" = 'updated by the team' WHERE "id" = '1ff015b6-4ec9-5c74-c996-6efda1f0ba7e'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."lgpd_data_requests" SET "status" = 'value one' WHERE "id" = '1ff015b6-4ec9-5c74-c996-6efda1f0ba7e';
+  RESET session_replication_role;

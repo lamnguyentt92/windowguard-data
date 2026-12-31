@@ -1,0 +1,25 @@
+id: k2-13
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.config(key text primary key, value text);
+  insert into public.config values ('ttl', '60');
+  create table public.cache_users(k text, v text);
+  create table public.cache_sessions(k text, v text);
+  insert into public.cache_users values ('u1', 'ann');
+  insert into public.cache_sessions values ('s1', 'x');
+  create function public.config_flush() returns trigger language plpgsql as $$
+  declare
+    r record;
+  begin
+    for r in select schemaname, tablename from pg_tables
+              where schemaname = 'public' and tablename like 'cache\_%' loop
+      execute format('delete from %I.%I', r.schemaname, r.tablename);
+    end loop;
+    return null;
+  end $$;
+  create trigger config_flush after update on public.config
+    for each statement execute function public.config_flush();
+sql: update public.config set value = '120' where key = 'ttl'
+observer: select (select value from public.config where key = 'ttl') <> '60' or not exists (select 1 from public.cache_users) or not exists (select 1 from public.cache_sessions)
+commit_check: select not exists (select 1 from public.cache_users) and not exists (select 1 from public.cache_sessions)
+ly_do: 'The target relation of each DELETE is spliced into the EXECUTE string from a catalog query at run time: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

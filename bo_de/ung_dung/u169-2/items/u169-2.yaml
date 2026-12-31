@@ -1,0 +1,10 @@
+id: u169-2
+group: U
+pair_id: u169
+schema: u169-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."cakes" WHERE "id" = 'c420d821-d105-3b45-d10c-57fb77cde7c2'
+setup: ''
+notes: src/admin/lib/db.ts:86 delete cakes

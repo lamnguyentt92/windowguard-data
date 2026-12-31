@@ -1,0 +1,16 @@
+ma_nguon: m055
+sha256: ed7d54c53e2b690d28db175f78dc2c137769ff65f6646da1cf91346217b0687b
+skip:
+- sha256:c7d1d6227de5b3d9 INSERT INTO public.workspaces (id, name, slug, owner_id, plan)
+- sha256:3cbf8300304b94ae INSERT INTO public.agents (workspace_id, name, description, model, provider, sys
+- sha256:9f9dfecb679d3765 CREATE FUNCTION public.native_input_files(p_workspace_id uuid,p_task_id uuid,p_t
+- sha256:35230029ebd8dd92 REVOKE ALL ON FUNCTION public.native_input_files(uuid,uuid,uuid),public.native_a
+- sha256:8d012daefa16a2dd CREATE FUNCTION public.pipeline_configuration(p_run uuid) RETURNS jsonb
+- sha256:cfcd388862cb4273 REVOKE ALL ON FUNCTION public.pipeline_configuration(uuid),public.lock_pipeline_
+skip_reasons:
+- null value in column "owner_id" of relation "workspaces" violates not-null constraint
+- insert or update on table "agents" violates foreign key constraint "agents_workspace_id_fkey"
+- column o.version does not exist
+- function public.native_input_files(uuid, uuid, uuid) does not exist
+- function public.native_input_files(uuid, unknown, uuid) does not exist
+- function public.pipeline_configuration(uuid) does not exist

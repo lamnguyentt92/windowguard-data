@@ -1,0 +1,10 @@
+id: u050-1
+group: U
+pair_id: u050
+schema: u050-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."works" SET "images_paths" = '{}', "file_path" = 'file path 46' WHERE "id" = 'f643e85f-8dba-f695-0f5b-a035aa761b3e'
+setup: ''
+notes: supabase/functions/participant-submit-work/index.ts:173 update works

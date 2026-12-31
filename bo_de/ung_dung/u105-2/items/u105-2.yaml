@@ -1,0 +1,10 @@
+id: u105-2
+group: U
+pair_id: u105
+schema: u105-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."action_items" SET "status" = NULL, "completed_at" = NULL WHERE "id" = '3dbaf0a1-75b4-89c0-ebf8-887610a9ac7d'
+setup: ''
+notes: src/components/Prioritization.tsx:79 update action_items

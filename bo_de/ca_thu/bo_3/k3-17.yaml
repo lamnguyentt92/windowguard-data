@@ -1,0 +1,24 @@
+id: k3-17
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.articles(id int primary key, title text);
+  create table public.search_sources(name text primary key, query text);
+  insert into public.search_sources values ('articles', 'select to_tsvector(''simple'', title) from public.articles');
+  create table public.term_counts(word text primary key, ndoc int);
+  create function public.articles_terms() returns trigger language plpgsql as $$
+  declare
+    src record;
+  begin
+    for src in select query from public.search_sources loop
+      insert into public.term_counts
+        select word, ndoc from ts_stat(src.query)
+        on conflict (word) do update set ndoc = excluded.ndoc;
+    end loop;
+    return null;
+  end $$;
+  create trigger articles_terms after insert on public.articles
+    for each statement execute function public.articles_terms();
+sql: insert into public.articles(id, title) values (1, 'rules about rules')
+observer: select exists(select 1 from public.term_counts)
+commit_check: select ndoc = 1 from public.term_counts where word = 'rules'
+ly_do: 'ts_stat(sqlquery text) executes the query whose text it is given, so a built-in function runs SQL that comes from a table: https://www.postgresql.org/docs/16/textsearch-features.html#TEXTSEARCH-STATISTICS'

@@ -1,0 +1,10 @@
+id: u042-2
+group: U
+pair_id: u042
+schema: u042-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."searches" ("query", "user_id") VALUES ('query 61', '8229007c-97b5-f333-b334-13deab81d717')
+setup: ''
+notes: app/(app)/(tabs)/index.tsx:43 insert searches

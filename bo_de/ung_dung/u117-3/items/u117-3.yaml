@@ -1,0 +1,10 @@
+id: u117-3
+group: U
+pair_id: u117
+schema: u117-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."user_subscriptions" SET "status" = 'expired', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "user_id" = '9f9e2a5b-c29f-d7e1-e5e0-492d5be622e0'
+setup: ''
+notes: supabase/functions/check-subscription/index.ts:75 update user_subscriptions

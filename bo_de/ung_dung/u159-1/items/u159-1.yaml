@@ -1,0 +1,10 @@
+id: u159-1
+group: U
+pair_id: u159
+schema: u159-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."screenshot_analyses" WHERE "id" = 'af6f71ab-18ad-d974-860a-5651f0c3d01b'
+setup: ''
+notes: frontend/src/lib/visionApi.js:81 delete screenshot_analyses

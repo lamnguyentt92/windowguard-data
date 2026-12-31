@@ -1,0 +1,64 @@
+ma_nguon: m186
+sha256: 2bbbdbc67155ee7c5cd7bec70819c5b6aa20192c8bb4d778e189d06acb85f7bc
+skip:
+- sha256:3698e9c4acd348fb INSERT INTO public.admin_todos (brand_id, created_by, title, display_order)
+- sha256:c990e1baa2858dfb SELECT cron.unschedule(1)
+- sha256:62fd006923f939fc SELECT cron.unschedule(2)
+- sha256:de6231586f0a9a0d SELECT cron.unschedule(3)
+- sha256:f060007064511896 SELECT cron.unschedule(16)
+- sha256:dea45f7912bcb575 SELECT cron.unschedule(42)
+- sha256:7502ca441247aa2f SELECT cron.unschedule(43)
+- sha256:48965af6cdaceac7 CREATE OR REPLACE FUNCTION public.private_cron_secret()
+- sha256:f5795a77e2a2a4ea REVOKE ALL ON FUNCTION public.private_cron_secret() FROM PUBLIC, anon, authentic
+- sha256:f29f029e148613c9 CREATE OR REPLACE FUNCTION public.admin_count_cron_old(p_days int DEFAULT 60)
+- sha256:2bd9632bcad3e9d4 REVOKE ALL ON FUNCTION public.admin_count_cron_old(int) FROM PUBLIC, anon, authe
+- sha256:a15c748d7ea51445 GRANT USAGE, CREATE ON SCHEMA import_storico TO sandbox_exec
+- sha256:23ffcfa8ca58adba GRANT ALL ON ALL TABLES IN SCHEMA import_storico TO sandbox_exec
+- sha256:f22e9009b71541d4 ALTER DEFAULT PRIVILEGES IN SCHEMA import_storico GRANT ALL ON TABLES TO sandbox
+- sha256:cab47a8abc346579 DO $do2$
+- sha256:694f31c3e19efff8 DO $$
+- sha256:73715b428155bb5e SELECT cron.alter_job(job_id := 84, schedule := '*/2 * * * *')
+- sha256:a3c2753d6de7a56c SELECT cron.alter_job(job_id := 87, schedule := '*/2 * * * *')
+- sha256:6e5c97d635920b44 SELECT cron.alter_job(job_id := 74, schedule := '*/2 * * * *')
+- sha256:21689598cc9b8276 SELECT cron.alter_job(job_id := 126, schedule := '*/2 * * * *')
+- sha256:6bf40416cb718198 SELECT cron.alter_job(job_id := 51, schedule := '*/30 * * * *')
+- sha256:c4bf3994dabc40e6 SELECT cron.alter_job(job_id := 52, schedule := '*/30 * * * *')
+- sha256:a144748ef963cbdc SELECT cron.alter_job(job_id := 94, schedule := '*/30 * * * *')
+- sha256:6926c22db5707540 SELECT cron.alter_job(job_id := 130, schedule := '*/30 * * * *')
+- sha256:7183cb6af3f779c9 SELECT cron.alter_job(job_id := 88, schedule := '*/30 * * * *')
+- sha256:0d32c15ba410c952 SELECT cron.alter_job(job_id := 46, schedule := '13 * * * *')
+- sha256:1643e00d5dd4a7f9 SELECT cron.alter_job(job_id := 93, schedule := '23 * * * *')
+- sha256:745699361ecb1c32 SELECT cron.alter_job(job_id := 99, schedule := '*/30 * * * *')
+- sha256:91a441ce77a82018 SELECT cron.alter_job(job_id := 54, schedule := '37 * * * *')
+- sha256:a08c512ef8509c71 SELECT cron.alter_job(
+skip_reasons:
+- null value in column "created_by" of relation "admin_todos" violates not-null constraint
+- function cron.unschedule(integer) does not exist
+- function cron.unschedule(integer) does not exist
+- function cron.unschedule(integer) does not exist
+- function cron.unschedule(integer) does not exist
+- function cron.unschedule(integer) does not exist
+- function cron.unschedule(integer) does not exist
+- relation "vault.decrypted_secrets" does not exist
+- function public.private_cron_secret() does not exist
+- relation "cron.job_run_details" does not exist
+- function public.admin_count_cron_old(integer) does not exist
+- role "sandbox_exec" does not exist
+- role "sandbox_exec" does not exist
+- role "sandbox_exec" does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.unschedule(bigint) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(job_id => integer, schedule => unknown) does not exist
+- function cron.alter_job(bigint, command => unknown) does not exist

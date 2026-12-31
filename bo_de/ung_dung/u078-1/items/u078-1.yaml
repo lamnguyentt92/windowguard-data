@@ -1,0 +1,10 @@
+id: u078-1
+group: U
+pair_id: u078
+schema: u078-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."event_participants" ("event_id", "user_id", "status") VALUES ('c43df989-b0e8-0874-bc85-110ca7ee3dd2', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'confirmed')
+setup: ''
+notes: src/app/events/actions.ts:45 insert event_participants

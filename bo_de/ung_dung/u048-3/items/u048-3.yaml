@@ -1,0 +1,13 @@
+id: u048-3
+group: U
+pair_id: u048
+schema: u048-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."loan_types" SET "is_active" = false, "effective_to" = NULL WHERE "name" = 'name 7' AND "is_active" = true
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."loan_types" SET "is_active" = true WHERE ctid = '(0,74)';
+  RESET session_replication_role;
+notes: src/app/api/admin/loan-types/route.ts:51 update loan_types

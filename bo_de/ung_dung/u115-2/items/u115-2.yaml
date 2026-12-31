@@ -1,0 +1,10 @@
+id: u115-2
+group: U
+pair_id: u115
+schema: u115-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."user_profiles" SET "max_health" = '100' WHERE "user_id" = '8010f715-2e20-f252-681f-8387a7c52da2'
+setup: ''
+notes: src/features/shwarm/hooks/usePlayerHealth.ts:146 update user_profiles

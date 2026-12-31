@@ -1,0 +1,18 @@
+ma_nguon: m143
+sha256: e8310e05cfc86f7f0995cb458c8df01660dabfaf296a0a015cde97f3019fb24d
+skip:
+- sha256:bb6a0eabbc736261 CREATE OR REPLACE FUNCTION public.create_machine_secret(
+- sha256:5dd215fa0389ba84 CREATE OR REPLACE FUNCTION public.decrypt_machine_secret(
+- sha256:db591b206a5ffb27 REVOKE ALL ON FUNCTION public.create_machine_secret FROM PUBLIC
+- sha256:caaf86a8a193320b REVOKE ALL ON FUNCTION public.decrypt_machine_secret FROM PUBLIC
+- sha256:2c58126d466e6aec CREATE OR REPLACE FUNCTION public.create_machine_secret(
+- sha256:45c39edc087a4539 CREATE OR REPLACE FUNCTION public.decrypt_machine_secret(
+- sha256:c090b45cbe3a752d INSERT INTO public.user_roles (user_id, role, tenant_id)
+skip_reasons:
+- function vault.create_secret(text, text, unknown) does not exist
+- relation "vault.decrypted_secrets" does not exist
+- could not find a function named "public.create_machine_secret"
+- could not find a function named "public.decrypt_machine_secret"
+- function vault.create_secret(text, text, unknown) does not exist
+- relation "vault.decrypted_secrets" does not exist
+- insert or update on table "user_roles" violates foreign key constraint "user_roles_user_id_fkey"

@@ -1,0 +1,10 @@
+id: l004-3
+group: L
+pair_id: l004
+schema: l004
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."cohorts" WHERE "id" = 'c1000000-0000-0000-0000-000000000011'
+setup: ''
+notes: src/app/api/cohorts/route.ts:122 delete cohorts

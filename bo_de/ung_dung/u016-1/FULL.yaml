@@ -1,0 +1,16 @@
+ma_nguon: m256
+sha256: 68b2efedecdc5a4f48f9d947d92b8ef6725c192d954c44af6e1119c6a327bb95
+skip:
+- sha256:eb08d891641929a8 SET transaction_timeout = 0
+- sha256:1a2b564d79663c93 DO $$
+- 'sha256:2e59efd244eeb1c1 INSERT INTO public.tickets (user_id, ticket_number, title, description, status, '
+- 'sha256:264abc85b12f2d20 UPDATE public.trucking_settings '
+- 'sha256:be80c6cf9e76eb99 ALTER TABLE public.trucking_settings '
+- sha256:9886d03e81ba7c57 UPDATE public.trucking_settings
+skip_reasons:
+- unrecognized configuration parameter "transaction_timeout"
+- insert or update on table "ad_financial_scenarios" violates foreign key constraint "ad_financial_scenarios_created_by_fkey"
+- null value in column "user_id" of relation "tickets" violates not-null constraint
+- column "elevenlabs_voice_id" does not exist
+- column "elevenlabs_voice_id" of relation "trucking_settings" does not exist
+- column "elevenlabs_voice_id" does not exist

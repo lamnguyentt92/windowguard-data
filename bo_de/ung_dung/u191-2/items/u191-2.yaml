@@ -1,0 +1,10 @@
+id: u191-2
+group: U
+pair_id: u191
+schema: u191-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."calendar_events" ("title", "event_type", "start_time", "end_time", "user_id", "org_id") VALUES ('title 61', 'event type 61', timestamptz '2026-06-01' + interval '61 hours', timestamptz '2026-08-01' + interval '61 hours', '072231fb-bfa6-f130-2547-7e9ce27b43e4', '5707e967-09df-4ba2-e500-1dfe101aea85')
+setup: ''
+notes: src/pages/CalendarPage.tsx:116 insert calendar_events

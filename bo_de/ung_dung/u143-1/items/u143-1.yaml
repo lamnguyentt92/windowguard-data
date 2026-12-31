@@ -1,0 +1,10 @@
+id: u143-1
+group: U
+pair_id: u143
+schema: u143-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."cook_applications" SET "status" = 'reviewing' WHERE "id" = 'bb2e3d19-ba00-b286-65f8-a5936c8316b5'
+setup: ''
+notes: src/routes/_authenticated/admin.applications.tsx:19 update cook_applications

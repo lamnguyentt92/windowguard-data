@@ -1,0 +1,10 @@
+ma_nguon: m183
+sha256: a0be97b0a97d9fcd60cf902b86dc59a0ffe7214dda636016342afe7df4fec05a
+skip:
+- sha256:714cd4e5ff539ead create trigger discard_password
+- sha256:2fafb995b531da73 do $$
+- sha256:24f4fb7fd5dfc16a create policy "photos_select_members" on storage.objects
+skip_reasons:
+- column "encrypted_password" of relation "users" does not exist
+- relation "vault.decrypted_secrets" does not exist
+- function storage.operation() does not exist

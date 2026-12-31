@@ -1,0 +1,10 @@
+id: u058-1
+group: U
+pair_id: u058
+schema: u058-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."game_state" ("match_id", "deck", "draw_pile", "basra_queue") VALUES ('6700c51f-4673-a87d-4826-49af0c222d8c', '{}', '{}', '{}')
+setup: ''
+notes: supabase/functions/deck-shuffle/index.ts:74 insert game_state

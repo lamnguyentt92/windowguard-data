@@ -1,0 +1,10 @@
+id: u066-3
+group: U
+pair_id: u066
+schema: u066-3
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."Workflow" SET "pipeline" = ''{"a": 1}'' WHERE "projectId" = ''92622cdf-eea8-f8a0-4e77-8e2cec57c50f'''
+setup: ''
+notes: client/src/client/workflow.ts:39 update Workflow

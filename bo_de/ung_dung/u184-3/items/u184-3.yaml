@@ -1,0 +1,10 @@
+id: u184-3
+group: U
+pair_id: u184
+schema: u184-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."users" ("id", "email", "name") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'user61@example.test', 'name 61')
+setup: ''
+notes: web/src/app/auth/signup/page.tsx:38 insert users

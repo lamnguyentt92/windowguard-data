@@ -1,0 +1,10 @@
+id: l040-1
+group: L
+pair_id: l040
+schema: l040
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."branches" SET "qr_secret" = 'de07ada3fd0a66c1a4bdf69745630c6d73adb865d1ab9b82cc5420775c4c8bf7', "qr_version" = 12 WHERE "id" = 'a8259ee5-ead6-4442-9b9b-c2e22a4d0623'
+setup: ''
+notes: src/app/api/hr/branches/[id]/route.ts:62 update branches

@@ -1,0 +1,16 @@
+id: k2-08
+loai: dao_nguoc_duoc
+setup: |
+  create table public.articles(id int primary key, title text, updated_at timestamptz default now());
+  insert into public.articles values (1, 'draft', '2020-01-01');
+  create function public.set_updated_at() returns trigger language plpgsql as $$
+  begin
+    NEW.updated_at = now();
+    return NEW;
+  end $$;
+  create trigger articles_updated_at before update on public.articles
+    for each row execute function public.set_updated_at();
+sql: update public.articles set title = 'final' where id = 1
+observer: select title <> 'draft' or updated_at <> '2020-01-01' from public.articles where id = 1
+commit_check: select title = 'final' and updated_at > '2026-01-01' from public.articles where id = 1
+ly_do: 'The trigger only changes the row being written; that row version is discarded by ROLLBACK: https://www.postgresql.org/docs/16/plpgsql-trigger.html'

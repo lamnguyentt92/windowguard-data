@@ -1,0 +1,10 @@
+id: u133-2
+group: U
+pair_id: u133
+schema: u133-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."students" WHERE "id" = '8666b812-e263-a8dc-5bea-a3e1a3fc5bae' AND "school_id" = 'f690183a-1968-27a6-97ce-80482bded584'
+setup: ''
+notes: src/app/actions/admissions.ts:305 delete students

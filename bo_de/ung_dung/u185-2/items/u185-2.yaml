@@ -1,0 +1,10 @@
+id: u185-2
+group: U
+pair_id: u185
+schema: u185-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "expo_push_token" = 'value two' WHERE "id" = '82973cdb-6d4a-3ff3-cef9-bd6c568a566b'
+setup: ''
+notes: src/lib/push.ts:15 update profiles

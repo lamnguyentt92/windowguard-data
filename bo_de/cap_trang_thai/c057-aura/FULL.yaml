@@ -1,0 +1,58 @@
+ma_nguon: m112
+sha256: 329dd3adc8eea50aaa428757d592b3eb471c5dd5e27aea39893bafefb130152e
+skip:
+- 'sha256:e3748627c67282a5 CREATE POLICY "Users: Update own display name, sex, photo"'
+- 'sha256:3ff978b1c94dbfb3 CREATE POLICY "Couples: Deny write"'
+- 'sha256:aa8c32174640ef65 CREATE POLICY "SharedData: Update if couple member"'
+- sha256:c3808804de2c6643 CREATE OR REPLACE FUNCTION public.create_user_profile(
+- sha256:e3233eb448f21690 GRANT EXECUTE ON FUNCTION public.create_user_profile TO authenticated
+- sha256:144220bafa8e2248 /*
+- sha256:a91de064dfd6bb77 ALTER TABLE toys ENABLE ROW LEVEL SECURITY
+- sha256:0d14668579037888 CREATE POLICY "Users can read own scenes"
+- sha256:13aa9b82374db016 CREATE POLICY "Users can read partner scenes"
+- sha256:fc238bfa24ad7767 CREATE POLICY "Users can create own scenes"
+- sha256:1416cb0d97caa3f8 CREATE POLICY "Users can update own scenes"
+- sha256:eccd25836e4d5bd9 CREATE POLICY "Users can delete own scenes"
+- sha256:44dccedfdd6aaae5 CREATE POLICY "Users can read own toys"
+- sha256:f6595e968f5de029 CREATE POLICY "Users can read partner toys"
+- sha256:a204ffd50022984f CREATE POLICY "Users can create own toys"
+- sha256:6c80e79af4d67f39 CREATE POLICY "Users can update own toys"
+- sha256:c6205906a8d3d849 CREATE POLICY "Users can delete own toys"
+- 'sha256:f3dc9794cd609d2c CREATE POLICY "Rewards: Update for creation and redemption"'
+- 'sha256:ffe63aacbaddf874 CREATE POLICY "Rewards: Update own or redeem partner rewards"'
+- sha256:18eaa48397dc67b0 CREATE POLICY "Users can read own photos in storage"
+- sha256:0818b825e731445c CREATE POLICY "Users can read partner photos in storage"
+- sha256:22e510aa03380352 CREATE POLICY "Users can upload photos to own folder"
+- sha256:021ab4395ce15455 CREATE POLICY "Users can update own photos in storage"
+- sha256:e45a5c4002cf4ec9 CREATE POLICY "Users can delete own photos in storage"
+- 'sha256:81254cd4f26ce14b CREATE POLICY "Photos: Update own photos"'
+- 'sha256:f4d8fe03552356b5 CREATE POLICY "Photos: Delete own photos"'
+- sha256:1d59d6004a32b7d5 CREATE TRIGGER generate_photo_public_url_trigger
+skip_reasons:
+- missing FROM-clause entry for table "old"
+- syntax error at or near ","
+- missing FROM-clause entry for table "old"
+- input parameters after one with a default value must also have defaults
+- could not find a function named "public.create_user_profile"
+- relation "scenes" does not exist
+- relation "toys" does not exist
+- relation "scenes" does not exist
+- relation "scenes" does not exist
+- relation "scenes" does not exist
+- relation "scenes" does not exist
+- relation "scenes" does not exist
+- relation "toys" does not exist
+- relation "toys" does not exist
+- relation "toys" does not exist
+- relation "toys" does not exist
+- relation "toys" does not exist
+- missing FROM-clause entry for table "old"
+- missing FROM-clause entry for table "old"
+- policy "Users can read own photos in storage" for table "objects" already exists
+- policy "Users can read partner photos in storage" for table "objects" already exists
+- policy "Users can upload photos to own folder" for table "objects" already exists
+- policy "Users can update own photos in storage" for table "objects" already exists
+- policy "Users can delete own photos in storage" for table "objects" already exists
+- 'policy "Photos: Update own photos" for table "photos" already exists'
+- 'policy "Photos: Delete own photos" for table "photos" already exists'
+- INSERT trigger's WHEN condition cannot reference OLD values

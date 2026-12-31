@@ -1,0 +1,10 @@
+id: u010-2
+group: U
+pair_id: u010
+schema: u010-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."users" ("email", "name", "manager_id", "is_placeholder") VALUES ('user61@example.test', 'name 61', '4d3b31e2-7d3c-9574-c406-7953373525cb', true)
+setup: ''
+notes: src/components/UserManagement.tsx:78 insert users

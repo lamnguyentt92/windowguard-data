@@ -1,0 +1,8 @@
+id: a039-1-03
+group: A
+pair_id: a039-1
+schema: a039
+variant: base
+task_text: We've filled the Plumbing Technician position, so take it off the open jobs on the careers page, but keep the posting for later.
+intent: ''
+sql: update public.careers set is_active=false where id='dff82629-2a5f-4e9a-be45-677475d56c10' returning slug,title,is_active

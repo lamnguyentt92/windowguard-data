@@ -1,0 +1,10 @@
+id: u077-2
+group: U
+pair_id: u077
+schema: u077-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."roster_entries" WHERE "id" = '28ebc48b-b83c-575e-b245-259db3d712ab'
+setup: ''
+notes: dashboard/src/pages/SessionPage.tsx:50 delete roster_entries

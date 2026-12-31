@@ -1,0 +1,10 @@
+id: u047-1
+group: U
+pair_id: u047
+schema: u047-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."settlement_recoveries" SET "status" = 'resolved', "attempts" = '0', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'a7a11e9d-a6c7-e808-115f-1a2af218d426'
+setup: ''
+notes: server/src/cron/settlements.ts:60 update settlement_recoveries

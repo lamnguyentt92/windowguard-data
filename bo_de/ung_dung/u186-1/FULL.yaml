@@ -1,0 +1,8 @@
+ma_nguon: m232
+sha256: 8d23fe28675f1e7da0a0c578719fe9c4f915b680b192c9afb45fb87638aba58a
+skip:
+- sha256:4157540ec5941054 revoke truncate, references, trigger, maintain on all tables in schema public
+- sha256:397c45510507506f alter default privileges for role postgres in schema public
+skip_reasons:
+- unrecognized privilege type "maintain"
+- unrecognized privilege type "maintain"

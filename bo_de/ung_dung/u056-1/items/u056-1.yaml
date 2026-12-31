@@ -1,0 +1,10 @@
+id: u056-1
+group: U
+pair_id: u056
+schema: u056-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."game_stats" WHERE "match_id" = 'match id 1'
+setup: ''
+notes: src/lib/store.ts:110 delete game_stats

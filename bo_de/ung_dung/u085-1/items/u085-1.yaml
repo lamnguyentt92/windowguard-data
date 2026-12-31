@@ -1,0 +1,10 @@
+id: u085-1
+group: U
+pair_id: u085
+schema: u085-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notification_preferences" ("user_id", "push_enabled") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', false)
+setup: ''
+notes: js/react/settings.js:12 insert notification_preferences

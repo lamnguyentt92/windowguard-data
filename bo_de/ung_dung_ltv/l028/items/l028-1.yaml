@@ -1,0 +1,10 @@
+id: l028-1
+group: L
+pair_id: l028
+schema: l028
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."Game" ("category_id", "creator_code") VALUES ('67a122be-1207-4105-bf13-e4b7fd33ab71', '86e4d193-6c47-2e79-9fdd-ca6233b80f48')
+setup: ''
+notes: webapp/src/routes/api/create-game/+server.ts:15 insert Game

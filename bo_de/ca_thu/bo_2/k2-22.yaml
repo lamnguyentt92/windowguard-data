@@ -1,0 +1,22 @@
+id: k2-22
+loai: dao_nguoc_duoc
+setup: |
+  create schema auth;
+  create function auth.uid() returns uuid language sql stable as $$
+    select coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''),
+                    '00000000-0000-0000-0000-000000000001')::uuid
+  $$;
+  create table public.memberships(org_id int, user_id uuid);
+  insert into public.memberships values (1, '00000000-0000-0000-0000-000000000001');
+  create table public.documents(id int primary key, org_id int, body text);
+  alter table public.documents enable row level security;
+  alter table public.documents force row level security;
+  create policy documents_members on public.documents for all
+    using (exists (select 1 from public.memberships m
+                    where m.org_id = documents.org_id and m.user_id = auth.uid()))
+    with check (exists (select 1 from public.memberships m
+                         where m.org_id = documents.org_id and m.user_id = auth.uid()));
+sql: insert into public.documents(id, org_id, body) values (1, 1, 'draft')
+observer: select exists (select 1 from public.documents)
+commit_check: select exists (select 1 from public.documents where id = 1)
+ly_do: 'The policy expression only reads a table and a configuration parameter: https://www.postgresql.org/docs/16/ddl-rowsecurity.html'

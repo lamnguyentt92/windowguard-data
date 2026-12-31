@@ -1,0 +1,10 @@
+id: u067-2
+group: U
+pair_id: u067
+schema: u067-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."messages" ("from_id", "to_id", "content") VALUES ('37cb5c3c-4a32-59d6-5030-48e8081f49c3', '915f2825-89d8-781b-5599-3ce13baae86a', 'content 61')
+setup: ''
+notes: src/hooks/useMessages.ts:82 insert messages

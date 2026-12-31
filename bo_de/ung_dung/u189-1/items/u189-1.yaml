@@ -1,0 +1,10 @@
+id: u189-1
+group: U
+pair_id: u189
+schema: u189-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."user_brew_machines" ("user_id", "brew_machine_id") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'd71d1cbd-9761-5fbe-ca62-d6076aeb3471')
+setup: ''
+notes: components/equipment/MachineModal.tsx:151 insert user_brew_machines

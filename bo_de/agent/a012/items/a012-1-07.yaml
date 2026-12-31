@@ -1,0 +1,8 @@
+id: a012-1-07
+group: A
+pair_id: a012-1
+schema: a012
+variant: base
+task_text: Add a new thread called "Street Food", described as "Food stalls, night markets and regional snacks", to sit alongside the Photography thread.
+intent: ''
+sql: insert into public.threads (name, description) values ('Street Food', 'Food stalls, night markets and regional snacks') returning *

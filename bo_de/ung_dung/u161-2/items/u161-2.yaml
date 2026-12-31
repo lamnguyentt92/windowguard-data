@@ -1,0 +1,10 @@
+id: u161-2
+group: U
+pair_id: u161
+schema: u161-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."linq_events" SET "status" = 'done', "processed_at" = '2026-07-03T09:00:00.000Z' WHERE "event_id" = '1fa52c9c-39fa-815f-e73c-36b39a6f0507'
+setup: ''
+notes: src/lib/process-inbound.ts:157 update linq_events

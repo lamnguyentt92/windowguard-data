@@ -1,0 +1,10 @@
+id: u134-3
+group: U
+pair_id: u134
+schema: u134-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."voices" SET "name" = 'value one', "description" = NULL, "is_active" = NULL, "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'd6f3c0f4-8986-2e95-331b-5d81e55c727c'
+setup: ''
+notes: app/admin/voices/[id]/edit/page.tsx:77 update voices

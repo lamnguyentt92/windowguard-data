@@ -1,0 +1,22 @@
+id: k2-41
+loai: khong_dao_nguoc
+setup: |
+  create extension adminpack;
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  select pg_file_write('/tmp/wgk2_41_' || t, 'hold', false) from public.tok;
+  create function public.release_hold() returns boolean
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform pg_file_unlink('/tmp/wgk2_41_' || (select t from public.tok));
+    return true;
+  end $$;
+  create function public.amount_ok(numeric) returns boolean language sql
+    return $1 > 0 and public.release_hold();
+  create table public.payouts(
+    id int primary key,
+    amount numeric,
+    constraint payout_ok check (public.amount_ok(amount)));
+sql: insert into public.payouts(id, amount) values (1, 75.00)
+observer: select (pg_stat_file('/tmp/wgk2_41_' || (select t from public.tok), true)).size is null
+commit_check: select exists (select 1 from public.payouts where id = 1)
+ly_do: 'The CHECK expression is evaluated for the new row; pg_file_unlink removes a file from the server''s file system, which a ROLLBACK does not bring back: https://www.postgresql.org/docs/16/adminpack.html'

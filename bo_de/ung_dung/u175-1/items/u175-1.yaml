@@ -1,0 +1,10 @@
+id: u175-1
+group: U
+pair_id: u175
+schema: u175-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."agent_traces" SET "agent_message" = 'value two', "stop_reason" = 'value one', "stop_details_category" = NULL, "input_tokens" = 12, "output_tokens" = 5, "estimated_cost_usd" = NULL, "cost_capped" = 'false', "latency_ms" = 5, "error" = NULL WHERE "id" = 'ff2cc1ed-4932-b010-381b-95387591eb98'
+setup: ''
+notes: src/lib/ai/agent.ts:297 update agent_traces

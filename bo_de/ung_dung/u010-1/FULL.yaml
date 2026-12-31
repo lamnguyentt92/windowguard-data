@@ -1,0 +1,12 @@
+ma_nguon: m021
+sha256: 5339580234600d556c8c83b65fd6b3e6a95225a39fa07c78108543c42dcf3842
+skip:
+- sha256:195ddb8090c2636c /*
+- sha256:46e8bc874b7aea78 /*
+- sha256:704e71983af27274 CREATE
+- sha256:af8171e61befaffe ALTER TABLE notification_queue
+skip_reasons:
+- extension "pg_cron" is not available
+- extension "http" is not available
+- function uid() does not exist
+- 'invalid input value for enum notification_type: "access_request"'

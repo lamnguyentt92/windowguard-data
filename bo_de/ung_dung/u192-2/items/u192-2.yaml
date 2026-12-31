@@ -1,0 +1,10 @@
+id: u192-2
+group: U
+pair_id: u192
+schema: u192-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."high_scores" ("address", "score") VALUES ('address 61', 11)
+setup: ''
+notes: src/hooks/useLeaderboard.ts:109 insert high_scores

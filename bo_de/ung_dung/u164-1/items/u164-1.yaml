@@ -1,0 +1,10 @@
+id: u164-1
+group: U
+pair_id: u164
+schema: u164-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."device_tokens" WHERE "device_id" = 'device id 5'
+setup: ''
+notes: supabase/functions/send-push/index.ts:93 delete device_tokens

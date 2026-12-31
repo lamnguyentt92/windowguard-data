@@ -1,0 +1,10 @@
+id: u185-1
+group: U
+pair_id: u185
+schema: u185-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."check_conditions" SET "condition_state" = 'warning', "state_note" = NULL WHERE "id" = 'db2e8085-12de-5f3e-0ec6-6a22c81dedde'
+setup: ''
+notes: supabase/functions/daily-batch/index.ts:240 update check_conditions

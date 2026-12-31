@@ -1,0 +1,10 @@
+id: u192-1
+group: U
+pair_id: u192
+schema: u192-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."miniapp_notifications" WHERE "id" = 'fa42d4c5-4db8-4322-db15-2d7565333e5d'
+setup: ''
+notes: supabase/functions/send-play-reminder/index.ts:62 delete miniapp_notifications

@@ -1,0 +1,10 @@
+id: u168-2
+group: U
+pair_id: u168
+schema: u168-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."course_instructors" WHERE "course_id" = 'c42fdba0-e90e-fc5b-093d-0030470808cb'
+setup: ''
+notes: apps/admin/src/services/coursesService.ts:362 delete course_instructors

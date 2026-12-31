@@ -1,0 +1,10 @@
+id: u126-1
+group: U
+pair_id: u126
+schema: u126-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."report_definitions" ("org_id", "name", "type", "workspace_id", "scope", "recipients", "created_by") VALUES ('5707e967-09df-4ba2-e500-1dfe101aea85', 'name 61', 'weekly', '886fcd3a-cb1b-3bb0-98d9-24d114ce1ff5', '{}', '{}', '072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: src/app/api/reports/route.ts:42 insert report_definitions

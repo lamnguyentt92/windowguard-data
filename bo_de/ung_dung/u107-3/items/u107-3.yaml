@@ -1,0 +1,10 @@
+id: u107-3
+group: U
+pair_id: u107
+schema: u107-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "first_name" = NULL, "last_name" = 'value two', "avatar_style" = NULL, "age" = NULL, "weight_kg" = 0, "height_cm" = 0 WHERE "user_id" = '8094a933-adf3-65ca-a24e-ebe208629e08'
+setup: ''
+notes: src/app/core/profile/profile.service.ts:85 update profiles

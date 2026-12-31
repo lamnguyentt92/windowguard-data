@@ -1,0 +1,10 @@
+id: u005-3
+group: U
+pair_id: u005
+schema: u005-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."chat_sessions" ("id", "widget_config_id", "workspace_id", "visitor_id", "messages", "metadata") VALUES ('d7f7bee6-b3ea-d65e-bc31-3636010db3dd', 'a9f72385-2d84-a698-292d-98617ff8de2c', 'a37694d5-ca93-3dce-f40e-9a40d43e5f8c', 'visitor id 61', '{}', '{}')
+setup: ''
+notes: task-runner/src/chatServer.ts:161 insert chat_sessions

@@ -1,0 +1,10 @@
+id: u098-1
+group: U
+pair_id: u098
+schema: u098-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."client_plans" WHERE "client_id" = 'f04a07bf-3058-1343-7152-a6dda7d4a0b2' AND "plan_id" = '7f084b34-7fa3-e1fb-d9fe-fa48b576f8bb'
+setup: ''
+notes: src/pages/Clients.tsx:93 delete client_plans

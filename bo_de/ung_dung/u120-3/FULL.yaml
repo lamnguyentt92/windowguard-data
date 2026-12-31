@@ -1,0 +1,8 @@
+ma_nguon: m083
+sha256: 86bed46e4ab735f391d1f51d330bb164aba91a4817848d573b904f4ed26b3ab1
+skip:
+- sha256:e2a285889896d6b4 revoke references, trigger, truncate, maintain
+- sha256:7fe3ab1fdc10a5ed alter default privileges for role postgres in schema public
+skip_reasons:
+- unrecognized privilege type "maintain"
+- unrecognized privilege type "maintain"

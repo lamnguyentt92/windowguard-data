@@ -1,0 +1,10 @@
+id: u056-2
+group: U
+pair_id: u056
+schema: u056-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."match_overrides" WHERE "match_id" = 'id 5'
+setup: ''
+notes: src/lib/store.ts:89 delete match_overrides

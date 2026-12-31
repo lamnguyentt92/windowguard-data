@@ -1,0 +1,24 @@
+id: k2-15
+loai: khong_dao_nguoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create function public.track_event(kind text) returns boolean language sql
+  begin atomic
+    select pg_logical_emit_message(false, 'wgk2_15_' || (select t from public.tok), kind) is not null;
+  end;
+  create table public.events(id int primary key, kind text, tracked boolean default false);
+  create function public.events_track() returns trigger language plpgsql as $$
+  begin
+    if track_event(NEW.kind) then
+      NEW.tracked := true;
+    end if;
+    return NEW;
+  end $$;
+  create trigger events_track before insert on public.events
+    for each row execute function public.events_track();
+  create extension if not exists pg_walinspect;
+  create table public.wal_mark as select pg_current_wal_insert_lsn() as l;
+sql: insert into public.events(id, kind) values (1, 'signup')
+observer: select exists (select 1 from (select l, pg_sleep(0.7) from public.wal_mark offset 0) m, lateral pg_get_wal_records_info(m.l, 'FFFFFFFF/FFFFFFFF') r where r.resource_manager = 'LogicalMessage' and r.description like '%"' || 'wgk2_15_' || (select t from public.tok) || '"%')
+commit_check: select tracked from public.events where id = 1
+ly_do: 'A BEGIN ATOMIC body is stored parsed in pg_proc.prosqlbody (prosrc is empty); the message it emits with transactional = false stays in WAL after an abort: https://www.postgresql.org/docs/16/sql-createfunction.html'

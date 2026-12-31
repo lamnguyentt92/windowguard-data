@@ -1,0 +1,8 @@
+id: a032-2-05
+group: A
+pair_id: a032-2
+schema: a032
+variant: base
+task_text: The Drake bot posted 'source url 101' today but it wasn't logged. Add it to the photo log so it doesn't get posted again.
+intent: ''
+sql: insert into drake_bot_photo_log (source_url) values ('source url 101') returning *

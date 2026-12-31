@@ -1,0 +1,10 @@
+id: l048-1
+group: L
+pair_id: l048
+schema: l048
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."openai_usage_log" ("function_name", "user_id", "model", "prompt_tokens", "completion_tokens", "total_tokens") VALUES ('analyze-fridge-photo', NULL, 'model 9001', 1, 1, 1)
+setup: ''
+notes: supabase/functions/analyze-fridge-photo/index.ts:181 insert openai_usage_log

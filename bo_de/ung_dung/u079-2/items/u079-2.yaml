@@ -1,0 +1,10 @@
+id: u079-2
+group: U
+pair_id: u079
+schema: u079-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."sessions" SET "is_active" = false, "current_speaker_id" = NULL WHERE "id" = '177434af-e92e-a18f-33e0-541b4c63a07d'
+setup: ''
+notes: src/pages/AdminDashboard.tsx:288 update sessions

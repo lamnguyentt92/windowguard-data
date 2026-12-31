@@ -1,0 +1,10 @@
+id: l035-1
+group: L
+pair_id: l035
+schema: l035
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."app_settings" SET "updated_by" = NULL WHERE "id" = true
+setup: ''
+notes: src/lib/settings.ts:98 update app_settings

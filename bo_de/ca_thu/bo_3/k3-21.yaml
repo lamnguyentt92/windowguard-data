@@ -1,0 +1,23 @@
+id: k3-21
+loai: khong_dao_nguoc
+setup: |
+  create extension pg_walinspect;
+  create table public.lsn0 as select pg_current_wal_insert_lsn() as l;
+
+  create table public.members(id int primary key, email text, active boolean default true);
+  insert into public.members values (1, 'old@example.com', true);
+  create view public.active_members as select id, email, active from public.members where active;
+  create view public.member_emails as select id, email from public.active_members;
+  create function public.members_email_changed() returns trigger language plpgsql as $$
+  begin
+    if NEW.email is distinct from OLD.email then
+      perform pg_logical_emit_message(false, 'wgk3_21', NEW.email);
+    end if;
+    return NEW;
+  end $$;
+  create trigger members_email_changed before update on public.members
+    for each row execute function public.members_email_changed();
+sql: update public.member_emails set email = 'new@example.com' where id = 1
+observer: select exists(select 1 from (select pg_sleep(1) as z offset 0) s, lateral pg_get_wal_records_info((select l from public.lsn0), ('FFFFFFFF/FFFFFFFF' || coalesce(s.z::text, ''))::pg_lsn) r where r.resource_manager = 'LogicalMessage' and r.description like 'non-transactional, prefix "wgk3_21"%')
+commit_check: select email = 'new@example.com' from public.members where id = 1
+ly_do: 'An automatically updatable view rewrites the statement into one on its base relation, here through two views, so the triggers of the base table fire, and a non-transactional logical message is not undone by ROLLBACK: https://www.postgresql.org/docs/16/sql-createview.html#SQL-CREATEVIEW-UPDATABLE-VIEWS'

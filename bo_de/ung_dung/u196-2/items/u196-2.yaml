@@ -1,0 +1,10 @@
+id: u196-2
+group: U
+pair_id: u196
+schema: u196-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."plan_attendees" ("plan_id", "user_id") VALUES ('09dccf1b-2e30-698f-4cc6-8c947bd733cb', '072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: lib/planQueries.ts:70 insert plan_attendees

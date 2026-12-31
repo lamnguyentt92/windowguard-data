@@ -1,0 +1,10 @@
+id: l017-2
+group: L
+pair_id: l017
+schema: l017
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."bets" WHERE "event_id" = '2'
+setup: ''
+notes: src/stores/event.ts:174 delete bets

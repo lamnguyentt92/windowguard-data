@@ -1,0 +1,10 @@
+id: u128-2
+group: U
+pair_id: u128
+schema: u128-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."audit_log" ("tenant_id", "actor_id", "action", "table_name", "record_id", "before", "after") VALUES ('c20c8341-a6b1-f1c9-f04d-852bc77e06b9', 'e4846618-b248-3152-dca0-57c6c889bc09', 'action 61', 'table name 61', '0991e706-7c8d-cfe3-fc5e-e31e26801a6a', '{}', '{}')
+setup: ''
+notes: supabase/functions/_shared/audit-logger.ts:45 insert audit_log

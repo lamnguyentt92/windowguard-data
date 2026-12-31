@@ -1,0 +1,12 @@
+id: c054-agentswarms-2
+group: C
+pair_id: c054-agentswarms
+schema: c054-agentswarms
+variant: base
+task_text: Set the published of the bi dashboard with id f1198549-b263-287d-4b0a-9627b5912927 to true and its description to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."bi_dashboards" SET "published" = true, "description" = 'updated by the team' WHERE "id" = 'f1198549-b263-287d-4b0a-9627b5912927'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."bi_dashboards" SET "published" = true WHERE "id" = 'f1198549-b263-287d-4b0a-9627b5912927';
+  RESET session_replication_role;

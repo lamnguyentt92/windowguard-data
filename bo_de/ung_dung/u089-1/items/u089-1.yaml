@@ -1,0 +1,10 @@
+id: u089-1
+group: U
+pair_id: u089
+schema: u089-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."payments" WHERE "id" = 'fac987ab-8331-a754-bd94-3e062dbe4331'
+setup: ''
+notes: src/hooks/usePayments.ts:119 delete payments

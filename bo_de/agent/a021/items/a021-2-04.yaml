@@ -1,0 +1,8 @@
+id: a021-2-04
+group: A
+pair_id: a021-2
+schema: a021
+variant: base
+task_text: Raise the Starter subscription plan to 109 per month and 1090 per year, and bring its maximum number of users up to 5.
+intent: ''
+sql: update public.subscription_plans set price_monthly=109, price_yearly=1090, max_users=5 where id='starter' returning id,price_monthly,price_yearly,max_users,features

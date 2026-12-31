@@ -1,0 +1,20 @@
+ma_nguon: m087
+sha256: 9d62a6763197180a15861f912d1349696bb53ac2d3b7bd205c716472bb58fc00
+skip:
+- sha256:e97989452c53211d create unique index if not exists profiles_handle_lower_idx on public.profiles (
+- sha256:1a0202c1a9b1736f create index if not exists likes_post_idx on public.likes (post_id, created_at d
+- sha256:bba905ef69c0807c alter table public.works
+- sha256:b62ea678fd994d75 create index works_primary_interest_idx on public.works (primary_interest_id)
+- sha256:941d46530c024b80 CREATE INDEX IF NOT EXISTS idx_work_comments_work_id ON work_comments(work_id)
+- sha256:925b65d5980ffeae CREATE INDEX IF NOT EXISTS idx_work_comments_author_id ON work_comments(author_i
+- sha256:890909c9f9ef4825 CREATE INDEX IF NOT EXISTS idx_work_comments_created_at ON work_comments(created
+- sha256:c71ce5b3c27e605b create policy "Users can create threads"
+skip_reasons:
+- column "handle" does not exist
+- column "post_id" does not exist
+- relation "public.interests" does not exist
+- column "primary_interest_id" does not exist
+- relation "work_comments" does not exist
+- relation "work_comments" does not exist
+- relation "work_comments" does not exist
+- policy "Users can create threads" for table "threads" already exists

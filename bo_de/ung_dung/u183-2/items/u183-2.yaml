@@ -1,0 +1,10 @@
+id: u183-2
+group: U
+pair_id: u183
+schema: u183-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."events" SET "embedding" = NULL WHERE "id" = '04dc5169-11fd-423d-5064-a0910042e089'
+setup: ''
+notes: lib/actions/enrich.ts:255 update events

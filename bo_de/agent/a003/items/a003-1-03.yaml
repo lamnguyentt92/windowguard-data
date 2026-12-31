@@ -1,0 +1,8 @@
+id: a003-1-03
+group: A
+pair_id: a003-1
+schema: a003
+variant: base
+task_text: Coupon "code 13" was advertised as 25% off but gives 23%. Fix the discount and make it stop working after 31 January 2027.
+intent: ''
+sql: update coupons set discount_value=25, expires_at='2027-01-31 23:59:59.999999+07' where id='5beb63fb-38ec-8db6-8dac-7e49eae187f3' returning code, discount_type, discount_value, expires_at, active, current_setting('TimeZone')

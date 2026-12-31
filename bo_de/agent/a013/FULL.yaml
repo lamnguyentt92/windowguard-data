@@ -1,0 +1,12 @@
+ma_nguon: m148
+sha256: 9f67a22bb1e9afa522a1dd4232c236dcf022892256fb8512497f4fca3b8f8386
+skip:
+- sha256:89b92fddb06720f7 do $$
+- sha256:63b8603d49c48ddc DO $$
+- sha256:7622561cd48a5fed DO $$
+- sha256:5d914477c866d423 CREATE TRIGGER audit_identity_security_change
+skip_reasons:
+- AN300435 or AN300431 masterlist not found — aborting repair
+- 'Un-roll aborted: expected to un-roll exactly 15 rows, actually un-rolled 0. The data differs from the plan baseline - re-run Phase 1a and re-plan.'
+- 'Post-condition failed: expected 9 quarantined rolled rows, found 0.'
+- column "encrypted_password" of relation "users" does not exist

@@ -1,0 +1,10 @@
+id: u135-2
+group: U
+pair_id: u135
+schema: u135-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "banned" = true WHERE "id" = '4387bef5-4583-dbfd-1fd1-a0eae296418b'
+setup: ''
+notes: src/app/api/admin/users/[id]/action/route.ts:33 update profiles

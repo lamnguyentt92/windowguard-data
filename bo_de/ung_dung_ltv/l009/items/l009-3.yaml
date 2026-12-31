@@ -1,0 +1,10 @@
+id: l009-3
+group: L
+pair_id: l009
+schema: l009
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."articles" WHERE "id" = 'a1111111-1111-1111-1111-111111111112'
+setup: ''
+notes: scripts/verify-chat.ts:192 delete articles

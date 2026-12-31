@@ -1,0 +1,10 @@
+id: u059-3
+group: U
+pair_id: u059
+schema: u059-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."smart_reviews" WHERE "user_id" = 'user id 25'
+setup: ''
+notes: src/lib/accountRepository.ts:12 delete smart_reviews

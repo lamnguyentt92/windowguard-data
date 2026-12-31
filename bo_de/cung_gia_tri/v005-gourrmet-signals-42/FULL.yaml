@@ -1,0 +1,14 @@
+ma_nguon: m018
+sha256: c0804e5e9ec561a0ef3f7aff599a4c64439dffaf52eac1216da0bb0dc6cf3a6f
+skip:
+- sha256:4abb36579344fbe2 DO $$ BEGIN
+- sha256:3e88533f6fa3613b select cron.unschedule(jobid)
+- sha256:0b9346570f08ca89 DO $$
+- sha256:2663ce5e1ae8c61b DO $$
+- 'sha256:78e86b58ded56a7c CREATE OR REPLACE FUNCTION public.__tmp_check_vault_secret(p_name text, p_value '
+skip_reasons:
+- extension "pg_cron" is not available
+- function cron.unschedule(bigint) does not exist
+- relation "vault.decrypted_secrets" does not exist
+- function cron.unschedule(bigint) does not exist
+- relation "vault.decrypted_secrets" does not exist

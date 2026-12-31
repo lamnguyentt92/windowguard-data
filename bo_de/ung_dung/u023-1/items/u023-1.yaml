@@ -1,0 +1,10 @@
+id: u023-1
+group: U
+pair_id: u023
+schema: u023-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."insights" WHERE "company_id" = '5301e68e-680d-5000-3d58-b60e7dc2f39d'
+setup: ''
+notes: packages/test-utils/setup/per-test-isolation.ts:311 delete insights

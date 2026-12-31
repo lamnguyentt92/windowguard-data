@@ -1,0 +1,10 @@
+id: u087-1
+group: U
+pair_id: u087
+schema: u087-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."events" ("badge_color", "title", "type", "date") VALUES ('badge color 61', 'title 61', 'SPOT', timestamptz '2026-06-01' + interval '61 hours')
+setup: ''
+notes: server/routes/admin/index.ts:463 insert events

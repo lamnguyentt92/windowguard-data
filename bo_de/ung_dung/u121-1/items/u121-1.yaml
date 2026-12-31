@@ -1,0 +1,10 @@
+id: u121-1
+group: U
+pair_id: u121
+schema: u121-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "avatar_url" = NULL, "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '25f693f7-6b72-c560-98d7-749ab4958d90'
+setup: ''
+notes: src/app/(app)/profile/actions.ts:157 update profiles

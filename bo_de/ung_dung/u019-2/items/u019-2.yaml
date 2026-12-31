@@ -1,0 +1,10 @@
+id: u019-2
+group: U
+pair_id: u019
+schema: u019-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."teaser_usage" ("ip_address", "usage_count") VALUES ('ip address 61', 1)
+setup: ''
+notes: supabase/functions/teaser-check/index.ts:53 insert teaser_usage

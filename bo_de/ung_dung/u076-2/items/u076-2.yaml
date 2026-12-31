@@ -1,0 +1,10 @@
+id: u076-2
+group: U
+pair_id: u076
+schema: u076-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."sessions" SET "settings" = '{}' WHERE "id" = '8bbfc5ef-6031-791a-1969-2c1a309098ce'
+setup: ''
+notes: dashboard/src/features/settings/index.tsx:145 update sessions

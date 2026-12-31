@@ -1,0 +1,10 @@
+id: u168-1
+group: U
+pair_id: u168
+schema: u168-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "is_superadmin" = true WHERE "id" = '64a8810c-6e87-bd05-84a1-dfe289961b8b'
+setup: ''
+notes: supabase/functions/toggle-admin-status/index.ts:65 update profiles

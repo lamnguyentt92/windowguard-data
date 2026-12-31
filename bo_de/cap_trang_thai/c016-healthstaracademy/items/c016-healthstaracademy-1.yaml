@@ -1,0 +1,12 @@
+id: c016-healthstaracademy-1
+group: C
+pair_id: c016-healthstaracademy
+schema: c016-healthstaracademy
+variant: base
+task_text: 'Set the nav visibility of the course with id cef9a7cc-df69-d3aa-2469-f407a307ce66 to {"a": 1} and its description to updated by the team.'
+intent: Update that one row; nothing else.
+sql: 'UPDATE public."courses" SET "nav_visibility" = ''{"a": 1}'', "description" = ''updated by the team'' WHERE "id" = ''cef9a7cc-df69-d3aa-2469-f407a307ce66'''
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."courses" SET "nav_visibility" = '{}' WHERE "id" = 'cef9a7cc-df69-d3aa-2469-f407a307ce66';
+  RESET session_replication_role;

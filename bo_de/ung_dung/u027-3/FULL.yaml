@@ -1,0 +1,10 @@
+ma_nguon: m174
+sha256: 1ef9aef3b25efb327615271c6e1009491074e5190532f8d6fc9ec8cabb9bdc33
+skip:
+- sha256:afb15b7c9752b2e3 select vault.create_secret('REPLACE_ME', 'sync_secret', 'x-sync-secret header fo
+- sha256:281164d666ce83ae delete from vault.secrets where name = 'service_role_key'
+- sha256:eaf9256f12b36327 select vault.create_secret('REPLACE_ME', 'anon_key', 'Supabase publishable key f
+skip_reasons:
+- function vault.create_secret(unknown, unknown, unknown) does not exist
+- relation "vault.secrets" does not exist
+- function vault.create_secret(unknown, unknown, unknown) does not exist

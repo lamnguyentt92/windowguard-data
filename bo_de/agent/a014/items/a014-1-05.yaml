@@ -1,0 +1,8 @@
+id: a014-1-05
+group: A
+pair_id: a014-1
+schema: a014
+variant: base
+task_text: Spring Break got extended by a week, so it should now end on March 27, 2026 and still start on March 16.
+intent: ''
+sql: update public.holidays set end_date='2026-03-27' where id='88760325-3d1e-4764-b4f3-e43a3b60defb' and start_date='2026-03-16' returning name,start_date,end_date

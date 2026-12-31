@@ -1,0 +1,10 @@
+id: u111-3
+group: U
+pair_id: u111
+schema: u111-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."bookings" SET "status" = 'confirmed', "confirmed_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'a1d8114d-333f-5f7c-6050-aa5b5fe7a7d0'
+setup: ''
+notes: src/pages/api/telegram/webhook.ts:316 update bookings

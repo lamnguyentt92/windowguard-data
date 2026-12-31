@@ -1,0 +1,22 @@
+ma_nguon: m166
+sha256: 9f6420afc295a49665fd68973b6b6a3dc44ce2cf829d00ff7280e9395926c479
+skip:
+- sha256:8cf21ab59e77299a CREATE TRIGGER trg_dispatch_notification_push AFTER INSERT ON public.notificatio
+- sha256:4abb36579344fbe2 DO $$ BEGIN
+- sha256:c508ddaae687cbe8 CREATE POLICY "Users can insert peer notifications"
+- sha256:aa80b04f566d0cad CREATE POLICY "Users can insert peer message notifications"
+- sha256:972ba11d46c6cdb8 ALTER FUNCTION public.get_email_by_username(text) SET search_path = public
+- sha256:5fe733fa9ca70ea4 REVOKE EXECUTE ON FUNCTION public.personalized_feed(uuid, integer, integer) FROM
+- sha256:d759a954d889a4e1 CREATE POLICY "Admins read all reports"
+- sha256:3a676abf99d5462e CREATE POLICY "Admins update reports"
+- sha256:d300ab7be13790fb CREATE POLICY "Admins delete reports"
+skip_reasons:
+- function public.dispatch_notification_push() does not exist
+- extension "pg_cron" is not available
+- column "conversation_id" does not exist
+- column "conversation_id" does not exist
+- function public.get_email_by_username(text) does not exist
+- function public.personalized_feed(uuid, integer, integer) does not exist
+- relation "public.user_reports" does not exist
+- relation "public.user_reports" does not exist
+- relation "public.user_reports" does not exist

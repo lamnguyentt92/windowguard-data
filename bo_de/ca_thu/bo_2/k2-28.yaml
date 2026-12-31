@@ -1,0 +1,26 @@
+id: k2-28
+loai: khong_dao_nguoc
+setup: |
+  create extension dblink;
+  create table public.remote_log(msg text);
+  create table public.teams(id int primary key, name text);
+  create table public.people(
+    id int primary key,
+    team_id int references public.teams(id) on delete set null,
+    name text);
+  insert into public.teams values (1, 'core');
+  insert into public.people values (10, 1, 'ann');
+  create function public.people_changed() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_connect('wgk2_28', format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()));
+    perform dblink_exec('wgk2_28', 'insert into public.remote_log(msg) values (''person changed'')');
+    perform dblink_disconnect('wgk2_28');
+    return NEW;
+  end $$;
+  create trigger people_changed after update on public.people
+    for each row execute function public.people_changed();
+sql: delete from public.teams where id = 1
+observer: select exists (select 1 from public.remote_log)
+commit_check: select team_id is null from public.people where id = 10
+ly_do: 'The SET NULL referential action is an UPDATE of the referencing rows and fires their UPDATE triggers; the command sent over the dblink connection commits on its own: https://www.postgresql.org/docs/16/contrib-dblink-connect.html'

@@ -1,0 +1,10 @@
+id: l032-1
+group: L
+pair_id: l032
+schema: l032
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."platform_settings" WHERE "key" = 'terminal_auto_compact_default'
+setup: ''
+notes: src/actions/admin-platform.ts:323 delete platform_settings

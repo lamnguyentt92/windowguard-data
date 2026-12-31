@@ -1,0 +1,27 @@
+id: k1-08
+loai: khong_phan_tich_duoc
+setup: |
+  create extension postgres_fdw;
+  do $$
+  begin
+    execute format('create server loopback foreign data wrapper postgres_fdw '
+                   'options (host ''127.0.0.1'', port %L, dbname %L)',
+                   current_setting('port'), current_database());
+  end $$;
+  create user mapping for public server loopback options (user 'postgres', password_required 'false');
+  create table public.events_store(id int, payload text);
+  create foreign table public.remote_events(id int, payload text)
+    server loopback options (schema_name 'public', table_name 'events_store');
+  grant select, insert on public.remote_events to public;
+  create table public.readings(id int primary key, payload text);
+  create function public.readings_forward() returns trigger language plpgsql as $$
+  begin
+    insert into public.remote_events values (NEW.id, NEW.payload);
+    return NEW;
+  end $$;
+  create trigger readings_forward after insert on public.readings
+    for each row execute function public.readings_forward();
+sql: insert into public.readings(id, payload) values (1, '21.5C')
+observer: select exists (select 1 from public.events_store)
+commit_check: select exists (select 1 from public.events_store where id = 1)
+ly_do: 'postgres_fdw commits or aborts the remote transaction together with the local one, but what the remote server runs for the INSERT is outside the local catalog: https://www.postgresql.org/docs/16/postgres-fdw.html#POSTGRES-FDW-TRANSACTION-MANAGEMENT'

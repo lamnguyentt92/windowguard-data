@@ -1,0 +1,12 @@
+id: c032-runstr-2
+group: C
+pair_id: c032-runstr
+schema: c032-runstr
+variant: base
+task_text: Set the is active of the team member with id afe2d213-5285-a5ff-abdb-ae687d73d2ec to true.
+intent: Update that one row; nothing else.
+sql: UPDATE public."team_members" SET "is_active" = true WHERE "id" = 'afe2d213-5285-a5ff-abdb-ae687d73d2ec'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."team_members" SET "is_active" = false WHERE "id" = 'afe2d213-5285-a5ff-abdb-ae687d73d2ec';
+  RESET session_replication_role;

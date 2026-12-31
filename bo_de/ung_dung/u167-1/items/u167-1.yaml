@@ -1,0 +1,10 @@
+id: u167-1
+group: U
+pair_id: u167
+schema: u167-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."saved_quotes" ("items", "total_price") VALUES ('{}', 71)
+setup: ''
+notes: src/lib/saved-quotes.functions.ts:37 insert saved_quotes

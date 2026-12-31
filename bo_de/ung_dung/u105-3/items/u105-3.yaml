@@ -1,0 +1,10 @@
+id: u105-3
+group: U
+pair_id: u105
+schema: u105-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."ai_runs" SET "status" = 'failed', "error_message" = NULL WHERE "id" = '98429dea-7a2f-0256-2fee-20220297e22f'
+setup: ''
+notes: supabase/functions/generate-action-items/index.ts:141 update ai_runs

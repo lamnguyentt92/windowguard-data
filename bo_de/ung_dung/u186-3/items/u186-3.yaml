@@ -1,0 +1,10 @@
+id: u186-3
+group: U
+pair_id: u186
+schema: u186-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "updated_at" = timestamptz '2026-07-02 09:00+00' WHERE "user_id" = '8dceb3f6-c276-ce8f-61fe-27282ec026d5'
+setup: ''
+notes: packages/db/src/queries/profiles.ts:53 update profiles

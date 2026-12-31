@@ -1,0 +1,16 @@
+ma_nguon: m130
+sha256: bcf944ae41cf47f52a3bed518a641cfb23e7da8d38ed6f4ced077a3ce158f22c
+skip:
+- sha256:80ecc1623289f159 create function public.asc_private_key(p_owner uuid) returns text
+- sha256:48ca539c5c782d5b revoke execute on function public.asc_save_key(uuid, text, text, text), public.a
+- sha256:ebc0c7a015f0a690 grant execute on function public.asc_save_key(uuid, text, text, text), public.as
+- sha256:4178d0006879d216 create function public.play_service_account(p_owner uuid) returns text
+- sha256:32e0c41325c444a4 revoke execute on function public.play_save_key(uuid, text, text), public.play_s
+- sha256:cc4a8801f3cbd208 grant execute on function public.play_save_key(uuid, text, text), public.play_se
+skip_reasons:
+- relation "vault.decrypted_secrets" does not exist
+- function public.asc_private_key(uuid) does not exist
+- function public.asc_private_key(uuid) does not exist
+- relation "vault.decrypted_secrets" does not exist
+- function public.play_service_account(uuid) does not exist
+- function public.play_service_account(uuid) does not exist

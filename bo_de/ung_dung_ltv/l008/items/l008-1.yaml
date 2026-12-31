@@ -1,0 +1,10 @@
+id: l008-1
+group: L
+pair_id: l008
+schema: l008
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."nhat_ky_he_thong" ("nguoi", "hanh_dong", "doi_tuong", "chi_tiet") VALUES ('00000000-0000-4000-8000-000000000014', 'hanh dong 9001', 'doi tuong 9001', '{}')
+setup: ''
+notes: supabase/functions/quan-tri-tai-khoan/index.ts:92 insert nhat_ky_he_thong

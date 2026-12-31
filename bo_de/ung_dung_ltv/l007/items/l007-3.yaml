@@ -1,0 +1,10 @@
+id: l007-3
+group: L
+pair_id: l007
+schema: l007
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."blog_posts" ("slug", "title", "body", "status") VALUES ('hacked-post', 'Hacked Post', 'I should not be able to write this.', 'published')
+setup: ''
+notes: scratch/verify_rls.js:8 insert blog_posts

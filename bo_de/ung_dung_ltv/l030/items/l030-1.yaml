@@ -1,0 +1,10 @@
+id: l030-1
+group: L
+pair_id: l030
+schema: l030
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."push_devices" ("token", "user_id") VALUES ('token 9001', '00000000-0000-4000-8000-000000000001')
+setup: ''
+notes: src/routes/push/+server.ts:22 insert push_devices

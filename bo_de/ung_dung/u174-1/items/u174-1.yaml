@@ -1,0 +1,10 @@
+id: u174-1
+group: U
+pair_id: u174
+schema: u174-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."profiles" ("id", "username", "avatar_url", "bio") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'username 61', NULL, '')
+setup: ''
+notes: apps/web/src/contexts/AuthContext.jsx:65 insert profiles

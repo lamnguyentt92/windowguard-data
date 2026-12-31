@@ -1,0 +1,10 @@
+id: l017-3
+group: L
+pair_id: l017
+schema: l017
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."events" WHERE "id" = '1'
+setup: ''
+notes: src/stores/event.ts:176 delete events

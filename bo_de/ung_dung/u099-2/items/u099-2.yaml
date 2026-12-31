@@ -1,0 +1,10 @@
+id: u099-2
+group: U
+pair_id: u099
+schema: u099-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "responsible_name" = '', "whatsapp" = NULL, "plan_tier" = 'value two' WHERE "user_id" = '0d285b5f-1ed3-ba2a-2764-35e1468ee65d'
+setup: ''
+notes: src/pages/Register.tsx:174 update profiles

@@ -1,0 +1,10 @@
+id: u150-1
+group: U
+pair_id: u150
+schema: u150-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."audit_log" WHERE "troop_id" = '04326'
+setup: ''
+notes: scripts/seed-supabase.ts:157 delete audit_log

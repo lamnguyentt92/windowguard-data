@@ -1,0 +1,10 @@
+id: u017-1
+group: U
+pair_id: u017
+schema: u017-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."oauth_clients" SET "client_secret_hash" = 'value two' WHERE "id" = '377463d8-a31d-a3a4-3442-efaf7e3a1c46'
+setup: ''
+notes: src/components/admin/OAuthClientsManagement.tsx:119 update oauth_clients

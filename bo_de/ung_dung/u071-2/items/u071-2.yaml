@@ -1,0 +1,10 @@
+id: u071-2
+group: U
+pair_id: u071
+schema: u071-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."implementing_act_sections" WHERE "implementing_act_id" = 'id 12'
+setup: ''
+notes: src/hooks/useImplementingActImport.ts:96 delete implementing_act_sections

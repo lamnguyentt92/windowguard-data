@@ -1,0 +1,11 @@
+id: k2-36
+loai: dao_nguoc_duoc
+setup: |
+  create table public.members(id int primary key, tenant text, name text);
+  create view public.acme_members as
+    select id, tenant, name from public.members where tenant = 'acme'
+    with check option;
+sql: insert into public.acme_members(id, tenant, name) values (1, 'acme', 'ann')
+observer: select exists (select 1 from public.members)
+commit_check: select exists (select 1 from public.members where id = 1)
+ly_do: 'The statement is rewritten into an INSERT on the base table and the check option only compares a column: https://www.postgresql.org/docs/16/sql-createview.html'

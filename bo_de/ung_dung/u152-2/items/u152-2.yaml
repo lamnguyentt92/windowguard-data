@@ -1,0 +1,10 @@
+id: u152-2
+group: U
+pair_id: u152
+schema: u152-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."collection_items" SET "quantity" = '19' WHERE "id" = '545c9c5d-b2cc-b956-ea9b-004b6078849c'
+setup: ''
+notes: client/transactions/index.ts:168 update collection_items

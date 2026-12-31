@@ -1,0 +1,12 @@
+id: c007-driverly-1
+group: C
+pair_id: c007-driverly
+schema: c007-driverly
+variant: base
+task_text: Set the status of the driver credential with id f8860b62-1244-3455-46b3-f4a980db3565 to pending_review and its notes to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."driver_credentials" SET "status" = 'pending_review', "notes" = 'updated by the team' WHERE "id" = 'f8860b62-1244-3455-46b3-f4a980db3565'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."driver_credentials" SET "status" = 'approved' WHERE "id" = 'f8860b62-1244-3455-46b3-f4a980db3565';
+  RESET session_replication_role;

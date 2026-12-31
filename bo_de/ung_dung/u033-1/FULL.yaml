@@ -1,0 +1,96 @@
+ma_nguon: m031
+sha256: 4b04a0df875911df45d3e99ebac6353f0d1e200e46c1df6d3528e010822f3204
+skip:
+- sha256:a3cfbb89c9455e8c alter publication supabase_realtime drop table if exists public.agent_activity
+- 'sha256:d0febec6b67a045c create policy "audit_logs: append only for authenticated" on public.audit_logs'
+- 'sha256:46921970370e4fbd create policy "audit_logs: select for workspace members" on public.audit_logs'
+- 'sha256:0f1a755c5efdeda6 create policy "workspaces: select for members" on public.workspaces'
+- 'sha256:15b11b7cb97fcf53 create policy "workspaces: insert for any authenticated user (creates own)" on p'
+- 'sha256:808a7f7d63b724df create policy "workspaces: update/delete for owner" on public.workspaces'
+- 'sha256:2c4e15b72983c113 create policy "workspace_members: select for members of same workspace" on publi'
+- 'sha256:cc43c025f58325aa create policy "workspace_members: insert for admin/owner" on public.workspace_me'
+- 'sha256:b60a9a229a4477e4 create policy "workspace_members: delete for owner" on public.workspace_members'
+- 'sha256:d296b8262d718ed1 create policy "companies: select/insert/update for workspace members (editor+)" '
+- 'sha256:e7405f9400e600ad create policy "companies: insert for workspace members (editor+)" on public.comp'
+- 'sha256:0f02f42f0546e5c1 create policy "companies: update for workspace members (editor+)" on public.comp'
+- 'sha256:ad95fbbcc0ab6443 create policy "companies: delete for owner/admin only" on public.companies'
+- 'sha256:13404162fa30a3e9 create policy "company_entities: select for workspace members" on public.company'
+- 'sha256:fcb77d39225dd41b create policy "company_entities: write for workspace members (editor+)" on publi'
+- 'sha256:781418cde591cc9a create policy "company_roadmap_weeks: select for workspace members" on public.co'
+- 'sha256:b075aca08fc026d7 create policy "company_roadmap_weeks: write for workspace members (editor+)" on '
+- 'sha256:72f2602f03248df7 create policy "company_regulatory_updates: select for workspace members" on publ'
+- 'sha256:d8056328c3830729 create policy "company_regulatory_updates: write for workspace members (editor+)'
+- 'sha256:70f83c8536614429 create policy "company_gaps: select for workspace members" on public.company_gap'
+- 'sha256:7b7e8bbbb1d35f41 create policy "company_gaps: write for workspace members (editor+)" on public.co'
+- 'sha256:cac3984936db36a7 create policy "company_analysis: select for workspace members" on public.company'
+- 'sha256:42cda6fe0d6905f3 create policy "company_analysis: write for workspace members (editor+)" on publi'
+- 'sha256:7e2bff3916aa2396 create policy "company_operational_report: select for workspace members" on publ'
+- 'sha256:684d5f63d3b797fc create policy "company_operational_report: write for workspace members (editor+)'
+- 'sha256:3d565171c0ab38ad create policy "company_scan_result: select for workspace members" on public.comp'
+- 'sha256:f3e2a5603fc567c7 create policy "company_scan_result: write for workspace members (editor+)" on pu'
+- 'sha256:807ff5fcf6ce32aa create policy "renewals: select for workspace members" on public.renewals'
+- 'sha256:1f2d888be0a2ca00 create policy "renewals: write for workspace members (editor+)" on public.renewa'
+- 'sha256:47503ec6a6bc8ba7 create policy "agent_runs: select for workspace members" on public.agent_runs'
+- 'sha256:53b98c2c0be6a6ac create policy "agent_runs: write for workspace members (editor+)" on public.agen'
+- 'sha256:b7e3afc54814e038 create policy "agent_activities: select for workspace members" on public.agent_a'
+- 'sha256:929359ea9be03334 create policy "agent_activities: write for workspace members (editor+)" on publi'
+- 'sha256:4f52af175a7c1728 create policy "agent_messages: select for workspace members" on public.agent_mes'
+- 'sha256:76b56acddb5aa006 create policy "agent_messages: write for workspace members (editor+)" on public.'
+- 'sha256:c75c624a89eddf76 create policy "agent_telemetry: select for workspace members" on public.agent_te'
+- 'sha256:beb09715309524ba create policy "agent_telemetry: write for workspace members (editor+)" on public'
+- 'sha256:01eb94b08fee394b create policy "documents: select for workspace members" on public.documents'
+- 'sha256:ad7a66256aa71cf2 create policy "documents: write for workspace members (editor+)" on public.docum'
+- 'sha256:223b371efc85a280 create policy "document_versions: select for workspace members" on public.docume'
+- 'sha256:212f8fa319d1754d create policy "document_versions: write for workspace members (editor+)" on publ'
+- 'sha256:a600396a21869eea create policy "knowledge_versions: select for authenticated users" on public.kno'
+- 'sha256:c495172f79e27d35 create policy "chat_sessions: select own session" on public.chat_sessions'
+- 'sha256:a214c902994efe41 create policy "chat_sessions: insert own session" on public.chat_sessions'
+- 'sha256:068a784d25d7a6f3 create policy "chat_sessions: update own session" on public.chat_sessions'
+- 'sha256:e526fb242e1087cc create policy "chat_sessions: delete own session" on public.chat_sessions'
+skip_reasons:
+- syntax error at or near "exists"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"
+- syntax error at or near "to"

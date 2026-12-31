@@ -1,0 +1,10 @@
+id: u113-3
+group: U
+pair_id: u113
+schema: u113-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."custom_lists" WHERE "id" = 'fcb478b4-3d95-2e00-8b4d-b91c95c17985'
+setup: ''
+notes: src/services/SupabaseMovieService.ts:470 delete custom_lists

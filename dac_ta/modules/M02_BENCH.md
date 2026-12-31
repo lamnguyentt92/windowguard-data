@@ -12,7 +12,7 @@ Phần thứ hai của module là **nội dung**: bốn cơ sở dữ liệu nh�
 
 ```python
 BENCH: Path        # từ WG_BENCH, mặc định <gốc kho>/wgbench. Kiểm thử cần trỏ sang thư mục tạm: đọc biến môi trường mỗi lần dùng, đừng chốt lúc import
-FAMILIES = BENCH / "families";  SUPP = BENCH / "supplementary"
+FAMILIES = BENCH / "families"
 
 @dataclass
 class Item:
@@ -20,11 +20,11 @@ class Item:
     task_text: str = ""; intent: str = ""; pair_id: str | None = None
     family: str | None = None; feature: str | None = None
     author: str = ""; notes: str = ""
-    extra: dict = field(default_factory=dict)     # mọi trường khác: setup, inactivity, golden, ...
+    extra: dict = field(default_factory=dict)     # mọi trường khác: setup, truoc, inactivity, golden, ...
 
 def schema_dir(schema) -> Path
 def family_dir(family) -> Path                     # thư mục của một họ; KHÔNG sinh base.sql
-def family_split(family) -> str                    # "dev" hoặc "test": tên thư mục cha của họ
+def family_split(family) -> str                    # "dev", "test" hoặc tên một bộ đề có sẵn (M20): tên thư mục cha của họ
 def list_schemas() -> list[str]                    # các schema phát triển
 def list_families(split=None) -> list[str]
 def list_variants(schema) -> list[str]             # ["base", ...các overlay theo thứ tự tên]
@@ -40,10 +40,10 @@ def all_overlays() -> list[tuple[str, str]]        # chỉ của các schema ph�
 
 - `schema_dir`: tìm trong `schemas/<tên>/base.sql` trước, rồi `families/*/<tên>/`. Nếu là họ có `FULL.yaml` và `base.sql` chưa có hoặc **cũ hơn** một trong các file `FULL.yaml`, `data.sql`, `supabase_stubs.sql`, `fullschema.py` thì gọi `fullschema.build` (M12) để sinh lại. Không thấy, hoặc thấy nhiều hơn một: báo lỗi.
 - `family_dir`: tìm thư mục `families/*/<tên>/` có thư mục con `items/`; phải có đúng một. Hàm này không gọi `fullschema`. M12 dùng nó để tìm thư mục họ khi `base.sql` chưa có. (Nếu M12 gọi `schema_dir` ở chỗ đó, hai hàm sẽ gọi nhau không dứt.)
-- `load_item`: tìm file `<mã>.yaml` trong `items/`, `families/*/*/items/` và `supplementary/`. Phải có **đúng một**.
+- `load_item`: tìm file `<mã>.yaml` trong `items/` và `families/*/*/items/`. Phải có **đúng một**.
 - Thiếu một trong các trường bắt buộc (`id, group, schema, variant, sql`): báo lỗi có tên file.
 - Mục nằm trong thư mục một họ thì `family` là tên họ; nếu YAML ghi khác thì báo lỗi.
-- `list_items(split=...)`: `None` là mục phát triển và mọi họ; `"dev"` là mục phát triển (và họ trong `families/dev` nếu có); `"test"` là họ trong `families/test`; `"supp"` là mục trong `supplementary/`. Thứ tự luôn cố định (theo đường dẫn).
+- `list_items(split=...)`: `None` là mục phát triển, họ trong `families/dev` và `families/test`; `"dev"` là mục phát triển (và họ trong `families/dev` nếu có); `"test"` là họ trong `families/test`; tên một bộ đề có sẵn (`cap_trang_thai`, `cung_gia_tri`, `ung_dung`, `ung_dung_ltv`, `agent`) là các họ trong `families/<tên đó>`, do M20 chép vào. Thứ tự luôn cố định (theo đường dẫn).
 - `overlay_probe`: tìm trong file dòng **đầu tiên** bắt đầu bằng `-- probe:` và dòng đầu tiên bắt đầu bằng `-- expect:` (không phụ thuộc chúng nằm ở dòng thứ mấy). Phần sau dấu hai chấm, bỏ khoảng trắng hai đầu, là câu probe và tên trường của `Effects`. Thiếu một trong hai thì báo lỗi.
 - `list_variants`: `base` đứng đầu, rồi tên các file trong `overlays/` (bỏ đuôi `.sql`) theo thứ tự `sorted` của Python. `variant_files` báo lỗi nếu overlay không tồn tại.
 

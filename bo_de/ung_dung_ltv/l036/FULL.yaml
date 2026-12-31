@@ -1,0 +1,6 @@
+ma_nguon: m310
+sha256: 8d7ef1c4124d24983dd4f3e33ca7e53638a9b10f29d7a8b8499b49b867a44ccd
+skip:
+- sha256:ddf2bbafd35b5135 select t.name as table_name,
+skip_reasons:
+- relation "public.tenant_services" does not exist

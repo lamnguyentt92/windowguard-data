@@ -1,0 +1,10 @@
+id: l039-3
+group: L
+pair_id: l039
+schema: l039
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."waitlist_signups" ("email", "source") VALUES ('user9001@example.test', 'reputation_audit')
+setup: ''
+notes: src/lib/reputation.functions.ts:76 insert waitlist_signups

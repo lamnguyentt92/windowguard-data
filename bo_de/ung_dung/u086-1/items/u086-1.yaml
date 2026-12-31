@@ -1,0 +1,10 @@
+id: u086-1
+group: U
+pair_id: u086
+schema: u086-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."agent_logs" ("step", "notice_id", "message", "reason", "included") VALUES ('draft', 'c9d9c1f1-0d7c-d202-ffff-c9623c0a3318', 'message 61', 'reason 61', NULL)
+setup: ''
+notes: api/_lib/runDraftOpinion.ts:50 insert agent_logs

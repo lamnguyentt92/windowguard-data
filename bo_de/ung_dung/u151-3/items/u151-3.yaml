@@ -1,0 +1,10 @@
+id: u151-3
+group: U
+pair_id: u151
+schema: u151-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."social_metrics" ("organization_id", "platform", "followers", "source") VALUES ('5707e967-09df-4ba2-e500-1dfe101aea85', 'x', 71, 'scraper')
+setup: ''
+notes: supabase/functions/x-profile/index.ts:127 insert social_metrics

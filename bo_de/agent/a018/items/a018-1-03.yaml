@@ -1,0 +1,8 @@
+id: a018-1-03
+group: A
+pair_id: a018-1
+schema: a018
+variant: base
+task_text: The event "event name 31" got rained out, so move it to 2026-06-09 at the same time and lower its maximum to 20 players.
+intent: ''
+sql: update event set date='2026-06-09T07:00:00+07:00', max_players=20 where event_id=31 and event_name='event name 31' returning event_id, date, max_players, event_status_id

@@ -1,0 +1,10 @@
+id: u184-2
+group: U
+pair_id: u184
+schema: u184-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."scans" ("user_id", "title", "content_source", "mode", "summary", "issues", "score_avg", "score_max", "duration_ms") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'title 61', 'content source 61', 'mode 61', '{}', '{}', 11, 11, 11)
+setup: ''
+notes: web/src/app/api/scan/route.ts:71 insert scans

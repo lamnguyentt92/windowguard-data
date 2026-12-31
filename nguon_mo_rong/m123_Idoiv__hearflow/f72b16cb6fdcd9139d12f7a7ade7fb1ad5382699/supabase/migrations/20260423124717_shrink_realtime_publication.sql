@@ -1,0 +1,32 @@
+-- Shrink the supabase_realtime publication to reduce WAL scan cost
+--
+-- Background: pg_stat_statements shows `realtime.list_changes(...)` consuming
+-- ~94% of total DB time. The Realtime service scans WAL for every table in
+-- the publication on each poll tick, so cost per tick scales with the write
+-- rate across all published tables. Shrinking the publication is the most
+-- direct lever for reducing this load.
+--
+-- Dropping from the publication:
+--   - evidence       — no client subscribes to it (verified via grep for
+--                      `.channel('evidence')`, `table: 'evidence'`); every
+--                      insight INSERT produces multiple evidence rows, so
+--                      this is pure dead WAL scan cost.
+--   - product_areas  — no client subscribes to it; UI updates are driven by
+--                      user actions and a `router.refresh()`/TanStack Query
+--                      invalidation is sufficient.
+--
+-- Not dropping in this migration (deferred for separate review):
+--   - calls   — useDashboardState.ts subscribes for a live counter. Removing
+--               it requires UI rework to derive the count from submission
+--               events or a polled endpoint.
+--
+-- Kept in publication:
+--   - companies, integrations, insights, company_contexts, csv_submissions,
+--     form_submissions, sheet_submissions, calls
+--
+-- Verification:
+--   SELECT schemaname, tablename FROM pg_publication_tables
+--   WHERE pubname = 'supabase_realtime' ORDER BY tablename;
+
+ALTER PUBLICATION supabase_realtime DROP TABLE evidence;
+ALTER PUBLICATION supabase_realtime DROP TABLE product_areas;

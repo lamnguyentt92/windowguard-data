@@ -1,0 +1,12 @@
+id: c026-archivist-stack-2
+group: C
+pair_id: c026-archivist-stack
+schema: c026-archivist-stack
+variant: base
+task_text: Set the status of the entity with id c3b597d7-63ba-6dbc-12fa-36bb26af20e9 to new and its kind to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."entities" SET "status" = 'new', "kind" = 'updated by the team' WHERE "id" = 'c3b597d7-63ba-6dbc-12fa-36bb26af20e9'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."entities" SET "status" = 'active' WHERE "id" = 'c3b597d7-63ba-6dbc-12fa-36bb26af20e9';
+  RESET session_replication_role;

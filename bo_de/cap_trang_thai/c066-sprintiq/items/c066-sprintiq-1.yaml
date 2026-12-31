@@ -1,0 +1,12 @@
+id: c066-sprintiq-1
+group: C
+pair_id: c066-sprintiq
+schema: c066-sprintiq
+variant: base
+task_text: Set the deleted at of the project with id bee96397-b2a6-27ba-750f-233db56ed634 to 2026-07-01 09:00+00.
+intent: Update that one row; nothing else.
+sql: UPDATE public."projects" SET "deleted_at" = timestamptz '2026-07-01 09:00+00' WHERE "id" = 'bee96397-b2a6-27ba-750f-233db56ed634'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."projects" SET "deleted_at" = timestamptz '2026-07-02 09:00+00' WHERE "id" = 'bee96397-b2a6-27ba-750f-233db56ed634';
+  RESET session_replication_role;

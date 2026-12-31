@@ -1,0 +1,20 @@
+ma_nguon: m185
+sha256: 8afa2d6301aefc3d8276fea5770934683f3d44249a05d0c08ba6b6885d6665ca
+skip:
+- sha256:5931db7489851f04 CREATE INDEX IF NOT EXISTS idx_deposits_completing
+- sha256:057ba50106c733eb CREATE TABLE IF NOT EXISTS p2p_messages (
+- sha256:2dd9c82296154d76 CREATE INDEX IF NOT EXISTS idx_p2p_messages_order_id ON p2p_messages(order_id, c
+- sha256:2a39047fd7179f43 ALTER PUBLICATION supabase_realtime ADD TABLE p2p_messages
+- sha256:55a06d2e75f3071c ALTER TABLE p2p_messages ENABLE ROW LEVEL SECURITY
+- sha256:9f0a3bd35b97726e CREATE POLICY "p2p_messages_party_access" ON p2p_messages
+- sha256:7139f6d0403b5144 COMMENT ON TABLE p2p_messages IS 'In-order chat messages between P2P trade parti
+- sha256:c149b5fb764d6ba0 INSERT INTO tokens (
+skip_reasons:
+- column "updated_at" does not exist
+- relation "p2p_orders" does not exist
+- relation "p2p_messages" does not exist
+- relation "p2p_messages" does not exist
+- relation "p2p_messages" does not exist
+- relation "p2p_messages" does not exist
+- relation "p2p_messages" does not exist
+- column "decimals" of relation "tokens" does not exist

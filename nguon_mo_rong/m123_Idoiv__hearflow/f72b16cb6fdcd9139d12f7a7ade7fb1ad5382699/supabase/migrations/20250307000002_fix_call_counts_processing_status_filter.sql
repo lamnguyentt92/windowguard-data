@@ -1,0 +1,78 @@
+-- ============================================================================
+-- Fix get_call_counts_by_provider to only count completed signals
+-- ============================================================================
+-- Problem: The function counted ALL rows regardless of processing_status,
+-- while the dashboard "sources analyzed" metric only counts rows with
+-- processing_status = 'completed'. This caused the integration card's
+-- "signals" count to be higher than the dashboard's "sources analyzed".
+--
+-- Fix: Add processing_status = 'completed' filter to all three signal
+-- sources (calls, form_submissions, sheet_submissions) to align with
+-- the dashboard metric.
+
+CREATE OR REPLACE FUNCTION public.get_call_counts_by_provider(
+  p_company_id UUID
+)
+RETURNS TABLE (
+  provider TEXT,
+  call_count BIGINT
+)
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_caller_company_id UUID;
+BEGIN
+  -- Validate input
+  IF p_company_id IS NULL THEN
+    RAISE EXCEPTION 'Company ID must not be null';
+  END IF;
+
+  -- SECURITY: Verify the calling user belongs to this company
+  -- service_role bypasses check (used by workers)
+  IF current_setting('role', true) != 'service_role' THEN
+    SELECT u.company_id INTO v_caller_company_id
+    FROM users u WHERE u.auth_id = auth.uid();
+
+    IF v_caller_company_id IS NULL OR v_caller_company_id != p_company_id THEN
+      RAISE EXCEPTION 'Access denied: you do not belong to this company';
+    END IF;
+  END IF;
+
+  RETURN QUERY
+  WITH all_signals AS (
+    -- Calls from Fireflies, Zoom, etc. (only completed)
+    SELECT c.provider AS source_provider, 1 AS cnt
+    FROM calls c
+    WHERE c.company_id = p_company_id
+      AND c.processing_status = 'completed'
+
+    UNION ALL
+
+    -- Form submissions from Tally (only completed)
+    SELECT 'tally'::TEXT AS source_provider, 1 AS cnt
+    FROM form_submissions fs
+    WHERE fs.company_id = p_company_id
+      AND fs.processing_status = 'completed'
+
+    UNION ALL
+
+    -- Sheet submissions from Google Sheets (only completed)
+    SELECT 'google_sheets'::TEXT AS source_provider, 1 AS cnt
+    FROM sheet_submissions ss
+    WHERE ss.company_id = p_company_id
+      AND ss.processing_status = 'completed'
+  )
+  SELECT
+    source_provider AS provider,
+    SUM(cnt)::BIGINT AS call_count
+  FROM all_signals
+  GROUP BY source_provider
+  ORDER BY source_provider;
+END;
+$$;
+
+COMMENT ON FUNCTION public.get_call_counts_by_provider IS
+  'Returns count of completed signals per provider for a company. Only counts rows with processing_status = completed to align with dashboard metrics.';

@@ -1,0 +1,10 @@
+id: u094-1
+group: U
+pair_id: u094
+schema: u094-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."document_ratings" WHERE "document_id" = 'document id 52' AND "visitor_id" = 'visitor id 52'
+setup: ''
+notes: supabase/functions/document-rating/index.ts:91 delete document_ratings

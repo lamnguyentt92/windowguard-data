@@ -1,0 +1,10 @@
+id: l049-2
+group: L
+pair_id: l049
+schema: l049
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."contacts" ("workspace_id") VALUES ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')
+setup: ''
+notes: frontend/js/m09-crm.js:1273 insert contacts

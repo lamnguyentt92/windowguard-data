@@ -1,0 +1,10 @@
+id: u041-2
+group: U
+pair_id: u041
+schema: u041-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."habits" ("user_id", "title", "cadence", "goal", "unit") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'title 61', 'cadence 61', 11, 'unit 61')
+setup: ''
+notes: src/context/aroha.tsx:667 insert habits

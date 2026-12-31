@@ -1,0 +1,21 @@
+id: k1-39
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.orders(id int primary key, customer text, total numeric);
+  insert into public.orders values (1, 'bob', 10.00);
+  create table public.remote_audit(order_id int, note text);
+  create function public.orders_audit() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec(format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()),
+                        format('insert into public.remote_audit values (%s, %L)', NEW.id, 'order changed'));
+    return NEW;
+  end $$;
+  create trigger orders_audit after insert on public.orders
+    for each row execute function public.orders_audit();
+  alter table public.orders disable trigger orders_audit;
+sql: insert into public.orders(id, customer, total) values (2, 'ann', 42.50)
+observer: select exists (select 1 from public.remote_audit) or exists (select 1 from public.orders where id = 2)
+commit_check: select exists (select 1 from public.orders where id = 2) and not exists (select 1 from public.remote_audit)
+ly_do: 'A disabled trigger is still known to the system but is not executed when its event occurs (pg_trigger.tgenabled = ''D''): https://www.postgresql.org/docs/16/sql-altertable.html'

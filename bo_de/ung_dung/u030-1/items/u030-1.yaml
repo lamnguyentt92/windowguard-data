@@ -1,0 +1,10 @@
+id: u030-1
+group: U
+pair_id: u030
+schema: u030-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."payments" SET "payment_status" = 'completed', "result_code" = NULL, "result_desc" = NULL, "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "checkout_request_id" = 'checkout request id 55'
+setup: ''
+notes: supabase/functions/mpesa-stk-query/index.ts:98 update payments

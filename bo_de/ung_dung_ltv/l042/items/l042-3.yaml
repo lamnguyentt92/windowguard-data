@@ -1,0 +1,10 @@
+id: l042-3
+group: L
+pair_id: l042
+schema: l042
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."membership_qr_scan_events" ("scanned_value_hash", "normalized_token", "result_code", "can_enter", "member_id", "membership_request_id", "staff_user_id", "staff_email", "details") VALUES ('scanned value hash 9001', 'normalized token 9001', 'ok', false, NULL, NULL, 'staff user id 9001', 'user9001@example.test', '{}')
+setup: ''
+notes: supabase/functions/membership-qr-validate/index.ts:309 insert membership_qr_scan_events

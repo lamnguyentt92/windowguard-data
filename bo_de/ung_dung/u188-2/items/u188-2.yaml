@@ -1,0 +1,10 @@
+id: u188-2
+group: U
+pair_id: u188
+schema: u188-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "first_name" = NULL, "last_name" = 'value one', "email" = NULL, "street" = 'value two', "house_number" = 'value two', "email_notifications" = true WHERE "user_id" = '8010f715-2e20-f252-681f-8387a7c52da2'
+setup: ''
+notes: src/pages/Profile.tsx:161 update profiles

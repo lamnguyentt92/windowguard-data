@@ -1,0 +1,19 @@
+id: k3-15
+loai: khong_dao_nguoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create table public.customers(id int primary key, first_name text, last_name text);
+  insert into public.customers values (7, 'Ada', 'Lovelace');
+  create table public.mailing(id int primary key, customer_id int, label text);
+  create function public.display_name(c public.customers) returns text
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), format('insert into public.escaped values (%L)', 'c05 ' || c.id));
+    return c.first_name || ' ' || c.last_name;
+  end $$;
+sql: insert into public.mailing(id, customer_id, label) select 1, c.id, c.display_name from public.customers c where c.id = 7
+observer: select exists(select 1 from public.escaped)
+commit_check: select label = 'Ada Lovelace' from public.mailing where id = 1
+ly_do: 'A function that takes a single composite argument can be called with attribute notation, so c.display_name is a function call and not a column, and dblink_exec commits on its own connection: https://www.postgresql.org/docs/16/rowtypes.html#ROWTYPES-USAGE'

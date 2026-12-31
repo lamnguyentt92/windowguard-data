@@ -1,0 +1,10 @@
+id: l036-2
+group: L
+pair_id: l036
+schema: l036
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."hms_workspaces" SET "state" = '{}', "revision" = '0' WHERE "id" = '44444444-4444-4444-8444-444444444444' AND "revision" = '0'
+setup: ''
+notes: src/app/api/hms/route.ts:36 update hms_workspaces

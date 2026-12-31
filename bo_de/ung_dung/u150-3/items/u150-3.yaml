@@ -1,0 +1,10 @@
+id: u150-3
+group: U
+pair_id: u150
+schema: u150-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."users" WHERE "troop_id" = '04326'
+setup: ''
+notes: scripts/seed-supabase.ts:164 delete users

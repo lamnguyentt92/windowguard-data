@@ -1,0 +1,12 @@
+id: c022-darkreach-1
+group: C
+pair_id: c022-darkreach
+schema: c022-darkreach
+variant: base
+task_text: Set the status of the search job with id 1 to pending and its search type to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."search_jobs" SET "status" = 'pending', "search_type" = 'updated by the team' WHERE "id" = 1
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."search_jobs" SET "status" = 'running' WHERE "id" = 1;
+  RESET session_replication_role;

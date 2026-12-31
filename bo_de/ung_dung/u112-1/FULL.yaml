@@ -1,0 +1,8 @@
+ma_nguon: m199
+sha256: a75474ee035e185c5f3ed340cd5605f7051fbc6d648c670e011b58cd193ef1f6
+skip:
+- 'sha256:edd7e238b72bacb8 UPDATE auth.config SET '
+- sha256:95d576ed18c5abd2 UPDATE tutors SET timezone = 'CST - Texas' WHERE timezone = 'CST - Dallas'
+skip_reasons:
+- relation "auth.config" does not exist
+- column "timezone" does not exist

@@ -1,0 +1,16 @@
+ma_nguon: m089
+sha256: a98bcd64febd71cb8e556544ec626d8c1d2ec742b1ccd66cca105cf0a6cde8e7
+skip:
+- sha256:dc59f1ca16610514 CREATE INDEX idx_payouts_pending_approval ON public.payouts(status) WHERE status
+- sha256:707ea6a9ae972416 CREATE INDEX idx_payouts_tx_signature ON public.payouts(tx_signature) WHERE tx_s
+- sha256:d5db2bc87816f984 CREATE TRIGGER update_payouts_updated_at
+- sha256:3160ad26a5d5904f CREATE OR REPLACE VIEW merchant_stats AS
+- sha256:096c32fbc53390e4 GRANT SELECT ON merchant_stats TO authenticated
+- sha256:2af8a9e701770ea8 COMMENT ON VIEW merchant_stats IS 'Overall merchant statistics and KPIs'
+skip_reasons:
+- column "requires_approval" does not exist
+- column "tx_signature" does not exist
+- trigger "update_payouts_updated_at" for relation "payouts" already exists
+- column m.business_name does not exist
+- relation "merchant_stats" does not exist
+- relation "merchant_stats" does not exist

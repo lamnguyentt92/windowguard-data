@@ -1,0 +1,10 @@
+id: u012-1
+group: U
+pair_id: u012
+schema: u012-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."sync_logs" ("player_id", "sync_type", "status") VALUES ('48026152-b4cb-5bf2-29bf-c290d529ddbb', 'daily', 'success')
+setup: ''
+notes: scripts/sync.ts:556 insert sync_logs

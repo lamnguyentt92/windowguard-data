@@ -1,0 +1,10 @@
+id: u036-3
+group: U
+pair_id: u036
+schema: u036-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."opme_requests" SET "requester_name" = NULL, "requester_register" = 'value two', "preop_image_types" = '{}', "preop_image_count" = NULL, "preop_image_attached" = 'false', "preop_exams_details" = '[]', "consumption_exams_details" = '[]', "postop_exams_details" = NULL, "postop_image_types" = '{}', "postop_image_count" = NULL, "postop_image_attached" = 'false', "billing_aih_file_url" = NULL, "billing_complementary_files" = '{}', "status" = 'aguardando_auditor_pos', "created_by" = 'da44cc97-5d30-60cf-b1f0-76ebd9ca95cb', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '1154c3f7-b319-2081-a6fc-7a49b934fbe8'
+setup: ''
+notes: src/pages/OpmeApp.tsx:1822 update opme_requests

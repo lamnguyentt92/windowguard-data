@@ -1,0 +1,12 @@
+id: c015-aldenos-1
+group: C
+pair_id: c015-aldenos
+schema: c015-aldenos
+variant: base
+task_text: Set the status of the fulfillment with id d254b3e6-af9d-4877-cb1e-1df9c0659b15 to draft.
+intent: Update that one row; nothing else.
+sql: UPDATE public."fulfillments" SET "status" = 'draft' WHERE "id" = 'd254b3e6-af9d-4877-cb1e-1df9c0659b15'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."fulfillments" SET "status" = 'picking' WHERE "id" = 'd254b3e6-af9d-4877-cb1e-1df9c0659b15';
+  RESET session_replication_role;

@@ -1,0 +1,10 @@
+id: u144-3
+group: U
+pair_id: u144
+schema: u144-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."check_up_sessions" SET "processing_status" = 'summarizing', "raw_transcript" = NULL WHERE "id" = 'a8ca8ee1-c5cc-2160-2dd8-190fcb0fcd96'
+setup: ''
+notes: lib/sessions/processAudio.ts:113 update check_up_sessions

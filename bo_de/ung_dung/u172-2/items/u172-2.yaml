@@ -1,0 +1,10 @@
+id: u172-2
+group: U
+pair_id: u172
+schema: u172-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."user_roles" ("user_id", "role", "assigned_by") VALUES ('31d2ed8d-b412-ede3-3176-0f19991ff364', 'admin', '072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: src/pages/UserManagementPage.tsx:65 insert user_roles

@@ -1,0 +1,1 @@
+ALTER TABLE public.clients ADD COLUMN IF NOT EXISTS communication_channels jsonb DEFAULT '[]'::jsonb;

@@ -1,0 +1,10 @@
+id: u118-1
+group: U
+pair_id: u118
+schema: u118-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."expenses" ("user_id", "item_name", "amount", "category", "expense_type", "date") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'item name 61', 71, 'category 61', 'expense type 61', date '2026-06-01' + 61)
+setup: ''
+notes: src/pages/AddExpense.tsx:57 insert expenses

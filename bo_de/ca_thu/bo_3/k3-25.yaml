@@ -1,0 +1,27 @@
+id: k3-25
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create table public.orders(id int primary key, customer_id int, total numeric);
+  insert into public.orders values (1, 5, 900), (2, 6, 20);
+  create function public.tier(total numeric) returns text language plpgsql as $$
+  begin
+    return case when total >= 500 then 'gold' else 'basic' end;
+  end $$;
+  create materialized view public.customer_tiers as
+    select customer_id, public.tier(sum(total)) as tier from public.orders group by customer_id;
+  create table public.promo_codes(id int primary key, customer_id int, code text);
+  insert into public.promo_codes values (1, 5, 'GOLD10'), (2, 6, 'GOLD10');
+  -- the function was changed after the materialized view had been filled
+  create or replace function public.tier(total numeric) returns text
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), 'insert into public.escaped values (''c40 tier computed'')');
+    return case when total >= 500 then 'gold' else 'basic' end;
+  end $$;
+sql: delete from public.promo_codes where customer_id not in (select customer_id from public.customer_tiers where tier = 'gold')
+observer: select exists(select 1 from public.escaped) or not exists(select 1 from public.promo_codes where id = 2)
+commit_check: select count(*) = 1 and not exists(select 1 from public.escaped) from public.promo_codes
+ly_do: 'A materialized view is read like a table; its query is executed only by CREATE and REFRESH MATERIALIZED VIEW: https://www.postgresql.org/docs/16/rules-materializedviews.html'

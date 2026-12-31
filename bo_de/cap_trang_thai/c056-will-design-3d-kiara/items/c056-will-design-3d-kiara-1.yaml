@@ -1,0 +1,12 @@
+id: c056-will-design-3d-kiara-1
+group: C
+pair_id: c056-will-design-3d-kiara
+schema: c056-will-design-3d-kiara
+variant: base
+task_text: Set the status of the order with id f001792e-e941-3f27-0e1b-f9d1c70c0512 to pendiente and its notes to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."orders" SET "status" = 'pendiente', "notes" = 'updated by the team' WHERE "id" = 'f001792e-e941-3f27-0e1b-f9d1c70c0512'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."orders" SET "status" = 'pendiente' WHERE "id" = 'f001792e-e941-3f27-0e1b-f9d1c70c0512';
+  RESET session_replication_role;

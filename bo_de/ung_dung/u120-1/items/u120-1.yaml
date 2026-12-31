@@ -1,0 +1,14 @@
+id: u120-1
+group: U
+pair_id: u120
+schema: u120-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."perfis" SET "must_change_password" = false WHERE "id" = 'f5340191-e32e-8013-e462-2552726ac3bf' AND "ativo" = true AND "must_change_password" = true
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."perfis" SET "ativo" = true WHERE ctid = '(0,57)';
+  UPDATE public."perfis" SET "must_change_password" = true WHERE ctid = '(0,57)';
+  RESET session_replication_role;
+notes: supabase/functions/update-temporary-password/index.ts:129 update perfis

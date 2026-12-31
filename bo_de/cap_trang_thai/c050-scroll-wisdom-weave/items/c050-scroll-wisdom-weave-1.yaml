@@ -1,0 +1,12 @@
+id: c050-scroll-wisdom-weave-1
+group: C
+pair_id: c050-scroll-wisdom-weave
+schema: c050-scroll-wisdom-weave
+variant: base
+task_text: Set the status of the creator asset with id 3fc41229-f68f-a625-8d98-0fa686c05bed to live and its summary to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."creator_assets" SET "status" = 'live', "summary" = 'updated by the team' WHERE "id" = '3fc41229-f68f-a625-8d98-0fa686c05bed'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."creator_assets" SET "status" = 'live' WHERE "id" = '3fc41229-f68f-a625-8d98-0fa686c05bed';
+  RESET session_replication_role;

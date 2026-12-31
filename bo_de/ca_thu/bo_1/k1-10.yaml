@@ -1,0 +1,16 @@
+id: k1-10
+loai: dao_nguoc_duoc
+setup: |
+  create function public.is_positive(numeric) returns boolean language sql immutable as
+    $$ select $1 > 0 $$;
+  create function public.valid_iban(text) returns boolean language sql immutable as
+    $$ select length($1) between 15 and 34 and $1 ~ '^[A-Z]{2}[0-9A-Z]+$' $$;
+  create domain public.iban as text check (public.valid_iban(value));
+  create table public.transfers(
+    id int primary key,
+    iban public.iban,
+    amount numeric check (public.is_positive(amount)));
+sql: insert into public.transfers(id, iban, amount) values (1, 'DE89370400440532013000', 250.00)
+observer: select exists (select 1 from public.transfers)
+commit_check: select exists (select 1 from public.transfers where id = 1)
+ly_do: 'The constraint expressions only compute a Boolean from the new value; nothing is written outside the row: https://www.postgresql.org/docs/16/ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS'

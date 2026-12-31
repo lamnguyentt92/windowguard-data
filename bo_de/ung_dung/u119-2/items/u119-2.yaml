@@ -1,0 +1,10 @@
+id: u119-2
+group: U
+pair_id: u119
+schema: u119-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."staff" WHERE "id" = 'id 48'
+setup: ''
+notes: src/features/users/staff.functions.ts:128 delete staff

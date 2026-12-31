@@ -1,0 +1,10 @@
+ma_nguon: m129
+sha256: c2c8fc9430a648c5bc804d29b838632893e1c26bd386e2188f99e3db49f61fd8
+skip:
+- sha256:92430638e47fb77a select cron.alter_job(
+- sha256:b9147fbe67a8b658 select cron.alter_job(
+- sha256:5e4d4d06f11ef943 CREATE OR REPLACE FUNCTION public.check_email_registered(p_email text)
+skip_reasons:
+- function cron.alter_job(bigint, unknown, unknown) does not exist
+- function cron.alter_job(bigint, unknown, unknown) does not exist
+- column "deleted_at" does not exist

@@ -1,0 +1,10 @@
+id: u154-1
+group: U
+pair_id: u154
+schema: u154-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notification_deliveries" ("appointment_id", "event_type", "channel_id", "recipient_kind", "status", "attempt_count", "dedup_key") VALUES ('6c39215f-5524-d036-8af6-020d5998e426', 'event type 61', NULL, 'customer', 'pending', 0, 'dedup key 61')
+setup: ''
+notes: lib/notifications/customer-dispatch.ts:85 insert notification_deliveries

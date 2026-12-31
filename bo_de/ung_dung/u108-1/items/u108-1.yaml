@@ -1,0 +1,10 @@
+id: u108-1
+group: U
+pair_id: u108
+schema: u108-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."paper_runs" SET "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '29ca581c-0f3d-6e4c-964b-cab9a62878b5'
+setup: ''
+notes: lib/db/paper.ts:213 update paper_runs

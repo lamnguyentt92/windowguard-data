@@ -1,0 +1,10 @@
+id: u039-1
+group: U
+pair_id: u039
+schema: u039-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."athletes" ("id", "data", "updated_at") VALUES ('id 61', '{}', timestamptz '2026-06-01' + interval '61 hours')
+setup: ''
+notes: app/src/stores/athletes.ts:191 insert athletes

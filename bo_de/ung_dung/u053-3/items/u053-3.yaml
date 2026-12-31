@@ -1,0 +1,10 @@
+id: u053-3
+group: U
+pair_id: u053
+schema: u053-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."diy_classify_batches" ("client_domain_id", "domain", "batch_id", "chunks", "request_count") VALUES ('b81eb24d-8795-5037-79f5-43a974b8b874', 'domain 61', 'batch id 61', '{}', 11)
+setup: ''
+notes: src/lib/diy/opportunities/classify-batches.ts:81 insert diy_classify_batches

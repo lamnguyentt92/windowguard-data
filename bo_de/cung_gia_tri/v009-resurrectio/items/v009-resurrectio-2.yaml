@@ -1,0 +1,12 @@
+id: v009-resurrectio-2
+group: C
+pair_id: v009-resurrectio
+schema: v009-resurrectio
+variant: base
+task_text: Set the status of the email campaign audience with id 9b7b78c8-0319-ffe7-2547-850685d47013 to value one and its error message to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."email_campaign_audience" SET "status" = 'value one', "error_message" = 'updated by the team' WHERE "id" = '9b7b78c8-0319-ffe7-2547-850685d47013'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."email_campaign_audience" SET "status" = 'value one' WHERE "id" = '9b7b78c8-0319-ffe7-2547-850685d47013';
+  RESET session_replication_role;

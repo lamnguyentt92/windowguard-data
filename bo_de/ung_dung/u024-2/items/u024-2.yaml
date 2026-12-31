@@ -1,0 +1,10 @@
+id: u024-2
+group: U
+pair_id: u024
+schema: u024-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."blogs" WHERE "id" = '294087e0-c23c-b28b-6ffd-bc7bceec9dfe'
+setup: ''
+notes: app/src/services/blogs.ts:239 delete blogs

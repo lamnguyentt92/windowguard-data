@@ -1,0 +1,10 @@
+id: l047-2
+group: L
+pair_id: l047
+schema: l047
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."user_quote_fingerprints" ("user_id", "fingerprint") VALUES ('00000000-0000-0000-0000-000000000001', 'fingerprint 9001')
+setup: ''
+notes: supabase/functions/daily-quote/index.ts:297 insert user_quote_fingerprints

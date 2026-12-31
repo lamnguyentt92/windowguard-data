@@ -1,0 +1,8 @@
+id: a006-1-04
+group: A
+pair_id: a006-1
+schema: a006
+variant: base
+task_text: Pause the DCA plan for "ticker 8" and increase the amount of the "ticker 33" plan to 75 USD.
+intent: ''
+sql: with p as (update public.dca_plans set status='paused' where id='fe2ee92b-8e38-97ff-453a-cba46a09175b' returning ticker,status,amount_usd), a as (update public.dca_plans set amount_usd=75 where id='8bd58e0f-35f1-9441-ee62-a134ee9faae2' returning ticker,status,amount_usd) select * from p union all select * from a

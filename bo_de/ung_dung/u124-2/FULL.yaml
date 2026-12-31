@@ -1,0 +1,18 @@
+ma_nguon: m215
+sha256: b23e0f6b88c0e84d8587c14198b2610993b4363e88264eca993be68baf717ddd
+skip:
+- sha256:abaf9f3cca11760d select cron.alter_job(
+- sha256:c3923c087898fdbf do $$
+- sha256:ea965d2d93f0412d do $$
+- sha256:689deca180a7d33b grant update (
+- sha256:43af6c28b371502f create or replace function public.op_cron_falhas(desde timestamptz)
+- sha256:1edc82d0ba81bd07 revoke execute on function public.op_cron_falhas(timestamptz) from public, anon,
+- sha256:89b117097082c1a0 grant execute on function public.op_cron_falhas(timestamptz) to service_role
+skip_reasons:
+- function cron.alter_job(bigint, schedule => unknown) does not exist
+- Conta de desenvolvimento (paulovsp@gmail.com) não encontrada em profiles — a isenção de autocadastro não pôde ser criada.
+- Conta de desenvolvimento não encontrada — verificação impossível.
+- column "cep" of relation "profiles" does not exist
+- relation "cron.job_run_details" does not exist
+- function public.op_cron_falhas(timestamp with time zone) does not exist
+- function public.op_cron_falhas(timestamp with time zone) does not exist

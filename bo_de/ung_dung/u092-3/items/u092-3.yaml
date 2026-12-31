@@ -1,0 +1,10 @@
+id: u092-3
+group: U
+pair_id: u092
+schema: u092-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."radars_ra" ("coverage", "signals", "threat_level") VALUES ('coverage 61', '{}', 'threat level 61')
+setup: ''
+notes: supabase/functions/radar-systems/index.ts:71 insert radars_ra

@@ -1,0 +1,12 @@
+id: c020-raven-nest-1
+group: C
+pair_id: c020-raven-nest
+schema: c020-raven-nest
+variant: base
+task_text: Set the github login of the profile with id 57004c30-6b9d-8592-048e-53a116591918 to value one and its plan to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."profiles" SET "github_login" = 'value one', "plan" = 'updated by the team' WHERE "id" = '57004c30-6b9d-8592-048e-53a116591918'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."profiles" SET "github_login" = 'value two' WHERE "id" = '57004c30-6b9d-8592-048e-53a116591918';
+  RESET session_replication_role;

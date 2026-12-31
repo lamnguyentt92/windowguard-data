@@ -1,0 +1,14 @@
+ma_nguon: m123
+sha256: 92a42e993847bd2e07304ca8020e023a5427ecfab4fcd0350abb9a2d4aee159a
+skip:
+- sha256:5bac8f47de95dde5 CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_insights_category_counts
+- sha256:ee154d4ee03a3813 CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_insights_embedding_active
+- sha256:54b8e614ba392014 CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_integrations_active_backfill_ready
+- sha256:572a0005c95e6464 CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_insights_embedding_dedup_pool
+- sha256:b76404e28ff61325 COMMENT ON INDEX idx_insights_embedding_dedup_pool IS
+skip_reasons:
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+- relation "idx_insights_embedding_dedup_pool" does not exist

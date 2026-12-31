@@ -1,0 +1,10 @@
+id: u159-2
+group: U
+pair_id: u159
+schema: u159-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."journal_trades" SET "screenshots" = '{}' WHERE "id" = 'efdd9579-c13d-d288-f88b-3337011b0940'
+setup: ''
+notes: frontend/src/lib/screenshots.js:130 update journal_trades

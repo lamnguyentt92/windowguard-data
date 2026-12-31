@@ -1,0 +1,10 @@
+id: l015-3
+group: L
+pair_id: l015
+schema: l015
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."exercises" WHERE "id" = '6aa3541b-dd8c-43ad-944d-32b6bfe4d435'
+setup: ''
+notes: scripts/delete-wide-pullup.ts:8 delete exercises

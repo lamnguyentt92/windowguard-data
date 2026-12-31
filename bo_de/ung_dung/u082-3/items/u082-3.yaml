@@ -1,0 +1,10 @@
+id: u082-3
+group: U
+pair_id: u082
+schema: u082-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."programs" WHERE "id" = '34'
+setup: ''
+notes: src/lib/supabase/programs.ts:140 delete programs

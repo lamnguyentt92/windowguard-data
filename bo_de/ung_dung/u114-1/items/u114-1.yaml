@@ -1,0 +1,10 @@
+id: u114-1
+group: U
+pair_id: u114
+schema: u114-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."markets" SET "onchain_tx_hash" = 'value one', "onchain_id" = NULL, "last_synced_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '968b246f-d95f-f0c8-dfd9-58f62eb1ba66'
+setup: ''
+notes: backend/src/services/supabase.ts:68 update markets

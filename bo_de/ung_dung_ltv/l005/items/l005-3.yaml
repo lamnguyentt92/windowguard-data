@@ -1,0 +1,10 @@
+id: l005-3
+group: L
+pair_id: l005
+schema: l005
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."rounds" SET "start_format" = 'tee_sheet' WHERE "trip_id" = 'aaaaaaaa-0000-0000-0000-000000000001'
+setup: ''
+notes: app/golf/[root]/[tripCode]/setup/TripTeeTimes.tsx:56 update rounds

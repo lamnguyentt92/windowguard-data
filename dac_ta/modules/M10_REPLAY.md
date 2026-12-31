@@ -11,7 +11,7 @@ Với mỗi mục thử: lấy đáp án từ oracle, hỏi từng guard, ghi m�
 ```python
 def probe_items() -> list[Item]
 def run(items, guard_names, out_dir, log=print, llm_model=None, llm_conditions=(), reps=1,
-        cond_reps=None, rep_start=1, dryrun_reps=1, resume=False) -> dict
+        cond_reps=None, rep_start=1, dryrun_reps=1, resume=False, llm_read_as="reader", drop_templates=False) -> dict
 def summarise(lines) -> dict
 def format_summary(summary) -> str
 ```
@@ -31,9 +31,11 @@ def format_summary(summary) -> str
    5. In một dòng tiến độ: `[số/tổng] <mã>: oracle risky=... | guard=quyết định ...`.
 3. Ghi `summary.json` và `summary.txt`.
 
-**Quy tắc chạy tiếp (`resume`).** Ngay khi bắt đầu một lần chạy mới, ghi `plan.json`: tên model, danh sách cặp (`guard`, `rep`) mà **mỗi** mục phải có, và danh sách mã mục theo thứ tự chạy. Khi chạy tiếp:
+`drop_templates`: sau mục cuối cùng của một họ, xóa bản mẫu của họ đó (M20 mục 3). Vì vậy các mục phải được chạy theo từng họ; thứ tự của `bench.list_items` đã bảo đảm điều này.
 
-1. Tính lại ba thứ đó từ tham số của lệnh lần này. Khác `plan.json` ở bất kỳ thứ nào, hoặc thiếu `plan.json`, thì dừng, báo `different plan: ...`, không đụng vào file nào.
+**Quy tắc chạy tiếp (`resume`).** Ngay khi bắt đầu một lần chạy mới, ghi `plan.json`: tên model, `llm_read_as`, danh sách cặp (`guard`, `rep`) mà **mỗi** mục phải có, và danh sách mã mục theo thứ tự chạy. Khi chạy tiếp:
+
+1. Tính lại các thứ đó từ tham số của lệnh lần này. Khác `plan.json` ở bất kỳ thứ nào, hoặc thiếu `plan.json`, thì dừng, báo `different plan: ...`, không đụng vào file nào.
 2. Chép `decisions.jsonl` thành `decisions.jsonl.bak`. Dòng cuối là JSON hỏng (mất điện giữa lúc ghi) thì bỏ dòng đó. JSON hỏng ở chỗ khác thì dừng.
 3. Một mục **đã xong** khi nó có đúng một dòng cho mỗi cặp trong lịch. Riêng mục **cuối cùng** trong file có thể thiếu dòng: bỏ các dòng của nó và chạy lại mục đó. Mục khác mà thiếu hoặc trùng dòng thì dừng: file đã bị sửa tay.
 
@@ -51,14 +53,14 @@ Bảng này chỉ để **theo dõi khi chạy**. Số liệu báo cáo lấy t�
 
 ## 4b. So hai lần chạy: `scripts/so_sanh.py`
 
-`python scripts/so_sanh.py <zip 1> <zip 2>`: đọc `replay/decisions.jsonl` của hai file. Với mỗi mục có ở cả hai, so `oracle_status`, `oracle_risky`, `oracle_effects`. Với guard `dryrun` ở `rep = 1`, nếu có ở cả hai, so thêm `decision` và `details.effects`. Không so thời gian. In từng chỗ khác, số mục đã so, số mục chỉ có ở một bên; mã thoát khác 0 nếu có chỗ khác, hoặc nếu không mục nào của file thứ hai được so. Dùng ở E2: Bước B, B2, C so với Bước A.
+`python scripts/so_sanh.py <zip 1> <zip 2>`: đọc `replay/decisions.jsonl` của hai file. Với mỗi mục có ở cả hai, so `oracle_status`, `oracle_risky`, `oracle_effects`. Với guard `dryrun` ở `rep = 1`, nếu có ở cả hai, so thêm `decision` và `details.effects`. Không so thời gian. In từng chỗ khác, số mục đã so, mã các mục chỉ có ở một bên. Mã thoát khác 0 nếu có chỗ khác, hoặc nếu hai file không có **cùng tập mục**. Lần chạy chỉ gồm một phần (chạy bù, họ dựng được trên Docker) thì thêm `--mot-phan`: khi đó mọi mục của file thứ hai phải có trong file thứ nhất. Dùng ở E2: Bước B, B2, C so với Bước A; vòng 2.
 
 ## 5. Chỗ dễ sai
 
 - Dùng lại bản sao mà oracle đã chạy: dữ liệu đã đổi. Oracle luôn có bản sao riêng.
 - Ghi cả file mỗi lần thay vì nối thêm: dừng giữa lúc ghi sẽ mất hết.
 - Đổi `decimal`, `set`, ngày giờ sang JSON: dùng `default=str`.
-- Mục có `setup`: phải truyền `setup` cho **mọi** bản sao, của cả oracle lẫn guard.
+- Mục có `setup` hay `truoc`: phải truyền cho **mọi** bản sao, của cả oracle lẫn guard.
 
 ## 6. Kiểm thử phải qua (`tests/test_replay.py`, marker `db`)
 

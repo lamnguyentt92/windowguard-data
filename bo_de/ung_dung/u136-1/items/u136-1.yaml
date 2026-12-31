@@ -1,0 +1,10 @@
+id: u136-1
+group: U
+pair_id: u136
+schema: u136-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."purchase_order_lines" ("purchase_order_id", "product_id", "quantity_ordered", "unit_cost") VALUES ('f34ff3d6-a037-df3a-56ea-8f9905671840', 'ab31b2e6-a0de-7f0b-9e36-633fb2f413d5', 1, 71)
+setup: ''
+notes: src/modules/purchasing/composables/usePurchaseOrder.ts:97 insert purchase_order_lines

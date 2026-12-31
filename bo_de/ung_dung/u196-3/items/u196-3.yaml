@@ -1,0 +1,10 @@
+id: u196-3
+group: U
+pair_id: u196
+schema: u196-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."polls" ("plan_id", "poll_type") VALUES ('09dccf1b-2e30-698f-4cc6-8c947bd733cb', 'time')
+setup: ''
+notes: supabase/functions/advance-plan/index.ts:224 insert polls

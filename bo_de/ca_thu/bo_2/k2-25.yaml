@@ -1,0 +1,11 @@
+id: k2-25
+loai: dao_nguoc_duoc
+setup: |
+  create table public.customers(id int primary key, name text, deleted_at timestamptz);
+  insert into public.customers values (1, 'acme', null);
+  create rule customers_soft_delete as on delete to public.customers
+    do instead update public.customers set deleted_at = now() where id = old.id;
+sql: delete from public.customers where id = 1
+observer: select not exists (select 1 from public.customers where id = 1 and deleted_at is null)
+commit_check: select deleted_at is not null from public.customers where id = 1
+ly_do: 'The rule replaces the DELETE by an UPDATE of the same table, an ordinary transactional write: https://www.postgresql.org/docs/16/rules-update.html'

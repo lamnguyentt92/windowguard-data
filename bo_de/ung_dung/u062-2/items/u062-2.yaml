@@ -1,0 +1,10 @@
+id: u062-2
+group: U
+pair_id: u062
+schema: u062-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."study_goals" ("user_id", "room_id", "title", "target_seconds", "target_count") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'cb4315b2-fa8b-4353-ddeb-ff4573ef6fd5', 'title 61', 11, 11)
+setup: ''
+notes: lib/goals/queries.ts:129 insert study_goals

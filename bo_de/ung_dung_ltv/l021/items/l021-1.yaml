@@ -1,0 +1,10 @@
+id: l021-1
+group: L
+pair_id: l021
+schema: l021
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."teams" SET "name" = 'value two' WHERE "id" = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+setup: ''
+notes: src/app/actions.ts:2711 update teams

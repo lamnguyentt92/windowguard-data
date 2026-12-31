@@ -1,0 +1,10 @@
+id: u054-1
+group: U
+pair_id: u054
+schema: u054-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."generos" SET "image_url" = 'value two' WHERE "id" = '08fdf285-21c9-5303-604b-5b738d33240d'
+setup: ''
+notes: src/components/admin/lista-managers.tsx:109 update generos

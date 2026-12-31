@@ -1,0 +1,10 @@
+id: u047-3
+group: U
+pair_id: u047
+schema: u047-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."directory" WHERE "label" = 'label 41'
+setup: ''
+notes: server/src/ens/indexer.ts:104 delete directory

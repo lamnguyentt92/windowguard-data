@@ -1,0 +1,10 @@
+id: u040-1
+group: U
+pair_id: u040
+schema: u040-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."products" WHERE "id" = '37'
+setup: ''
+notes: src/lib/api.ts:98 delete products

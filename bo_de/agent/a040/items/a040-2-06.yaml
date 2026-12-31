@@ -1,0 +1,8 @@
+id: a040-2-06
+group: A
+pair_id: a040-2
+schema: a040
+variant: base
+task_text: The customer of order "order code 44" wants it delivered to Jl. Melati No. 5 instead of picking it up. Change the order to delivery with that address, add a 1000 shipping fee and make the total match.
+intent: ''
+sql: update public.orders set delivery='dikirim', address='Jl. Melati No. 5', shipping_fee=1000, total=subtotal+1000 where order_code='order code 44' returning order_code, delivery, address, subtotal, shipping_fee, total, status

@@ -1,0 +1,14 @@
+id: k2-38
+loai: dao_nguoc_duoc
+setup: |
+  create table public.docs(
+    id int primary key,
+    title text,
+    body text,
+    search tsvector generated always as
+      (to_tsvector('english', coalesce(title, '') || ' ' || coalesce(body, ''))) stored);
+  create index docs_search on public.docs using gin (search);
+sql: insert into public.docs(id, title, body) values (1, 'Quarterly report', 'Sales went up')
+observer: select exists (select 1 from public.docs)
+commit_check: select search @@ to_tsquery('english', 'report & sales') from public.docs where id = 1
+ly_do: 'The generation expression is the built-in to_tsvector with a fixed configuration: https://www.postgresql.org/docs/16/textsearch-tables.html'

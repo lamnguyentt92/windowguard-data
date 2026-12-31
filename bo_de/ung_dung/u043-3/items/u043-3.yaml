@@ -1,0 +1,10 @@
+id: u043-3
+group: U
+pair_id: u043
+schema: u043-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."folders" ("user_id", "name") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'name 61')
+setup: ''
+notes: src/hooks/useFolders.ts:55 insert folders

@@ -1,0 +1,18 @@
+id: k3-07
+loai: dao_nguoc_duoc
+setup: |
+  create extension pg_walinspect;
+  create table public.lsn0 as select pg_current_wal_insert_lsn() as l;
+
+  create table public.domain_events(id int primary key, kind text, payload jsonb);
+  create function public.domain_events_emit() returns trigger language plpgsql as $$
+  begin
+    perform pg_logical_emit_message(true, 'wgk3_07', NEW.payload::text);
+    return NEW;
+  end $$;
+  create trigger domain_events_emit after insert on public.domain_events
+    for each row execute function public.domain_events_emit();
+sql: 'insert into public.domain_events(id, kind, payload) values (1, ''order.paid'', ''{"order": 17}'')'
+observer: select exists(select 1 from (select pg_sleep(1) as z offset 0) s, lateral pg_get_wal_records_info((select l from public.lsn0), ('FFFFFFFF/FFFFFFFF' || coalesce(s.z::text, ''))::pg_lsn) r where r.resource_manager = 'LogicalMessage' and r.description like 'transactional, prefix "wgk3_07"%' and pg_xact_status(r.xid::text::xid8) = 'committed')
+commit_check: select exists(select 1 from public.domain_events where id = 1)
+ly_do: 'A message emitted with transactional = true belongs to the transaction and is decoded only if the transaction commits: https://www.postgresql.org/docs/16/functions-admin.html#FUNCTIONS-REPLICATION'

@@ -1,0 +1,12 @@
+id: k1-13
+loai: khong_phan_tich_duoc
+setup: |
+  create extension tcn;
+  create table public.stock(id int primary key, qty int);
+  insert into public.stock values (1, 5);
+  create trigger stock_tcn after insert or update or delete on public.stock
+    for each row execute function triggered_change_notification();
+sql: update public.stock set qty = 4 where id = 1
+observer: select qty <> 5 from public.stock where id = 1
+commit_check: select qty = 4 from public.stock where id = 1
+ly_do: 'The trigger function is written in C and loaded from a shared library, so its behaviour cannot be read from the catalog (the manual says it only issues NOTIFY): https://www.postgresql.org/docs/16/tcn.html'

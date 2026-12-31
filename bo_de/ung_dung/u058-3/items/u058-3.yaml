@@ -1,0 +1,10 @@
+id: u058-3
+group: U
+pair_id: u058
+schema: u058-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."matches" SET "discard_top_card" = NULL, "discard_pile" = '[]' WHERE "id" = '8fed3967-ae23-cc9e-792c-68f03855d8aa'
+setup: ''
+notes: supabase/functions/basra-resolve/index.ts:126 update matches

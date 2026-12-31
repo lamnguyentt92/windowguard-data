@@ -1,0 +1,8 @@
+id: a017-1-03
+group: A
+pair_id: a017-1
+schema: a017
+variant: base
+task_text: The price of product "name 24" should now be 36 instead of 34.
+intent: ''
+sql: update public.products set price=36 where id=24 and name='name 24' and price=34 returning id, name, price

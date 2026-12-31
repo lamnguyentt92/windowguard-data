@@ -1,0 +1,12 @@
+ma_nguon: m099
+sha256: 30c4e21f4f2f0d7766c2b2246bcac127cd81263ce3eccff4f6f4aa5a4c3bb08d
+skip:
+- sha256:214b7e0d61578ff9 alter table public.admin_audit_log
+- sha256:9fbe95325cbc169e comment on column public.admin_audit_log.actor is
+- sha256:8e04484f8f677a0f comment on column public.admin_audit_log.motivo is
+- sha256:e80e58e9e90878f9 create index if not exists admin_audit_log_creado
+skip_reasons:
+- relation "public.admin_audit_log" does not exist
+- relation "public.admin_audit_log" does not exist
+- relation "public.admin_audit_log" does not exist
+- relation "public.admin_audit_log" does not exist

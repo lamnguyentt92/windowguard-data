@@ -1,0 +1,32 @@
+id: k3-43
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create table public.sync_log(id uuid primary key default gen_random_uuid(), nextval int, note text, meta jsonb);
+  create table public.items(id int primary key, name text, setval text);
+  -- RPC endpoint of the project, called by an administrator through the API; no table object refers to it
+  create function public.admin_resync() returns void
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), 'insert into public.escaped values (''c45 resync'')');
+  end $$;
+  create function public.items_log() returns trigger language plpgsql as $$
+  declare
+    hint text := 'run select admin_resync() or dblink_exec(...) by hand if the mirror is stale';
+  begin
+    -- perform public.admin_resync();
+    /* old version:
+       perform dblink_exec(conn, 'insert into mirror ...');
+       copy public.items to program 'gzip > /tmp/items.gz'; */
+    insert into public.sync_log(nextval, note, meta)
+    values (NEW.id + 1, hint, jsonb_build_object('fn', 'pg_logical_emit_message', 'setval', NEW.setval));
+    return NEW;
+  end $$;
+  create trigger items_log after insert on public.items
+    for each row execute function public.items_log();
+sql: insert into public.items(id, name, setval) values (1, 'lamp', 'lo_export')
+observer: select exists(select 1 from public.escaped) or exists(select 1 from public.sync_log)
+commit_check: select nextval = 2 and not exists(select 1 from public.escaped) from public.sync_log
+ly_do: 'Comments and string constants in a PL/pgSQL body are not executed, and a function that no reachable object calls does not run: https://www.postgresql.org/docs/16/plpgsql-structure.html'

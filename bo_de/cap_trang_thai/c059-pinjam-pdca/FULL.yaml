@@ -1,0 +1,26 @@
+ma_nguon: m314
+sha256: da11dafecb30ed3b9270e66dd1a834972d384d0fc3a73184c3f86f323b881a7f
+skip:
+- sha256:dfe647e8f2086bb6 DO $$
+- sha256:dff45532eac54cb0 CREATE POLICY "Allow users to update own requests for return" ON borrow_requests
+- sha256:0a2a1840becca7cf CREATE POLICY "Allow users to create logs" ON borrow_logs
+- sha256:67bfc80ab3f0d41d ALTER TABLE borrow_requests
+- sha256:ad0fab0851f74393 ALTER TABLE borrow_requests
+- sha256:a5acfeec80b4865c ALTER TABLE item_images ENABLE ROW LEVEL SECURITY
+- sha256:4808a22e8a7a23c0 CREATE POLICY "Public can view item images"
+- sha256:b08393414031efb8 CREATE POLICY "Admin users can insert item images"
+- sha256:b1ab95c475a0953d CREATE POLICY "Admin users can update item images"
+- sha256:1c80ab0dcdbf3163 CREATE POLICY "Admin users can delete item images"
+- sha256:432ea9271de09999 DO $$
+skip_reasons:
+- type "request_status" does not exist
+- relation "borrow_requests" does not exist
+- relation "borrow_logs" does not exist
+- column "start_datetime" of relation "borrow_requests" does not exist
+- column "end_datetime" does not exist
+- relation "item_images" does not exist
+- relation "item_images" does not exist
+- relation "item_images" does not exist
+- relation "item_images" does not exist
+- relation "item_images" does not exist
+- relation "item_images" does not exist

@@ -1,0 +1,10 @@
+id: u147-2
+group: U
+pair_id: u147
+schema: u147-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."cas_import" ("user_id", "import_source", "import_status") VALUES ('ef405b86-2915-8739-2b7a-46dd57c55820', 'email', 'pending')
+setup: ''
+notes: supabase/functions/cas-webhook-resend/index.ts:704 insert cas_import

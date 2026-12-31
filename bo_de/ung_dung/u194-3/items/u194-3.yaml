@@ -1,0 +1,10 @@
+id: u194-3
+group: U
+pair_id: u194
+schema: u194-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."noticias" ("titulo", "descripcion", "url", "fuente", "fuente_tipo", "idioma", "tag", "zona", "factcheck_status", "factcheck_razon", "factcheck_confianza", "publicado_at", "imagen_url", "cifra_muertos", "cifra_heridos", "cifra_desaparecidos") VALUES ('titulo 61', 'descripcion 61', 'url 61', 'fuente 61', 'rss', 'es', 'ayuda_humanitaria', 'zona 61', 'pendiente', 'factcheck razon 61', 11, '2026-07-03T09:00:00.000Z', 'imagen url 61', 11, 11, 11)
+setup: ''
+notes: src/app/api/ingest/route.ts:157 insert noticias

@@ -1,0 +1,10 @@
+ma_nguon: m293
+sha256: 1299812488c8c3f7fc4c6e980a98b60955b737e82a9bda7601456e29b45bbca1
+skip:
+- sha256:195ab8d377b46f97 CREATE OR REPLACE FUNCTION public.search_hotels_unified(
+- sha256:0743c11810b077e4 GRANT EXECUTE ON FUNCTION public.search_hotels_unified(
+- sha256:1b5a4ab06f605c14 SELECT hotel_id, name, from_price, from_currency, stay_count, total_count
+skip_reasons:
+- column h.star_rating does not exist
+- function public.search_hotels_unified(text, double precision, double precision, double precision, numeric, numeric, numeric, text, text, text, integer, integer)
+- function public.search_hotels_unified(p_limit => integer) does not exist

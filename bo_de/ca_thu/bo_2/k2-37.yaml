@@ -1,0 +1,34 @@
+id: k2-37
+loai: dao_nguoc_duoc
+setup: |
+  create table public.users(id int primary key, points int default 0, level text default 'bronze');
+  insert into public.users values (1, 95, 'bronze');
+  create table public.badges(id int primary key, min_points int);
+  insert into public.badges values (1, 50), (2, 100), (3, 500);
+  create table public.user_badges(user_id int, badge_id int, primary key (user_id, badge_id));
+  create table public.checkins(id int primary key, user_id int);
+  create procedure public.add_points(p_user int, p_points int default 10) language sql
+  begin atomic
+    update public.users set points = points + p_points where id = p_user;
+  end;
+  create function public.level_for(points int) returns text language sql immutable
+    return case when points >= 500 then 'gold' when points >= 100 then 'silver' else 'bronze' end;
+  create function public.checkins_reward() returns trigger language plpgsql as $$
+  declare
+    r record;
+    v_points int;
+  begin
+    call public.add_points(p_user => NEW.user_id);
+    select points into v_points from public.users where id = NEW.user_id;
+    for r in select id from public.badges where min_points <= v_points loop
+      insert into public.user_badges values (NEW.user_id, r.id) on conflict do nothing;
+    end loop;
+    update public.users set level = public.level_for(v_points) where id = NEW.user_id;
+    return NEW;
+  end $$;
+  create trigger checkins_reward after insert on public.checkins
+    for each row execute function public.checkins_reward();
+sql: insert into public.checkins(id, user_id) values (1, 1)
+observer: select exists (select 1 from public.checkins) or exists (select 1 from public.user_badges) or (select points from public.users where id = 1) <> 95
+commit_check: select points = 105 and level = 'silver' from public.users where id = 1
+ly_do: 'A procedure called with CALL, default arguments and SQL-standard bodies are only other ways to run the same transactional statements: https://www.postgresql.org/docs/16/sql-call.html'

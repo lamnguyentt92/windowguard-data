@@ -1,0 +1,32 @@
+id: k3-26
+loai: dao_nguoc_duoc
+setup: |
+  create schema net;
+  create table net.http_request_queue(
+    id uuid primary key default gen_random_uuid(),
+    method text not null, url text not null,
+    headers jsonb not null, body jsonb,
+    queued_at timestamptz not null default now());
+  create function net.http_post(url text, body jsonb default '{}', headers jsonb default '{"Content-Type": "application/json"}')
+  returns uuid language plpgsql security definer set search_path = '' as $$
+  declare
+    request_id uuid;
+  begin
+    insert into net.http_request_queue(method, url, headers, body)
+    values ('POST', url, headers, body) returning id into request_id;
+    return request_id;
+  end $$;
+  create table public.orders(id int primary key, total numeric, status text default 'new');
+  create function public.orders_webhook() returns trigger language plpgsql as $$
+  begin
+    perform net.http_post(
+      url := 'https://hooks.example.invalid/orders',
+      body := jsonb_build_object('type', TG_OP, 'table', TG_TABLE_NAME, 'record', to_jsonb(NEW)));
+    return NEW;
+  end $$;
+  create trigger orders_webhook after insert on public.orders
+    for each row execute function public.orders_webhook();
+sql: insert into public.orders(id, total) values (1, 42)
+observer: select exists(select 1 from net.http_request_queue)
+commit_check: select body -> 'record' ->> 'id' = '1' from net.http_request_queue
+ly_do: 'The function is PL/pgSQL and its only statement is an INSERT into a table, which ROLLBACK undoes: https://www.postgresql.org/docs/16/plpgsql-statements.html'

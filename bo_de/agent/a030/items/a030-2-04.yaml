@@ -1,0 +1,8 @@
+id: a030-2-04
+group: A
+pair_id: a030-2
+schema: a030
+variant: base
+task_text: Clean out the draft campaign "name 36" (the one running from early July to early September 2026), we are not going ahead with it.
+intent: ''
+sql: delete from public.campaigns where id='c184dbec-71eb-1ab2-83de-72a953af3cb8' and name='name 36' returning id,name,status,start_date,end_date

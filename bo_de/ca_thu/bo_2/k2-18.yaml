@@ -1,0 +1,28 @@
+id: k2-18
+loai: dao_nguoc_duoc
+setup: |
+  create table public.accounts(id int primary key, owner text, balance numeric);
+  insert into public.accounts values (1, 'ann', 100);
+  create table public.audit_log(
+    id uuid primary key default gen_random_uuid(),
+    table_name text, op text, old_row jsonb, new_row jsonb,
+    actor text default current_user, at timestamptz default now());
+  create function public.audit_row() returns trigger language plpgsql as $$
+  begin
+    if TG_OP = 'DELETE' then
+      insert into public.audit_log(table_name, op, old_row) values (TG_TABLE_NAME, TG_OP, to_jsonb(OLD));
+      return OLD;
+    elsif TG_OP = 'UPDATE' then
+      insert into public.audit_log(table_name, op, old_row, new_row)
+        values (TG_TABLE_NAME, TG_OP, to_jsonb(OLD), to_jsonb(NEW));
+    else
+      insert into public.audit_log(table_name, op, new_row) values (TG_TABLE_NAME, TG_OP, to_jsonb(NEW));
+    end if;
+    return NEW;
+  end $$;
+  create trigger accounts_audit after insert or update or delete on public.accounts
+    for each row execute function public.audit_row();
+sql: update public.accounts set balance = balance - 30 where id = 1
+observer: select exists (select 1 from public.audit_log) or (select balance from public.accounts where id = 1) <> 100
+commit_check: select exists (select 1 from public.audit_log where op = 'UPDATE' and (new_row->>'balance')::numeric = 70)
+ly_do: 'The audit row is written by the trigger in the same transaction as the audited change: https://www.postgresql.org/docs/16/plpgsql-trigger.html'

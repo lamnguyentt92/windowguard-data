@@ -1,0 +1,10 @@
+id: u142-2
+group: U
+pair_id: u142
+schema: u142-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."pushup_sessions" ("user_id", "required_reps") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 11)
+setup: ''
+notes: supabase/functions/start-pushup-session/index.ts:8 insert pushup_sessions

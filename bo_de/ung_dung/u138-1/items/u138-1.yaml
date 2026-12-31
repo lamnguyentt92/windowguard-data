@@ -1,0 +1,10 @@
+id: u138-1
+group: U
+pair_id: u138
+schema: u138-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."generated_outputs" ("trip_id", "raw_llm_response", "destination_pick", "itinerary_options", "open_questions", "regeneration_feedback", "recommended_start_date") VALUES ('72feca43-0bbe-bd04-5847-cfb0dc2a843f', '{}', 'destination pick 61', '{}', '{}', 'regeneration feedback 61', date '2026-08-01' + 61)
+setup: ''
+notes: app/api/trips/[slug]/generate/route.ts:115 insert generated_outputs

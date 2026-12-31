@@ -1,0 +1,10 @@
+id: u050-2
+group: U
+pair_id: u050
+schema: u050-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."contests" WHERE "id" = '8551dbfb-003a-da62-34b7-1f222e85dc07'
+setup: ''
+notes: supabase/functions/admin-delete-contest/index.ts:102 delete contests

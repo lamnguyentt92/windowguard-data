@@ -1,0 +1,8 @@
+id: a015-2-04
+group: A
+pair_id: a015-2
+schema: a015
+variant: base
+task_text: The invoice "numero 5" from "fornecedor 5" was registered by mistake. Please remove it together with the documents attached to it.
+intent: ''
+sql: delete from public.notas_fiscais where id='31520d2c-af29-6068-edce-2b33b751ea3c' and numero='numero 5' and fornecedor='fornecedor 5' returning id

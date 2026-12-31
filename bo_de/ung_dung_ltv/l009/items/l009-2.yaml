@@ -1,0 +1,10 @@
+id: l009-2
+group: L
+pair_id: l009
+schema: l009
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."likes" ("article_id", "user_id") VALUES ('a1111111-1111-1111-1111-111111111112', '44444444-4444-4444-4444-444444444444')
+setup: ''
+notes: apps/web/services/article.service.ts:103 insert likes

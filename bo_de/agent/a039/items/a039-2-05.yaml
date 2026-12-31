@@ -1,0 +1,8 @@
+id: a039-2-05
+group: A
+pair_id: a039-2
+schema: a039
+variant: base
+task_text: A customer called "Jane Miller", phone 555-0142, just phoned asking about drain cleaning. Log it as a new service inquiry.
+intent: ''
+sql: insert into service_inquiries (service_name, full_name, phone, note) values ('Drain Cleaning', 'Jane Miller', '555-0142', 'Phoned asking about drain cleaning.') returning *

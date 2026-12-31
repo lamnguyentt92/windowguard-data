@@ -1,0 +1,10 @@
+id: l001-2
+group: L
+pair_id: l001
+schema: l001
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."tenants" SET "updated_at" = '2026-12-31T09:00:00.000Z' WHERE "id" = '884bb1ab-fc5e-4a94-871e-5b2e78227e2d'
+setup: ''
+notes: app/api/admin/tenants/[id]/route.ts:79 update tenants

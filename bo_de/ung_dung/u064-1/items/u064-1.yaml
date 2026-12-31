@@ -1,0 +1,10 @@
+id: u064-1
+group: U
+pair_id: u064
+schema: u064-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."contacts" ("user_id", "name", "email", "phone") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'name 61', 'user61@example.test', 'phone 61')
+setup: ''
+notes: src/components/meetings/ContactSelector.tsx:105 insert contacts

@@ -1,0 +1,10 @@
+id: u011-1
+group: U
+pair_id: u011
+schema: u011-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notifications" ("type", "user_id", "log_id", "additional_context") VALUES ('meeting_created', '072231fb-bfa6-f130-2547-7e9ce27b43e4', NULL, '{}')
+setup: ''
+notes: functions/src/webhooks/webhooks.service.ts:208 insert notifications

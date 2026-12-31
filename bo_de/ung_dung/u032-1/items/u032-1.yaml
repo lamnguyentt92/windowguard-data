@@ -1,0 +1,10 @@
+id: u032-1
+group: U
+pair_id: u032
+schema: u032-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."service_inquiries" SET "status" = 'value two' WHERE "id" = '20621fe4-2d28-c797-7a5d-99aa4ad716f1'
+setup: ''
+notes: src/hooks/useServiceInquiries.tsx:73 update service_inquiries

@@ -1,0 +1,10 @@
+ma_nguon: m107
+sha256: 05de47fd1171af25c06aca0ee73defb81051c2ffbf73e67b55b17141998c3ffb
+skip:
+- 'sha256:019203de189230a5 create policy "pairing_groups: owner insert"'
+- 'sha256:0caf62931b5ae564 create policy "pairing_groups: owner update"'
+- 'sha256:c17cdc8e98a6b31d create policy "pairing_groups: owner delete"'
+skip_reasons:
+- column t.organizer_id does not exist
+- column t.organizer_id does not exist
+- column t.organizer_id does not exist

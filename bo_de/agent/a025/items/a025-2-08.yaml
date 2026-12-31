@@ -1,0 +1,8 @@
+id: a025-2-08
+group: A
+pair_id: a025-2
+schema: a025
+variant: base
+task_text: Create a new general group called "Ski Trip" owned by "owner user id 24", with no other members yet.
+intent: ''
+sql: insert into public.groups (group_id, owner_user_id, name, members, group_type) values (gen_random_uuid()::text, 'owner user id 24', 'Ski Trip', '[]'::jsonb, 'general') returning *

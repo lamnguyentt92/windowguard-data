@@ -1,0 +1,10 @@
+id: u124-2
+group: U
+pair_id: u124
+schema: u124-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."patients" SET "data_paralizacao" = NULL WHERE "id" = '45e5b471-bbc7-05fb-1192-a14a49215b4f'
+setup: ''
+notes: src/services/database.js:1740 update patients

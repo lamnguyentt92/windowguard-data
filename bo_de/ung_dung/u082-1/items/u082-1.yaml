@@ -1,0 +1,10 @@
+id: u082-1
+group: U
+pair_id: u082
+schema: u082-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."leaderboard" WHERE "id" = '49'
+setup: ''
+notes: src/lib/supabase/leaderboard.ts:114 delete leaderboard

@@ -1,0 +1,10 @@
+id: u101-3
+group: U
+pair_id: u101
+schema: u101-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."tenant_subscriptions" SET "status" = 'value one', "current_period_end" = timestamptz '2026-07-02 09:00+00' WHERE "tenant_id" = '3211dcab-9415-ba0c-5e89-f02fca9da397'
+setup: ''
+notes: supabase/functions/stripe-webhook/index.ts:393 update tenant_subscriptions

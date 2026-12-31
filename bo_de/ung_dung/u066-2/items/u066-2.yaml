@@ -1,0 +1,10 @@
+id: u066-2
+group: U
+pair_id: u066
+schema: u066-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."PipelineRun" SET "status" = 'running' WHERE "id" = 'fe5abe6c-36b5-e443-4ddc-a9a0e6fa3b6b'
+setup: ''
+notes: client/actions/runs.ts:80 update PipelineRun

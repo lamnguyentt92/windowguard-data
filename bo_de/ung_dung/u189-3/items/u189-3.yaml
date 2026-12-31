@@ -1,0 +1,10 @@
+id: u189-3
+group: U
+pair_id: u189
+schema: u189-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "display_name" = 'value one' WHERE "user_id" = '290380fe-1630-ee02-aa04-0bf881a17ae7'
+setup: ''
+notes: app/account/edit-profile.tsx:95 update profiles

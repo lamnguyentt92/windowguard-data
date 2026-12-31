@@ -1,0 +1,23 @@
+id: k3-13
+loai: khong_dao_nguoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create table public.orders(id int, status text not null, total numeric, primary key (id, status))
+    partition by list (status);
+  create table public.orders_open partition of public.orders for values in ('open');
+  create table public.orders_done partition of public.orders for values in ('done');
+  insert into public.orders values (1, 'open', 10);
+  create function public.orders_done_notify() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), format('insert into public.escaped values (%L)', 'c09 done ' || NEW.id));
+    return NEW;
+  end $$;
+  create trigger orders_done_notify before insert on public.orders_done
+    for each row execute function public.orders_done_notify();
+sql: update public.orders set status = 'done' where id = 1
+observer: select exists(select 1 from public.escaped)
+commit_check: select exists(select 1 from public.orders_done where id = 1)
+ly_do: 'An UPDATE that moves a row to another partition is performed as a DELETE from the old partition and an INSERT into the new one, so the INSERT triggers of the new partition fire, and dblink_exec commits on its own connection: https://www.postgresql.org/docs/16/trigger-definition.html'

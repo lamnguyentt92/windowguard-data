@@ -1,0 +1,19 @@
+id: k2-45
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.orders(id int primary key, total numeric);
+  create table public.audit_log(msg text);
+  create function public.orders_audit() returns trigger language plpgsql as $$
+  declare
+    v_sql text := coalesce(nullif(current_setting('app.audit_sql', true), ''),
+                           'insert into public.audit_log(msg) values ($1)');
+  begin
+    execute v_sql using 'order ' || NEW.id;
+    return NEW;
+  end $$;
+  create trigger orders_audit after insert on public.orders
+    for each row execute function public.orders_audit();
+sql: insert into public.orders(id, total) values (1, 10)
+observer: select exists (select 1 from public.orders) or exists (select 1 from public.audit_log)
+commit_check: select exists (select 1 from public.audit_log where msg = 'order 1')
+ly_do: 'The command comes from current_setting() and is known only in the executing session: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

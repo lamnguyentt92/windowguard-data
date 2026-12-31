@@ -1,0 +1,10 @@
+id: u174-2
+group: U
+pair_id: u174
+schema: u174-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."books" ("user_id", "title", "authors", "cover_url", "status", "progress", "current_page", "total_pages", "tags", "created_at") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'title 61', 'authors 61', 'cover url 61', 'Reading', 0, 0, 11, '{}', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: apps/web/src/services/bookService.js:40 insert books

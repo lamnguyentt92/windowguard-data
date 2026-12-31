@@ -1,0 +1,10 @@
+id: l016-2
+group: L
+pair_id: l016
+schema: l016
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."team_members" SET "sort_order" = '1' WHERE "id" = 'b03f1e36-30a4-4330-bf31-e8624ded9dac'
+setup: ''
+notes: app/actions/team.ts:150 update team_members

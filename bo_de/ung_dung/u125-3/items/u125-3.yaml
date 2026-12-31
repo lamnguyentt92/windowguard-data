@@ -1,0 +1,10 @@
+id: u125-3
+group: U
+pair_id: u125
+schema: u125-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."user_report" SET "status" = 'Resolved' WHERE "ureport_id" = '38'
+setup: ''
+notes: WebHomecourt/src/pages/ReportDetails.tsx:29 update user_report

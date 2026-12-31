@@ -1,0 +1,8 @@
+id: a023-1-04
+group: A
+pair_id: a023-1
+schema: a023
+variant: base
+task_text: Turn on the AI roast in our Discord notification settings and switch off the daily summary; everything else stays as it is.
+intent: ''
+sql: update public.discord_notification_settings set ai_roast_enabled=true, daily_summary_enabled=false where id=1 returning *

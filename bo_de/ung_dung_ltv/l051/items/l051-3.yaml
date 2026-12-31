@@ -1,0 +1,10 @@
+id: l051-3
+group: L
+pair_id: l051
+schema: l051
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."recipes" ("name", "brand_id", "is_template") VALUES ('Hazy Days IPA', NULL, false)
+setup: ''
+notes: src/components/domain/recipe/recipe-clone-dialog.tsx:128 insert recipes

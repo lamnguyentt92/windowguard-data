@@ -1,0 +1,8 @@
+id: a010-2-05
+group: A
+pair_id: a010-2
+schema: a010
+variant: base
+task_text: The pending knowledge document "name 23" was uploaded by mistake. Remove it from its workspace, along with any chunks that were created from it.
+intent: ''
+sql: delete from knowledge_documents where id='98d83be7-e473-d1e4-18cc-2ee50ec70175' and status='pending' returning id, name

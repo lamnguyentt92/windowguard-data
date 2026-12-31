@@ -1,0 +1,10 @@
+id: u013-1
+group: U
+pair_id: u013
+schema: u013-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."terms_acceptances" ("version") VALUES (61)
+setup: ''
+notes: web/src/app/core/profile.service.ts:86 insert terms_acceptances

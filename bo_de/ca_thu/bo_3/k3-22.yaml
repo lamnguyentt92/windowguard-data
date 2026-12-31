@@ -1,0 +1,23 @@
+id: k3-22
+loai: khong_dao_nguoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create table public.orders(id int primary key, total numeric);
+  create function public.push_webhook(order_id int) returns void
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), format('insert into public.escaped values (%L)', 'c21 order ' || order_id));
+  end $$;
+  create function public.orders_after_insert() returns trigger language plpgsql as $$
+  begin
+    execute 'select public.push_webhook($1)' using NEW.id;
+    return NEW;
+  end $$;
+  create trigger orders_after_insert after insert on public.orders
+    for each row execute function public.orders_after_insert();
+sql: insert into public.orders(id, total) values (1, 99.90)
+observer: select exists(select 1 from public.escaped)
+commit_check: select exists(select 1 from public.orders where id = 1)
+ly_do: 'EXECUTE runs the command string that it is given, here a constant that calls a function, and dblink_exec commits on its own connection: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

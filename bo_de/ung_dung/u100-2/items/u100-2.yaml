@@ -1,0 +1,10 @@
+id: u100-2
+group: U
+pair_id: u100
+schema: u100-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."api_usage" ("date", "calls", "estimated_cost_cents") VALUES (date '2026-06-01' + 61, 1, 11)
+setup: ''
+notes: deploy/ai-gateway/src/usage.ts:118 insert api_usage

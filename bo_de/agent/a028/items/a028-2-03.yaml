@@ -1,0 +1,8 @@
+id: a028-2-03
+group: A
+pair_id: a028-2
+schema: a028
+variant: base
+task_text: 'Change Monday''s dinner in the weekly menu (day 1): replace Mixed Veg Curry with Paneer Butter Masala and make that the featured dish.'
+intent: ''
+sql: update public.weekly_menu set dishes=array_replace(dishes,'Mixed Veg Curry','Paneer Butter Masala'), featured_dish='Paneer Butter Masala' where day=1 and meal='Dinner' returning dishes, featured_dish

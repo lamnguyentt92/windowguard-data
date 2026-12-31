@@ -1,0 +1,10 @@
+id: u042-3
+group: U
+pair_id: u042
+schema: u042-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."searches" SET "is_tracked" = true WHERE "id" = '44'
+setup: ''
+notes: app/(app)/search/[id].tsx:87 update searches

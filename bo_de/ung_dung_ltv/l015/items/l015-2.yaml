@@ -1,0 +1,10 @@
+id: l015-2
+group: L
+pair_id: l015
+schema: l015
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."exercises" SET "difficulty_level" = NULL WHERE "id" = '33f779c5-50b5-4477-bab3-10b6589822f2'
+setup: ''
+notes: scripts/enrich-difficulty.ts:267 update exercises

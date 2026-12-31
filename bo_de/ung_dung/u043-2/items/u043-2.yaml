@@ -1,0 +1,10 @@
+id: u043-2
+group: U
+pair_id: u043
+schema: u043-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."sobriety_tracking" WHERE "user_id" = '290380fe-1630-ee02-aa04-0bf881a17ae7'
+setup: ''
+notes: src/pages/Profile.tsx:148 delete sobriety_tracking

@@ -1,0 +1,10 @@
+id: u027-3
+group: U
+pair_id: u027
+schema: u027-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."team_progress" SET "group_wins" = '0', "group_draws" = 12, "stage_reached" = 'sf', "is_champion" = 'false', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "team_id" = 'f07eeb91-cd1c-eae0-478f-022b7b8fd267'
+setup: ''
+notes: actions/results.ts:35 update team_progress

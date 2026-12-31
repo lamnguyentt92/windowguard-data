@@ -1,0 +1,10 @@
+id: u167-3
+group: U
+pair_id: u167
+schema: u167-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."orders" SET "payment_status" = 'pagado', "payment_confirmed_at" = '2026-07-03T09:00:00.000Z', "payment_note" = NULL WHERE "id" = '2c5b5685-ec34-78fa-ee0b-14df0701298d'
+setup: ''
+notes: src/lib/order-payments.functions.ts:33 update orders

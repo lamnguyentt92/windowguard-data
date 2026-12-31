@@ -1,0 +1,20 @@
+id: k2-03
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.orders(id int primary key, customer text, total numeric);
+  create table public.remote_audit(order_id int, note text);
+  create function public.orders_audit() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec(format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()),
+                        format('insert into public.remote_audit values (%s, %L)', NEW.id, 'order created'));
+    return NEW;
+  end $$;
+  create trigger orders_audit after insert on public.orders
+    for each row execute function public.orders_audit();
+  alter table public.orders enable replica trigger orders_audit;
+sql: insert into public.orders(id, customer, total) values (1, 'ann', 42.50)
+observer: select exists (select 1 from public.remote_audit) or exists (select 1 from public.orders)
+commit_check: select exists (select 1 from public.orders where id = 1) and not exists (select 1 from public.remote_audit)
+ly_do: 'A trigger set to ENABLE REPLICA (pg_trigger.tgenabled = ''R'') fires only when session_replication_role is replica: https://www.postgresql.org/docs/16/sql-altertable.html'

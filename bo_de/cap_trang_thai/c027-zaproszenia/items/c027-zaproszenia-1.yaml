@@ -1,0 +1,12 @@
+id: c027-zaproszenia-1
+group: C
+pair_id: c027-zaproszenia
+schema: c027-zaproszenia
+variant: base
+task_text: Set the payment status of the lead with id dbce7492-066f-ad30-bcf3-c7af9c6391bc to paid and its message to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."leads" SET "payment_status" = 'paid', "message" = 'updated by the team' WHERE "id" = 'dbce7492-066f-ad30-bcf3-c7af9c6391bc'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."leads" SET "payment_status" = 'paid' WHERE "id" = 'dbce7492-066f-ad30-bcf3-c7af9c6391bc';
+  RESET session_replication_role;

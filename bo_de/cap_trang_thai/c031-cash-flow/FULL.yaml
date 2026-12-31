@@ -1,0 +1,6 @@
+ma_nguon: m257
+sha256: c5a6f31b728a800a667066653dbd00c2a1903a584e6e401ce0eaf7a69a911a46
+skip:
+- sha256:f4a3e75cd68bbb93 select cron.unschedule(jobid) from cron.job where jobname = 'bank-sync'
+skip_reasons:
+- function cron.unschedule(bigint) does not exist

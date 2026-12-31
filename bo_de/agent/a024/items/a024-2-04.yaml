@@ -1,0 +1,8 @@
+id: a024-2-04
+group: A
+pair_id: a024-2
+schema: a024
+variant: base
+task_text: We want a new tag called "security" for questions about smart contract vulnerabilities, and the question "title 47" should be tagged with it.
+intent: ''
+sql: insert into public.question_tags(question_id,tag_id) values ('e511dd8c-04a9-6c57-4f34-fb0f12fe523f','68845e17-6409-46bb-8577-1093559ff83a') returning *

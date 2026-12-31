@@ -1,0 +1,10 @@
+id: u029-3
+group: U
+pair_id: u029
+schema: u029-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."environments" WHERE "id" = '8042a50b-d82d-2c56-69de-38ee2daf106c' AND "org_id" = 'e32f6193-8944-881f-3e09-227cc4e81f11'
+setup: ''
+notes: api/src/routes/admin-environments.ts:66 delete environments

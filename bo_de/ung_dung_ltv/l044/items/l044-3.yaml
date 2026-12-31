@@ -1,0 +1,10 @@
+id: l044-3
+group: L
+pair_id: l044
+schema: l044
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."users" ("id", "tenant_id", "email", "role") VALUES ('d628776d-147f-45a8-8feb-afbaeb4a1ae6', '00000000-0000-0000-0000-000000000001', 'user9001@example.test', 'owner')
+setup: ''
+notes: src/app/api/platform-admin/tenants/route.ts:190 insert users

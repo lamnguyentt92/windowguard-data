@@ -1,0 +1,8 @@
+id: a016-1-03
+group: A
+pair_id: a016-1
+schema: a016
+variant: base
+task_text: Raise the default monthly spending limit from 2,000,000 to 2,500,000 for the app settings; limits already set on individual prisoners should stay as they are.
+intent: ''
+sql: update app_settings set value = '2500000'::jsonb where key='default_monthly_limit' and value = '2000000'::jsonb returning key, value, jsonb_typeof(value)

@@ -1,0 +1,34 @@
+ma_nguon: m167
+sha256: eff97204501a755d2e7dd703e4ba9fcb121660130b8df6c54116f03350ada653
+skip:
+- sha256:bf6ef275cd827d75 CREATE INDEX IF NOT EXISTS idx_trade_signals_session ON public.trade_signals(ses
+- sha256:e8a0efddcc482452 CREATE INDEX IF NOT EXISTS idx_trade_signals_user ON public.trade_signals(user_i
+- sha256:fe9bb434b8a64801 CREATE INDEX IF NOT EXISTS idx_trade_signals_grade ON public.trade_signals(grade
+- sha256:d232f8ab5ca92295 CREATE POLICY "Users can view own signals"
+- sha256:814f0ed071b46a76 CREATE POLICY "Users can insert own signals"
+- sha256:02fa338fb8132133 CREATE POLICY "Users can update own signals"
+- sha256:03d962fab02e0e20 CREATE OR REPLACE VIEW public.active_signals AS
+- sha256:e1e04fdf29f252b7 CREATE OR REPLACE VIEW public.open_positions_summary AS
+- sha256:7cd1b7455139c6f7 CREATE OR REPLACE VIEW public.performance_by_grade AS
+- sha256:1872356c3a23a8cf CREATE POLICY "session_id_own_select" ON public.session_id
+- sha256:19f9fe11345bbd3e REVOKE ALL ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated
+- sha256:ef33693e12443e4e GRANT EXECUTE ON FUNCTION public.rls_auto_enable() TO service_role
+- sha256:5affd039fe504432 ALTER FUNCTION public.session_id(text, uuid) SET search_path = ''
+- sha256:ab1acea8882ec0d8 REVOKE ALL ON FUNCTION public.session_id(text, uuid) FROM PUBLIC, anon, authenti
+- sha256:f7e33b5db99da758 GRANT EXECUTE ON FUNCTION public.session_id(text, uuid) TO service_role
+skip_reasons:
+- column "session_id" does not exist
+- column "user_id" does not exist
+- column "grade" does not exist
+- column "user_id" does not exist
+- column "user_id" does not exist
+- column "user_id" does not exist
+- column s.context_id does not exist
+- column s.grade does not exist
+- column s.user_id does not exist
+- relation "public.session_id" does not exist
+- function public.rls_auto_enable() does not exist
+- function public.rls_auto_enable() does not exist
+- function public.session_id(text, uuid) does not exist
+- function public.session_id(text, uuid) does not exist
+- function public.session_id(text, uuid) does not exist

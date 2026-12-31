@@ -1,0 +1,21 @@
+id: k1-47
+loai: dao_nguoc_duoc
+setup: |
+  create table public.visits(id int primary key, page text);
+  create table public.page_counts(page text primary key, n int);
+  insert into public.page_counts values ('home', 1);
+  create function public.visits_count() returns trigger language plpgsql as $$
+  begin
+    begin
+      insert into public.page_counts values (NEW.page, 1);
+    exception when unique_violation then
+      update public.page_counts set n = n + 1 where page = NEW.page;
+    end;
+    return NEW;
+  end $$;
+  create trigger visits_count after insert on public.visits
+    for each row execute function public.visits_count();
+sql: insert into public.visits(id, page) values (1, 'home')
+observer: select exists (select 1 from public.visits) or (select n from public.page_counts where page = 'home') <> 1
+commit_check: select n = 2 from public.page_counts where page = 'home'
+ly_do: 'A block with an EXCEPTION clause is a subtransaction of the calling transaction; its effects are rolled back with the outer transaction: https://www.postgresql.org/docs/16/plpgsql-control-structures.html#PLPGSQL-ERROR-TRAPPING'

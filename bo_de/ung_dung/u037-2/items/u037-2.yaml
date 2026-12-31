@@ -1,0 +1,10 @@
+id: u037-2
+group: U
+pair_id: u037
+schema: u037-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."training_forms" ("name", "company", "email", "role", "message", "submitted_at") VALUES ('name 61', 'company 61', 'user61@example.test', 'role 61', 'message 61', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: src/components/Corporate/Training/Contact/ContactSection.tsx:60 insert training_forms

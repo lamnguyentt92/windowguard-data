@@ -1,0 +1,10 @@
+id: u112-3
+group: U
+pair_id: u112
+schema: u112-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."team_members" WHERE "id" = 'f846f744-f5d1-b5b7-0a34-ed19804d9a13'
+setup: ''
+notes: src/components/TeamMemberManagement.tsx:44 delete team_members

@@ -1,0 +1,10 @@
+id: u017-3
+group: U
+pair_id: u017
+schema: u017-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."line_chat_logs" ("user_id", "user_message", "ai_response", "ai_provider") VALUES ('user id 61', 'user message 61', 'ai response 61', 'ai provider 61')
+setup: ''
+notes: supabase/functions/line-webhook/index.ts:877 insert line_chat_logs

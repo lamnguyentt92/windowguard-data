@@ -1,0 +1,10 @@
+id: u045-3
+group: U
+pair_id: u045
+schema: u045-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."chat_sessions" ("user_id", "tournament_id") VALUES ('10458645-d02e-f7c8-6ba3-f236aaa3c60f', '930d4e38-c871-8cf4-4361-e2a8ab4ab676')
+setup: ''
+notes: app/api/chat/message/route.ts:66 insert chat_sessions

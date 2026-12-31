@@ -1,0 +1,12 @@
+id: c080-bridge-app-1
+group: C
+pair_id: c080-bridge-app
+schema: c080-bridge-app
+variant: base
+task_text: Set the is paused of the user profile with id 2ebb58b4-38d9-8858-2d7f-b6b6403849dd to true and its bio to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."user_profiles" SET "is_paused" = true, "bio" = 'updated by the team' WHERE "id" = '2ebb58b4-38d9-8858-2d7f-b6b6403849dd'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."user_profiles" SET "is_paused" = true WHERE "id" = '2ebb58b4-38d9-8858-2d7f-b6b6403849dd';
+  RESET session_replication_role;

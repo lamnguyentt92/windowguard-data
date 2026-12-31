@@ -1,0 +1,26 @@
+ma_nguon: m035
+sha256: 8cd11d6ceb589ea6ec79a2801223ab6e45300422c0780cd99b6e25c1e4c25552
+skip:
+- sha256:e53ce1a2ed0bcb80 CREATE POLICY "Published blog posts are public" ON public.blog_posts
+- sha256:9645e8ece65b7b7d CREATE POLICY "Admins manage blog posts" ON public.blog_posts
+- sha256:74583d25943950ef CREATE POLICY "Published news is public" ON public.news_items
+- sha256:74bf8b20cddc3291 CREATE POLICY "Admins manage news" ON public.news_items
+- sha256:a02c13067b432a49 CREATE TRIGGER trg_blog_posts_updated_at
+- sha256:42a85aae9fb94d4e CREATE TRIGGER trg_news_items_updated_at
+- sha256:1abbd5034f0a48ec CREATE POLICY "Admins upload blog images" ON storage.objects
+- sha256:a7ed94ba7e25b484 CREATE POLICY "Admins update blog images" ON storage.objects
+- sha256:38b0e29c10972769 CREATE POLICY "Admins delete blog images" ON storage.objects
+- sha256:ad2a91abda9508f9 CREATE POLICY "Admins manage blog topics" ON public.blog_topics
+- sha256:b5877ae664e855ea CREATE POLICY "Admins read generation log" ON public.content_generation_log
+skip_reasons:
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist
+- function public.update_updated_at_column() does not exist
+- function public.update_updated_at_column() does not exist
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist

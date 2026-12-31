@@ -1,0 +1,10 @@
+id: l010-2
+group: L
+pair_id: l010
+schema: l010
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."withdrawal_settings" SET "min_amount" = 5 WHERE "id" = true
+setup: ''
+notes: lib/actions/withdrawals.ts:121 update withdrawal_settings

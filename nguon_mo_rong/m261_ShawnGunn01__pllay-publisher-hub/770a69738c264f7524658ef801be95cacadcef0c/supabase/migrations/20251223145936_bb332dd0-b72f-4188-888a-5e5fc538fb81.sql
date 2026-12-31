@@ -1,0 +1,1 @@
+UPDATE public.addons SET name = 'Analytics' WHERE name = 'Game Intelligence Analytics';

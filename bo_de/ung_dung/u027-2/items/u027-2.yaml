@@ -1,0 +1,10 @@
+id: u027-2
+group: U
+pair_id: u027
+schema: u027-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."player_teams" WHERE "player_id" = 'b6664d86-05f8-7748-e953-7921c45a4051' AND "pot" = '1'
+setup: ''
+notes: actions/draft.ts:24 delete player_teams

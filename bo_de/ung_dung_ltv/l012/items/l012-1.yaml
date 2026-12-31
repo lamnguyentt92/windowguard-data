@@ -1,0 +1,10 @@
+id: l012-1
+group: L
+pair_id: l012
+schema: l012
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."pdf_templates" SET "is_active" = 'true' WHERE "id" = '25801ca1-95df-4d75-accd-c611180ac768'
+setup: ''
+notes: src/app/actions/templates.ts:65 update pdf_templates

@@ -1,0 +1,10 @@
+id: u115-1
+group: U
+pair_id: u115
+schema: u115-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."marketplace_stores" ("user_id", "store_name", "description", "banner_url") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'store name 61', 'description 61', 'banner url 61')
+setup: ''
+notes: src/features/marketplace/hooks/useStore.ts:110 insert marketplace_stores

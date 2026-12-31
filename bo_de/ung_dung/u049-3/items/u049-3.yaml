@@ -1,0 +1,10 @@
+id: u049-3
+group: U
+pair_id: u049
+schema: u049-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."ai_moderation_results" ("record_id", "fraud_score", "content_quality_score", "flags", "recommended_action", "analysis_details") VALUES ('4207e591-1120-5019-6114-c5e3e1f24479', 71, 71, '{}', 'approve', '{}')
+setup: ''
+notes: src/pages/CreateBreakRecord.tsx:134 insert ai_moderation_results

@@ -1,0 +1,12 @@
+id: c049-burn-the-boat-1
+group: C
+pair_id: c049-burn-the-boat
+schema: c049-burn-the-boat
+variant: base
+task_text: Set the status of the boat stake with id a4b216e9-b25e-7970-a4d5-2ef40b06cb52 to failed and its request id to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."boat_stakes" SET "status" = 'failed', "request_id" = 'updated by the team' WHERE "id" = 'a4b216e9-b25e-7970-a4d5-2ef40b06cb52'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."boat_stakes" SET "status" = 'failed' WHERE "id" = 'a4b216e9-b25e-7970-a4d5-2ef40b06cb52';
+  RESET session_replication_role;

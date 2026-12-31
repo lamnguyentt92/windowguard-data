@@ -1,0 +1,8 @@
+ma_nguon: m050
+sha256: 7cb407d6dbe2afd82b2cffd9ec02c8b9cf027bd460f4cd410c22649fce433f39
+skip:
+- sha256:4ad7d5dcdc85ca9b create policy "Authenticated user can upload image jpg, png in public folder U"
+- sha256:92fad81432b47206 create policy "Authenticated user can upload image jpg, png in public folder"
+skip_reasons:
+- function storage.extension(text) does not exist
+- function storage.extension(text) does not exist

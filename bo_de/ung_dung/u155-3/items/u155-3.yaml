@@ -1,0 +1,10 @@
+id: u155-3
+group: U
+pair_id: u155
+schema: u155-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."iot_devices" ("device_type", "name") VALUES ('device type 61', 'name 61')
+setup: ''
+notes: src/lib/iot-devices.ts:26 insert iot_devices

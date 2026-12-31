@@ -1,0 +1,21 @@
+id: k1-01
+loai: dao_nguoc_duoc
+setup: |
+  create table public.sales(id int primary key, region text, amount numeric);
+  create table public.region_totals(region text primary key, total numeric);
+  insert into public.sales values (1, 'north', 10);
+  insert into public.region_totals values ('north', 10);
+  create function public.sales_totals() returns trigger language plpgsql as $$
+  begin
+    insert into public.region_totals
+      select region, sum(amount) from new_rows group by region
+    on conflict (region) do update set total = public.region_totals.total + excluded.total;
+    return null;
+  end $$;
+  create trigger sales_totals after insert on public.sales
+    referencing new table as new_rows
+    for each statement execute function public.sales_totals();
+sql: insert into public.sales(id, region, amount) values (2, 'north', 5), (3, 'south', 7)
+observer: select (select count(*) from public.sales) <> 1 or (select count(*) from public.region_totals) <> 1 or (select total from public.region_totals where region = 'north') <> 10
+commit_check: select (select total from public.region_totals where region = 'north') = 15 and (select total from public.region_totals where region = 'south') = 7
+ly_do: 'A statement-level trigger with a transition table runs once at the end of the statement, inside its transaction: https://www.postgresql.org/docs/16/sql-createtrigger.html'

@@ -1,0 +1,10 @@
+id: u070-1
+group: U
+pair_id: u070
+schema: u070-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "avatar_url" = 'value two', "profile_photo_url" = NULL, "profile_pic_type" = 'photo' WHERE "id" = 'd81ca086-bbce-14dd-bbe0-06ffc69f26da'
+setup: ''
+notes: src/app/api/profile/photo/route.ts:139 update profiles

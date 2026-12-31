@@ -1,0 +1,6 @@
+ma_nguon: m271
+sha256: 7e503b17af29deb181c5a6ddf9395a3c37ddd7d2921344ae123e9fc9d3015d22
+skip:
+- sha256:e6c5da65f9a32e43 INSERT INTO public.characters (slug, series_id, name, role, faction, short_descr
+skip_reasons:
+- insert or update on table "characters" violates foreign key constraint "characters_series_id_fkey"

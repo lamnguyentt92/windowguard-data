@@ -1,0 +1,10 @@
+id: u117-2
+group: U
+pair_id: u117
+schema: u117-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."quizzes" WHERE "id" = '4375be34-2d6c-4de2-cbd5-0ec936a38abf'
+setup: ''
+notes: src/components/QuizCard.tsx:139 delete quizzes

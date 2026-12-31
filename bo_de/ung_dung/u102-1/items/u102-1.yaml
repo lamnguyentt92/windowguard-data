@@ -1,0 +1,10 @@
+id: u102-1
+group: U
+pair_id: u102
+schema: u102-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."menu_items" WHERE "id" = '72ef9f88-8d8a-7690-c216-4e1271ad9839'
+setup: ''
+notes: src/pages/admin/MenuAdmin.tsx:80 delete menu_items

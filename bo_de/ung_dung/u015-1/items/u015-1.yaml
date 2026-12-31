@@ -1,0 +1,10 @@
+id: u015-1
+group: U
+pair_id: u015
+schema: u015-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."show_seats" SET "status" = 'AVAILABLE', "held_by" = NULL, "hold_expires_at" = NULL WHERE "show_id" = '618c0ced-b871-a352-4aea-cd6717e16b2c'
+setup: ''
+notes: backend/test_waitlist.js:25 update show_seats

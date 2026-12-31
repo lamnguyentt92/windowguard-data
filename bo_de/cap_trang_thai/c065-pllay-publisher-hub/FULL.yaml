@@ -1,0 +1,26 @@
+ma_nguon: m261
+sha256: d7b950f1357223940510de3b3582f850378713e467e8182057c4ffed9a548c72
+skip:
+- sha256:9a13ba222bcaafec INSERT INTO public.game_stats_daily (game_id, publisher_id, stat_date, total_wag
+- sha256:e94b94b4521d08af INSERT INTO public.matches (match_id, game_id, publisher_id, match_type, entry_t
+- sha256:abdd6f1ced8ae20c INSERT INTO public.players (player_id, publisher_id, email, country_code, state_
+- sha256:60d38b0580f5dffd INSERT INTO public.players (player_id, publisher_id, email, country_code, state_
+- sha256:efc53284ca9aac3a INSERT INTO public.game_stats_daily (game_id, publisher_id, stat_date, match_typ
+- sha256:7a5ccb0ec347be65 INSERT INTO public.matches (match_id, game_id, publisher_id, match_type, status,
+- sha256:5719c87cdffd22a5 INSERT INTO public.matches (match_id, game_id, publisher_id, match_type, status,
+- sha256:60e6439aaaa9101a INSERT INTO public.games (
+- sha256:c5a4702d781e4eb1 INSERT INTO public.players (player_id, publisher_id, email, country_code, state_
+- sha256:5757348261339368 INSERT INTO public.matches (match_id, game_id, publisher_id, match_type, status,
+- sha256:0cb53165e6489952 INSERT INTO public.game_stats_daily (game_id, publisher_id, stat_date, match_typ
+skip_reasons:
+- insert or update on table "game_stats_daily" violates foreign key constraint "game_stats_daily_publisher_id_fkey"
+- insert or update on table "matches" violates foreign key constraint "matches_game_id_fkey"
+- insert or update on table "players" violates foreign key constraint "players_publisher_id_fkey"
+- insert or update on table "players" violates foreign key constraint "players_publisher_id_fkey"
+- insert or update on table "game_stats_daily" violates foreign key constraint "game_stats_daily_publisher_id_fkey"
+- insert or update on table "matches" violates foreign key constraint "matches_game_id_fkey"
+- insert or update on table "matches" violates foreign key constraint "matches_game_id_fkey"
+- insert or update on table "games" violates foreign key constraint "games_publisher_id_fkey"
+- insert or update on table "players" violates foreign key constraint "players_publisher_id_fkey"
+- insert or update on table "matches" violates foreign key constraint "matches_game_id_fkey"
+- insert or update on table "game_stats_daily" violates foreign key constraint "game_stats_daily_publisher_id_fkey"

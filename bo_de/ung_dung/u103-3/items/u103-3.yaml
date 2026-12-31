@@ -1,0 +1,10 @@
+id: u103-3
+group: U
+pair_id: u103
+schema: u103-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."user_favorites" WHERE "user_id" = '82973cdb-6d4a-3ff3-cef9-bd6c568a566b' AND "card_id" = 'card id 35'
+setup: ''
+notes: app/(dashboard)/_lib/favorite-actions.ts:22 delete user_favorites

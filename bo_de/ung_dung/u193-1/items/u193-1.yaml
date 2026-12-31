@@ -1,0 +1,10 @@
+id: u193-1
+group: U
+pair_id: u193
+schema: u193-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "username" = NULL, "avatar" = NULL WHERE "id" = '0b233b9d-e0a6-a8e0-9881-27dfffc89748'
+setup: ''
+notes: src/context/AuthContext.tsx:89 update profiles

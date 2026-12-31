@@ -1,0 +1,10 @@
+id: u064-3
+group: U
+pair_id: u064
+schema: u064-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."proposals" SET "status" = 'draft', "sent_at" = '2026-07-03T09:00:00.000Z', "sent_to_email" = NULL WHERE "id" = '43646d93-d466-c9d7-238a-ab02e6918dbf'
+setup: ''
+notes: src/pages/ProposalDetail.tsx:78 update proposals

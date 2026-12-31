@@ -54,6 +54,7 @@ def scout(stt) -> dict                              # nạp thử một nguồn 
 - `spec` là nội dung `FULL.yaml` (`03_QUY_UOC_DU_LIEU.md`, mục 9). Nguồn được tìm bằng `source.get(spec["stt"])`; riêng họ mini có trường `local` (M13 mục 10).
 - `build(family)` đọc `FULL.yaml` và `data.sql` trong `bench.family_dir(family)`, gọi `compose`, ghi `base.sql` vào thư mục đó. Dùng `family_dir`, **không** dùng `schema_dir` (hàm đó gọi lại `build`). `build_all` làm vậy cho mọi họ có `FULL.yaml`, theo thứ tự đường dẫn.
 - `check` dùng cho lệnh `wg-eval family check-full`. `scout` dùng cho `wg-eval source scout`: cơ sở dữ liệu nháp tên `wg_scout`; trả số câu, danh sách câu lỗi, và với mỗi loại F1 đến F6 danh sách `familygen.eligible_objects` (import bên trong hàm).
+- Các họ của bộ đề có sẵn dùng nguồn trong `nguon_mo_rong/` và mã `ma_nguon` thay cho `stt`: phần mở rộng đó viết ở M20, sau khi module này xong. Vì vậy đừng rải `stt` khắp nơi: chỉ một hàm đổi `spec` thành `Source`.
 - Tên cơ sở dữ liệu nháp chỉ được là `wg_fullcheck`, `wg_scout`, `wg_draft` (đúng danh sách được phép xóa trong `AGENTS.md`).
 
 ## 4. Các bước
@@ -118,7 +119,7 @@ Theo thứ tự:
 7. Nội dung `data.sql`.
 8. `SET session_replication_role = origin;` `RESET search_path;`
 
-`session_replication_role = replica` tắt mọi trigger và kiểm tra khóa ngoại khi nạp dữ liệu, giống như khôi phục từ bản sao lưu. Không có nó, việc nạp dữ liệu sẽ tự kích hoạt chính đối tượng ta đang nghiên cứu.
+`session_replication_role = replica` tắt mọi trigger thường và kiểm tra khóa ngoại khi nạp dữ liệu (trừ trigger khai báo `ENABLE ALWAYS` hay `ENABLE REPLICA`: gặp thì in cảnh báo kèm tên bảng, tên trigger), giống như khôi phục từ bản sao lưu. Không có nó, việc nạp dữ liệu sẽ tự kích hoạt chính đối tượng ta đang nghiên cứu.
 
 Mã SHA-256 của nguồn khác với `sha256` trong `FULL.yaml` thì dừng và báo lỗi. Phần "thông tin" trả về gồm: mã SHA-256 của nguồn, số câu được giữ, danh sách câu bị bỏ qua.
 

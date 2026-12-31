@@ -1,0 +1,53 @@
+-- 009: Fix RLS — personal snippets/workspaces/mcp-configs must be private
+-- The original "Community or team snippet visibility" policy allowed ALL
+-- authenticated users to read rows where team_id IS NULL, which leaked
+-- personal data across accounts.  Replace with owner-or-team-member rules.
+
+-- shared_snippets
+DROP POLICY IF EXISTS "Community or team snippet visibility" ON shared_snippets;
+CREATE POLICY "Owner or team member can read snippet"
+  ON shared_snippets FOR SELECT USING (
+    owner_id = auth.uid()
+    OR team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND status = 'active'
+    )
+  );
+
+-- shared_workspaces
+DROP POLICY IF EXISTS "Community or team workspace visibility" ON shared_workspaces;
+CREATE POLICY "Owner or team member can read workspace"
+  ON shared_workspaces FOR SELECT USING (
+    owner_id = auth.uid()
+    OR team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND status = 'active'
+    )
+  );
+
+-- shared_mcp_configs (may or may not exist — create if missing)
+CREATE TABLE IF NOT EXISTS shared_mcp_configs (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id   UUID NOT NULL REFERENCES auth.users ON DELETE CASCADE,
+  name       TEXT NOT NULL,
+  config     JSONB NOT NULL DEFAULT '{}',
+  team_id    UUID REFERENCES teams ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+ALTER TABLE shared_mcp_configs ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Community or team mcp visibility"  ON shared_mcp_configs;
+DROP POLICY IF EXISTS "Owner or team member can read mcp" ON shared_mcp_configs;
+CREATE POLICY "Owner or team member can read mcp"
+  ON shared_mcp_configs FOR SELECT USING (
+    owner_id = auth.uid()
+    OR team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND status = 'active'
+    )
+  );
+
+DROP POLICY IF EXISTS "Owner can manage their shared mcp config" ON shared_mcp_configs;
+CREATE POLICY "Owner can manage their shared mcp config"
+  ON shared_mcp_configs FOR ALL USING (owner_id = auth.uid());

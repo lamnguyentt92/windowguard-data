@@ -1,0 +1,18 @@
+ma_nguon: m268
+sha256: 99b2fc8198c9054fb25de90940d0c3bbd8ff7fc8523dae03d1c3dec1dfc8770c
+skip:
+- 'sha256:bf0907b4da8416f2 CREATE POLICY "Admins can view all profiles" '
+- 'sha256:1fac211d54abca1d CREATE POLICY "Admins can view all roles" '
+- 'sha256:f3529980b69dd404 CREATE POLICY "Admins can insert roles" '
+- 'sha256:0000864045aba93e CREATE POLICY "Admins can delete roles" '
+- sha256:17479bf80e5f2b7f DELETE FROM public.comitology_updates a
+- sha256:2ab44a3cbd8b3003 ALTER TABLE public.comitology_updates ADD CONSTRAINT comitology_updates_title_un
+- sha256:0b496c40e07a28d8 DELETE FROM public.comitology_updates WHERE source_url = 'https://ec.europa.eu/t
+skip_reasons:
+- 'invalid input value for enum app_role: "super_admin"'
+- 'invalid input value for enum app_role: "super_admin"'
+- 'invalid input value for enum app_role: "super_admin"'
+- 'invalid input value for enum app_role: "super_admin"'
+- relation "public.comitology_updates" does not exist
+- relation "public.comitology_updates" does not exist
+- relation "public.comitology_updates" does not exist

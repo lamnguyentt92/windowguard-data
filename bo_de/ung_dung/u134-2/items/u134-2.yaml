@@ -1,0 +1,10 @@
+id: u134-2
+group: U
+pair_id: u134
+schema: u134-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."models" SET "usdz_url" = NULL, "usdz_path" = NULL, "conversion_status" = 'completed', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = '100d7b9f-0e9c-189f-c0b2-457c1cfbaf42'
+setup: ''
+notes: app/api/convert-model/route.ts:56 update models

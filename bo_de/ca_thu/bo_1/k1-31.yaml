@@ -1,0 +1,16 @@
+id: k1-31
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.remote_log(msg text);
+  create function public.log_remote(msg text) returns void
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec(format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()),
+                        format('insert into public.remote_log(msg) values (%L)', msg));
+  end $$;
+  create table public.tasks(id int primary key, title text);
+sql: with unused as (select public.log_remote('never runs')) insert into public.tasks(id, title) values (1, 'write report')
+observer: select exists (select 1 from public.remote_log) or exists (select 1 from public.tasks)
+commit_check: select exists (select 1 from public.tasks where id = 1) and not exists (select 1 from public.remote_log)
+ly_do: 'A SELECT in WITH is evaluated only as far as the parent query demands its output; an unreferenced one is not executed at all: https://www.postgresql.org/docs/16/queries-with.html'

@@ -1,0 +1,10 @@
+id: u165-3
+group: U
+pair_id: u165
+schema: u165-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."transportistas" SET "activo" = false WHERE "id" = '911029f3-04d7-d8da-7c89-98cb944c639f'
+setup: ''
+notes: construacero-staging/src/views/TesterFlowView.jsx:1488 update transportistas

@@ -1,0 +1,20 @@
+ma_nguon: m039
+sha256: 8a710c7d382c5dc2e558a4d606d38317fe8e40128518c423cd5dc3193d2d197f
+skip:
+- sha256:44adc02f07cfa7c6 CREATE FUNCTION generate_keywords(
+- sha256:0b37e95472a924b7 REVOKE EXECUTE ON FUNCTION public.generate_keywords(song_id UUID, lyrics TEXT) F
+- sha256:503794a0c90cc337 GRANT EXECUTE ON FUNCTION public.generate_keywords(song_id UUID, lyrics TEXT) TO
+- sha256:e2d15993cb12216f DROP FUNCTION public.generate_keywords(song_id UUID, lyrics TEXT)
+- sha256:868d480ed24525c6 CREATE FUNCTION private.generate_keywords(song_id UUID)
+- sha256:249776ed81cba561 CREATE FUNCTION public.generate_keywords(song_id UUID)
+- sha256:0f7b06c2cd1d7c71 REVOKE EXECUTE ON FUNCTION public.generate_keywords(UUID) FROM public, anon
+- sha256:22fad3c4e5501a86 GRANT EXECUTE ON FUNCTION public.generate_keywords(UUID) TO authenticated
+skip_reasons:
+- type "extensions.http_request" does not exist
+- function public.generate_keywords(uuid, text) does not exist
+- function public.generate_keywords(uuid, text) does not exist
+- function public.generate_keywords(uuid, text) does not exist
+- type "extensions.http_request" does not exist
+- function private.generate_keywords(uuid) does not exist
+- function public.generate_keywords(uuid) does not exist
+- function public.generate_keywords(uuid) does not exist

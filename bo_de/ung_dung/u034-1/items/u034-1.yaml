@@ -1,0 +1,10 @@
+id: u034-1
+group: U
+pair_id: u034
+schema: u034-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."products_repository" SET "original_data" = NULL WHERE "id" = 'cce3b1f0-4645-b9c5-1dab-07ab26918d80'
+setup: ''
+notes: src/components/ProductEcommerceGenerator.tsx:248 update products_repository

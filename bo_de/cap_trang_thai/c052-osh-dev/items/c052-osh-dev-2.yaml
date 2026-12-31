@@ -1,0 +1,12 @@
+id: c052-osh-dev-2
+group: C
+pair_id: c052-osh-dev
+schema: c052-osh-dev
+variant: base
+task_text: Set the title of the faq article with id 56a643fd-17a0-caad-fef1-17d32ab26bd1 to value one and its faq number to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."faq_articles" SET "title" = 'value one', "faq_number" = 'updated by the team' WHERE "id" = '56a643fd-17a0-caad-fef1-17d32ab26bd1'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."faq_articles" SET "title" = 'value one' WHERE "id" = '56a643fd-17a0-caad-fef1-17d32ab26bd1';
+  RESET session_replication_role;

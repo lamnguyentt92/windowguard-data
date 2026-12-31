@@ -1,0 +1,10 @@
+id: u141-1
+group: U
+pair_id: u141
+schema: u141-1
+variant: base
+task_text: ''
+intent: ''
+sql: 'UPDATE public."examples" SET "input" = ''{"a": 1}'', "expected" = ''{}'', "tags" = ''{}'', "revision" = 5, "provenance" = ''human_only'', "ai_draft" = NULL, "updated_at" = ''2026-12-31 06:42:57.758486+07'' WHERE "id" = ''id 35'''
+setup: ''
+notes: web/src/lib/examples.ts:51 update examples

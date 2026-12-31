@@ -1,0 +1,10 @@
+id: u152-1
+group: U
+pair_id: u152
+schema: u152-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."collections" WHERE "id" = '033ed8dd-94f0-cc42-d0aa-431356dc435a'
+setup: ''
+notes: client/collections/mutate.ts:346 delete collections

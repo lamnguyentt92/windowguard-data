@@ -1,0 +1,10 @@
+id: u090-3
+group: U
+pair_id: u090
+schema: u090-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."workspaces" SET "name" = 'value one' WHERE "owner_id" = '40fe5e08-2725-3cd9-b9af-5449369f0bbf' AND "subdomain" = 'subdomain 58'
+setup: ''
+notes: apps/web/src/app/api/workspaces/route.ts:270 update workspaces

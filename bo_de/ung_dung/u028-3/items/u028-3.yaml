@@ -1,0 +1,10 @@
+id: u028-3
+group: U
+pair_id: u028
+schema: u028-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."daily_stats" ("user_id", "stat_date", "practice_count", "practice_known_count") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', date '2026-06-01' + 61, 1, 0)
+setup: ''
+notes: apps/web/src/lib/repository/supabase-repo.ts:1196 insert daily_stats

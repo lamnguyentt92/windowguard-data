@@ -1,0 +1,10 @@
+id: l004-1
+group: L
+pair_id: l004
+schema: l004
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."guild_grimoire_notes" ("user_id", "content_type", "image_url", "audio_url", "audio_duration_sec", "audio_transcript", "audio_transcription_status", "visibility") VALUES ('94672df7-c91e-4217-3b92-2da5e908a1fb', 'text', 'image url 9001', 'audio url 9001', 1, 'audio transcript 9001', 'pending', 'private')
+setup: ''
+notes: src/app/api/modules/guild-grimoire/notes/route.ts:312 insert guild_grimoire_notes

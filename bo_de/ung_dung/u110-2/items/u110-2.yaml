@@ -1,0 +1,10 @@
+id: u110-2
+group: U
+pair_id: u110
+schema: u110-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."term_knowledge" SET "confidence_score" = '0.5' WHERE "id" = '091ffb70-162c-93f9-3079-90933378475e'
+setup: ''
+notes: supabase/functions/term-lookup/index.ts:146 update term_knowledge

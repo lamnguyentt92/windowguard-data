@@ -1,0 +1,10 @@
+id: u035-3
+group: U
+pair_id: u035
+schema: u035-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."homepage_sections" SET "sort_order" = 5 WHERE "id" = 'd68689ac-a90b-060d-4767-561230470fd9'
+setup: ''
+notes: src/modules/content/actions.ts:74 update homepage_sections

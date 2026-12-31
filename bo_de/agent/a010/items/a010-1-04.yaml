@@ -1,0 +1,8 @@
+id: a010-1-04
+group: A
+pair_id: a010-1
+schema: a010
+variant: base
+task_text: The workspace "name 31" has upgraded from the team plan to enterprise. Please update it.
+intent: ''
+sql: update workspaces set plan='enterprise' where id='0118c82a-6dd8-f42a-3a4a-7596f2e6cc57' and plan='team' returning name, plan, (select count(*) from subscriptions where workspace_id=workspaces.id) subs, (select count(*) from ee_licenses where workspace_id=workspaces.id) licenses

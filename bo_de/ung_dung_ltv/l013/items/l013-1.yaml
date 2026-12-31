@@ -1,0 +1,10 @@
+id: l013-1
+group: L
+pair_id: l013
+schema: l013
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."bundle_plans" ("name_ar", "name_en", "hours", "price", "valid_days", "mode_id", "sort", "active") VALUES ('name ar 9001', 'name en 9001', 9011, 9011, 1, '4f2de7aa-d078-461d-bbdb-1cb73a1d6944', 1, false)
+setup: ''
+notes: src/staff/owner/SettingsAdmin.tsx:163 insert bundle_plans

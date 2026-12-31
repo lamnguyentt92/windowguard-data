@@ -1,0 +1,10 @@
+id: l050-1
+group: L
+pair_id: l050
+schema: l050
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notificacion_log" ("perfil_id", "tipo", "titulo", "resultado", "error") VALUES ('00000000-0000-0000-0000-000000000006', 'vacuna', 'titulo 9001', 'error', 'error 9001')
+setup: ''
+notes: supabase/functions/enviar-recordatorios/index.ts:137 insert notificacion_log

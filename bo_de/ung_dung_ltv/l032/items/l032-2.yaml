@@ -1,0 +1,10 @@
+id: l032-2
+group: L
+pair_id: l032
+schema: l032
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."board_labels" ("idea_id", "name", "color") VALUES ('b1111111-1111-4111-b111-111111111111', 'name 9001', 'color 9001')
+setup: ''
+notes: mcp-server/src/tools/kits.ts:268 insert board_labels

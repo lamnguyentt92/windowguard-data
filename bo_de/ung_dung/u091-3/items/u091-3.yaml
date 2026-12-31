@@ -1,0 +1,10 @@
+id: u091-3
+group: U
+pair_id: u091
+schema: u091-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."agent_actions" SET "status" = 'applied', "before" = NULL, "outcome_due" = NULL, "decided_at" = timestamptz '2026-07-02 09:00+00' WHERE "id" = '348908e6-03b2-57fa-e066-d6c98decf6b8'
+setup: ''
+notes: apps/app/src/lib/agentActions.js:230 update agent_actions

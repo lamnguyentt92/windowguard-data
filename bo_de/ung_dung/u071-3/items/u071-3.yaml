@@ -1,0 +1,10 @@
+id: u071-3
+group: U
+pair_id: u071
+schema: u071-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notifications" ("created_by", "title", "message") VALUES ('0b3de2e7-8852-699e-08bf-a16fef1fe30d', 'title 61', 'message 61')
+setup: ''
+notes: src/hooks/useNotifications.ts:55 insert notifications

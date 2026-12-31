@@ -1,0 +1,10 @@
+id: l033-3
+group: L
+pair_id: l033
+schema: l033
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."contacts" ("org_id", "first_name", "last_name", "email", "created_by", "updated_by") VALUES ('00000000-0000-0000-0000-000000000001', 'first name 9001', 'last name 9001', 'user9001@example.test', NULL, NULL)
+setup: ''
+notes: src/actions/import.ts:177 insert contacts

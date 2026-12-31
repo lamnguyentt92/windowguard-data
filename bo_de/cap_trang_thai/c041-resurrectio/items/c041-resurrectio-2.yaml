@@ -1,0 +1,12 @@
+id: c041-resurrectio-2
+group: C
+pair_id: c041-resurrectio
+schema: c041-resurrectio
+variant: base
+task_text: Set the attended of the activity with id e1b4e22b-488f-54d3-8f0c-5892ea78f47e to true and its notes to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."activities" SET "attended" = true, "notes" = 'updated by the team' WHERE "id" = 'e1b4e22b-488f-54d3-8f0c-5892ea78f47e'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."activities" SET "attended" = true WHERE "id" = 'e1b4e22b-488f-54d3-8f0c-5892ea78f47e';
+  RESET session_replication_role;

@@ -1,0 +1,10 @@
+id: u163-2
+group: U
+pair_id: u163
+schema: u163-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."dsar_verification_tokens" ("dsar_request_id", "token_hash", "expires_at") VALUES ('78141d24-7af6-6540-a192-f1d0b0eca72b', 'token hash 61', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: src/lib/dsar.functions.ts:58 insert dsar_verification_tokens

@@ -1,0 +1,10 @@
+id: u084-1
+group: U
+pair_id: u084
+schema: u084-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."guardian_links" SET "status" = 'revoked' WHERE "id" = '0461c6d4-b495-dc57-a080-2d440fffb23c'
+setup: ''
+notes: src/services/guardianService.ts:71 update guardian_links

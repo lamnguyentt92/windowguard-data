@@ -1,0 +1,10 @@
+id: u076-3
+group: U
+pair_id: u076
+schema: u076-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."sessions" SET "status" = 'ended', "ended_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'db805e91-adf1-e8f5-f47a-37f13660efdb'
+setup: ''
+notes: dashboard/src/pages/SessionPage.tsx:134 update sessions

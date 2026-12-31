@@ -1,0 +1,12 @@
+id: c006-meowderer-1
+group: C
+pair_id: c006-meowderer
+schema: c006-meowderer
+variant: base
+task_text: Set the stray cat id of the capture with id f20ce276-1611-a739-aba0-ed914f499459 to 35bccc6b-4a0a-2be6-7584-d122d28e5e95 and its photo url to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."captures" SET "stray_cat_id" = '35bccc6b-4a0a-2be6-7584-d122d28e5e95', "photo_url" = 'updated by the team' WHERE "id" = 'f20ce276-1611-a739-aba0-ed914f499459'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."captures" SET "stray_cat_id" = NULL WHERE "id" = 'f20ce276-1611-a739-aba0-ed914f499459';
+  RESET session_replication_role;

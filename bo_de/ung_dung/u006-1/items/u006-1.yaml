@@ -1,0 +1,10 @@
+id: u006-1
+group: U
+pair_id: u006
+schema: u006-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."planner_plans" SET "title" = 'title 5', "description" = 'description 5' WHERE "id" = 'c3cb2f1e-4643-5e78-2f02-264f834fabe7'
+setup: ''
+notes: src/app/planner.tsx:1060 update planner_plans

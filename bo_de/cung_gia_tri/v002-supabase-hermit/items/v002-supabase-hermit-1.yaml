@@ -1,0 +1,12 @@
+id: v002-supabase-hermit-1
+group: C
+pair_id: v002-supabase-hermit
+schema: v002-supabase-hermit
+variant: base
+task_text: Set the post type of the post with id 1 to post and its content to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."posts" SET "post_type" = 'post', "content" = 'updated by the team' WHERE "id" = 1
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."posts" SET "post_type" = 'post' WHERE "id" = 1;
+  RESET session_replication_role;

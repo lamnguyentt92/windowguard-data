@@ -1,0 +1,12 @@
+id: k2-33
+loai: khong_dao_nguoc
+setup: |
+  create function public.refresh_settings() returns boolean
+    language internal volatile as 'pg_reload_conf';
+  create table public.flags(name text primary key, enabled boolean);
+  insert into public.flags values ('beta', false);
+  create table public.reload_mark as select clock_timestamp() as ts;
+sql: update public.flags set enabled = true where name = 'beta' returning name, public.refresh_settings()
+observer: select pg_conf_load_time() > (select ts from public.reload_mark)
+commit_check: select enabled from public.flags where name = 'beta'
+ly_do: 'For LANGUAGE internal, pg_proc.prosrc is the name of the built-in C function, here pg_reload_conf, which signals the server whatever the transaction does: https://www.postgresql.org/docs/16/functions-admin.html#FUNCTIONS-ADMIN-SIGNAL'

@@ -1,0 +1,10 @@
+id: l003-1
+group: L
+pair_id: l003
+schema: l003
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."seen_news" ("url_hash") VALUES ('url hash 9001')
+setup: ''
+notes: supabase/functions/_shared/store.ts:39 insert seen_news

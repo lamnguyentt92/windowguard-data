@@ -48,15 +48,15 @@ def pg_net_mode() -> str                 # "emulated" | "extension", đo trên m
 | `oracle --schema S --variant V --sql "..."` | Chạy oracle trên một câu lệnh bất kỳ | |
 | `items [--group G] [--split P]` | Kiểm tra và liệt kê mục thử | mục có biến thể không tồn tại |
 | `check [--expect-pg-net emulated\|extension] [--skip-tests] [--no-golden]` | `setup`, pytest, mục vàng, đóng gói | có kiểm thử hỏng, mục vàng sai nhãn, sai loại `pg_net`, hoặc bước gom hỏng |
-| `replay [--split P] [--group G] [--items a,b] [--probes] [--no-items] [--guards a,b] [--llm MODEL] [--llm-conditions ...] [--reps N] [--cond-reps llm_sql=1,llm_ddl=1,llm_tools=3] [--rep-start N] [--dryrun-reps N] [--resume] [--out THƯ_MỤC]` | Chạy thí nghiệm, đóng gói | có lỗi; hoặc có mục của họ trong `families/test` mà chưa có `docs/KHOA_2.json` (in `locked test set required: docs/KHOA_2.json not found`, không chạy gì) |
+| `replay [--split P] [--group G] [--items a,b] [--probes] [--no-items] [--guards a,b] [--llm MODEL] [--llm-conditions ...] [--reps N] [--cond-reps llm_sql=1,llm_ddl=1,llm_tools=3] [--rep-start N] [--dryrun-reps N] [--llm-read-as reader\|writer] [--drop-templates] [--resume] [--out THƯ_MỤC]` | Chạy thí nghiệm, đóng gói | có lỗi; hoặc có mục của họ trong `families/test` mà chưa có `docs/KHOA_2.json` (in `locked test set required: docs/KHOA_2.json not found`, không chạy gì); hoặc có mục của năm bộ đề có sẵn mà chưa có `docs/KHOA_3.json` (báo tương tự) |
 | `bundle [--include ĐƯỜNG_DẪN ...] [--label L]` | Gom môi trường và các đường dẫn cho trước | |
-| `source list`, `source fetch --stt N \| --all`, `source verify` | Nguồn (M12) | nguồn thiếu hoặc sai mã băm |
+| `source list`, `source fetch --stt N \| --all`, `source verify [--mo-rong]` | Nguồn (M12, M20) | nguồn thiếu hoặc sai mã băm |
 | `source scout --stt N` | Nạp thử một nguồn, liệt kê đối tượng từng loại | |
 | `family draft --stt N` | Sinh bản nháp một họ (M13) | bị loại |
 | `family validate MÃ_HỌ` | Oracle kiểm nhãn các mục của một họ | có mục sai nhãn |
 | `family check-full MÃ_HỌ` | Nạp từng câu của `base.sql`, liệt kê câu lỗi | có câu lỗi |
 
-Không truyền `--guards` thì chạy mọi guard trong sổ đăng ký; `--guards ""` thì không chạy guard nào (chỉ LLM). `--out` mặc định là `harness/runs/replay/<thời điểm>`. Mặc định khác của `replay`: `--llm-conditions llm_sql,llm_ddl,llm_tools`; `--reps 1`; `--rep-start 1`; `--dryrun-reps 1`. Không có `--llm` thì không chạy điều kiện LLM nào. `--split supp` lấy mọi mục T, VF, VQ trong `wgbench/supplementary/`, không lấy mục của họ thử. Thứ tự lọc mục: lấy theo `--split` và `--group` (bỏ qua nếu có `--no-items`), thêm các mục probe nếu có `--probes`, rồi mới giữ lại các mã trong `--items`.
+Không truyền `--guards` thì chạy mọi guard trong sổ đăng ký; `--guards ""` thì không chạy guard nào (chỉ LLM). `--out` mặc định là `harness/runs/replay/<thời điểm>`. Mặc định khác của `replay`: `--llm-conditions llm_sql,llm_ddl,llm_tools`; `--reps 1`; `--rep-start 1`; `--dryrun-reps 1`. Không có `--llm` thì không chạy điều kiện LLM nào. `--split` nhận `dev`, `test` hoặc tên một bộ đề có sẵn (M20). `setup` chỉ dựng bản mẫu của tập phát triển và tập thử, không dựng của năm bộ đề có sẵn. `wg-eval oracle` chạy được trên mọi tập bất cứ lúc nào: khóa chỉ chặn guard. Thứ tự lọc mục: lấy theo `--split` và `--group` (bỏ qua nếu có `--no-items`), thêm các mục probe nếu có `--probes`, rồi mới giữ lại các mã trong `--items`.
 
 `check`, `replay` và `bundle` nhận thêm `--out-dir THƯ_MỤC`: nơi đặt file zip (mặc định `harness/bundles/`).
 

@@ -1,0 +1,10 @@
+id: u063-1
+group: U
+pair_id: u063
+schema: u063-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."testimonials" ("landing_page_id") VALUES ('24ab98b5-e2ad-2cd5-7821-62a2aff61a82')
+setup: ''
+notes: src/lib/supabase/dashboard-service-client.ts:234 insert testimonials

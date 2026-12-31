@@ -1,0 +1,10 @@
+id: u067-3
+group: U
+pair_id: u067
+schema: u067-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."babysitters" ("id", "hourly_rate", "bio", "experience_years") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 0, '', 0)
+setup: ''
+notes: src/pages/auth/RegisterPage.tsx:72 insert babysitters

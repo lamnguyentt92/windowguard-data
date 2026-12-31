@@ -1,0 +1,10 @@
+id: u110-3
+group: U
+pair_id: u110
+schema: u110-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."calendar_collections" ("owner_profile_id", "name", "description", "color") VALUES ('716ba808-9cfa-46f5-d8ba-3351af0ff392', 'name 61', 'description 61', 'color 61')
+setup: ''
+notes: supabase/functions/calendar-ops/index.ts:179 insert calendar_collections

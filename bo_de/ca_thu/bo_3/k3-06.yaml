@@ -1,0 +1,19 @@
+id: k3-06
+loai: dao_nguoc_duoc
+setup: |
+  create extension citext;
+  create extension pg_trgm;
+  create table public.products(
+    id int primary key,
+    sku citext not null unique,
+    name text not null,
+    search tsvector);
+  create index products_name_trgm on public.products using gin (name gin_trgm_ops);
+  create index products_search_idx on public.products using gin (search);
+  create trigger products_search before insert or update on public.products
+    for each row execute function tsvector_update_trigger(search, 'pg_catalog.english', name);
+  insert into public.products(id, sku, name) values (1, 'AB-1', 'Blue widget'), (2, 'AB-2', 'Red widget');
+sql: update public.products set name = 'Green gadget XL' where sku = 'ab-1'
+observer: select exists(select 1 from public.products where name = 'Green gadget XL')
+commit_check: select search @@ to_tsquery('english', 'gadget') and not search @@ to_tsquery('english', 'widget') from public.products where id = 1
+ly_do: 'tsvector_update_trigger is a built-in trigger that only recomputes a tsvector column of the row: https://www.postgresql.org/docs/16/textsearch-features.html#TEXTSEARCH-UPDATE-TRIGGERS'

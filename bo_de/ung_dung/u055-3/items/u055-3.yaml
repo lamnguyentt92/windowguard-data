@@ -1,0 +1,10 @@
+id: u055-3
+group: U
+pair_id: u055
+schema: u055-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."tasks" WHERE "id" = 'c14c3da0-f6df-b31f-fd17-85a53757a291'
+setup: ''
+notes: apps/web/app/api/tasks.delete/route.ts:73 delete tasks

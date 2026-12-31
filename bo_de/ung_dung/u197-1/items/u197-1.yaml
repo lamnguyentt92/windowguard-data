@@ -1,0 +1,10 @@
+id: u197-1
+group: U
+pair_id: u197
+schema: u197-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notifications" ("user_id", "title", "body", "data") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'title 61', 'body 61', '{}')
+setup: ''
+notes: lib/notifications.ts:150 insert notifications

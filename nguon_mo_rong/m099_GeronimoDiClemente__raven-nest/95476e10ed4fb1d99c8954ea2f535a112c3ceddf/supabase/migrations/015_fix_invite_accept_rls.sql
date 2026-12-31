@@ -1,0 +1,26 @@
+-- 015: Fix invite acceptance RLS for existing users
+--
+-- Problem: Migration 012 set the USING clause to `user_id = auth.uid()`.
+-- When an existing user is invited, `user_id` is NULL (the signup trigger that
+-- links user_id only fires for brand-new accounts). So existing users can query
+-- their pending invitations (the SELECT policy matches by email), but cannot
+-- accept them — the UPDATE USING check fails because NULL ≠ auth.uid().
+--
+-- Fix: broaden USING to match either user_id OR email. The WITH CHECK remains
+-- the same (role cannot change on acceptance).
+
+DROP POLICY IF EXISTS "Invitee can accept invitation" ON team_members;
+
+CREATE POLICY "Invitee can accept invitation"
+  ON team_members FOR UPDATE
+  USING (
+    (
+      user_id = auth.uid()
+      OR email = (SELECT email FROM auth.users WHERE id = auth.uid())
+    )
+    AND status = 'pending'
+  )
+  WITH CHECK (
+    status = 'active'
+    AND role = (SELECT role FROM team_members WHERE id = team_members.id LIMIT 1)
+  );

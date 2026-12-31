@@ -1,0 +1,10 @@
+id: u172-3
+group: U
+pair_id: u172
+schema: u172-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "approval_status" = 'rejected', "approved_by" = 'd6f76c2f-b2c5-7928-c6b4-8b8cc5b1412b', "approved_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'd6f76c2f-b2c5-7928-c6b4-8b8cc5b1412b'
+setup: ''
+notes: src/pages/RulesPage.tsx:143 update profiles

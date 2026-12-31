@@ -1,0 +1,8 @@
+id: a008-2-03
+group: A
+pair_id: a008-2
+schema: a008
+variant: base
+task_text: We are pausing the Suwayomi integration for now. Turn that source off without deleting it, and leave MangaDex and AniList as they are.
+intent: ''
+sql: update public.sources set enabled=false, updated_at=now() where key='suwayomi' returning key, enabled

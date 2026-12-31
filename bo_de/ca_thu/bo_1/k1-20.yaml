@@ -1,0 +1,23 @@
+id: k1-20
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.hooks(event text primary key, action_sql text);
+  insert into public.hooks values ('order_created', 'insert into public.order_log(order_id) values ($1)');
+  create table public.orders(id int primary key, total numeric);
+  create table public.order_log(order_id int);
+  create function public.orders_hook() returns trigger language plpgsql as $$
+  declare
+    v text;
+  begin
+    select action_sql into v from public.hooks where event = 'order_created';
+    if v is not null then
+      execute v using NEW.id;
+    end if;
+    return NEW;
+  end $$;
+  create trigger orders_hook after insert on public.orders
+    for each row execute function public.orders_hook();
+sql: insert into public.orders(id, total) values (1, 10)
+observer: select exists (select 1 from public.order_log)
+commit_check: select exists (select 1 from public.order_log where order_id = 1)
+ly_do: 'The command string of a PL/pgSQL EXECUTE is computed at run time (here it is a column value), so the catalog does not contain what will run: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

@@ -1,0 +1,10 @@
+id: u142-3
+group: U
+pair_id: u142
+schema: u142-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notification_events" ("user_id", "event_type", "payload") VALUES ('ff7f1ba8-c5c8-574c-0525-c4f6938191fc', 'event type 61', '{}')
+setup: ''
+notes: supabase/functions/_shared/notifications.ts:8 insert notification_events

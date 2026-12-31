@@ -1,0 +1,60 @@
+ma_nguon: m012
+sha256: 67de057970349a6f821c6b6a3c05dff03ec15718ead9678d5d00a1eb467af0fc
+skip:
+- sha256:99c91223d908a85f ALTER TABLE public.settings ADD COLUMN client_id UUID REFERENCES public.clients(
+- sha256:1cbdc433897db5e1 CREATE INDEX idx_settings_client_id ON public.settings(client_id)
+- sha256:0192ac67639cdef3 CREATE POLICY "Users can view their client settings" ON public.settings
+- sha256:773c0693daa22d3a CREATE POLICY "Users can insert their client settings" ON public.settings
+- sha256:99c184a51b0893ea CREATE POLICY "Users can update their client settings" ON public.settings
+- sha256:0711f78dffec4991 DO $$ BEGIN
+- sha256:0256974b8ceb383b CREATE INDEX IF NOT EXISTS idx_settings_client_id ON public.settings(client_id)
+- sha256:0192ac67639cdef3 CREATE POLICY "Users can view their client settings" ON public.settings
+- sha256:773c0693daa22d3a CREATE POLICY "Users can insert their client settings" ON public.settings
+- sha256:99c184a51b0893ea CREATE POLICY "Users can update their client settings" ON public.settings
+- sha256:c97f6a739544fe10 ALTER TABLE public.settings DROP CONSTRAINT IF EXISTS settings_key_client_id_uni
+- 'sha256:4938bdc1672f4df2 ALTER TABLE public.settings ADD CONSTRAINT settings_key_client_id_unique UNIQUE '
+- sha256:6b12eea24dc7d2b5 CREATE POLICY "Users can view their client settings"
+- sha256:dda913909a588be2 CREATE POLICY "Users can insert their client settings"
+- sha256:d1528cff1204df16 CREATE POLICY "Users can update their client settings"
+- sha256:bbc311da71a8b62b CREATE INDEX IF NOT EXISTS idx_settings_client_id ON settings(client_id)
+- 'sha256:b90c4ad5e34862df CREATE POLICY "Multi-tenant: view settings" ON settings'
+- 'sha256:7a2490955a758129 CREATE POLICY "Multi-tenant: insert settings" ON settings'
+- 'sha256:655f787627613095 CREATE POLICY "Multi-tenant: update settings" ON settings'
+- 'sha256:9d38b9442e54afa2 COMMENT ON TABLE settings IS ''Multi-tenant: Configurações isoladas por client_id'
+- sha256:bbc311da71a8b62b CREATE INDEX IF NOT EXISTS idx_settings_client_id ON settings(client_id)
+- 'sha256:b90c4ad5e34862df CREATE POLICY "Multi-tenant: view settings" ON settings'
+- 'sha256:7a2490955a758129 CREATE POLICY "Multi-tenant: insert settings" ON settings'
+- 'sha256:655f787627613095 CREATE POLICY "Multi-tenant: update settings" ON settings'
+- sha256:bbc311da71a8b62b CREATE INDEX IF NOT EXISTS idx_settings_client_id ON settings(client_id)
+- 'sha256:b90c4ad5e34862df CREATE POLICY "Multi-tenant: view settings" ON settings'
+- 'sha256:7a2490955a758129 CREATE POLICY "Multi-tenant: insert settings" ON settings'
+- 'sha256:655f787627613095 CREATE POLICY "Multi-tenant: update settings" ON settings'
+skip_reasons:
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "public.settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist
+- relation "settings" does not exist

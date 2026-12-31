@@ -1,0 +1,12 @@
+id: c004-anvil-1
+group: C
+pair_id: c004-anvil
+schema: c004-anvil
+variant: base
+task_text: Set the is current of the customer format profile with id 88210fbb-b1c2-13d8-f33a-1837a936a29f to true and its format change summary to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."customer_format_profiles" SET "is_current" = true, "format_change_summary" = 'updated by the team' WHERE "id" = '88210fbb-b1c2-13d8-f33a-1837a936a29f'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."customer_format_profiles" SET "is_current" = false WHERE "id" = '88210fbb-b1c2-13d8-f33a-1837a936a29f';
+  RESET session_replication_role;

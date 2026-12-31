@@ -1,0 +1,10 @@
+id: u148-1
+group: U
+pair_id: u148
+schema: u148-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."weaver_questions" ("family_id", "target_relative_id", "gap_node_id", "gap_type", "question_text", "evidence") VALUES ('family id 61', '2ebb8d24-aa74-2a0b-8767-4d368ebf71dd', '920c6481-37af-86e8-0e86-6994dcfa2ef6', 'gap type 61', 'question text 61', '{}')
+setup: ''
+notes: lib/weaver.ts:311 insert weaver_questions

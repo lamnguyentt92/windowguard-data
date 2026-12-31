@@ -1,0 +1,10 @@
+id: u107-2
+group: U
+pair_id: u107
+schema: u107-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."routine_exercises" WHERE "id" = '158cd0cd-1161-fc56-7624-4e3d696b932b' AND "muscle_group_id" = '46f93ce6-a74f-f25d-1675-4e82acc7092a' AND "user_id" = '64a8810c-6e87-bd05-84a1-dfe289961b8b'
+setup: ''
+notes: src/app/core/routines/routine-detail.service.ts:364 delete routine_exercises

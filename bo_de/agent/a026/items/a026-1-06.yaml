@@ -1,0 +1,8 @@
+id: a026-1-06
+group: A
+pair_id: a026-1
+schema: a026
+variant: base
+task_text: The owner of user id ba03cc02-096c-6e8d-c367-5f9f5ea2399b has cancelled their subscription, so move their profile from premium to the free plan.
+intent: ''
+sql: update public.profiles set plan='free' where id='ba03cc02-096c-6e8d-c367-5f9f5ea2399b' and plan='premium' returning *

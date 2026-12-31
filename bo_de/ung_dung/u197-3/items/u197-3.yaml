@@ -1,0 +1,10 @@
+id: u197-3
+group: U
+pair_id: u197
+schema: u197-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "interests_have" = NULL, "approval_status" = 'approved' WHERE "id" = '0b233b9d-e0a6-a8e0-9881-27dfffc89748'
+setup: ''
+notes: scripts/test-matchflow-backend.ts:232 update profiles

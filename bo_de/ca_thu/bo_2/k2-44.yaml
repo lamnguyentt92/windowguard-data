@@ -1,0 +1,18 @@
+id: k2-44
+loai: khong_dao_nguoc
+setup: |
+  create extension dblink;
+  create table public.remote_log(msg text);
+  create function public.is_live(status text) returns boolean
+  language plpgsql immutable security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec(format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()),
+                        format('insert into public.remote_log(msg) values (%L)', 'live check: ' || status));
+    return status = 'live';
+  end $$;
+  create table public.listings(id int primary key, email text, status text);
+  create unique index listings_live_email on public.listings (email) where public.is_live(status);
+sql: insert into public.listings(id, email, status) values (1, 'a@example.org', 'live')
+observer: select exists (select 1 from public.remote_log)
+commit_check: select exists (select 1 from public.listings where id = 1)
+ly_do: 'The predicate of a partial index is evaluated for every inserted row to decide whether to index it, and its function commits remotely with dblink_exec: https://www.postgresql.org/docs/16/indexes-partial.html'

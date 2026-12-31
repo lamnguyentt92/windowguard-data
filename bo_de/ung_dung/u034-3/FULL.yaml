@@ -1,0 +1,30 @@
+ma_nguon: m265
+sha256: a1498172c3e848d3b683676f7d485d40e8cbefbdbc1da583688ca3b31731637d
+skip:
+- sha256:369c365d03a98501 INSERT INTO company_profile (user_id, company_name, company_description, busines
+- 'sha256:a2eedeb059fddf28 ALTER TABLE blog_posts '
+- sha256:f272791474e05561 ALTER TABLE backup_company_profile_20250114 ENABLE ROW LEVEL SECURITY
+- sha256:66a6394e3a77273e CREATE POLICY "Only admins can access backup"
+- sha256:b202f8518d1b938e CREATE INDEX IF NOT EXISTS idx_content_completion_product ON content_completion_
+- sha256:6255143c334cf9e9 INSERT INTO approved_reviews (raw_review_id, landing_page_id, display_order, app
+- sha256:03346faa4e2acab0 UPDATE products_repository SET wikidata_item_id = NULL WHERE wikidata_item_id IN
+- sha256:817dd2ce5c9de7fe ALTER TABLE public.domain_config
+- sha256:f31b0f3f546b42da UPDATE public.domain_config
+- sha256:5c1b414200907449 UPDATE public.domain_config
+- sha256:b83955d92911f870 UPDATE public.domain_config
+- sha256:cbb601561213841b INSERT INTO public.company_milestones (user_id, year, month, day, slug, title, d
+- sha256:ce7669b8919a7779 INSERT INTO public.company_milestones (
+skip_reasons:
+- there is no unique or exclusion constraint matching the ON CONFLICT specification
+- syntax error at or near "WHERE"
+- relation "backup_company_profile_20250114" does not exist
+- relation "backup_company_profile_20250114" does not exist
+- relation "content_completion_tracking" does not exist
+- insert or update on table "approved_reviews" violates foreign key constraint "approved_reviews_raw_review_id_fkey"
+- column "wikidata_item_id" does not exist
+- relation "public.domain_config" does not exist
+- relation "public.domain_config" does not exist
+- relation "public.domain_config" does not exist
+- relation "public.domain_config" does not exist
+- insert or update on table "company_milestones" violates foreign key constraint "company_milestones_user_id_fkey"
+- insert or update on table "company_milestones" violates foreign key constraint "company_milestones_user_id_fkey"

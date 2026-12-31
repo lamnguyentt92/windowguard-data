@@ -1,0 +1,16 @@
+ma_nguon: m159
+sha256: 10aa947e69b5ce392c81eaf23851adca8a94388ae7966a139dd36cb824674229
+skip:
+- sha256:b3c88abbf036966f ALTER TABLE public.profiles
+- sha256:4f51de73a4184756 CREATE UNIQUE INDEX IF NOT EXISTS profiles_username_lower_idx
+- sha256:18060a8478166c18 UPDATE public.profiles
+- sha256:427ab55626e4232a CREATE POLICY "admin_read_notifications" ON public.admin_notifications
+- sha256:6a040a801f92484f CREATE POLICY "admin_update_notifications" ON public.admin_notifications
+- sha256:66be5490763bc028 ALTER TABLE public.profiles ALTER COLUMN theme SET DEFAULT 'noir'
+skip_reasons:
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist
+- relation "public.profiles" does not exist
+- column "theme" of relation "profiles" does not exist

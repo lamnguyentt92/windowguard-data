@@ -1,0 +1,10 @@
+id: l029-1
+group: L
+pair_id: l029
+schema: l029
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."leads" ("tenant_id", "agent_type", "name", "email", "phone", "industry", "score", "status") VALUES ('cd66ef8d-6719-4a4e-b56a-1bed5658fc35', 'nestriq', 'Emily Davis', 'emily.davis@example.com', '555-0106', 'Real Estate', '81', 'qualified')
+setup: ''
+notes: lib/api/leads.ts:20 insert leads

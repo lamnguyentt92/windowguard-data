@@ -1,0 +1,10 @@
+id: u196-1
+group: U
+pair_id: u196
+schema: u196-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."polls" SET "status" = 'closed', "closed_at" = '2026-07-03T09:00:00.000Z', "winning_option_id" = '91d29cd5-49e8-139f-c214-5988cd6e2de9' WHERE "id" = 'e9a8c089-0914-8ea6-9209-27446566316b'
+setup: ''
+notes: supabase/functions/advance-plan/index.ts:138 update polls

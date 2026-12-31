@@ -1,0 +1,10 @@
+id: u106-2
+group: U
+pair_id: u106
+schema: u106-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "first_name" = 'value one', "last_name" = 'value one' WHERE "id" = 'bfec5078-d800-ee47-9729-31d8cb376349'
+setup: ''
+notes: src/routes/account.tsx:44 update profiles

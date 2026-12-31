@@ -1,0 +1,6 @@
+ma_nguon: m061
+sha256: 909b3192d23cf6c09c72ffff4af466db846d12e35fe9a0346a9ea0742dae1c9e
+skip:
+- sha256:eb4c2818b9a34602 insert into public.profiles (id, platform_role)
+skip_reasons:
+- insert or update on table "profiles" violates foreign key constraint "profiles_id_fkey"

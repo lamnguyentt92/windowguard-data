@@ -1,0 +1,10 @@
+id: l015-1
+group: L
+pair_id: l015
+schema: l015
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."exercises" SET "equipment" = 'dumbbell' WHERE "id" = '4a32eebf-06e4-408f-b50f-0377b83cda77'
+setup: ''
+notes: scripts/fix-equipment.ts:90 update exercises

@@ -1,0 +1,85 @@
+-- 013: Fix signup trigger — require explicit invitation acceptance + defer trial
+--
+-- Problem 1 — Auto-accept without consent:
+--   The trigger `handle_team_invite_on_signup` (migration 002) immediately
+--   sets status = 'active' for every pending invite that matches the new
+--   user's email. An attacker can pre-invite any email address to their team,
+--   and the moment the victim registers they are silently added as an active
+--   member — without ever seeing or accepting the invitation.
+--
+-- Fix: only link the user_id so the invitee can be notified and accept
+-- manually via the UI. Status stays 'pending' until the user explicitly
+-- accepts (which goes through the "Invitee can accept invitation" RLS policy
+-- added in migration 012).
+--
+-- Problem 2 — Trial starts before email confirmation:
+--   Migration 001 sets trial_started_at = now() unconditionally in
+--   handle_new_user(). For email/password signups the user's email is not yet
+--   confirmed, so the trial clock runs while the account is still unverified.
+--   OAuth signups have email_confirmed_at set immediately, so they should
+--   still get the trial right away.
+--
+-- Fix: only set trial_started_at when new.email_confirmed_at IS NOT NULL
+--   (i.e. the email is already confirmed at insert time — true for OAuth,
+--   false for email/password). Email users will get their trial started via a
+--   separate trigger on the auth.users UPDATE when email_confirmed_at is set.
+
+-- Replace the invite-linking trigger function (no auto-accept)
+CREATE OR REPLACE FUNCTION handle_team_invite_on_signup()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  -- Link the newly registered user to any pending invitations for their email,
+  -- but do NOT auto-accept. The invitee must confirm via the UI.
+  UPDATE public.team_members
+  SET user_id = new.id
+  WHERE email = new.email AND status = 'pending';
+
+  RETURN new;
+END;
+$$;
+
+-- Replace the profile-creation trigger function (conditional trial start)
+CREATE OR REPLACE FUNCTION handle_new_user()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  INSERT INTO public.profiles (id, trial_started_at)
+  VALUES (
+    new.id,
+    -- Only start the trial for OAuth users whose email is already confirmed.
+    -- For email/password users, trial_started_at stays NULL until they confirm.
+    CASE WHEN new.email_confirmed_at IS NOT NULL THEN now() ELSE NULL END
+  )
+  ON CONFLICT DO NOTHING;
+
+  RETURN new;
+END;
+$$;
+
+-- Trigger to start trial when an email/password user confirms their email.
+-- auth.users is updated and email_confirmed_at changes from NULL to a timestamp.
+CREATE OR REPLACE FUNCTION handle_email_confirmed()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  -- Only act when email_confirmed_at transitions from NULL to a real value
+  IF OLD.email_confirmed_at IS NULL AND NEW.email_confirmed_at IS NOT NULL THEN
+    UPDATE public.profiles
+    SET trial_started_at = now()
+    WHERE id = NEW.id AND trial_started_at IS NULL;
+  END IF;
+
+  RETURN NEW;
+END;
+$$;
+
+-- Create the email-confirmation trigger if it doesn't exist yet
+DROP TRIGGER IF EXISTS on_auth_user_email_confirmed ON auth.users;
+
+CREATE TRIGGER on_auth_user_email_confirmed
+  AFTER UPDATE ON auth.users
+  FOR EACH ROW EXECUTE PROCEDURE handle_email_confirmed();

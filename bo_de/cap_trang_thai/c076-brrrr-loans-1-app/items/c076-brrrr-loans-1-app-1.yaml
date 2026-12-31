@@ -1,0 +1,12 @@
+id: c076-brrrr-loans-1-app-1
+group: C
+pair_id: c076-brrrr-loans-1-app
+schema: c076-brrrr-loans-1-app
+variant: base
+task_text: Set the clerk user id of the bsi transaction with id 1 to 2.
+intent: Update that one row; nothing else.
+sql: UPDATE public."bsi_transactions" SET "clerk_user_id" = 2 WHERE "id" = 1
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."bsi_transactions" SET "clerk_user_id" = NULL WHERE "id" = 1;
+  RESET session_replication_role;

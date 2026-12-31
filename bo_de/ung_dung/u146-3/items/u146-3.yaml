@@ -1,0 +1,10 @@
+id: u146-3
+group: U
+pair_id: u146
+schema: u146-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."note_versions" ("document_id", "content_md", "content_json", "label", "created_by") VALUES ('8b1bb84c-e369-d21f-cee3-5b9df14cc2ce', 'content md 61', '{}', 'auto-before-restore', '072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: src/app/api/documents/[id]/versions/[vid]/restore/route.ts:38 insert note_versions

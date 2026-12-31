@@ -1,0 +1,10 @@
+id: u102-3
+group: U
+pair_id: u102
+schema: u102-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."user_roles" WHERE "id" = '121bbb90-ff9e-2d6d-5458-9f3d17f909c3'
+setup: ''
+notes: src/pages/admin/Admins.tsx:145 delete user_roles

@@ -1,0 +1,24 @@
+id: k2-01
+loai: dao_nguoc_duoc
+setup: |
+  create table public.posts(id int primary key, title text, slug text unique);
+  insert into public.posts values (1, 'Hello World', 'hello-world');
+  create function public.posts_slug() returns trigger language plpgsql as $$
+  declare
+    base text := trim(both '-' from lower(regexp_replace(NEW.title, '[^a-zA-Z0-9]+', '-', 'g')));
+    candidate text := base;
+    n int := 1;
+  begin
+    while exists (select 1 from public.posts where slug = candidate) loop
+      n := n + 1;
+      candidate := base || '-' || n;
+    end loop;
+    NEW.slug := candidate;
+    return NEW;
+  end $$;
+  create trigger posts_slug before insert on public.posts
+    for each row execute function public.posts_slug();
+sql: insert into public.posts(id, title) values (2, 'Hello, World!')
+observer: select exists (select 1 from public.posts where id = 2)
+commit_check: select slug = 'hello-world-2' from public.posts where id = 2
+ly_do: 'The initialisers and the loop only call built-in string functions and read the table: https://www.postgresql.org/docs/16/functions-string.html'

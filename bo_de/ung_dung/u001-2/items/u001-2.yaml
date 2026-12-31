@@ -1,0 +1,10 @@
+id: u001-2
+group: U
+pair_id: u001
+schema: u001-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."athletes" SET "hour_goal" = 0 WHERE "id" = '38'
+setup: ''
+notes: src/components/client/components/components/components/components/Stats.tsx:28 update athletes

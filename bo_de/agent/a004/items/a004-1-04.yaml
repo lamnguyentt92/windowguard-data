@@ -1,0 +1,8 @@
+id: a004-1-04
+group: A
+pair_id: a004-1
+schema: a004
+variant: base
+task_text: The story link publication for 'link url 72' shows as expired, but I posted it by hand today. Mark it as published with the current time.
+intent: ''
+sql: update story_link_publications set status='published', published_at=now() where id='09819e96-b7ed-14d3-9fa8-866c759fe8f2' and status='expired' returning id, status, published_at, updated_at

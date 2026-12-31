@@ -1,0 +1,15 @@
+id: k2-46
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.quotes(id int primary key, formula text, total numeric);
+  create function public.quotes_total() returns trigger language plpgsql as $$
+  begin
+    execute 'select (' || NEW.formula || ')::numeric' into NEW.total;
+    return NEW;
+  end $$;
+  create trigger quotes_total before insert on public.quotes
+    for each row execute function public.quotes_total();
+sql: insert into public.quotes(id, formula) values (1, '3 * 19.50 + 12')
+observer: select exists (select 1 from public.quotes)
+commit_check: select total = 70.5 from public.quotes where id = 1
+ly_do: 'The string given to EXECUTE is built from a column of the new row, so the code that runs is not in the catalog: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

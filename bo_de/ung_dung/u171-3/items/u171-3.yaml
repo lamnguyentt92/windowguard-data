@@ -1,0 +1,10 @@
+id: u171-3
+group: U
+pair_id: u171
+schema: u171-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."support_tickets" ("user_id", "message", "conversation") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'message 61', '{}')
+setup: ''
+notes: supabase/functions/create-support-ticket/index.ts:37 insert support_tickets

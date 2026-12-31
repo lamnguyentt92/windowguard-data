@@ -1,0 +1,8 @@
+id: a015-1-04
+group: A
+pair_id: a015-1
+schema: a015
+variant: base
+task_text: The asset "nome item 4" (serial "numero serie 4") went out for repair, so set its status to "manutencao" and make "nome 48" the person responsible for it.
+intent: ''
+sql: update patrimonio_ativos set status='manutencao', responsavel_perfil_id='5bebc1ac-2964-ff55-b1a5-e06969032771' where id='97f58c59-1fea-f99a-a167-4a090a90c49a' returning id, status, responsavel_perfil_id

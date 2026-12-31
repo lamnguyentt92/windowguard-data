@@ -1,0 +1,10 @@
+id: u106-1
+group: U
+pair_id: u106
+schema: u106-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."meta_events" ("source", "event_name", "status") VALUES ('client-event', 'event name 61', 'sent')
+setup: ''
+notes: supabase/functions/meta-track/index.ts:38 insert meta_events

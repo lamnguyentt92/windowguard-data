@@ -1,0 +1,10 @@
+id: l006-1
+group: L
+pair_id: l006
+schema: l006
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."productos" ("sku", "nombre", "categoria", "precio_venta") VALUES ('sku 9001', 'Juego de destornilladores 6pz', 'Ferretería', '65.00')
+setup: ''
+notes: lib/supabase/actions/productos.ts:265 insert productos

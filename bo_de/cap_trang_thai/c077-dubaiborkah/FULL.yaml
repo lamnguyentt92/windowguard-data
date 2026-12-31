@@ -1,0 +1,6 @@
+ma_nguon: m020
+sha256: 20a3111743667f2ff8a34342e4a704310af1beba5835437ec838d04cb6b47812
+skip:
+- sha256:ab9bf2a610d02b12 CREATE TRIGGER on_auth_user_created
+skip_reasons:
+- trigger "on_auth_user_created" for relation "users" already exists

@@ -1,0 +1,10 @@
+id: u137-2
+group: U
+pair_id: u137
+schema: u137-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."vendor_ratings" ("vendor_id", "buyer_id", "rating") VALUES ('id 61', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 1)
+setup: ''
+notes: src/lib/catalog.ts:411 insert vendor_ratings

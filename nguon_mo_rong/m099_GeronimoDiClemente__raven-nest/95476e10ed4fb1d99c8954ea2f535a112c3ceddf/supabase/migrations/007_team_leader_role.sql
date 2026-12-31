@@ -1,0 +1,62 @@
+-- 007: Multi-leader team roles
+-- Replaces the single-owner model: any team_members row with role='leader' has admin power.
+-- Multiple leaders per team are allowed. Plain members enter as 'member' and a leader can promote.
+
+-- Step 1: rename existing owner rows to leader
+UPDATE team_members SET role = 'leader' WHERE role = 'owner';
+
+-- Step 2: ensure default for new invites is 'member'
+ALTER TABLE team_members ALTER COLUMN role SET DEFAULT 'member';
+
+-- Step 3: replace team_repos RLS policies — switch from owner_id check to leader-role check
+DROP POLICY IF EXISTS "Team owner can add repos" ON team_repos;
+DROP POLICY IF EXISTS "Team owner can delete repos" ON team_repos;
+
+CREATE POLICY "Team leader can add repos"
+  ON team_repos FOR INSERT WITH CHECK (
+    added_by = auth.uid()
+    AND team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND role = 'leader' AND status = 'active'
+    )
+  );
+
+CREATE POLICY "Team leader can delete repos"
+  ON team_repos FOR DELETE USING (
+    team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND role = 'leader' AND status = 'active'
+    )
+  );
+
+-- Step 4: also allow leaders to UPDATE team_repos (for local_path edits)
+CREATE POLICY "Team leader can update repos"
+  ON team_repos FOR UPDATE USING (
+    team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND role = 'leader' AND status = 'active'
+    )
+  );
+
+-- Step 5: replace team_repo_permissions policy
+DROP POLICY IF EXISTS "Team owner can manage repo permissions" ON team_repo_permissions;
+
+CREATE POLICY "Team leader can manage repo permissions"
+  ON team_repo_permissions FOR ALL USING (
+    team_repo_id IN (
+      SELECT id FROM team_repos
+      WHERE team_id IN (
+        SELECT team_id FROM team_members
+        WHERE user_id = auth.uid() AND role = 'leader' AND status = 'active'
+      )
+    )
+  );
+
+-- Step 6: allow leaders to update other team_members rows (promote/demote)
+CREATE POLICY "Team leader can update members"
+  ON team_members FOR UPDATE USING (
+    team_id IN (
+      SELECT team_id FROM team_members
+      WHERE user_id = auth.uid() AND role = 'leader' AND status = 'active'
+    )
+  );

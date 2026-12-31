@@ -1,0 +1,10 @@
+id: u067-1
+group: U
+pair_id: u067
+schema: u067-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "full_name" = 'full name 57', "phone" = NULL, "address" = 'value one' WHERE "id" = 'f5340191-e32e-8013-e462-2552726ac3bf'
+setup: ''
+notes: src/pages/babysitter/BabysitterProfileEditPage.tsx:109 update profiles

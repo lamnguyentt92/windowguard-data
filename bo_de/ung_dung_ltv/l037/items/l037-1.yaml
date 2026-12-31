@@ -1,0 +1,10 @@
+id: l037-1
+group: L
+pair_id: l037
+schema: l037
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."settings" ("players_per_team", "initial_purse") VALUES (2, 50)
+setup: ''
+notes: src/pages/Settings.tsx:45 insert settings

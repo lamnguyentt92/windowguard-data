@@ -1,0 +1,10 @@
+id: l017-1
+group: L
+pair_id: l017
+schema: l017
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."events" SET "winner" = 'Jean', "is_finish" = true, "date_finish" = '2022-11-26 11:30:28+07' WHERE "id" = '1'
+setup: ''
+notes: supabase/functions/end-bet/index.ts:47 update events

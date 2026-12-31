@@ -1,0 +1,10 @@
+id: l037-2
+group: L
+pair_id: l037
+schema: l037
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."teams" ("name", "purse", "points", "owner_id") VALUES ('name 9001', '100', 0, '00000000-0000-0000-0000-000000000001')
+setup: ''
+notes: src/components/team/TeamForm.tsx:50 insert teams

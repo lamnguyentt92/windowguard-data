@@ -1,0 +1,10 @@
+id: u181-2
+group: U
+pair_id: u181
+schema: u181-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."seen_movies" WHERE "user_id" = '2ae76001-2cf5-5d3e-9825-c0b1bdc42941' AND "tmdb_id" = '20'
+setup: ''
+notes: actions/movies.ts:54 delete seen_movies

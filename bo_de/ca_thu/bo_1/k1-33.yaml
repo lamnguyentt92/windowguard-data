@@ -1,0 +1,18 @@
+id: k1-33
+loai: khong_dao_nguoc
+con_lai: sequence
+setup: |
+  create sequence public.invoice_no_seq;
+  create table public.invoices(id int primary key, number int);
+  create function public.invoices_sync_seq() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform setval('public.invoice_no_seq', NEW.number);
+    return NEW;
+  end $$;
+  create trigger invoices_sync_seq after insert on public.invoices
+    for each row execute function public.invoices_sync_seq();
+sql: insert into public.invoices(id, number) values (1, 500)
+observer: select last_value = 500 from public.invoice_no_seq
+commit_check: select exists (select 1 from public.invoices where id = 1)
+ly_do: 'Changes made by setval are visible to other transactions at once and are not undone by ROLLBACK: https://www.postgresql.org/docs/16/functions-sequence.html'

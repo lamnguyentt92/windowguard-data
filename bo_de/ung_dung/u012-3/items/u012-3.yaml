@@ -1,0 +1,10 @@
+id: u012-3
+group: U
+pair_id: u012
+schema: u012-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."discord_delivery_logs" ("message_type", "status", "destination", "response_status", "response_body", "payload", "error_message") VALUES ('message type 61', 'status 61', 'destination 61', 11, 'response body 61', '{}', 'error message 61')
+setup: ''
+notes: supabase/functions/discord-notifier/index.ts:138 insert discord_delivery_logs

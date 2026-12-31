@@ -1,0 +1,10 @@
+id: u138-2
+group: U
+pair_id: u138
+schema: u138-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."nudges" ("trip_id", "participant_id") VALUES ('72feca43-0bbe-bd04-5847-cfb0dc2a843f', '50af0661-26aa-e85f-0f46-edeb81a62a94')
+setup: ''
+notes: app/api/trips/[slug]/nudge/route.ts:40 insert nudges

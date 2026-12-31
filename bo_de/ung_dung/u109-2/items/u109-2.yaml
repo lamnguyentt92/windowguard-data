@@ -1,0 +1,10 @@
+id: u109-2
+group: U
+pair_id: u109
+schema: u109-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."saved_competitions" ("user_id", "competition_id") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'c54ba6a9-2a7b-5e52-80d2-d6336f23e725')
+setup: ''
+notes: src/components/CompetitionCard.tsx:72 insert saved_competitions

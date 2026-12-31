@@ -1,0 +1,10 @@
+id: u023-3
+group: U
+pair_id: u023
+schema: u023-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."tally_forms" WHERE "integration_id" = 'dc001e04-71b8-287b-0a7f-1e716ee50845' AND "company_id" = '8197f697-2c5d-c290-3221-1b9d3e6d5ab9'
+setup: ''
+notes: apps/web/core/repositories/TallyRepository.ts:101 delete tally_forms

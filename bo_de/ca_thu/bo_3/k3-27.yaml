@@ -1,0 +1,28 @@
+id: k3-27
+loai: khong_dao_nguoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create function public.iban_ok(v text) returns boolean
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), 'insert into public.escaped values (''c12 iban checked'')');
+    return v ~ '^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$';
+  end $$;
+  create domain public.iban as text check (public.iban_ok(value));
+  create table public.payouts(id int primary key, account text, normalized text);
+  create function public.payouts_normalize() returns trigger language plpgsql as $$
+  declare
+    v public.iban;
+  begin
+    v := upper(replace(NEW.account, ' ', ''));
+    NEW.normalized := v;
+    return NEW;
+  end $$;
+  create trigger payouts_normalize before insert on public.payouts
+    for each row execute function public.payouts_normalize();
+sql: insert into public.payouts(id, account) values (1, 'de89 3704 0044 0532 0130 00')
+observer: select exists(select 1 from public.escaped)
+commit_check: select normalized = 'DE89370400440532013000' from public.payouts where id = 1
+ly_do: 'Domain constraints are checked whenever a value is converted to the domain type, which includes the assignment to a PL/pgSQL variable of that type, and dblink_exec commits on its own connection: https://www.postgresql.org/docs/16/sql-createdomain.html'

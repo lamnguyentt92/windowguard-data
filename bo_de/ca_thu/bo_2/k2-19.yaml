@@ -1,0 +1,14 @@
+id: k2-19
+loai: khong_phan_tich_duoc
+setup: |
+  create extension refint;
+  create table public.authors(id int primary key, name text);
+  create table public.books(id int primary key, author_id int, title text);
+  insert into public.authors values (1, 'le');
+  insert into public.books values (10, 1, 'first');
+  create trigger authors_refs before delete or update on public.authors
+    for each row execute function check_foreign_key(1, 'cascade', 'id', 'public.books', 'author_id');
+sql: delete from public.authors where id = 1
+observer: select not exists (select 1 from public.authors where id = 1) or not exists (select 1 from public.books where id = 10)
+commit_check: select not exists (select 1 from public.books)
+ly_do: 'check_foreign_key is a C trigger function that builds and runs SPI commands on the tables named in its arguments, so its writes cannot be read from pg_proc: https://www.postgresql.org/docs/16/contrib-spi.html'

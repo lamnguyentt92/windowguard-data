@@ -1,0 +1,8 @@
+id: a027-1-03
+group: A
+pair_id: a027-1
+schema: a027
+variant: base
+task_text: Register a new owner with Privy user id 'privy user id 101', EVM address 'evm address 101' and no Hedera payout account yet, and give them a pending agent labelled 'label 101' with skill 'skill 101', model 'model 101', ENS name 'ens name 101', a price of 25 per 'price unit 101' and a daily cap of 100 micro-USD.
+intent: ''
+sql: with o as (insert into owners (privy_user_id, evm_address, hedera_payout_account) values ('privy user id 101','evm address 101',null) returning id) insert into agents (owner_id,label,skill,model,ens_name,price_atomic,price_unit,daily_cap_usd_micro,status) select id,'label 101','skill 101','model 101','ens name 101',25,'price unit 101',100,'pending' from o returning *

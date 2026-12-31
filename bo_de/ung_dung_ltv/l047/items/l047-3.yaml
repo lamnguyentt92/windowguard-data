@@ -1,0 +1,10 @@
+id: l047-3
+group: L
+pair_id: l047
+schema: l047
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."sandbox_prompt_events" ("id", "user_id", "novel_id", "prompt_type", "prompt_key", "prompt_text", "user_response", "idea_web_entry_id", "metadata", "created_at") VALUES ('id 9001', '00000000-0000-0000-0000-000000000001', NULL, 'prompt type 9001', 'prompt key 9001', 'prompt text 9001', 'user response 9001', NULL, '{}', '2026-12-31T09:00:00.000Z')
+setup: ''
+notes: src/lib/sandbox/service.ts:612 insert sandbox_prompt_events

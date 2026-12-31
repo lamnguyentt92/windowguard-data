@@ -1,0 +1,8 @@
+ma_nguon: m210
+sha256: 1979df74cd6d02c5df16a7c5faeba58c314b5d30659709fa3f2b122eaf83ac02
+skip:
+- sha256:1422d876dabc0ee0 insert into public.dashboard_members (account_id, email, name, role, invited_by,
+- sha256:a7060b400662857c insert into public.dashboard_members (account_id, email, name, role, invited_by,
+skip_reasons:
+- column "this_week_opt_out" of relation "dashboard_members" does not exist
+- column "this_week_opt_out" of relation "dashboard_members" does not exist

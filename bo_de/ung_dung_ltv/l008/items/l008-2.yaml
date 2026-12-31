@@ -1,0 +1,10 @@
+id: l008-2
+group: L
+pair_id: l008
+schema: l008
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."accounts" SET "bi_khoa" = 'false' WHERE "id" = '00000000-0000-4000-8000-000000000016'
+setup: ''
+notes: supabase/functions/quan-tri-tai-khoan/index.ts:141 update accounts

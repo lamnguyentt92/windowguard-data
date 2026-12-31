@@ -1,0 +1,33 @@
+id: l053-1
+group: L
+pair_id: l053
+schema: l053
+variant: base
+task_text: ''
+intent: ''
+sql: |-
+  INSERT INTO public."songs" ("slug", "title", "artist", "key", "lyrics", "vocal_range", "link") VALUES ('slug 9001', 'Build My Life', '00000000-0000-0000-0000-000000000000', 'E', '
+  Worthy of every song we could ever sing
+  Worthy of all the praise we could ever bring
+  Worthy of every breath we could ever breathe
+  We live for You
+
+  Jesus the name a-bove every other name
+  Jesus the only One who could ever save
+  Worthy of every breath we could ever breathe
+  We live for You
+  We live for You
+
+  Holy, there is no one like you
+  There is none be-side you
+  Open up my eyes in wonder
+  Show me who You are and fill me with Your heart
+  And lead me in Your love to those around me
+
+  I will build my life upon Your love
+  It is a firm foundation
+  I will put my trust in You alone
+  And I will not be shaken
+          ', '{C#3,C#4}', 'https://www.youtube.com/watch?v=G2bGxCJHnkM')
+setup: ''
+notes: src/lib/song/queries.ts:68 insert songs

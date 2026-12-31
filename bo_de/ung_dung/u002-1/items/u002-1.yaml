@@ -1,0 +1,10 @@
+id: u002-1
+group: U
+pair_id: u002
+schema: u002-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."trainings" WHERE "id" = '70220d8f-ae7c-531a-67a6-ad66bc46852b'
+setup: ''
+notes: src/components/TrainingsList.tsx:269 delete trainings

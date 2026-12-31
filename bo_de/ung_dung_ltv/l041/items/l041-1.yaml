@@ -1,0 +1,10 @@
+id: l041-1
+group: L
+pair_id: l041
+schema: l041
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."waitlist_signups" ("email", "role_hint") VALUES ('user9001@example.test', 'role hint 9001')
+setup: ''
+notes: src/hooks/useWaitlistForm.ts:58 insert waitlist_signups

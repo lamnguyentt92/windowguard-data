@@ -1,0 +1,10 @@
+id: u187-1
+group: U
+pair_id: u187
+schema: u187-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."personal_milestones" WHERE "id" = '396ad143-3008-53dc-49c6-a504a0282acd'
+setup: ''
+notes: src/lib/timemachine.functions.ts:62 delete personal_milestones

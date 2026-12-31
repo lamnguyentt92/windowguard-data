@@ -1,0 +1,12 @@
+id: c062-influencia-2
+group: C
+pair_id: c062-influencia
+schema: c062-influencia
+variant: base
+task_text: Set the status of the registration with id b621e84a-9272-bc25-2575-5647ff931e5d to submitted and its reference to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."registrations" SET "status" = 'submitted', "reference" = 'updated by the team' WHERE "id" = 'b621e84a-9272-bc25-2575-5647ff931e5d'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."registrations" SET "status" = 'submitted' WHERE "id" = 'b621e84a-9272-bc25-2575-5647ff931e5d';
+  RESET session_replication_role;

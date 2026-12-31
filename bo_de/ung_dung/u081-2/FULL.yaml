@@ -1,0 +1,20 @@
+ma_nguon: m114
+sha256: ec6d219e4aa5df1ce712e87bc9dbc8ef33076691343baa916d497032c93c5ca4
+skip:
+- 'sha256:2a9e54d483332d05 CREATE POLICY "Users can delete their own answers" '
+- sha256:e17b81a638471070 create index concurrently if not exists analytics_events_created_at_idx
+- sha256:cda838916a1ece45 create index concurrently if not exists analytics_events_event_type_created_at_i
+- sha256:58c9fa70f4c6c2ac create index concurrently if not exists analytics_events_session_id_idx
+- sha256:5091dcb88dd385b0 create index concurrently if not exists analytics_events_visitor_id_idx
+- sha256:b9554d9018c291a6 create index concurrently if not exists analytics_events_user_id_idx
+- sha256:c0473176f99033f4 create index concurrently if not exists analytics_events_visitor_created_idx
+- sha256:a147a1c0d818befc select cron.unschedule(jobid) from cron.job where jobname = 'email-campaigns-tic
+skip_reasons:
+- relation "mcq_user_answers" does not exist
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+- CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+- function cron.unschedule(bigint) does not exist

@@ -1,0 +1,13 @@
+id: u145-2
+group: U
+pair_id: u145
+schema: u145-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."model_versions" SET "status" = 'retired', "retired_at" = '2026-07-03T09:00:00.000Z' WHERE "status" = 'active'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."model_versions" SET "status" = 'active' WHERE ctid = '(0,29)';
+  RESET session_replication_role;
+notes: src/lib/retrain-core.server.ts:217 update model_versions

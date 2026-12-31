@@ -1,0 +1,8 @@
+id: a038-1-04
+group: A
+pair_id: a038-1
+schema: a038
+variant: base
+task_text: Start tracking the search "query 27" so that it gets included in the regular price checks.
+intent: ''
+sql: update public.searches set is_tracked=true where id=27 and query='query 27' returning id,query,is_tracked,status,last_scraped_at

@@ -1,0 +1,10 @@
+id: u052-2
+group: U
+pair_id: u052
+schema: u052-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."travel_emergency_contacts" WHERE "id" = '83e29e9d-bf70-dc6d-5f55-80d680764397'
+setup: ''
+notes: src/app/(portal)/out-of-town/actions.ts:455 delete travel_emergency_contacts

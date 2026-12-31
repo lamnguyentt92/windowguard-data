@@ -1,0 +1,6 @@
+ma_nguon: m001
+sha256: 5a48ce39acea4ac00f036be0deea73b1e1ed29810849b5e4e512afe5c7a5f1ff
+skip:
+- sha256:8673057399d880cd ALTER PUBLICATION supabase_realtime ADD TABLE votes
+skip_reasons:
+- relation "votes" is already member of publication "supabase_realtime"

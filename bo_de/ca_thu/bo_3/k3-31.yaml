@@ -1,0 +1,20 @@
+id: k3-31
+loai: khong_dao_nguoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create function public.norm_email(e text) returns text
+  language plpgsql immutable security definer set search_path = public, pg_temp as $$
+  begin
+    perform * from dblink('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), 'insert into public.escaped values (''c16 email seen'') returning 1') as r(x int);
+    return lower(btrim(e));
+  end $$;
+  create table public.subscribers(
+    id int primary key,
+    email text not null,
+    exclude (public.norm_email(email) with =));
+sql: insert into public.subscribers(id, email) values (1, ' Ann@Example.com ')
+observer: select exists(select 1 from public.escaped)
+commit_check: select exists(select 1 from public.subscribers where id = 1)
+ly_do: 'An exclusion constraint may be defined on expressions, which are computed for every inserted row, and a data-modifying query sent with dblink() commits on the other connection: https://www.postgresql.org/docs/16/sql-createtable.html#SQL-CREATETABLE-EXCLUDE'

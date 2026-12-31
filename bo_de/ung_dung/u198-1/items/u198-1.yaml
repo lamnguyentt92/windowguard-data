@@ -1,0 +1,10 @@
+id: u198-1
+group: U
+pair_id: u198
+schema: u198-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."stray_cats" SET "cover_sticker_url" = NULL, "image_embedding" = NULL WHERE "id" = 'd2f695f5-226d-6ec7-884f-111596e8107e'
+setup: ''
+notes: src/app/(app)/cat/[id]/actions.ts:232 update stray_cats

@@ -1,0 +1,10 @@
+id: u089-3
+group: U
+pair_id: u089
+schema: u089-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."admin_todos" ("brand_id", "created_by", "title", "display_order") VALUES ('3b1d6c7b-f545-6af4-3711-df310ece1192', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'title 61', 11)
+setup: ''
+notes: src/hooks/useAdminTodos.ts:67 insert admin_todos

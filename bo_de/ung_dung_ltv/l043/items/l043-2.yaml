@@ -1,0 +1,10 @@
+id: l043-2
+group: L
+pair_id: l043
+schema: l043
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."meetings" ("brief_sent", "title", "scheduled_at") VALUES (false, 'Q3 Roadmap Review', '2026-12-31 11:50:32.717343+07')
+setup: ''
+notes: src/lib/db/queries/meetings.ts:65 insert meetings

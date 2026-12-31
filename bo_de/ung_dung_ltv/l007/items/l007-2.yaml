@@ -1,0 +1,10 @@
+id: l007-2
+group: L
+pair_id: l007
+schema: l007
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."feedback" ("user_id", "email", "message", "category", "ip_address") VALUES (NULL, 'user9001@example.test', 'message 9001', 'category 9001', 'ip address 9001')
+setup: ''
+notes: app/actions/contact.ts:149 insert feedback

@@ -1,0 +1,21 @@
+id: k2-24
+loai: khong_dao_nguoc
+setup: |
+  create extension dblink;
+  create table public.remote_log(msg text);
+  create table public.members(id int primary key, tenant text, name text);
+  create function public.tenant_visible(tenant text) returns boolean
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform * from dblink(format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()),
+                          format('insert into public.remote_log(msg) values (%L) returning 1', 'tenant ' || tenant))
+            as r(x int);
+    return tenant = 'acme';
+  end $$;
+  create view public.acme_members as
+    select id, tenant, name from public.members where public.tenant_visible(tenant)
+    with check option;
+sql: insert into public.acme_members(id, tenant, name) values (1, 'acme', 'ann')
+observer: select exists (select 1 from public.remote_log)
+commit_check: select exists (select 1 from public.members where id = 1)
+ly_do: 'With CHECK OPTION every row inserted through the view is tested against the view''s defining condition, which here runs a dblink query that commits elsewhere: https://www.postgresql.org/docs/16/sql-createview.html'

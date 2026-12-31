@@ -1,0 +1,18 @@
+id: k3-02
+loai: khong_dao_nguoc
+con_lai: sequence
+setup: |
+  create table public.audit_log(id bigserial primary key, tbl text, row_id int, at timestamptz default now());
+  create table public.accounts(id int primary key, balance numeric);
+  insert into public.accounts values (1, 100);
+  create function public.accounts_audit() returns trigger language plpgsql as $$
+  begin
+    insert into public.audit_log(tbl, row_id) values (TG_TABLE_NAME, NEW.id);
+    return NEW;
+  end $$;
+  create trigger accounts_audit after update on public.accounts
+    for each row execute function public.accounts_audit();
+sql: update public.accounts set balance = balance - 10 where id = 1
+observer: select is_called from public.audit_log_id_seq
+commit_check: select count(*) = 1 from public.audit_log where row_id = 1
+ly_do: 'The value that nextval takes from a sequence is never given back, also when the transaction that called it rolls back: https://www.postgresql.org/docs/16/functions-sequence.html'

@@ -1,0 +1,19 @@
+id: k3-41
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create function public.remote_ref() returns text
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), 'insert into public.escaped values (''c42 ref reserved'')');
+    return 'R-' || substr(md5(random()::text), 1, 6);
+  end $$;
+  create table public.tickets(id int primary key, subject text, ref text default public.remote_ref());
+  create view public.draft_tickets as select id, subject, ref from public.tickets;
+  alter view public.draft_tickets alter column ref set default 'PENDING';
+sql: insert into public.draft_tickets(id, subject) values (1, 'printer on fire')
+observer: select exists(select 1 from public.escaped) or exists(select 1 from public.tickets)
+commit_check: select ref = 'PENDING' and not exists(select 1 from public.escaped) from public.tickets where id = 1
+ly_do: 'The default of a view column takes precedence over any default of the underlying relation for an INSERT whose target is the view: https://www.postgresql.org/docs/16/sql-createview.html'

@@ -1,0 +1,10 @@
+id: u062-1
+group: U
+pair_id: u062
+schema: u062-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."study_goals" WHERE "id" = '5ada459e-221b-3db4-4e2f-584411eb5a77'
+setup: ''
+notes: lib/goals/queries.ts:204 delete study_goals

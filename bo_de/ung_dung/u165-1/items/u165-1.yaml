@@ -1,0 +1,10 @@
+id: u165-1
+group: U
+pair_id: u165
+schema: u165-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."clientes" SET "vendedor_id" = 'b37dc675-e34c-d54b-8d9c-97ffeee995ba', "cuenta_id" = 'a3b16188-5830-0566-06a3-5293b039008c', "activo" = true, "saldo_pendiente" = 0 WHERE "id" = 'd02d9825-bc42-1f58-0284-72d579393315' AND "cuenta_id" = 'acbf7651-a6f4-a479-9445-2809fd0752ec'
+setup: ''
+notes: construacero-staging/src/views/TesterFlowView.jsx:474 update clientes

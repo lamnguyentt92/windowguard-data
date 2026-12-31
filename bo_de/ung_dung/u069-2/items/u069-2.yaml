@@ -1,0 +1,10 @@
+id: u069-2
+group: U
+pair_id: u069
+schema: u069-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."notification_subscriptions" WHERE "id" = 'fb656b6f-5185-8936-3b08-7070324c9621' AND "user_id" = '41f9d6af-f8fb-9df6-f52b-7c0f1111a063'
+setup: ''
+notes: src/app/api/notifications/subscribe/route.ts:106 delete notification_subscriptions

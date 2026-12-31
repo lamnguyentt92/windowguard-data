@@ -1,0 +1,10 @@
+id: u097-2
+group: U
+pair_id: u097
+schema: u097-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."work_reports" ("student_id", "file_path", "file_name") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'file path 61', 'file name 61')
+setup: ''
+notes: src/components/dashboards/StudentDashboard.tsx:194 insert work_reports

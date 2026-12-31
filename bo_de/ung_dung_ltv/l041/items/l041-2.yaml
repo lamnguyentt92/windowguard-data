@@ -1,0 +1,10 @@
+id: l041-2
+group: L
+pair_id: l041
+schema: l041
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."moderation_audit_log" ("action", "target_type", "target_id", "metadata") VALUES ('action 9001', 'target type 9001', '48d34ef1-697f-5cb1-3581-96acc57b4f45', '{}')
+setup: ''
+notes: src/lib/moderation/audit.ts:25 insert moderation_audit_log

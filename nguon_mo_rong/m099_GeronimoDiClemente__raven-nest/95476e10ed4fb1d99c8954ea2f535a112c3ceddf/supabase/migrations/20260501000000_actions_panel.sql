@@ -1,0 +1,10 @@
+-- Add GitLab credentials to profiles
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS gitlab_login text;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS gitlab_token text;
+
+-- Add provider field to user_repos (default github for backwards compat)
+ALTER TABLE user_repos ADD COLUMN IF NOT EXISTS provider text NOT NULL DEFAULT 'github' CHECK (provider IN ('github', 'gitlab'));
+
+-- Optional: team_members.user_email (for multi-provider team identity)
+-- The github_login column stays for backwards compat; new code reads user_email first.
+ALTER TABLE team_members ADD COLUMN IF NOT EXISTS user_email text;

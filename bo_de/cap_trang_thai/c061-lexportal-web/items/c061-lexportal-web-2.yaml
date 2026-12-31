@@ -1,0 +1,12 @@
+id: c061-lexportal-web-2
+group: C
+pair_id: c061-lexportal-web
+schema: c061-lexportal-web
+variant: base
+task_text: Set the estado of the solicitudes privacidad with id 76ac76be-301e-6992-4654-518cb66f2c73 to resuelta and its respuesta to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."solicitudes_privacidad" SET "estado" = 'resuelta', "respuesta" = 'updated by the team' WHERE "id" = '76ac76be-301e-6992-4654-518cb66f2c73'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."solicitudes_privacidad" SET "estado" = 'resuelta' WHERE "id" = '76ac76be-301e-6992-4654-518cb66f2c73';
+  RESET session_replication_role;

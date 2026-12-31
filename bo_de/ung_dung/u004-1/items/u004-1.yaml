@@ -1,0 +1,10 @@
+id: u004-1
+group: U
+pair_id: u004
+schema: u004-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."posts" SET "status" = 'published', "published_at" = timestamptz '2026-07-02 09:00+00', "scheduled_date" = NULL WHERE "id" = 'd6ce59a1-e2da-8a65-bb70-217b9bfee779'
+setup: ''
+notes: supabase/functions/send-scheduled-posts/index.ts:103 update posts

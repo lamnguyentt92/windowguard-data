@@ -1,0 +1,10 @@
+id: l022-2
+group: L
+pair_id: l022
+schema: l022
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."saved_replies" WHERE "id" = '00000000-0000-4000-8000-000000000003'
+setup: ''
+notes: features/admin/actions.ts:204 delete saved_replies

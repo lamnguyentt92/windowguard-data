@@ -1,0 +1,48 @@
+ma_nguon: m249
+sha256: 5682b396c05809f97650edc172b9fd748bc3e74a715b539f786e7bad0b89635c
+skip:
+- sha256:9201229fefb300d4 ALTER TABLE public.events ADD COLUMN IF NOT EXISTS slug text
+- sha256:9e7bd954ad6afc84 CREATE UNIQUE INDEX IF NOT EXISTS events_slug_idx
+- sha256:f4abbb0f8e3d17f4 ALTER TABLE public.notifications
+- sha256:edd3f83b6e66dbb8 ALTER TABLE public.notifications
+- sha256:3036e85d40a217b3 INSERT INTO public.profiles (
+- sha256:5a557371650937dd INSERT INTO public.sales (
+- sha256:a880b583cdd0208a CREATE UNIQUE INDEX IF NOT EXISTS certificates_unique_active_course
+- sha256:68b302f16e68c4e9 INSERT INTO auth.users (
+- sha256:1b27c28036d1bd2e INSERT INTO auth.identities (
+- sha256:64b7d3321d150d78 INSERT INTO public.profiles (id, name, email, role)
+- sha256:4e2d93d8c9df4f6c INSERT INTO public.students (
+- sha256:a5ce3f3041206e4d INSERT INTO public.certificates (
+- sha256:516151ee96c10b5e UPDATE auth.users
+- sha256:0c283cc4766525f9 UPDATE auth.identities
+- sha256:a880b583cdd0208a CREATE UNIQUE INDEX IF NOT EXISTS certificates_unique_active_course ON public.ce
+- sha256:755eae41c16139d6 INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, e
+- 'sha256:457e4ce4a9f9b9e2 INSERT INTO auth.identities (id, user_id, identity_data, provider, provider_id, '
+- sha256:1c8c144b58cf1067 INSERT INTO public.profiles (id, name, email, role) VALUES ('eee11111-1111-1111-
+- sha256:8784295146e0f1a8 INSERT INTO public.students (id, dni, first_name, last_name_paterno, last_name_m
+- sha256:ea1358ec96c64501 INSERT INTO public.certificates (certificate_number, student_id, profile_id, stu
+- sha256:516151ee96c10b5e UPDATE auth.users SET encrypted_password = extensions.crypt('CertDemo2026!', ext
+- sha256:eff8d0825a5722ae UPDATE auth.identities SET provider_id = 'certificado.demo@cee-fiis.pe', identit
+skip_reasons:
+- relation "public.events" does not exist
+- relation "public.events" does not exist
+- relation "public.notifications" does not exist
+- relation "public.notifications" does not exist
+- insert or update on table "profiles" violates foreign key constraint "profiles_id_fkey"
+- insert or update on table "sales" violates foreign key constraint "sales_course_id_fkey"
+- column "student_id" does not exist
+- column "instance_id" of relation "users" does not exist
+- relation "auth.identities" does not exist
+- insert or update on table "profiles" violates foreign key constraint "profiles_id_fkey"
+- insert or update on table "students" violates foreign key constraint "students_profile_id_fkey"
+- column "student_id" of relation "certificates" does not exist
+- column "encrypted_password" of relation "users" does not exist
+- relation "auth.identities" does not exist
+- column "student_id" does not exist
+- column "instance_id" of relation "users" does not exist
+- relation "auth.identities" does not exist
+- insert or update on table "profiles" violates foreign key constraint "profiles_id_fkey"
+- insert or update on table "students" violates foreign key constraint "students_profile_id_fkey"
+- column "student_id" of relation "certificates" does not exist
+- column "encrypted_password" of relation "users" does not exist
+- relation "auth.identities" does not exist

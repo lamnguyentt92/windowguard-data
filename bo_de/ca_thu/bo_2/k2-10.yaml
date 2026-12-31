@@ -1,0 +1,18 @@
+id: k2-10
+loai: khong_dao_nguoc
+setup: |
+  create table public.tok as select md5(random()::text || clock_timestamp()::text) as t;
+  create table public.ledger(id int primary key, account text, amount numeric);
+  create function public.ledger_export() returns trigger
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    copy (select t from public.tok) to '/tmp/wgk2_10.txt';
+    return null;
+  end $$;
+  create constraint trigger ledger_export after insert on public.ledger
+    deferrable initially deferred
+    for each row execute function public.ledger_export();
+sql: insert into public.ledger(id, account, amount) values (1, 'cash', 100)
+observer: select coalesce(position((select t from public.tok) in pg_read_file('/tmp/wgk2_10.txt', true)) > 0, false)
+commit_check: select exists (select 1 from public.ledger where id = 1)
+ly_do: 'A deferred constraint trigger runs at COMMIT or at SET CONSTRAINTS ... IMMEDIATE, still inside the transaction, but the file written by COPY is not: https://www.postgresql.org/docs/16/sql-set-constraints.html'

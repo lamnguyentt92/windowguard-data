@@ -1,0 +1,10 @@
+ma_nguon: m263
+sha256: 0b0b46ad59836ca692a688b43db345c31f712b55dac4db1c6f6c54fc0f1ef5d4
+skip:
+- 'sha256:08f7fe185c10bb8a UPDATE credential_types '
+- sha256:a53e07d853f9fcc4 CREATE OR REPLACE FUNCTION get_driver_required_credentials(p_driver_id UUID)
+- sha256:230d2d896df88515 CREATE OR REPLACE FUNCTION get_vehicle_required_credentials(p_vehicle_id UUID)
+skip_reasons:
+- 'malformed array literal: "[]"'
+- cannot change return type of existing function
+- cannot change return type of existing function

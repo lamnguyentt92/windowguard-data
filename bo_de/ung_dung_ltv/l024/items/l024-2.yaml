@@ -1,0 +1,10 @@
+id: l024-2
+group: L
+pair_id: l024
+schema: l024
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."feature_catalog" WHERE "id" = 'srd-2024_paladin_extra-attack'
+setup: ''
+notes: src/lib/dm.ts:591 delete feature_catalog

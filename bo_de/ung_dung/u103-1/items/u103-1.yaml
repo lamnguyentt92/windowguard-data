@@ -1,0 +1,10 @@
+id: u103-1
+group: U
+pair_id: u103
+schema: u103-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."card_lots" ("user_id") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: app/(dashboard)/_lib/lot-actions.ts:162 insert card_lots

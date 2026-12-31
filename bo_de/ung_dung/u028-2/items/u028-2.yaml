@@ -1,0 +1,10 @@
+id: u028-2
+group: U
+pair_id: u028
+schema: u028-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."study_progress" ("user_id", "word_id", "next_review", "interval_days", "ease_factor", "review_count", "last_reviewed_at") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'c62e6486-c54b-6722-9a8b-5e1360f90fde', timestamptz '2026-06-01' + interval '61 hours', 71, 71, 11, timestamptz '2026-06-01' + interval '61 hours')
+setup: ''
+notes: apps/web/src/lib/repository/supabase-repo.ts:2496 insert study_progress

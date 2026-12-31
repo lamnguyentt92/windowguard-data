@@ -1,0 +1,10 @@
+id: u184-1
+group: U
+pair_id: u184
+schema: u184-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."agents" WHERE "id" = '2187a822-c1f9-6dfa-e1ea-d89e61566dea'
+setup: ''
+notes: web/src/app/agents/[id]/AgentDetailClient.tsx:32 delete agents

@@ -1,0 +1,10 @@
+id: u072-3
+group: U
+pair_id: u072
+schema: u072-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."checkout_recovery_history" WHERE "checkout_session_id" = 'ad1365c7-d373-a06e-d3a6-93365c2043fe'
+setup: ''
+notes: lib/commerce/checkout-recovery-actions.ts:209 delete checkout_recovery_history

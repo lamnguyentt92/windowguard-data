@@ -1,0 +1,10 @@
+id: u177-2
+group: U
+pair_id: u177
+schema: u177-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."password_reset_tokens" ("user_id", "email", "token", "expires_at") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'user61@example.test', 'token 61', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: supabase/functions/send-reset-email/index.ts:61 insert password_reset_tokens

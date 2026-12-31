@@ -1,0 +1,6 @@
+ma_nguon: m207
+sha256: d87fc4f191de9d8a59a7c992baa0221a13db0efeebc2d073b8424a7873fed33b
+skip:
+- sha256:0f91d4976c894ca4 UPDATE listings SET offer_bank_transfer = true
+skip_reasons:
+- column "deposit_percent" does not exist

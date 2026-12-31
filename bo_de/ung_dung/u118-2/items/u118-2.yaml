@@ -1,0 +1,10 @@
+id: u118-2
+group: U
+pair_id: u118
+schema: u118-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."goals" SET "current_amount" = 5 WHERE "id" = '3327a7f3-7273-450e-4c19-a2525c3f3f22'
+setup: ''
+notes: src/pages/Goals.tsx:91 update goals

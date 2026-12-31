@@ -1,0 +1,12 @@
+id: c023-wyrdfold-1
+group: C
+pair_id: c023-wyrdfold
+schema: c023-wyrdfold
+variant: base
+task_text: Set the archived at of the job with id 655de43f-d99c-30d9-9315-d0c3809ef859 to 2026-07-01 09:00+00 and its description html to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."jobs" SET "archived_at" = timestamptz '2026-07-01 09:00+00', "description_html" = 'updated by the team' WHERE "id" = '655de43f-d99c-30d9-9315-d0c3809ef859'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."jobs" SET "archived_at" = timestamptz '2026-07-02 09:00+00' WHERE "id" = '655de43f-d99c-30d9-9315-d0c3809ef859';
+  RESET session_replication_role;

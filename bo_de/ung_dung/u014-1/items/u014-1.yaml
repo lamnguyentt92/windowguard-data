@@ -1,0 +1,10 @@
+id: u014-1
+group: U
+pair_id: u014
+schema: u014-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."signature_invites" SET "used_at" = NULL WHERE "token" = 'token 58'
+setup: ''
+notes: src/lib/cards/signing-actions.ts:152 update signature_invites

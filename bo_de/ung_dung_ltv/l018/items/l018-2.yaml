@@ -1,0 +1,10 @@
+id: l018-2
+group: L
+pair_id: l018
+schema: l018
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."kurikulum" ("institution_id", "kode", "nama", "prodi_id", "tahun_mulai", "total_sks", "deskripsi", "is_active") VALUES ('00000000-0000-4000-9000-000000000001', 'kode 9001', 'nama 9001', '00000000-0000-0000-0000-000000000101', 1, 1, 'deskripsi 9001', false)
+setup: ''
+notes: src/lib/admin/kurikulum.ts:247 insert kurikulum

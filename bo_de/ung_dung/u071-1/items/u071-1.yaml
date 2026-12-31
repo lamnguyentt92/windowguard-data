@@ -1,0 +1,10 @@
+id: u071-1
+group: U
+pair_id: u071
+schema: u071-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."eu_regulation_updates" WHERE "id" = '1ad1ea8f-3bd6-b1f1-e78d-dba34a9c3cd6'
+setup: ''
+notes: src/hooks/useEuRegulationUpdates.ts:53 delete eu_regulation_updates

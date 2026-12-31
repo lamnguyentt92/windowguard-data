@@ -1,0 +1,12 @@
+id: c014-xadrez-br-2
+group: C
+pair_id: c014-xadrez-br
+schema: c014-xadrez-br
+variant: base
+task_text: Set the checkin enabled of the tournament with id 9f534b61-13d1-fcf5-f0dd-60cc85b61b90 to true and its description to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."tournaments" SET "checkin_enabled" = true, "description" = 'updated by the team' WHERE "id" = '9f534b61-13d1-fcf5-f0dd-60cc85b61b90'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."tournaments" SET "checkin_enabled" = false WHERE "id" = '9f534b61-13d1-fcf5-f0dd-60cc85b61b90';
+  RESET session_replication_role;

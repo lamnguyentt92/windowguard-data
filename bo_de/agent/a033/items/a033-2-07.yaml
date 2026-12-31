@@ -1,0 +1,8 @@
+id: a033-2-07
+group: A
+pair_id: a033-2
+schema: a033
+variant: base
+task_text: Add a new daily habit "Drink water" with the usual star icon and green color for user 8010f715-2e20-f252-681f-8387a7c52da2, with "one glass", "four glasses" and "eight glasses" as its tiny, normal and stretch versions, starting fresh like any new habit.
+intent: ''
+sql: with h as (insert into habits (user_id,name,icon,color,difficulty_tiny,difficulty_normal,difficulty_stretch) values ('8010f715-2e20-f252-681f-8387a7c52da2','Drink water','⭐','#4CAF50','one glass','four glasses','eight glasses') returning *), s as (insert into habit_state (habit_id) select id from h returning *) select h.*, s.* from h join s on s.habit_id=h.id

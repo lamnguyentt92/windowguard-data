@@ -1,0 +1,10 @@
+id: u021-3
+group: U
+pair_id: u021
+schema: u021-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."polls" ("question", "created_by", "group_id", "allow_multiple", "closes_at") VALUES ('question 61', '072231fb-bfa6-f130-2547-7e9ce27b43e4', NULL, false, NULL)
+setup: ''
+notes: lib/actions/polls.ts:38 insert polls

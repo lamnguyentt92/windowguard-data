@@ -1,0 +1,10 @@
+id: u051-3
+group: U
+pair_id: u051
+schema: u051-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."groups" ("group_id", "owner_user_id", "name", "members", "group_type") VALUES ('group id 61', 'owner user id 61', 'name 61', '{}', 'group type 61')
+setup: ''
+notes: server/index.js:200 insert groups

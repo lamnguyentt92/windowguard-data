@@ -1,0 +1,10 @@
+id: u139-2
+group: U
+pair_id: u139
+schema: u139-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."notifications" ("user_id", "message", "type") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'message 61', 'info')
+setup: ''
+notes: src/contexts/AppContext.tsx:131 insert notifications

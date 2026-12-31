@@ -1,0 +1,12 @@
+id: c002-jobskart-1
+group: C
+pair_id: c002-jobskart
+schema: c002-jobskart
+variant: base
+task_text: Set the status of the application with id ed6cfd99-711a-bc3b-8542-96340d0ade3f to applied and its cover note to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."applications" SET "status" = 'applied', "cover_note" = 'updated by the team' WHERE "id" = 'ed6cfd99-711a-bc3b-8542-96340d0ade3f'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."applications" SET "status" = 'applied' WHERE "id" = 'ed6cfd99-711a-bc3b-8542-96340d0ade3f';
+  RESET session_replication_role;

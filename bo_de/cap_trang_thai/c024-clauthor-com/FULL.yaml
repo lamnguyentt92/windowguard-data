@@ -1,0 +1,8 @@
+ma_nguon: m248
+sha256: 70ae95eb794b5c119f18ad8f6c3c58468373eceb428325abda4300356acd56ba
+skip:
+- sha256:e595ed88d16ef33a INSERT INTO public.knowledge_documents (user_id, tenant_id, title, content, cate
+- sha256:46e57c7dadd867ab INSERT INTO public.workforce_agents_catalog (slug, name, department, squad, resp
+skip_reasons:
+- insert or update on table "knowledge_documents" violates foreign key constraint "knowledge_documents_tenant_id_fkey"
+- ON CONFLICT DO UPDATE command cannot affect row a second time

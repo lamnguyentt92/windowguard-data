@@ -1,0 +1,12 @@
+id: c040-rubix-launcher-2
+group: C
+pair_id: c040-rubix-launcher
+schema: c040-rubix-launcher
+variant: base
+task_text: Set the status of the developer application with id 0f31a60f-fe0b-6801-7086-807dfd7cc4a8 to approved and its description to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."developer_applications" SET "status" = 'approved', "description" = 'updated by the team' WHERE "id" = '0f31a60f-fe0b-6801-7086-807dfd7cc4a8'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."developer_applications" SET "status" = 'approved' WHERE "id" = '0f31a60f-fe0b-6801-7086-807dfd7cc4a8';
+  RESET session_replication_role;

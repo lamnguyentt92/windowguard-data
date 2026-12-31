@@ -1,0 +1,10 @@
+id: u069-3
+group: U
+pair_id: u069
+schema: u069-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."newsletter_subscriptions" SET "is_active" = false, "unsubscribed_at" = '2026-07-03T09:00:00.000Z', "updated_at" = '2026-07-03T09:00:00.000Z' WHERE "id" = 'c53ef6e0-6048-1714-f688-b393ff7ffff0'
+setup: ''
+notes: src/app/api/newsletter/unsubscribe/route.ts:37 update newsletter_subscriptions

@@ -1,0 +1,12 @@
+ma_nguon: m205
+sha256: 646009b004aa226ff0231e00df3069d16c1322f443c94a95f9ca0599588e16c1
+skip:
+- sha256:82e8f424e4a4f02d ALTER TABLE public.discount_codes
+- sha256:5a9bcdf49199364f COMMENT ON COLUMN public.discount_codes.stripe_payment_link_url IS
+- sha256:6d22016ca285602f ALTER TABLE public.discount_codes DROP CONSTRAINT IF EXISTS discount_codes_disco
+- sha256:55a6711a6219e634 ALTER TABLE public.discount_codes
+skip_reasons:
+- relation "public.discount_codes" does not exist
+- relation "public.discount_codes" does not exist
+- relation "public.discount_codes" does not exist
+- relation "public.discount_codes" does not exist

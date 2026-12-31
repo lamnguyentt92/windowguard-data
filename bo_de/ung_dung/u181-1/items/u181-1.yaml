@@ -1,0 +1,10 @@
+id: u181-1
+group: U
+pair_id: u181
+schema: u181-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."couples" ("user1_id") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: actions/couple.ts:31 insert couples

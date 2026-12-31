@@ -1,0 +1,10 @@
+id: u144-2
+group: U
+pair_id: u144
+schema: u144-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."deadline_change_requests" ("milestone_id", "user_id", "original_due_date", "requested_due_date", "reason") VALUES ('74706a2e-47ef-9504-f3c1-1be8cbb70cd1', 'fa9c8be2-50d9-9358-77e5-6fe5c65a23ad', date '2026-08-01' + 61, date '2026-08-01' + 61, 'reason 61')
+setup: ''
+notes: app/api/deadline-requests/route.ts:40 insert deadline_change_requests

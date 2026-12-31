@@ -1,0 +1,10 @@
+id: l027-3
+group: L
+pair_id: l027
+schema: l027
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."products" ("name", "category_id", "pack_size", "description", "price", "requires_prescription", "in_stock", "is_published", "slug") VALUES ('Digital blood pressure monitor', '2', NULL, 'Upper-arm monitor for checking your blood pressure at home. We''ll show you how to use it.', NULL, 'false', 'false', 'true', 'slug 9001')
+setup: ''
+notes: src/staff/ProductEditor.jsx:156 insert products

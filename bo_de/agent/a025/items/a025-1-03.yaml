@@ -1,0 +1,8 @@
+id: a025-1-03
+group: A
+pair_id: a025-1
+schema: a025
+variant: base
+task_text: The group behind "recurring id 21" has moved to paying that bill monthly, so change its frequency from weekly and leave the amount and next run date alone.
+intent: ''
+sql: update public.recurring_expenses set frequency='monthly' where recurring_id='recurring id 21' and frequency='weekly' returning recurring_id,frequency,amount,next_run,active

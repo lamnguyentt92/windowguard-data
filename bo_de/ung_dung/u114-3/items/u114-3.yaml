@@ -1,0 +1,10 @@
+id: u114-3
+group: U
+pair_id: u114
+schema: u114-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."markets" ("question", "description", "category", "slug", "closes_at") VALUES ('question 61', 'description 61', 'category 61', 'slug 61', '2026-07-03T09:00:00.000Z')
+setup: ''
+notes: src/routes/_authenticated/admin.tsx:64 insert markets

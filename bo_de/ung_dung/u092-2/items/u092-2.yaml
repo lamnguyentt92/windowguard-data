@@ -1,0 +1,10 @@
+id: u092-2
+group: U
+pair_id: u092
+schema: u092-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."course_enrollments" ("course_id", "user_id") VALUES ('6d8c6141-1697-4745-2d51-e7b5e2778e01', '072231fb-bfa6-f130-2547-7e9ce27b43e4')
+setup: ''
+notes: src/pages/Courses.tsx:57 insert course_enrollments

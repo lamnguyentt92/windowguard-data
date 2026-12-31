@@ -1,0 +1,10 @@
+id: u022-2
+group: U
+pair_id: u022
+schema: u022-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."anomaly_alerts" ("user_id", "service", "expected_cost", "actual_cost", "spike_percentage", "ai_explanation") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'service 61', 71, 71, 71, 'ai explanation 61')
+setup: ''
+notes: app/api/cost/sync/route.ts:127 insert anomaly_alerts

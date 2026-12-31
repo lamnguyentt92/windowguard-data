@@ -1,0 +1,12 @@
+ma_nguon: m195
+sha256: 3a38c17d016b50a812e89138378fc27279a25e03c616f61cf78b0f93034ca432
+skip:
+- 'sha256:385da8380a4f5bb1 ALTER TABLE public.posts '
+- sha256:5a23e09be6fbcbf6 CREATE TABLE IF NOT EXISTS public.post_categories (
+- sha256:f4b1b65175d8e963 CREATE TABLE IF NOT EXISTS public.post_views (
+- sha256:a596851ded7707bc ALTER TABLE public.agents
+skip_reasons:
+- relation "public.posts" does not exist
+- relation "public.posts" does not exist
+- relation "public.posts" does not exist
+- relation "public.agents" does not exist

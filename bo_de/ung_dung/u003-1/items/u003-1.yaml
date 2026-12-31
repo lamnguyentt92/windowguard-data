@@ -1,0 +1,10 @@
+id: u003-1
+group: U
+pair_id: u003
+schema: u003-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."saved_items" WHERE "id" = '0e2b19bc-ec0f-57c4-3b11-94e156074026'
+setup: ''
+notes: src/pages/api/mobile/me/saved-items/[savedItemId].ts:35 delete saved_items

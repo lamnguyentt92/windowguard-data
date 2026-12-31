@@ -1,0 +1,10 @@
+id: u166-3
+group: U
+pair_id: u166
+schema: u166-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."vehicles" WHERE "id" = '524e4d9c-54fd-b9fe-a901-ef354ebf2c7e'
+setup: ''
+notes: apps/api/src/modules/fleet/fleet.service.ts:60 delete vehicles

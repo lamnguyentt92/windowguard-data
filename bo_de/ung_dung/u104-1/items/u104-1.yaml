@@ -1,0 +1,10 @@
+id: u104-1
+group: U
+pair_id: u104
+schema: u104-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."equipo_fundacion" WHERE "id" = '7807ec87-448d-924f-72d2-9e734a5a8127'
+setup: ''
+notes: src/components/DirectorioFundacionManagement.tsx:218 delete equipo_fundacion

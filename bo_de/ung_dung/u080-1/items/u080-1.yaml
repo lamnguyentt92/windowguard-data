@@ -1,0 +1,10 @@
+id: u080-1
+group: U
+pair_id: u080
+schema: u080-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."product_variants" WHERE "id" = '2ca046cd-3d1b-53ad-c718-18829448f940'
+setup: ''
+notes: app/actions/admin.ts:135 delete product_variants

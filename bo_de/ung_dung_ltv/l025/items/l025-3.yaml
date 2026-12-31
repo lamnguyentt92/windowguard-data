@@ -1,0 +1,10 @@
+id: l025-3
+group: L
+pair_id: l025
+schema: l025
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."csv_exports" ("user_id", "file_name", "storage_path", "download_url", "item_count") VALUES (NULL, 'file name 9001', 'storage path 9001', 'download url 9001', 1)
+setup: ''
+notes: supabase/functions/export-inventory-csv/index.ts:145 insert csv_exports

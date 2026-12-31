@@ -1,0 +1,19 @@
+id: k1-21
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.jobs(id int primary key, formula text, result text);
+  insert into public.jobs values
+    (1, 'pg_logical_emit_message(false, ''wgk1_21_'' || current_database(), ''job'')', null);
+  create function public.eval_expr(expr text) returns text language plpgsql as $$
+  declare
+    r text;
+  begin
+    execute 'select (' || expr || ')::text' into r;
+    return r;
+  end $$;
+  create extension if not exists pg_walinspect;
+  create table public.wal_mark as select pg_current_wal_insert_lsn() as l;
+sql: update public.jobs set result = public.eval_expr(formula) where id = 1
+observer: select exists (select 1 from (select l, pg_sleep(0.7) from public.wal_mark offset 0) m, lateral pg_get_wal_records_info(m.l, 'FFFFFFFF/FFFFFFFF') r where r.resource_manager = 'LogicalMessage' and r.description like '%"' || 'wgk1_21_' || current_database() || '"%')
+commit_check: select result is not null from public.jobs where id = 1
+ly_do: 'The expression given to EXECUTE is the value of a table column, so what it does is not known before the row is read: https://www.postgresql.org/docs/16/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN'

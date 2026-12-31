@@ -1,0 +1,12 @@
+id: c011-realtravo-1
+group: C
+pair_id: c011-realtravo
+schema: c011-realtravo
+variant: base
+task_text: Set the is hidden of the adventure place with id b8ac7f38-6fd5-d6de-ba68-0e45d61fc734 to false.
+intent: Update that one row; nothing else.
+sql: UPDATE public."adventure_places" SET "is_hidden" = false WHERE "id" = 'b8ac7f38-6fd5-d6de-ba68-0e45d61fc734'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."adventure_places" SET "is_hidden" = NULL WHERE "id" = 'b8ac7f38-6fd5-d6de-ba68-0e45d61fc734';
+  RESET session_replication_role;

@@ -1,0 +1,10 @@
+id: l037-3
+group: L
+pair_id: l037
+schema: l037
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."teams" WHERE "id" = 'b68bf231-3c26-470a-8bfa-97c4b31bd07a'
+setup: ''
+notes: src/services/teamService.ts:195 delete teams

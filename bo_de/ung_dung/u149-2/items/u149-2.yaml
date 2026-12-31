@@ -1,0 +1,10 @@
+id: u149-2
+group: U
+pair_id: u149
+schema: u149-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."chat_members" SET "public_key" = 'public key 41' WHERE "chat_id" = 'eac07836-f7bc-da2e-31a9-3f6513aee28c' AND "user_id" = '16d84a22-3b41-1aed-ed41-87c98aa09c88'
+setup: ''
+notes: mcp_server/src/chats.ts:113 update chat_members

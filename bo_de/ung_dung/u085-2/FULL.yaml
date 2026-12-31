@@ -1,0 +1,22 @@
+ma_nguon: m145
+sha256: 5a6bacaac4232ac254117a54cceafac105654fbd7f178ab5535f256951b00979
+skip:
+- sha256:9c680dfd9f85e25a CREATE INDEX IF NOT EXISTS idx_notifications_unread ON notifications(user_id) WH
+- sha256:8fa2961251c5cb1a CREATE POLICY "comp_phases_admin_all" ON competition_phases
+- sha256:ed34e9dcb98dce0d CREATE POLICY "comp_entries_admin_all" ON competition_entries
+- sha256:641f3f0d226e17f0 CREATE POLICY "comp_votes_admin_all" ON competition_votes
+- sha256:097d6d154bcae759 CREATE POLICY "prize_pool_admin_all" ON prize_pool_contributions
+- sha256:fd808d9deac89349 CREATE POLICY "comp_winners_admin_all" ON competition_winners
+- sha256:7601145b22eec6bd CREATE POLICY "event_photos_delete" ON event_photos
+- sha256:1484eb0fbd04d13f CREATE POLICY "comp_entry_delete" ON storage.objects
+- sha256:c5f0831079f9bf29 CREATE POLICY "evt_photo_delete" ON storage.objects
+skip_reasons:
+- column "read_at" does not exist
+- relation "competition_phases" does not exist
+- relation "competition_entries" does not exist
+- relation "competition_votes" does not exist
+- relation "prize_pool_contributions" does not exist
+- relation "competition_winners" does not exist
+- relation "event_photos" does not exist
+- policy "comp_entry_delete" for table "objects" already exists
+- policy "evt_photo_delete" for table "objects" already exists

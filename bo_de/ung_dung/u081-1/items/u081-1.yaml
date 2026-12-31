@@ -1,0 +1,10 @@
+id: u081-1
+group: U
+pair_id: u081
+schema: u081-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."notebook_pages" WHERE "id" = '3336dfdd-e42f-f38d-362a-e473ea238c72'
+setup: ''
+notes: src/lib/learn/ink/client.ts:184 delete notebook_pages

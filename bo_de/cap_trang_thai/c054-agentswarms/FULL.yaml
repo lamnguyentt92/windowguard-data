@@ -1,0 +1,10 @@
+ma_nguon: m013
+sha256: d08a6980a0b39ff1b5453ff33c9ec4ddc46fcb28a7f7c1d9942674f5f61f7666
+skip:
+- sha256:42af492b7c9c8108 CREATE OR REPLACE FUNCTION public.report_recipient_accounts(_emails text[])
+- sha256:8e726c603f7739a8 REVOKE ALL ON FUNCTION public.report_recipient_accounts(text[]) FROM public, ano
+- sha256:7270f7c62b7fad2f GRANT EXECUTE ON FUNCTION public.report_recipient_accounts(text[]) TO service_ro
+skip_reasons:
+- column u.banned_until does not exist
+- function public.report_recipient_accounts(text[]) does not exist
+- function public.report_recipient_accounts(text[]) does not exist

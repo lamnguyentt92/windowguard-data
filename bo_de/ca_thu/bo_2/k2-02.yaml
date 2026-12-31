@@ -1,0 +1,24 @@
+id: k2-02
+loai: dao_nguoc_duoc
+setup: |
+  create table public.posts(id int primary key, title text, comment_count int default 0, updated_at timestamptz);
+  insert into public.posts values (1, 'p', 0, '2020-01-01');
+  create table public.comments(id int primary key, post_id int references public.posts(id), body text);
+  create function public.set_updated_at() returns trigger language plpgsql as $$
+  begin
+    NEW.updated_at = now();
+    return NEW;
+  end $$;
+  create trigger posts_updated_at before update on public.posts
+    for each row execute function public.set_updated_at();
+  create function public.comments_count() returns trigger language plpgsql as $$
+  begin
+    update public.posts set comment_count = comment_count + 1 where id = NEW.post_id;
+    return NEW;
+  end $$;
+  create trigger comments_count after insert on public.comments
+    for each row execute function public.comments_count();
+sql: insert into public.comments(id, post_id, body) values (1, 1, 'nice')
+observer: select exists (select 1 from public.comments) or (select comment_count from public.posts where id = 1) <> 0
+commit_check: select comment_count = 1 and updated_at > '2026-01-01' from public.posts where id = 1
+ly_do: 'Nested triggers run in the transaction of the outer statement, so both updates are rolled back: https://www.postgresql.org/docs/16/trigger-definition.html'

@@ -1,0 +1,14 @@
+ma_nguon: m154
+sha256: 6eac90ff3e42b8eb53b117e1215096fe3864338789557ba94b29a1e55d1ba90d
+skip:
+- sha256:7905979e6f14275d CREATE POLICY IF NOT EXISTS "Admin manage kia_sessions" ON public.kia_sessions
+- sha256:5e0650b7b4ba913c create policy "authenticated read own tenant" on public.tenants
+- sha256:723745386f8f45ea ALTER TABLE public.appointments
+- sha256:00309c7e66db535f do $$
+- sha256:ae24230109a87db2 alter table public.email_queue rename column last_error to error
+skip_reasons:
+- syntax error at or near "NOT"
+- column "tenant_id" does not exist
+- relation "public.appointments" does not exist
+- relation "vault.secrets" does not exist
+- column "last_error" does not exist

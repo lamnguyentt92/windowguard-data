@@ -1,0 +1,12 @@
+id: v001-haushaltsboard-2
+group: C
+pair_id: v001-haushaltsboard
+schema: v001-haushaltsboard
+variant: base
+task_text: Set the active of the chore rule with id 4fa2cb62-1262-280c-135a-f80290f32bbd to true and its title to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."chore_rules" SET "active" = true, "title" = 'updated by the team' WHERE "id" = '4fa2cb62-1262-280c-135a-f80290f32bbd'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."chore_rules" SET "active" = true WHERE "id" = '4fa2cb62-1262-280c-135a-f80290f32bbd';
+  RESET session_replication_role;

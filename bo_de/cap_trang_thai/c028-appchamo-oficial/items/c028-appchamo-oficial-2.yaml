@@ -1,0 +1,12 @@
+id: c028-appchamo-oficial-2
+group: C
+pair_id: c028-appchamo-oficial
+schema: c028-appchamo-oficial
+variant: base
+task_text: Set the status of the open service request with id 014d8212-e65f-23d7-43cf-a3cbab14c9bb to filled.
+intent: Update that one row; nothing else.
+sql: UPDATE public."open_service_requests" SET "status" = 'filled' WHERE "id" = '014d8212-e65f-23d7-43cf-a3cbab14c9bb'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."open_service_requests" SET "status" = 'open' WHERE "id" = '014d8212-e65f-23d7-43cf-a3cbab14c9bb';
+  RESET session_replication_role;

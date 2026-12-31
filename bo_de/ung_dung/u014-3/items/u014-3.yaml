@@ -1,0 +1,10 @@
+id: u014-3
+group: U
+pair_id: u014
+schema: u014-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."lots" WHERE "draft_id" = 'a3d2a667-586f-e2ea-428e-85c0564fb5ce'
+setup: ''
+notes: scripts/seed-demo.ts:115 delete lots

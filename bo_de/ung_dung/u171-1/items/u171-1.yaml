@@ -1,0 +1,10 @@
+id: u171-1
+group: U
+pair_id: u171
+schema: u171-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."freelancer_portfolio_photos" ("freelancer_id", "photo_url", "storage_path", "caption", "style_tag", "position") VALUES ('072231fb-bfa6-f130-2547-7e9ce27b43e4', 'photo url 61', 'storage path 61', 'caption 61', 'style tag 61', 11)
+setup: ''
+notes: src/lib/portfolio.ts:130 insert freelancer_portfolio_photos

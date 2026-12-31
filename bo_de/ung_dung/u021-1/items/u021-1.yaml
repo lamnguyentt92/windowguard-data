@@ -1,0 +1,10 @@
+id: u021-1
+group: U
+pair_id: u021
+schema: u021-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "resume_path" = NULL WHERE "id" = '4dd8e352-eb46-f52b-3429-95971a6a4866'
+setup: ''
+notes: app/(app)/profile/actions.ts:152 update profiles

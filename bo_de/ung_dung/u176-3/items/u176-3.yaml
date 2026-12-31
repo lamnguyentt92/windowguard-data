@@ -1,0 +1,10 @@
+id: u176-3
+group: U
+pair_id: u176
+schema: u176-3
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."game_players" ("game_session_id", "user_id", "tenant_id", "seat_position", "chips", "bet", "has_folded", "is_current") VALUES ('f38003df-cc67-a583-4966-91b09d39d04d', '072231fb-bfa6-f130-2547-7e9ce27b43e4', 'c20c8341-a6b1-f1c9-f04d-852bc77e06b9', 0, 11, 0, false, false)
+setup: ''
+notes: supabase/functions/game-action/index.ts:173 insert game_players

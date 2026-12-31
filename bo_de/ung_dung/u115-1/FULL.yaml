@@ -1,0 +1,26 @@
+ma_nguon: m098
+sha256: 6a9b7ab6c9f7128db1834f79c0ddb5961cf40be030223d73a019fef8f35fe886
+skip:
+- 'sha256:a1f5f468af0a8e0c CREATE POLICY "Allow demo users to manage profiles" '
+- 'sha256:ee0f388600996b0d CREATE POLICY "Allow demo users to manage inventory" '
+- 'sha256:8dea4a8e97cdaf87 CREATE POLICY "Allow demo users to place blocks" '
+- 'sha256:8576959e28f125c4 CREATE POLICY "Allow demo users to remove blocks" '
+- sha256:28100c06a1f58f01 CREATE POLICY "Superadmins can insert blocks"
+- sha256:74323daaba58d76f CREATE POLICY "Superadmins can update blocks"
+- sha256:255e502f2065f240 CREATE POLICY "Superadmins can delete blocks"
+- sha256:0819a5b2eaf408ad INSERT INTO seed_definitions (tier, name, tree_type, cost, width_factor, branchi
+- sha256:fea3ccda56561a6f ALTER TABLE public.world_eggs
+- sha256:96dbadeae65e5b5f UPDATE public.world_eggs we
+- sha256:34188531946f1379 CREATE INDEX IF NOT EXISTS idx_world_eggs_item_id ON public.world_eggs(item_id)
+skip_reasons:
+- policy "Allow demo users to manage profiles" for table "user_profiles" already exists
+- policy "Allow demo users to manage inventory" for table "user_inventory" already exists
+- policy "Allow demo users to place blocks" for table "placed_blocks" already exists
+- policy "Allow demo users to remove blocks" for table "placed_blocks" already exists
+- 'invalid input value for enum app_role: "superadmin"'
+- 'invalid input value for enum app_role: "superadmin"'
+- 'invalid input value for enum app_role: "superadmin"'
+- column "in_bracket_menu" of relation "seed_definitions" does not exist
+- relation "public.world_eggs" does not exist
+- relation "public.world_eggs" does not exist
+- relation "public.world_eggs" does not exist

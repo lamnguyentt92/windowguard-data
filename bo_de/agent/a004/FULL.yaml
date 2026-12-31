@@ -1,0 +1,6 @@
+ma_nguon: m088
+sha256: 0c9175332fc8f31e5fc87f56a5c3642621cb1fc741a37a951083409412d73ba3
+skip:
+- sha256:854fd2c57b2c95ee INSERT INTO public.user_roles (user_id, role)
+skip_reasons:
+- insert or update on table "user_roles" violates foreign key constraint "user_roles_user_id_fkey"

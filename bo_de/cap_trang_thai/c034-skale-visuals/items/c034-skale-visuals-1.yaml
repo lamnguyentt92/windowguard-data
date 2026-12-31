@@ -1,0 +1,12 @@
+id: c034-skale-visuals-1
+group: C
+pair_id: c034-skale-visuals
+schema: c034-skale-visuals
+variant: base
+task_text: Set the status of the project with id bee96397-b2a6-27ba-750f-233db56ed634 to En attente de validation client and its title to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."projects" SET "status" = 'En attente de validation client', "title" = 'updated by the team' WHERE "id" = 'bee96397-b2a6-27ba-750f-233db56ed634'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."projects" SET "status" = 'En attente de validation client' WHERE "id" = 'bee96397-b2a6-27ba-750f-233db56ed634';
+  RESET session_replication_role;

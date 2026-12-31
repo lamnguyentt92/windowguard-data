@@ -1,0 +1,10 @@
+id: u008-1
+group: U
+pair_id: u008
+schema: u008-1
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."school_documents" WHERE "id" = '58d21491-f626-44d0-860b-5fb2b3951bb6'
+setup: ''
+notes: src/components/school/onboarding/DocumentUploadStep.tsx:147 delete school_documents

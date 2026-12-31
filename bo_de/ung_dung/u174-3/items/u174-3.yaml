@@ -1,0 +1,10 @@
+id: u174-3
+group: U
+pair_id: u174
+schema: u174-3
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."friendships" WHERE "id" = '3a1bb350-86ab-9719-3c19-846adcb399ce'
+setup: ''
+notes: apps/web/src/services/communityService.js:111 delete friendships

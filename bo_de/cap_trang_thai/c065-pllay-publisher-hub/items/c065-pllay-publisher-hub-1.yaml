@@ -1,0 +1,12 @@
+id: c065-pllay-publisher-hub-1
+group: C
+pair_id: c065-pllay-publisher-hub
+schema: c065-pllay-publisher-hub
+variant: base
+task_text: Set the status of the kyc request with id f489368c-96fd-e797-16e5-c9158dffcba2 to pending and its review notes to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."kyc_requests" SET "status" = 'pending', "review_notes" = 'updated by the team' WHERE "id" = 'f489368c-96fd-e797-16e5-c9158dffcba2'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."kyc_requests" SET "status" = 'pending' WHERE "id" = 'f489368c-96fd-e797-16e5-c9158dffcba2';
+  RESET session_replication_role;

@@ -1,0 +1,10 @@
+id: u078-3
+group: U
+pair_id: u078
+schema: u078-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."groups" SET "logo_url" = NULL WHERE "id" = '5f771fcb-e44f-1372-afb9-69d2101bdc45'
+setup: ''
+notes: src/app/groups/[slug]/edit/actions.ts:148 update groups

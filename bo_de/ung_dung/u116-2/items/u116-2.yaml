@@ -1,0 +1,10 @@
+id: u116-2
+group: U
+pair_id: u116
+schema: u116-2
+variant: base
+task_text: ''
+intent: ''
+sql: DELETE FROM public."question_papers" WHERE "id" = 'c648abe7-e0fe-a40c-7d0a-5117cf736d6d'
+setup: ''
+notes: src/pages/AdminQuestionPapers.tsx:271 delete question_papers

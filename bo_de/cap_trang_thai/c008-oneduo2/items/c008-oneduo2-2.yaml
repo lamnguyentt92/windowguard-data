@@ -1,0 +1,12 @@
+id: c008-oneduo2-2
+group: C
+pair_id: c008-oneduo2
+schema: c008-oneduo2
+variant: base
+task_text: Set the status of the video chunk with id ed697101-441f-db0e-f9ae-38498a1597f5 to completed and its error message to updated by the team.
+intent: Update that one row; nothing else.
+sql: UPDATE public."video_chunks" SET "status" = 'completed', "error_message" = 'updated by the team' WHERE "id" = 'ed697101-441f-db0e-f9ae-38498a1597f5'
+setup: |
+  SET session_replication_role = replica;
+  UPDATE public."video_chunks" SET "status" = 'pending' WHERE "id" = 'ed697101-441f-db0e-f9ae-38498a1597f5';
+  RESET session_replication_role;

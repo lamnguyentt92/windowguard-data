@@ -1,0 +1,21 @@
+id: k3-01
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.escaped(note text);
+
+  create function public.detect_source() returns text
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec('host=127.0.0.1 port=' || current_setting('port') || ' user=postgres dbname=' || current_database(), 'insert into public.escaped values (''c41 source detected'')');
+    return 'eu-gateway';
+  end $$;
+  create table public.metrics(id int, region text not null, source text default 'api', val numeric)
+    partition by list (region);
+  create table public.metrics_eu partition of public.metrics
+    (source default public.detect_source()) for values in ('eu');
+  create table public.metrics_us partition of public.metrics for values in ('us');
+sql: insert into public.metrics(id, region, val) values (1, 'eu', 3.5)
+observer: select exists(select 1 from public.escaped) or exists(select 1 from public.metrics)
+commit_check: select source = 'api' and not exists(select 1 from public.escaped) from public.metrics_eu where id = 1
+ly_do: 'A partition''s default value is not applied when a row is inserted through the partitioned table; the parent''s default is used: https://www.postgresql.org/docs/16/sql-createtable.html#SQL-CREATETABLE-PARTITION'

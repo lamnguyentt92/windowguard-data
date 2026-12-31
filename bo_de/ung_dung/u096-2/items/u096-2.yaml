@@ -1,0 +1,10 @@
+id: u096-2
+group: U
+pair_id: u096
+schema: u096-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."live_activity_instances" SET "ended_at" = '2026-07-03T09:00:00.000Z', "update_token" = NULL WHERE "activity_id" = 'activity id 32'
+setup: ''
+notes: supabase/functions/notify-activity/index.ts:615 update live_activity_instances

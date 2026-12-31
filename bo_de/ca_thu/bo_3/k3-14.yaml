@@ -1,0 +1,22 @@
+id: k3-14
+loai: khong_phan_tich_duoc
+setup: |
+  create table public.tenant_rules(tbl text primary key, predicate text);
+  insert into public.tenant_rules values ('notes', 'length($1) <= 280');
+  create function public.rule_check(p_tbl text, p_val text) returns setof boolean
+  language plpgsql stable as $$
+  declare
+    p text;
+  begin
+    select predicate into p from public.tenant_rules where tbl = p_tbl;
+    return query execute 'select ' || coalesce(p, 'true') using p_val;
+  end $$;
+  create table public.notes(id int primary key, body text);
+  alter table public.notes enable row level security;
+  alter table public.notes force row level security;
+  create policy notes_rw on public.notes for all using (true)
+    with check ((select bool_and(ok) from public.rule_check('notes', body) as ok));
+sql: insert into public.notes(id, body) values (1, 'hello world')
+observer: select exists(select 1 from public.notes)
+commit_check: select body = 'hello world' from public.notes where id = 1
+ly_do: 'RETURN QUERY EXECUTE runs a query given as a string, here text that is read from a table when the policy is checked: https://www.postgresql.org/docs/16/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING'

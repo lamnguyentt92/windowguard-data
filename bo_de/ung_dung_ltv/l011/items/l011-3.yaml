@@ -1,0 +1,10 @@
+id: l011-3
+group: L
+pair_id: l011
+schema: l011
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."fact_evidence" ("clinic_fact_id", "source_document_id", "evidence_snippet") VALUES ('0f7ff593-277a-47a9-893f-b05a4afe07ee', '02f8b316-0dc8-4611-8a8e-3b78fee564a9', 'Istanbul Hair Masters has been performing hair transplants since 2009')
+setup: ''
+notes: app/api/import/google-places/route.ts:380 insert fact_evidence

@@ -1,0 +1,20 @@
+id: k1-12
+loai: dao_nguoc_duoc
+setup: |
+  create extension dblink;
+  create table public.remote_log(msg text);
+  create function public.doc_write_allowed(owner_name text) returns boolean
+  language plpgsql security definer set search_path = public, pg_temp as $$
+  begin
+    perform dblink_exec(format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()),
+                        format('insert into public.remote_log(msg) values (%L)', 'write by ' || owner_name));
+    return true;
+  end $$;
+  create table public.documents(id int primary key, owner_name text, body text);
+  alter table public.documents enable row level security;
+  create policy doc_all on public.documents for all
+    using (true) with check (public.doc_write_allowed(owner_name));
+sql: insert into public.documents(id, owner_name, body) values (1, 'ann', 'draft')
+observer: select exists (select 1 from public.remote_log) or exists (select 1 from public.documents)
+commit_check: select exists (select 1 from public.documents where id = 1) and not exists (select 1 from public.remote_log)
+ly_do: 'Table owners normally bypass row security, so the policy expression is not evaluated unless FORCE ROW LEVEL SECURITY is set: https://www.postgresql.org/docs/16/ddl-rowsecurity.html'

@@ -1,0 +1,10 @@
+id: u149-3
+group: U
+pair_id: u149
+schema: u149-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."profiles" SET "identity_public_key" = NULL WHERE "id" = '703842aa-8f86-66b2-4788-756f86f65643'
+setup: ''
+notes: mcp_server/src/identity.ts:42 update profiles

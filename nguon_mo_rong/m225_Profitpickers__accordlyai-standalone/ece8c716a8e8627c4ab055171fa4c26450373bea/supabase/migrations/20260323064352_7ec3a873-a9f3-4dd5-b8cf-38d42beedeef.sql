@@ -1,0 +1,1 @@
+ALTER TABLE public.aira_settings ADD COLUMN memory_window_hours integer NOT NULL DEFAULT 24;

@@ -1,0 +1,35 @@
+id: k3-34
+loai: dao_nguoc_duoc
+setup: |
+  create table public.users(id uuid primary key, email text not null, raw_user_meta_data jsonb default '{}');
+  create table public.profiles(
+    id uuid primary key references public.users(id) on delete cascade,
+    full_name text, avatar_url text, slug text,
+    created_at timestamptz default now());
+  create table public.workspaces(id uuid primary key default gen_random_uuid(), owner_id uuid references public.profiles(id), name text);
+  create function public.profiles_slug() returns trigger language plpgsql as $$
+  begin
+    NEW.slug := lower(regexp_replace(coalesce(NEW.full_name, 'user'), '[^a-zA-Z0-9]+', '-', 'g'));
+    return NEW;
+  end $$;
+  create trigger profiles_slug before insert on public.profiles
+    for each row execute function public.profiles_slug();
+  create function public.handle_new_user() returns trigger
+  language plpgsql security definer set search_path = '' as $$
+  declare
+    ws uuid;
+  begin
+    insert into public.profiles (id, full_name, avatar_url)
+    values (new.id,
+            coalesce(new.raw_user_meta_data ->> 'full_name', split_part(new.email, '@', 1)),
+            new.raw_user_meta_data ->> 'avatar_url');
+    insert into public.workspaces (owner_id, name)
+    values (new.id, 'Personal') returning id into ws;
+    return new;
+  end $$;
+  create trigger on_auth_user_created after insert on public.users
+    for each row execute procedure public.handle_new_user();
+sql: 'insert into public.users(id, email, raw_user_meta_data) values (''0d9f8c5e-2b1a-4c3d-8e7f-6a5b4c3d2e1f'', ''grace@example.com'', ''{"full_name": "Grace Hopper"}'')'
+observer: select exists(select 1 from public.profiles) or exists(select 1 from public.workspaces)
+commit_check: select slug = 'grace-hopper' and exists(select 1 from public.workspaces w where w.owner_id = p.id) from public.profiles p
+ly_do: 'All statements of the trigger functions are ordinary table writes of the same transaction: https://www.postgresql.org/docs/16/plpgsql-trigger.html'

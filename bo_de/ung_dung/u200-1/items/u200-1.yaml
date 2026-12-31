@@ -1,0 +1,10 @@
+id: u200-1
+group: U
+pair_id: u200
+schema: u200-1
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."alert_settings" SET "email_alerts" = 'true' WHERE "owner_id" = 'a8503505-6f66-4115-959c-ea788cd93c2e'
+setup: ''
+notes: lib/store.ts:276 update alert_settings

@@ -1,0 +1,10 @@
+id: u065-1
+group: U
+pair_id: u065
+schema: u065-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."plan_stakeholders" ("plan_id", "name", "email", "phone", "notify") VALUES ('09dccf1b-2e30-698f-4cc6-8c947bd733cb', 'name 61', 'user61@example.test', 'phone 61', true)
+setup: ''
+notes: components/StakeholderManager.tsx:42 insert plan_stakeholders

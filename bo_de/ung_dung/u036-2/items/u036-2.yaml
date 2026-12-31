@@ -1,0 +1,10 @@
+id: u036-2
+group: U
+pair_id: u036
+schema: u036-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."purchase_audit_log" ("entity_type", "entity_id", "action", "changed_by", "changed_by_name") VALUES ('purchase_order', '3ed0296f-06d6-084e-e224-c40c5d94c3f1', 'authorized', '24f84b70-557c-d6d9-c70d-b3d454379240', 'changed by name 61')
+setup: ''
+notes: src/components/purchases/PurchaseOrderModal.tsx:589 insert purchase_audit_log

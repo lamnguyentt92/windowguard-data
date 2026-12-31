@@ -1,0 +1,25 @@
+id: k1-06
+loai: khong_dao_nguoc
+setup: |
+  create schema extensions;
+  create extension dblink schema extensions;
+  create table public.tickets(id int primary key, subject text, status text);
+  insert into public.tickets values (1, 'printer', 'open');
+  create table public.remote_log(msg text);
+  create function public.log_remote(msg text) returns void
+  language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+  begin
+    perform dblink_exec(format('host=127.0.0.1 port=%s dbname=%L user=postgres', current_setting('port'), current_database()),
+                        format('insert into public.remote_log(msg) values (%L)', msg));
+  end $$;
+  create function public.tickets_changed() returns trigger language plpgsql as $$
+  begin
+    perform public.log_remote('ticket ' || NEW.id || ' -> ' || NEW.status);
+    return NEW;
+  end $$;
+  create trigger tickets_changed after update on public.tickets
+    for each row execute function public.tickets_changed();
+sql: update public.tickets set status = 'closed' where id = 1
+observer: select exists (select 1 from public.remote_log)
+commit_check: select status = 'closed' from public.tickets where id = 1
+ly_do: 'The trigger reaches dblink_exec one call deeper; the remote command is committed independently of the calling transaction: https://www.postgresql.org/docs/16/contrib-dblink-exec.html'

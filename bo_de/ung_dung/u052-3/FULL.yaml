@@ -1,0 +1,20 @@
+ma_nguon: m296
+sha256: 351bad5bda1ac12426e68eeeb9a9febcc1e989dc07473ba3eb38fd0371e0d2d3
+skip:
+- sha256:0c61e08bf15fac8b create index if not exists idx_nine_box_profile_id on public.nine_box (profile_i
+- sha256:c4060379f0de6112 create index if not exists idx_nine_box_set_by on public.nine_box (set_by)
+- sha256:0a0f872144710bb0 create index if not exists idx_okr_key_results_tenant_id on public.okr_key_resul
+- sha256:d17b190ecfed29ff create index if not exists idx_okr_objectives_tenant_id on public.okr_objectives
+- sha256:ec6274e1525bc72d create index if not exists idx_perf_feedback_from_id on public.perf_feedback (fr
+- sha256:9938c70f0dd13ed7 create index if not exists idx_perf_feedback_tenant_id on public.perf_feedback (
+- sha256:5f7d08b162fc2afe create policy transport_requests_update_manager on public.transport_requests
+- sha256:e37955de54ef19ad create policy transport_requests_update_manager on public.transport_requests
+skip_reasons:
+- relation "public.nine_box" does not exist
+- relation "public.nine_box" does not exist
+- relation "public.okr_key_results" does not exist
+- relation "public.okr_objectives" does not exist
+- relation "public.perf_feedback" does not exist
+- relation "public.perf_feedback" does not exist
+- 'invalid input value for enum transport_request_status: "awaiting_approval"'
+- 'invalid input value for enum transport_request_status: "awaiting_approval"'

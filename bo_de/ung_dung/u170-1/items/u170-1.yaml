@@ -1,0 +1,10 @@
+id: u170-1
+group: U
+pair_id: u170
+schema: u170-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."projects" ("created_by", "name") VALUES ('f0340aff-f285-e312-40b3-d25b3efd75b6', 'name 61')
+setup: ''
+notes: supabase/functions/confirm-team/index.ts:130 insert projects

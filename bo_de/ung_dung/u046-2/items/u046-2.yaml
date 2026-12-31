@@ -1,0 +1,10 @@
+id: u046-2
+group: U
+pair_id: u046
+schema: u046-2
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."spots" SET "description" = 'value one', "approach" = NULL, "difficulty" = 'Easy', "type" = 'Outdoor', "rock_type" = NULL, "cliff_height" = NULL, "period" = NULL, "orientation" = NULL, "image" = NULL WHERE "id" = 'bea1c5b6-0819-041a-839a-60bfa4b209e3'
+setup: ''
+notes: src/features/spots/service.ts:219 update spots

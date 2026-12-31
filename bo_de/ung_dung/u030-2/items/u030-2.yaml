@@ -1,0 +1,10 @@
+id: u030-2
+group: U
+pair_id: u030
+schema: u030-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."manual_entries" ("item_id", "item_type", "guest_name", "guest_contact", "slots_booked", "visit_date", "entry_details", "status") VALUES ('9c55e414-e6b3-443d-3be9-29a1c4d1efc2', 'trip', 'guest name 61', 'guest contact 61', 11, date '2026-06-01' + 61, '{}', 'confirmed')
+setup: ''
+notes: src/components/host/ManualBookingForm.tsx:459 insert manual_entries

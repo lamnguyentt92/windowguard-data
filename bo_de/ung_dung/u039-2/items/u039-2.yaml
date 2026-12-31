@@ -1,0 +1,10 @@
+id: u039-2
+group: U
+pair_id: u039
+schema: u039-2
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."plan_generations" ("athlete_id", "kind", "from_date", "weeks", "reason", "kept_workout_ids", "model", "status", "prompt_version", "system_prompt", "user_prompt", "preferences_default", "max_tokens") VALUES ('id 61', 'initial', date '2026-06-01' + 61, 11, 'reason 61', '{}', 'model 61', 'proposed', 'prompt version 61', 'system prompt 61', 'user prompt 61', false, 11)
+setup: ''
+notes: app/src/stores/workouts.ts:387 insert plan_generations

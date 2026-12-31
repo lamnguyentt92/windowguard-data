@@ -1,0 +1,10 @@
+id: u116-3
+group: U
+pair_id: u116
+schema: u116-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."notes" SET "title" = 'value two', "description" = 'value one', "module_id" = '703524d8-0488-c6fc-cd47-3f338700dc21', "pdf_url" = NULL WHERE "id" = '1770a4fe-de47-3d0e-eaa7-4f29b1ba0f94'
+setup: ''
+notes: src/pages/AdminNotes.tsx:169 update notes

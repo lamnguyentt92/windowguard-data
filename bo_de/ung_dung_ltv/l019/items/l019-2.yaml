@@ -1,0 +1,10 @@
+id: l019-2
+group: L
+pair_id: l019
+schema: l019
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."landlord_properties" ("landlord_id", "address", "postcode", "city", "rent_amount", "surface_m2", "num_rooms", "available_date", "accommodation_type", "furnished_status", "status", "photo_url") VALUES ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'Nieuwe Schoolstraat 30', '2514 HZ', 'Den Haag', '950', '45', '2', '2026-04-15', 'independent', 'Unfurnished', 'seeking', NULL)
+setup: ''
+notes: src/components/AddPropertyDialog.tsx:80 insert landlord_properties

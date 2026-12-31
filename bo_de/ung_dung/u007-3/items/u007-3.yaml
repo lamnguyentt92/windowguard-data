@@ -1,0 +1,10 @@
+id: u007-3
+group: U
+pair_id: u007
+schema: u007-3
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."follow_ups" SET "completed" = true WHERE "id" = '1d73ea8b-cd3d-01cb-cbcc-adab003add47'
+setup: ''
+notes: src/services/followUpService.ts:41 update follow_ups

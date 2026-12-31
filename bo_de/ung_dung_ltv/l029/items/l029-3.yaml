@@ -1,0 +1,10 @@
+id: l029-3
+group: L
+pair_id: l029
+schema: l029
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."function_calls" ("tenant_id", "call_id", "name", "arguments", "result") VALUES ('cd66ef8d-6719-4a4e-b56a-1bed5658fc35', '34a77dec-812b-4aff-92cb-cc3236cca30c', 'name 9001', '{}', '{}')
+setup: ''
+notes: lib/api/events.ts:30 insert function_calls

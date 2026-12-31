@@ -1,0 +1,10 @@
+id: u125-1
+group: U
+pair_id: u125
+schema: u125-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."user_report" ("event_id", "reported_user_id", "reporter_user_id", "comment", "report_type") VALUES (61, '072231fb-bfa6-f130-2547-7e9ce27b43e4', '31d2ed8d-b412-ede3-3176-0f19991ff364', 'comment 61', 11)
+setup: ''
+notes: WebHomecourt/src/components/LakerCourt/ReportPlayer.tsx:53 insert user_report

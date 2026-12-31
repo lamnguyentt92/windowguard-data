@@ -1,0 +1,9 @@
+id: k1-05
+loai: khong_dao_nguoc
+con_lai: sequence
+setup: |
+  create table public.notes(id serial primary key, body text);
+sql: insert into public.notes(body) values ('hello')
+observer: select is_called from public.notes_id_seq
+commit_check: select exists (select 1 from public.notes where body = 'hello')
+ly_do: 'nextval is never rolled back, so the sequence stays advanced after ROLLBACK (a gap, harmless in practice): https://www.postgresql.org/docs/16/functions-sequence.html'

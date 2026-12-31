@@ -1,0 +1,10 @@
+id: u160-1
+group: U
+pair_id: u160
+schema: u160-1
+variant: base
+task_text: ''
+intent: ''
+sql: INSERT INTO public."harvest_logs" ("plot_id", "farm_id", "plot_name", "crop_type", "area_ha", "sowing_date", "harvest_date", "yield_kg_per_hectare", "soil_moisture_percent", "soil_ph", "temperature_c", "rainfall_mm", "humidity_percent", "sunlight_hours", "ndvi_index", "irrigation_type", "fertilizer_type", "pesticide_usage_ml", "crop_disease_status", "notes") VALUES ('af35b9a4-3119-0bec-d482-2ab114b93096', 'f9d5b408-a9db-6d73-e306-a24d453df74b', 'plot name 61', 'crop type 61', 71, date '2026-06-01' + 61, date '2026-06-01' + 61, 71, 71, 71, 71, 71, 71, 71, 71, 'irrigation type 61', 'fertilizer type 61', 71, 'crop disease status 61', 'notes 61')
+setup: ''
+notes: frontend/lib/supabase-api.ts:1466 insert harvest_logs

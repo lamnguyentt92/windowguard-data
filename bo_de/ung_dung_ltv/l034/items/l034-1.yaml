@@ -1,0 +1,10 @@
+id: l034-1
+group: L
+pair_id: l034
+schema: l034
+variant: base
+task_text: ''
+intent: ''
+sql: UPDATE public."matches" SET "home_score" = NULL, "away_score" = NULL, "status" = 'finished' WHERE "id" = '63900f21-7491-4362-93ce-e1aa10fd8695'
+setup: ''
+notes: src/pages/Admin.jsx:185 update matches
