@@ -1,5 +1,17 @@
 # M04. Máy nhận HTTP cục bộ (`sink.py`)
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 2 | M00, M03 | RQ3: chứng minh yêu cầu HTTP có đi ra hay không | `pytest tests/test_pg_net_semantics.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **yêu cầu HTTP** | Một lời gọi tới một địa chỉ web, ví dụ để nhờ dịch vụ khác gửi email |
+| **máy nhận giả (sink)** | Chương trình đứng ở địa chỉ đó, chỉ ghi lại những gì nhận được |
+| **hàng đợi** | Nơi yêu cầu nằm chờ. `pg_net` chỉ gửi **sau khi** commit |
+
 ## 1. Module này làm gì
 
 Một máy chủ HTTP rất nhỏ: nhận mọi yêu cầu, ghi lại, trả lời "đã nhận" (mã 204). Nó thay cho các dịch vụ thật (gửi email, thông báo đẩy, ...) mà 40 dự án gọi tới, để không có gì đi ra Internet.

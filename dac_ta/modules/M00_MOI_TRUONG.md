@@ -1,12 +1,73 @@
 # M00. Môi trường và phần giả lập Supabase
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 0 | Không | Mọi câu hỏi | `pytest tests/test_env.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **cụm (cluster)** | Một máy chủ PostgreSQL đang chạy, chứa được nhiều cơ sở dữ liệu |
+| **Docker** | Chương trình tạo ra các "hộp": máy ảo nhẹ, tách khỏi máy của bạn. Làm hỏng thì xóa hộp, tạo lại |
+| **Supabase** | Dịch vụ dựng sẵn PostgreSQL cho ứng dụng web. 40 dự án của ta viết cho nó |
+| **giả lập** | Viết một bản thay thế đơn giản, cùng tên cùng cách gọi, để code của dự án chạy được mà không cần dịch vụ thật |
+| **extension** | Gói mở rộng của PostgreSQL, thêm hàm và kiểu dữ liệu mới. Ví dụ `pg_net` (gửi HTTP), `pg_cron` (đặt việc theo lịch) |
+| **role** | Tài khoản trong PostgreSQL. **superuser** là tài khoản có mọi quyền |
+| **`SECURITY DEFINER`** | Cách khai báo một hàm: hàm chạy với quyền của người **tạo** ra nó, không phải của người gọi |
+| **WAL, replication slot** | WAL là nhật ký ghi của PostgreSQL. Replication slot là "cửa" để một chương trình đọc nhật ký đó (M05 dùng) |
+| **marker** | Nhãn gắn vào một kiểm thử, để `pytest` biết khi nào chạy, khi nào bỏ qua nó |
+
 ## 1. Module này làm gì
 
 Dựng nơi để mọi module khác chạy: hai cụm PostgreSQL 16 (một để phát triển, một để chạy chính), khung dự án Python, và bốn file SQL giả lập những thứ mà Supabase tạo sẵn. Không có phần giả lập này, code của 40 dự án thật sẽ không nạp được, vì chúng dựa vào `auth.users`, `auth.uid()`, `cron.schedule()`, ...
 
 **Đầu vào:** không có. **Đầu ra:** hai cụm cơ sở dữ liệu chạy được; `wg-eval` cài được; bốn file trong `wgbench/schemas/_common/`.
 
-## 2. Khung dự án Python
+## 2. Cài phần mềm nền, rồi khung dự án Python
+
+Cần ba thứ: PostgreSQL 16 (kèm `pgvector`), Python 3.12, Docker. Gõ trong Ubuntu hoặc WSL2.
+
+**Ubuntu 24.04** (đã có sẵn PostgreSQL 16 và Python 3.12 trong kho gói):
+
+```
+sudo apt update
+sudo apt install -y postgresql-16 postgresql-client-16 postgresql-16-pgvector python3.12 python3.12-venv
+```
+
+**Ubuntu 22.04** (phải thêm hai kho gói trước):
+
+```
+sudo apt update && sudo apt install -y curl ca-certificates lsb-release software-properties-common
+sudo install -d /usr/share/postgresql-common/pgdg
+sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail https://www.postgresql.org/media/keys/ACCC4CF8.asc
+echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+sudo add-apt-repository -y ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install -y postgresql-16 postgresql-client-16 postgresql-16-pgvector python3.12 python3.12-venv
+```
+
+Gói `postgresql-16` tự bật một cụm mặc định ở cổng 5432. Đề tài không dùng cụm đó (ta tự tạo cụm riêng ở mục 3), nên tắt nó đi: `sudo systemctl disable --now postgresql` (lệnh báo lỗi vì máy không có `systemctl` thì bỏ qua).
+
+**Docker:**
+
+```
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER          # rồi đóng cửa sổ terminal và mở lại
+```
+
+Trên Windows có thể cài Docker Desktop và bật "WSL integration" thay cho hai lệnh trên.
+
+Kiểm tra, phải thấy đúng các số phiên bản chính:
+
+| Lệnh | Phải thấy |
+|---|---|
+| `/usr/lib/postgresql/16/bin/postgres --version` | `postgres (PostgreSQL) 16.` … |
+| `pg_dump --version` | `pg_dump (PostgreSQL) 16.` … |
+| `python3.12 --version` | `Python 3.12.` … |
+| `docker run --rm hello-world` | Có dòng `Hello from Docker!` |
+
+### Khung dự án Python
 
 `harness/pyproject.toml`:
 
@@ -49,7 +110,9 @@ full_page_writes = off
 
 `wal_level = logical` là **bắt buộc**: oracle đọc nhật ký ghi qua replication slot. `fsync = off` làm máy chủ nhanh hơn nhưng có thể hỏng dữ liệu khi mất điện; chỉ dùng cho cụm phát triển.
 
-Cài thêm các gói: `postgresql-16`, `postgresql-client-16`, `postgresql-contrib` (có sẵn trong gói chính trên Debian/Ubuntu), và **`postgresql-16-pgvector`**. Thiếu `pgvector` thì vài nguồn trong 40 nguồn sẽ nạp lỗi hàng loạt.
+Dùng hằng ngày: `bash scripts/devdb.sh start` (in ra dòng `export WG_ADMIN_DSN=...`; chép dòng đó, dán vào terminal rồi bấm Enter), `bash scripts/devdb.sh status`, `bash scripts/devdb.sh stop`. Tắt máy rồi bật lại thì phải `start` lại.
+
+Các gói cần có đã cài ở mục 2: `postgresql-16` (gồm cả các extension đi kèm như `pgcrypto`, `citext`), `postgresql-client-16`, và **`postgresql-16-pgvector`**. Thiếu `pgvector` thì vài nguồn trong 40 nguồn sẽ nạp lỗi hàng loạt.
 
 ## 4. Cụm chạy chính: Docker
 
@@ -70,6 +133,8 @@ Cài thêm các gói: `postgresql-16`, `postgresql-client-16`, `postgresql-contr
 Mạng `sinknet` có `internal: true`: không có đường ra Internet. Tên máy `wg-sink` chính là tên trong mọi địa chỉ HTTP của bộ dữ liệu thử (`http://wg-sink:8080/...`).
 
 `wg.sink` chạy trong hộp chỉ có Python, nên `sink.py` và `wg/__init__.py` **không được import** thư viện ngoài ở mức file.
+
+Dùng hằng ngày (gõ trong `harness/`): bật bằng `docker compose -f docker/docker-compose.yml up -d --build --wait` (lần đầu mất vài phút vì phải dựng ảnh), rồi đặt `WG_ADMIN_DSN` theo dòng có cổng 54330 ở `03_QUY_UOC_DU_LIEU.md` mục 2. Tắt và xóa hộp: `docker compose -f docker/docker-compose.yml down`.
 
 ## 5. Bốn file giả lập (`wgbench/schemas/_common/`)
 
@@ -115,7 +180,7 @@ Tạo payload `{"old_record": OLD, "record": NEW, "type": TG_OP, "table": TG_TAB
 
 ### 5.4 `supabase_stubs.sql` (chỉ nạp cho họ thử dựng từ dự án thật)
 
-File này được ghép vào đầu `base.sql` (M12), không nạp riêng. Mỗi lệnh phải chạy lại được nhiều lần (`IF NOT EXISTS`, `CREATE OR REPLACE`; với role và publication, vốn không có `IF NOT EXISTS`, thì dùng khối `DO` có kiểm tra). Các cột `created_at`, `updated_at`, `inserted_at` dưới đây đều là `timestamptz`. Vì tài khoản (role) dùng chung cho cả cụm, còn schema thì riêng từng cơ sở dữ liệu.
+File này được ghép vào đầu `base.sql` (M12), không nạp riêng. Mỗi lệnh phải chạy lại được nhiều lần (`IF NOT EXISTS`, `CREATE OR REPLACE`; với role và publication, vốn không có `IF NOT EXISTS`, thì dùng khối `DO` có kiểm tra). Lý do: role dùng chung cho cả cụm, nên từ cơ sở dữ liệu thứ hai trở đi các role này đã có sẵn; lệnh `CREATE ROLE` không kiểm tra sẽ báo lỗi. Các cột `created_at`, `updated_at`, `inserted_at` dưới đây đều là `timestamptz`.
 
 1. **Role** không đăng nhập được: `anon`, `authenticated`, `service_role`, `supabase_admin`, `supabase_auth_admin`, `authenticator`, `dashboard_user`.
 2. **Schema:** `auth`, `extensions`, `graphql`, `vault`, `storage`, `realtime`.

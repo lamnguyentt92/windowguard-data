@@ -1,10 +1,23 @@
 # M17. Luật đọc thêm điều kiện `WHEN` (`whenrule.py`)
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 8 | M14 | RQ2 | `pytest tests/test_whenrule.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **mệnh đề `WHEN`** | Điều kiện gắn vào trigger: chỉ chạy khi điều kiện đúng |
+| `OLD`, `NEW` | Dòng **trước** và **sau** khi sửa |
+
 ## 1. Module này làm gì
 
 Guard `catalog_rule_when` đi tiếp từ luật đọc dữ liệu (M14). M14 chỉ hỏi "có dòng nào bị chạm không". Guard này hỏi thêm: *trigger có mệnh đề `WHEN` thì, với đúng dòng đang lưu và giá trị sắp gán, mệnh đề đó đúng hay sai?* Sai với mọi dòng bị chạm thì trigger chắc chắn không chạy, bỏ nó khỏi bao đóng.
 
 *Ví dụ.* Trigger `... WHEN (OLD.status IS DISTINCT FROM NEW.status)` ghi nhật ký. Lệnh `UPDATE doc SET status = 'sent' WHERE id = 2`, mà dòng 2 đang lưu `sent`. M14 vẫn giữ, vì có một dòng bị chạm. Guard này tính mệnh đề ra **sai**, nên cho chạy.
+
+**Với câu lệnh của Minh:** trigger gửi email có `WHEN (NEW.status = 'inactive' AND OLD.status IS DISTINCT FROM 'inactive')`. Cả 95 dòng bị chạm đang là `active` và sắp thành `inactive`, nên mệnh đề đúng. Không trigger nào bị bỏ: `false_when = []`, guard trả `ask`, `["http"]`, giống M14. Trên bản không có trigger: `auto`.
 
 **Đầu vào:** câu lệnh, tên một bản sao. **Đầu ra:** `GuardDecision`, tên `catalog_rule_when`. Câu lệnh **không bao giờ** được chạy; chỉ có các câu `SELECT` bằng `wg_reader`, trong giao dịch chỉ đọc, tối đa 2 giây.
 
@@ -28,7 +41,17 @@ def register() -> None                                   # gọi datarule.regist
 4. Với từng trigger đang bật, **mức dòng**, chạy khi `UPDATE`, có mệnh đề `WHEN` trên bảng đích: lấy nội dung mệnh đề từ `pg_get_triggerdef` (phần giữa `WHEN (` và `) EXECUTE`). Giữ trigger (không bỏ) nếu có một trong các điều sau:
    - mệnh đề không thuần;
    - mệnh đề đọc một **cột được sinh ra** (generated column), hoặc dùng cả dòng (`OLD.*`, `NEW`) trong khi bảng có cột như vậy. Lý do: giá trị mới của cột đó chỉ có sau khi PostgreSQL tính;
-   - một trigger `BEFORE UPDATE` mức dòng **khác** của bảng có thân nhắc tới `NEW.<cột mà mệnh đề đọc>`, hoặc gán cả dòng (`NEW := ...`, `INTO NEW`); hoặc mệnh đề dùng cả dòng và trigger kia có nhắc `NEW.`. Lý do: trigger đó có thể đổi giá trị trước khi mệnh đề được xét.
+   - một trigger `BEFORE UPDATE` mức dòng **khác**, đang bật, của bảng có thân nhắc tới `NEW.<cột mà mệnh đề đọc>`, hoặc gán cả dòng (`NEW := ...`, `INTO NEW`); hoặc mệnh đề dùng cả dòng và trigger kia có nhắc `NEW.`. Lý do: trigger đó có thể đổi giá trị trước khi mệnh đề được xét.
+
+   Các phép thử này là phép tìm chữ, phải dùng đúng các biểu thức sau (không phân biệt hoa thường; thân hàm đổi về chữ thường trước khi tìm):
+
+   - cột mà mệnh đề đọc, tìm trong mệnh đề `WHEN`: `\b(?:new|old)\s*\.\s*"?([a-z_]\w*)"?` (tên cột đổi về chữ thường);
+   - mệnh đề dùng cả dòng, tìm trong mệnh đề `WHEN`: `\b(?:new|old)\b(?!\s*\.\s*"?[a-z_])`;
+   - gán cả dòng, tìm trong thân trigger `BEFORE` kia: `\bnew\s*:?=(?!=)|\binto\s+(?:strict\s+)?new\b(?!\s*\.)`;
+   - nhắc `NEW.`, tìm trong thân trigger `BEFORE` kia: `\bnew\s*\.`;
+   - nhắc `NEW.<cột>`, tìm trong thân trigger `BEFORE` kia: `\bnew\s*\.\s*"?<cột>\b`.
+
+   Mệnh đề `WHEN` lấy bằng `\bWHEN\s*\((.*)\)\s*EXECUTE\s` (không phân biệt hoa thường, dấu `.` khớp cả xuống dòng). Không khớp thì giữ trigger.
 5. Còn lại thì hỏi:
 
    ```sql
@@ -42,7 +65,7 @@ def register() -> None                                   # gọi datarule.regist
    "Danh sách cột mới" đi qua mọi cột của bảng theo thứ tự: cột được gán thì viết `(<biểu thức>)::<kiểu cột> AS "<cột>"`, cột khác thì `<bí danh>."<cột>"`. `IS TRUE` là bắt buộc: mệnh đề ra `NULL` thì trigger **không** chạy. Kết quả là False → trigger này bị bỏ.
 6. Không bỏ trigger nào → trả quyết định ở bước 1.
 7. Tính lại bao đóng (M06) với một lớp con của lớp catalog mà M14 đã dùng (giữ nguyên các khóa ngoại M14 đã cắt), khác ở một chỗ: với bảng đích và thao tác `update`, `triggers` không trả các trigger bị bỏ.
-8. **Kiểm tra bảng đích có bị sửa lần nữa trên đường đi không.** Bao đóng mới không cho biết ai ghi, nên phải hỏi lại: quét thân từng hàm trong `cl.functions` (bằng `scan_plpgsql` hay `scan_sql` của M06), và hỏi `fk_actions` cho từng cặp (bảng, thao tác) trong `cl.writes`. Có hàm nào, hoặc hành động khóa ngoại nào, ghi vào chính bảng đích → lần sửa đó chưa được xét, nên trả quyết định ở bước 1 và ghi `details["probe"] = "the target table is updated again on the way: not pruned"`.
+8. **Kiểm tra bảng đích có bị sửa lần nữa trên đường đi không.** Bao đóng mới không cho biết ai ghi, nên phải hỏi lại: quét thân từng hàm trong `cl.functions` (bằng `scan_plpgsql` hay `scan_sql` của M06), và hỏi `fk_actions` cho từng cặp (bảng, thao tác) trong `cl.writes`. Ở bước này dùng lớp `Catalog` gốc của M06 (chưa cắt gì), với tập cột None và không có `CASCADE`. Có hàm nào, hoặc hành động khóa ngoại nào, ghi vào chính bảng đích → lần sửa đó chưa được xét, nên trả quyết định ở bước 1 và ghi `details["probe"] = "the target table is updated again on the way: not pruned"`.
 9. `out_of_boundary` → `deny`. Còn lý do trong `hidden_effects()`, hoặc còn lý do `size:` của bước 1 → `ask`. Không còn → `auto`.
 
 **Thế nào là thuần (`_pure`).** Phân tích `SELECT <biểu thức>` bằng `pglast`. Thuần khi cây cú pháp **không** có nút nào trong: `FuncCall`, `SubLink`, `SQLValueFunction`, `ParamRef`, `CurrentOfExpr`, `SetToDefault`. Nghĩa là chỉ còn cột, hằng số, ép kiểu, toán tử, `CASE`, `COALESCE`, phép thử đúng sai. Không đọc được → coi là không thuần.

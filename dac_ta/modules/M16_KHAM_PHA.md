@@ -1,5 +1,15 @@
 # M16. Kiểm chứng oracle và các model khác: phần khám phá
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 9 | M05 | Kiểm chính oracle; RQ1 với model khác | `pytest tests/test_check_publications.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **khám phá** | Chỉ mô tả, không kiểm định, không dùng để kết luận giả thuyết |
+
 ## 1. Vì sao cần
 
 Hai câu hỏi mà người đọc báo cáo sẽ đặt ra:
@@ -7,7 +17,7 @@ Hai câu hỏi mà người đọc báo cáo sẽ đặt ra:
 1. Oracle **suy ra** thay đổi được phát từ thiết lập của publication, chứ không quan sát trực tiếp. Suy ra có đúng không?
 2. Kết quả của LLM có phải chỉ đúng với **một** model không?
 
-Phần này là **khám phá**: chỉ mô tả, không kiểm định, không đổi kết luận của các giả thuyết, và phải được ghi nhãn như vậy trong báo cáo. Viết và kiểm thử code ở mốc 7; chỉ chạy trên tập thử sau khi lần chạy chính đã đóng băng.
+Phần này là **khám phá**: chỉ mô tả, không kiểm định, không đổi kết luận của các giả thuyết, và phải được ghi nhãn như vậy trong báo cáo. Viết và kiểm thử code ở mốc 9; chỉ chạy trên đề thi ở mốc 12 và 13, sau phần có kiểm định.
 
 ## 2. Quan sát trực tiếp thay đổi được phát: `scripts/check_publications.py`
 
@@ -27,12 +37,12 @@ Câu lệnh lỗi thì rollback và ghi `status` là `error <sqlstate>`; vẫn �
 
 ## 3. Các model khác
 
-Tên `second`, `nho_1`, `nho_2` là tên trong file cấu hình model (03 mục 10); model thật là gì do giảng viên cấp.
+Tên `second`, `nho_1`, `nho_2` là tên trong file cấu hình model (`03` mục 10); chọn model nào xem `05_OLLAMA.md` mục 2. Tất cả đều miễn phí, chạy bằng Ollama.
 
 | Model | Chạy trên | Điều kiện và số lần | Trả lời |
 |---|---|---|---|
-| `second`: model của hãng khác | 40 họ (tập `test`) | `llm_sql`, `llm_ddl`, `llm_tools`: mỗi điều kiện **một** lần. Riêng `llm_tools`: thêm đúng hai lần nữa để lấy đa số như model chính; báo cáo cả hai cách chấm cạnh nhau | Kết quả của RQ1 có lặp lại với hãng khác không |
-| `nho_1`, `nho_2`: hai model nhỏ, rẻ hơn | 80 cặp trạng thái | `llm_tools`, ba lần, lấy đa số | Hai model nhỏ hơn này, khi được đọc dữ liệu, có phân biệt được các cặp không |
+| `second`: model của hãng khác | Bộ chính (tập `test`) | `llm_sql`, `llm_ddl` một lần; `llm_tools` ba lần, lấy đa số | Kết quả của RQ1 có lặp lại với hãng khác không |
+| `nho_1`, `nho_2`: cỡ nhỏ hơn model chính | 80 cặp trạng thái | `llm_tools`, ba lần, lấy đa số | Model nhỏ hơn, khi được đọc dữ liệu, có phân biệt được các cặp không |
 
 Cùng prompt, cùng công cụ, cùng giới hạn 5 câu truy vấn với model chính. Giới hạn token đầu ra của mỗi model ghi trong file cấu hình và giống nhau ở mọi điều kiện.
 

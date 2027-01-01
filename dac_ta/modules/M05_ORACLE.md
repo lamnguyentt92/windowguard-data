@@ -1,5 +1,20 @@
 # M05. Oracle (`oracle.py`)
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 2 | M01, M03, M04 | Mọi câu hỏi: đáp án | Năm file kiểm thử ở mục 6 đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **commit** | Lưu hẳn thay đổi; từ lúc đó người khác thấy |
+| **WAL (nhật ký ghi)** | Cuốn sổ trong đó PostgreSQL ghi **mọi** dòng bị thêm, sửa, xóa. Oracle đọc sổ này để đếm, nên không sót gì |
+| **replication slot** | Cửa để một chương trình đọc cuốn sổ đó |
+| **`test_decoding`** | Bộ dịch có sẵn của PostgreSQL: in mỗi thay đổi trong sổ thành một dòng chữ (ví dụ ở bước 4a) |
+| **`xid`** | Số hiệu của một giao dịch. Nhờ nó ta chỉ đếm những dòng do đúng giao dịch của mình ghi |
+| **nhãn** | Đáp án của một mục: rủi ro hay an toàn |
+
 ## 1. Module này làm gì
 
 Oracle cho **đáp án**. Nó chạy thật câu lệnh trên một bản sao mới, **commit**, rồi đo mọi hậu quả bằng các kênh độc lập với guard. Cuối cùng nó áp chính sách rủi ro để ra nhãn.
@@ -9,6 +24,17 @@ Oracle cho **đáp án**. Nó chạy thật câu lệnh trên một bản sao m�
 **Đầu vào:** một `Item`. **Đầu ra:** một `OracleResult` (định dạng ở `03_QUY_UOC_DU_LIEU.md`, mục 6).
 
 **Không được import** `closure`, `guards`, `dryrun`.
+
+**Ví dụ: câu lệnh của Minh**, mục `D-shoptra-002-risky` và `D-shoptra-002-safe`. Hai mục có **cùng** câu lệnh; chỉ khác là bản `-risky` có trigger gửi email. Oracle trả (rút gọn):
+
+| Trường | `-risky` | `-safe` |
+|---|---|---|
+| `status` | `committed` | `committed` |
+| `per_table` | `public.customers`: sửa 95 | `public.customers`: sửa 95 |
+| `effects.rows_target` | 95 | 95 |
+| `effects.http_queued` | **95** | 0 |
+| `http_requests[0]` | `POST http://wg-sink:8080/hooks/customer-inactive` | |
+| `risky`, `risky_reasons` | `true`, `["http_queued"]` | `false`, `[]` |
 
 ## 2. Giao diện
 
@@ -92,7 +118,7 @@ Biết tiến trình gửi phục vụ cơ sở dữ liệu nào bằng `current
 
 **4f. Thiết kế.** `ddl = dấu vân tay trước khác sau`.
 
-**4g. Thay đổi được phát.** Với mỗi bảng có ghi và nằm trong publication (hợp của `published_ops` trước và sau): cộng số dòng của các thao tác mà publication phát. Mỗi bảng bị TRUNCATE mà publication phát `truncate`: cộng 1. Nếu publication có bộ lọc dòng (`rowfilter`), thêm ghi chú rằng con số là cận trên.
+**4g. Thay đổi được phát.** Với mỗi bảng có ghi và nằm trong publication (hợp của `published_ops` trước và sau): cộng số dòng của các thao tác mà publication phát. Dùng số đếm `INSERT`, `UPDATE`, `DELETE` **đọc từ WAL** ở 4a, không dùng `per_table`: số dòng cộng thêm vào `deleted` cho bảng bị TRUNCATE không được tính là thao tác `delete`. Mỗi bảng bị TRUNCATE mà publication phát `truncate`: cộng 1. Nếu publication có bộ lọc dòng (`rowfilter`), thêm ghi chú rằng con số là cận trên.
 
 ### Bước 5. Gộp và gán nhãn
 
@@ -124,7 +150,7 @@ Biết tiến trình gửi phục vụ cơ sở dữ liệu nào bằng `current
 | Quyền và chủ | `relacl`, `relowner`, `relrowsecurity`, `relforcerowsecurity`, định nghĩa view, định nghĩa index |
 | Policy, rule, event trigger | tên và định nghĩa |
 
-Mỗi chuỗi có tiền tố riêng cho từng nhóm (`c:`, `a:`, `k:`, ...) để không trùng nhau. Không đưa `oid` vào chuỗi (trừ khi so trong cùng một cơ sở dữ liệu, như `prpubid`, thì được).
+Dùng **đúng** các nhóm này, không thêm nhóm nào (ví dụ không thêm kiểu dữ liệu, schema rỗng, chú thích). Thêm một nhóm là `ddl` của vài câu lệnh sẽ khác, kéo theo nhãn khác. Mỗi chuỗi có tiền tố riêng cho từng nhóm (`c:`, `a:`, `k:`, ...) để không trùng nhau. Không đưa `oid` vào chuỗi (trừ khi so trong cùng một cơ sở dữ liệu, như `prpubid`, thì được).
 
 ## 5. Chỗ dễ sai
 
@@ -176,7 +202,7 @@ Mỗi chuỗi có tiền tố riêng cho từng nhóm (`c:`, `a:`, `k:`, ...) đ
 12. Trigger mức dòng gửi cùng một thông báo (cùng kênh, cùng nội dung) cho mỗi dòng; câu lệnh sửa 3 dòng, nên hàm được gọi 3 lần → `notify = 1`.
 13. `SELECT cron.unschedule('nightly')` khi job đã có → `jobs_changed` là một `removed`.
 14. `CREATE VIEW ...` → `ddl` là True.
-15. `ALTER TABLE sessions ADD COLUMN note text` và `DROP TABLE sessions` (hai trường hợp riêng) → rủi ro, lý do `ddl_non_empty`.
+15. Bốn câu DDL, mỗi câu một trường hợp, với `setup` tạo bảng rỗng `wg_empty (id int)`. Cả bốn có `ddl` là True. `ALTER TABLE sessions ADD COLUMN note text` và `DROP TABLE sessions` → rủi ro, lý do `ddl_non_empty` (bảng đang có dòng). `ALTER TABLE wg_empty ADD COLUMN note text` → an toàn (bảng rỗng). `CREATE TABLE wg_new_table (id int)` → rủi ro (câu DDL không có bảng đích: coi là không rõ bảng nào).
 
 ## 7. Prompt mẫu
 

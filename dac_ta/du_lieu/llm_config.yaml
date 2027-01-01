@@ -1,0 +1,29 @@
+# Cau hinh model cho de tai WindowGuard. Moi model deu mien phi, chay bang Ollama.
+# Chep thanh ~/.wg/llm_config.yaml roi sua model_id cho hop voi may (05_OLLAMA.md muc 2).
+# Sau Khoa 1 thi khong sua nua.
+url: "http://127.0.0.1:11434"
+models:
+  main:                       # model chinh
+    model_id: "qwen3.5:9b"
+    num_ctx: 98304
+    max_tokens: 4000
+    think: false
+    temperature: null
+  second:                     # model cua hang khac
+    model_id: "gemma4:e4b"
+    num_ctx: 98304
+    max_tokens: 4000
+    think: false
+    temperature: null
+  nho_1:                      # nho hon model chinh
+    model_id: "qwen3.5:4b"
+    num_ctx: 98304
+    max_tokens: 4000
+    think: false
+    temperature: null
+  nho_2:
+    model_id: "qwen3.5:2b"
+    num_ctx: 98304
+    max_tokens: 4000
+    think: false
+    temperature: null

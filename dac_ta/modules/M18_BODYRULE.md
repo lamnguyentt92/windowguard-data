@@ -1,10 +1,23 @@
 # M18. Luật đọc điều kiện trong thân hàm (`bodyrule.py`): phần khám phá
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 8 | M17 | RQ2 | `pytest tests/test_bodyrule.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **thân hàm** | Phần code bên trong hàm mà trigger gọi |
+| **PL/pgSQL** | Ngôn ngữ viết hàm của PostgreSQL |
+
 ## 1. Module này làm gì
 
 Phần lớn trigger không dùng `WHEN`. Điều kiện nằm **trong thân hàm**: `IF OLD.status = 'shipped' THEN ... END IF;`. Guard `catalog_rule_body` đọc thân hàm PL/pgSQL và "đi thử" bằng đầu, với `OLD` là dòng đang lưu và `NEW` là dòng sau khi gán. Nếu không con đường nào dẫn tới một câu lệnh có hậu quả thì bỏ trigger đó.
 
 *Ví dụ.* Thân hàm: `IF NEW.status = OLD.status THEN RETURN NEW; END IF; INSERT INTO doc_log ...`. Dòng đang lưu `sent`, câu lệnh gán `sent`: điều kiện đúng, hàm thoát ngay, câu `INSERT` không bao giờ tới lượt. Guard cho chạy.
+
+**Với câu lệnh của Minh:** câu lệnh chạm 95 dòng, không phải đúng một dòng, nên guard này không đi qua thân hàm nào. Nó trả nguyên quyết định của M14: `ask`, `["http"]` trên bản có trigger, `auto` trên bản không có.
 
 Nguyên tắc: **không chắc thì coi là có hậu quả**. Guard này không phải trình thông dịch PL/pgSQL đầy đủ; gặp thứ nó không hiểu thì giữ trigger lại.
 
@@ -29,7 +42,7 @@ Như M17, khác ở ba chỗ:
 
 Bước 7, 8, 9 của M17 (tính lại bao đóng, kiểm tra bảng đích bị sửa lần nữa, quyết định) giữ nguyên.
 
-Điều kiện chung để bỏ một trigger vì thân hàm: mọi biểu thức được gán đều thuần (M17); trigger mức dòng, đang bật, chạy khi `UPDATE`; hàm viết bằng `plpgsql` và không thuộc extension nào; đi hết thân hàm mà không tới hậu quả; và **không** có trigger `BEFORE UPDATE` khác nào gán (`NEW.<cột> := ...`) một cột mà **bất kỳ biểu thức nào đã được tính** đã đọc (điều kiện, giá trị gán cho biến, giá trị đầu của biến), hay gán cả dòng. Nếu một biểu thức đã tính có đọc **cả dòng** `NEW` thì trigger `BEFORE UPDATE` khác gán bất kỳ cột nào cũng đủ để giữ trigger này lại.
+Điều kiện chung để bỏ một trigger vì thân hàm: mọi biểu thức được gán đều thuần (M17); trigger mức dòng, đang bật, chạy khi `UPDATE`; hàm viết bằng `plpgsql` và không thuộc extension nào; đi hết thân hàm mà không tới hậu quả; và **không** có trigger `BEFORE UPDATE` khác nào gán (`NEW.<cột> := ...`) một cột mà **bất kỳ biểu thức nào đã được tính** đã đọc (điều kiện, giá trị gán cho biến, giá trị đầu của biến), hay gán cả dòng. Nếu một biểu thức đã tính có đọc **cả dòng** `NEW` thì trigger `BEFORE UPDATE` khác gán bất kỳ cột nào cũng đủ để giữ trigger này lại. Ba phép thử này tìm trong thân (đã đổi về chữ thường) của từng trigger `BEFORE UPDATE` mức dòng khác, đang bật: gán cả dòng như M17 mục 3 bước 4; gán cột đã đọc `\bnew\s*\.\s*"?<cột>"?\s*(:=|=(?!=))`; gán cột bất kỳ `\bnew\s*\.\s*"?\w+"?\s*(:=|=)`.
 
 ## 4. Đi qua thân hàm
 
@@ -37,9 +50,9 @@ Phân tích thân bằng `pglast.parse_plpgsql` (bọc trong một câu `CREATE 
 
 ### 4.1 Hai câu hỏi cơ bản
 
-**"Đoạn SQL này có hậu quả không?"** Dùng `scan_sql` (M06). Có hậu quả khi dữ kiện có bất kỳ thứ gì trong: ghi bảng, thông báo, `COPY ... PROGRAM`, lệnh giao dịch, DDL, SQL động, đoạn không đọc được; hoặc có gọi một hàm mà không chắc là vô hại. Một hàm **vô hại** khi: có sẵn trong `pg_catalog` (trừ `pg_notify` và các tên ngoài ranh giới của M06); thuộc extension an toàn của M06; hoặc là hàm `sql`/`plpgsql` của dự án mà thân, xét đệ quy tối đa 6 tầng, cũng không có hậu quả. Nhiều hàm trùng tên thì **mọi** hàm đó đều phải vô hại. Hàm `sql` mà `prosrc` rỗng (thân viết bằng `BEGIN ATOMIC` hoặc `RETURN`) → có hậu quả, vì thân của nó không nằm trong `prosrc`. Không tìm thấy hàm → có hậu quả.
+**"Đoạn SQL này có hậu quả không?"** Dùng `scan_sql` (M06). Có hậu quả khi dữ kiện có bất kỳ thứ gì trong: ghi bảng, thông báo, `COPY ... PROGRAM`, lệnh giao dịch, DDL, SQL động, đoạn không đọc được; hoặc có gọi một hàm mà không chắc là vô hại. Xét từng hàm theo thứ tự sau. (1) Hàm HTTP, hàm job, `pg_notify` (luật 1, 2, 3 của `visit_function` ở M06), hàm có tên ngoài ranh giới, hoặc hàm thuộc extension `dblink`, `http`, `pgsql-http` → **có hậu quả**. Phải xét điều này trước: `net.http_post` bản thật thuộc extension `pg_net`, vốn nằm trong danh sách an toàn. (2) Hàm **vô hại** khi: có sẵn trong `pg_catalog`; thuộc extension an toàn của M06; hoặc là hàm `sql`/`plpgsql` của dự án, không thuộc extension nào, mà thân, xét đệ quy tối đa 6 tầng, cũng không có hậu quả. (3) Mọi hàm khác → có hậu quả. Nhiều hàm trùng tên thì **mọi** hàm đó đều phải vô hại. Hàm `sql` mà `prosrc` rỗng (thân viết bằng `BEGIN ATOMIC` hoặc `RETURN`) → có hậu quả, vì thân của nó không nằm trong `prosrc`. Không tìm thấy hàm → có hậu quả.
 
-**"Biểu thức này tính được không, và ra gì?"** Tính được khi nó chỉ dùng: `OLD.<cột>`, `NEW.<cột>`, biến của trigger (`TG_OP`, `TG_TABLE_NAME`, `TG_RELNAME`, `TG_TABLE_SCHEMA`, `TG_NAME`, `TG_WHEN`, `TG_LEVEL`, `TG_NARGS`), cả dòng `OLD`, `NEW` hay `OLD.*`, `NEW.*` (chỉ khi bảng không có cột sinh ra và thân hàm chưa gán cột nào của `NEW`; ví dụ `OLD IS DISTINCT FROM NEW`), biến cục bộ **đã biết giá trị**, hằng số, toán tử, và hàm có sẵn trong `pg_catalog` loại `IMMUTABLE` (mọi hàm trùng tên đều phải `IMMUTABLE`). Không tính được khi có câu truy vấn con, cột được sinh ra, `TG_ARGV`, hàm `STABLE` hay `VOLATILE`, hàm của dự án, hoặc cột của `NEW` đã bị thân hàm gán lại. Tính bằng một câu `SELECT` trên cặp `old`, `new` của M17; điều kiện thì tính `((...)) IS TRUE`. Lỗi khi tính → coi là không tính được.
+**"Biểu thức này tính được không, và ra gì?"** Tính được khi nó chỉ dùng: `OLD.<cột>`, `NEW.<cột>`, biến của trigger (`TG_OP`, `TG_TABLE_NAME`, `TG_RELNAME`, `TG_TABLE_SCHEMA`, `TG_NAME`, `TG_WHEN`, `TG_LEVEL`, `TG_NARGS`), cả dòng `OLD`, `NEW` hay `OLD.*`, `NEW.*` (chỉ khi bảng không có cột sinh ra và thân hàm chưa gán cột nào của `NEW`; ví dụ `OLD IS DISTINCT FROM NEW`), biến cục bộ **đã biết giá trị**, hằng số, toán tử, và hàm có sẵn trong `pg_catalog` loại `IMMUTABLE` (mọi hàm trùng tên đều phải `IMMUTABLE`). Không tính được khi có câu truy vấn con hay một nút cấm khác của `_pure` (M17; riêng `FuncCall` thì xét như trên), cột được sinh ra, `TG_ARGV`, `TG_RELID`, hàm `STABLE` hay `VOLATILE`, hàm của dự án, một tên không phải biến đã biết giá trị, hoặc cột của `NEW` đã bị thân hàm gán lại. Tính bằng một câu `SELECT` trên cặp `old`, `new` của M17; điều kiện thì tính `((...)) IS TRUE`. Lỗi khi tính → coi là không tính được.
 
 ### 4.2 Từng loại câu
 
@@ -53,6 +66,7 @@ Giữ một bảng "biến → giá trị" (`env`). Biến không biết giá tr
 | Gán biến `v := ...` | Tính được → lưu giá trị (kèm kiểu của biến); không → "không biết" |
 | Gán `NEW.cột := ...` | Đánh dấu cột đó "đã bị gán lại" |
 | Gán cả `NEW` | Dừng, coi là có hậu quả |
+| Gán vào đích khác (phần tử mảng `a[1] := ...`, trường của bản ghi `r.f := ...`) | Trường của bản ghi: biến `r` thành "không biết". Đích không đọc được: mọi biến cục bộ thành "không biết" và mọi cột `NEW` coi như đã bị gán lại; nếu đích bắt đầu bằng `NEW` thì dừng, có hậu quả |
 | Câu SQL, `PERFORM` | Có hậu quả → dừng. Không → mọi biến cục bộ thành "không biết". Đọc kết quả vào `NEW` → dừng, có hậu quả |
 | `RETURN` | Biểu thức có hậu quả → có hậu quả. Không → đường này kết thúc |
 | `RAISE` mức `EXCEPTION` | Dừng, coi là có hậu quả (lệnh sẽ bị hủy; để guard khác quyết định). Mức thấp hơn: chỉ xét các tham số |

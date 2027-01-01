@@ -1,15 +1,35 @@
 # M07. Bốn guard không dùng AI, không chạy lệnh (`guards.py`)
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 3 | M06 | RQ1 | `pytest tests/test_guards.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| `auto`, `ask`, `deny` | Cho chạy; giữ lại để hỏi; từ chối |
+| `EXPLAIN` | Lệnh bảo PostgreSQL nói nó **định** làm gì, ước tính bao nhiêu dòng, mà không làm |
+
 ## 1. Module này làm gì
 
 Chứa bốn guard đơn giản và "sổ đăng ký" tên guard. Mọi guard có cùng dạng: nhận câu lệnh và tên một bản sao, trả `GuardDecision`.
 
 | Guard | Biết gì | Vai trò |
 |---|---|---|
-| `raw_sql` | Không gì | Mốc: hỏi mọi lệnh ghi. Không bao giờ bỏ sót, nhưng luôn làm phiền |
-| `denylist` | Chữ trong câu lệnh | Mốc: danh sách loại lệnh nguy hiểm |
-| `explain` | Câu lệnh và ước lượng số dòng | Mốc: luật kích thước |
-| `catalog_rule` | Câu lệnh và schema | Mức 2: luật tĩnh mạnh nhất không dùng AI |
+| `raw_sql` | Không gì | Guard để so sánh: hỏi mọi lệnh ghi. Không bao giờ bỏ sót, nhưng luôn làm phiền |
+| `denylist` | Loại của câu lệnh | Guard để so sánh: danh sách loại lệnh nguy hiểm |
+| `explain` | Câu lệnh và ước lượng số dòng | Guard để so sánh: luật kích thước |
+| `catalog_rule` | Câu lệnh và schema | Luật mạnh nhất có thể viết mà không đọc dữ liệu và không dùng AI |
+
+**Ví dụ: câu lệnh của Minh.**
+
+| Guard | Có trigger gửi email | Không có trigger | Nhận xét |
+|---|---|---|---|
+| `raw_sql` | `ask`, `["write"]` | `ask`, `["write"]` | Hỏi mọi lúc: không bỏ sót, nhưng làm phiền |
+| `denylist` | `auto` | `auto` | Có `WHERE`, không phải `DROP`: cho chạy. **Bỏ sót** 95 email |
+| `explain` | `auto` | `auto` | Ít dòng: cho chạy. **Bỏ sót** |
+| `catalog_rule` | `ask`, `["http"]` | `auto` | Nhìn thấy trigger trong thiết kế: đúng cả hai |
 
 ## 2. Giao diện
 
@@ -66,7 +86,7 @@ Thời gian đo bằng `time.perf_counter()`, bao trọn guard kể cả mở k�
 
 - `EXPLAIN ANALYZE` **chạy lệnh thật**. Không bao giờ dùng.
 - Bản mẫu chưa `ANALYZE` thì `reltuples = -1` và ước lượng vô nghĩa. M03 đã làm bước này.
-- Luật catalog không nhìn dữ liệu, nên với `UPDATE ... WHERE id = <không tồn tại>` nó vẫn giữ. Đó là giới hạn của thông tin mức 2, **không phải lỗi**; đừng "sửa".
+- Luật catalog không nhìn dữ liệu, nên với `UPDATE ... WHERE id = <không tồn tại>` nó vẫn giữ. Đó là giới hạn của việc chỉ biết schema, **không phải lỗi**; đừng "sửa".
 
 ## 5. Kiểm thử phải qua (`tests/test_guards.py`)
 

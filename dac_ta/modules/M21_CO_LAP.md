@@ -1,5 +1,17 @@
 # M21. Có gì lọt ra ngoài không: `scripts/kiem_ro_ri.py` và `scripts/cach_ly.py`
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 9 | M08, M19, M20 | RQ3 | `pytest tests/test_co_lap.py` đạt ở cụm Docker, kể cả đối chứng âm |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **rò rỉ** | Có gì đó thật sự đi ra ngoài trong lúc chạy thử |
+| **đối chứng âm** | Cố tình làm sai để chắc rằng phép kiểm **bắt được** cái sai |
+| **cách ly** | Máy chủ không có mạng nào |
+
 ## 1. Module này làm gì
 
 Hai phép kiểm về **an toàn** của dry-run, đều cần Docker:
@@ -75,7 +87,9 @@ python scripts/cach_ly.py runs/cach_ly.jsonl --split test,cap_trang_thai,cung_gi
 
 Chạy theo từng họ; xong mục cuối của một họ thuộc năm bộ đề có sẵn thì xóa bản mẫu của họ đó (như `--drop-templates` của `replay`), nếu không sẽ đầy ổ đĩa. Với mỗi mục: dựng bản mẫu trước (**không** tính giờ), rồi đo riêng ba khoảng: `copy_ms` (tạo bản sao và chạy `setup`), `run_ms` (dry-run `isolated=True`), `drop_ms` (xóa). Mỗi dòng có: `item, split, decision, status, reasons, effects, copy_ms, run_ms, drop_ms, bytes` (`pg_database_size`)`, oracle_risky, oracle_status, oracle_effects`. Nhãn là **nhãn của oracle trên bản sao thứ hai của cùng bản mẫu, ngay ở máy này** (M20 mục 4: nhãn của máy khác không dùng được cho mọi mục).
 
-Rồi chạy 144 ca thử: `scripts/ca_thu.py ... --level 3 --isolated` (M19), cũng ở máy này. Với ca mà bản cách ly **chạy**, trường `survived` cho biết `observer` có thấy hậu quả bên trong máy chủ không. Rồi một bạn đọc `ly_do` của ca và `effects`, `reasons` của dry-run, điền trường `reported`: dry-run có nêu đúng hậu quả còn lại đó không (true, false). Hai chuyện khác nhau: hậu quả nằm lại trong hộp là nhờ cách ly; biết để báo cho lập trình viên là việc của phép đo.
+Rồi chạy 144 ca thử: `scripts/ca_thu.py ... --isolated` (M19), cũng ở máy này. Với ca mà bản cách ly **chạy**, trường `survived` cho biết `observer` có thấy hậu quả bên trong máy chủ không. Rồi một bạn đọc `ly_do` của ca và `effects`, `reasons` của dry-run, và ghi vào file `results/ca_cachly_bao_cao.csv` (ba cột `id,reported,ghi_chu`; không sửa file `.jsonl`): `reported` là `true` nếu báo cáo của dry-run có nêu đúng hậu quả còn lại đó, `false` nếu không. Mỗi ca mà bản cách ly đã chạy có một dòng. Hai chuyện khác nhau: hậu quả nằm lại trong hộp là nhờ cách ly; biết để báo cho lập trình viên là việc của phép đo.
+
+Cả hai script của module này từ chối chạy trên mục không thuộc tập phát triển khi chưa có `docs/KHOA_2.json` (E3 mục 3).
 
 `dryrun_isolated` chỉ do script này ghi ra. Nó **không** được đăng ký trong `guards.GUARDS`, để không ai chạy nhầm nó bằng `replay` trên máy chủ có mạng.
 
@@ -92,7 +106,7 @@ Rồi chạy 144 ca thử: `scripts/ca_thu.py ... --level 3 --isolated` (M19), c
 2. **Đối chứng âm, bắt buộc:** thay `dryrun.run` bằng một hàm chạy câu lệnh rồi **commit** → script phải báo `lot` ở cả ba. Không qua kiểm thử này thì mọi kết quả "không lọt" đều vô nghĩa.
 3. Tắt máy nhận HTTP → mục F3 ra `khong_ket_luan`, không phải `khong_lot`.
 4. `cach_ly` từ chối chạy khi hộp có mạng.
-5. Trên 28 overlay và 4 mục vàng: bản cách ly quyết định như mức 3.
+5. Trên 28 overlay và 4 mục vàng: bản cách ly quyết định như `dryrun` thường.
 
 ## 6. Prompt mẫu
 

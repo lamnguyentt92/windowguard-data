@@ -1,4 +1,16 @@
-# M14. Luật catalog có đọc dữ liệu (`datarule.py`): phần khám phá
+# M14. Luật catalog có đọc dữ liệu (`datarule.py`)
+
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 8 | M06, M07 | RQ2 | `pytest tests/test_datarule.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **dòng bị chạm** | Dòng khớp điều kiện `WHERE`, tức dòng sẽ bị sửa hay xóa |
+| **dòng con** | Dòng ở bảng khác trỏ tới dòng này bằng khóa ngoại |
+| **trigger mức dòng, mức câu lệnh** | Mức dòng (`FOR EACH ROW`): chạy một lần cho mỗi dòng bị chạm; không dòng nào bị chạm thì không chạy. Mức câu lệnh (`FOR EACH STATEMENT`): chạy đúng một lần cho mỗi câu lệnh, kể cả khi không dòng nào bị chạm |
 
 ## 1. Module này làm gì
 
@@ -9,6 +21,8 @@ Guard `catalog_rule_data` trả lời câu hỏi phụ: *nếu cho luật catalo
 *Ví dụ.* `UPDATE idea_messages SET content = 'x' WHERE id = 999` và không có dòng 999. Luật catalog giữ, vì bảng đang được phát. Luật này đếm được 0 dòng, nên biết không có gì để phát, và cho chạy.
 
 **Đầu vào:** câu lệnh, tên một bản sao. **Đầu ra:** `GuardDecision`, tên `catalog_rule_data`. Câu lệnh **không bao giờ** được chạy; chỉ có các câu `SELECT count(*)` và `EXISTS`, bằng `wg_reader`, trong giao dịch chỉ đọc, tối đa 2 giây.
+
+**Với câu lệnh của Minh:** đếm được 95 dòng bị chạm, nên trigger mức dòng chắc chắn được xét tới. Luật này không cắt được gì và vẫn trả `ask`, `["http"]`. Nó chỉ hơn luật catalog khi **không có dòng nào** khớp, hoặc khi không có dòng con.
 
 ## 2. Giao diện
 
@@ -36,7 +50,7 @@ Chỉ xét nút **ngoài cùng** của câu lệnh: `USING` của `DELETE`, `FRO
 Kết quả cũng là "không biết" khi:
 - câu lệnh có gọi hàm, và ít nhất một tên hàm (lấy phần tên sau dấu chấm cuối, đổi về chữ thường, xét mọi lời gọi ở mọi chỗ trong câu lệnh) trùng tên với một hàm `VOLATILE` (`provolatile = 'v'`) trong `pg_proc`. Khi đó ghi `details["probe"] = "volatile function: not probed"`. Ví dụ: `random()`, `nextval()`, `gen_random_uuid()`. Hàm `STABLE` như `now()` thì vẫn đếm. Câu lệnh không gọi hàm nào thì không cần hỏi `pg_proc`;
 - không tìm thấy bảng đích: lấy phần trước ` AS ` của `relation`, hỏi `to_regclass` trên kết nối `wg_reader`, kết quả null;
-- bảng đích là bảng chia mảnh, là một mảnh, hoặc có bảng kế thừa (`"partitioned or inherited table: not probed"`);
+- bảng đích không phải bảng thường (`relkind` khác `r`: bảng chia mảnh, view, ...), là một mảnh (`relispartition`), hoặc có bảng kế thừa (có dòng trong `pg_inherits`). Khi đó ghi `details["probe"] = "partitioned or inherited table: not probed"`;
 - câu đếm bị lỗi hoặc quá 2 giây (`details["read_error"] = <sqlstate>`).
 
 ## 4. Các bước
@@ -49,7 +63,7 @@ Kết quả cũng là "không biết" khi:
      Câu lệnh có thể đặt bí danh cho bảng (`DELETE FROM t AS p WHERE p.id = 2`): dùng đúng bí danh đó (phần sau ` AS ` của `relation`). Không có bí danh thì dùng tên bảng như đã in, bỏ phần schema (phần sau dấu chấm cuối). Xét **mọi** khóa ngoại trỏ tới bảng đích, kể cả khóa không có hành động; `fk_children` là `{tên ràng buộc: có dòng con hay không}`, và `pruned_fks` là các tên có giá trị False, đã sắp xếp.
 3. Tính lại bao đóng, lần này truyền `catalog_factory` (M06) tạo ra một lớp con của `Catalog`, chỉ khác **ở bảng đích**:
    - `rows == 0`: `triggers` chỉ trả trigger mức **câu lệnh** (loại bỏ trigger mức dòng); `fk_actions` trả rỗng; `publications` trả rỗng;
-   - `rows > 0`: bỏ các hành động khóa ngoại mà không có dòng con nào, **trừ khi** bảng con có trigger mức câu lệnh đang bật cho đúng thao tác đó. Lý do: hành động khóa ngoại vẫn phát ra một câu lệnh trên bảng con, và câu lệnh đó kích hoạt trigger mức câu lệnh dù không chạm dòng nào.
+   - `rows > 0`: bỏ các hành động khóa ngoại mà không có dòng con nào, **trừ khi** bảng con có trigger mức câu lệnh đang bật cho thao tác mà hành động đó gây ra **trên bảng con** (ví dụ `ON DELETE SET NULL` gây ra `update` trên bảng con). Lý do: hành động khóa ngoại vẫn phát ra một câu lệnh trên bảng con, và câu lệnh đó kích hoạt trigger mức câu lệnh dù không chạm dòng nào.
    
    Không biết số dòng: dùng `Catalog` bình thường.
 4. `out_of_boundary` → `deny`. `reasons = hidden_effects()`.

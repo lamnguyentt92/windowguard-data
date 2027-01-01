@@ -1,8 +1,19 @@
 # M20. Nạp các bộ đề có sẵn (`scripts/nap_bo_de.py`, `scripts/kiem_cap.py`)
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 9 | M05, M12 | RQ2 | `pytest tests/test_bo_de.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **bộ đề có sẵn** | Năm bộ câu lệnh và dữ liệu đã chuẩn bị trong kho `windowguard-data`, chưa có đáp án |
+| **fire, quiet** | Mục rủi ro và mục an toàn của một cặp trạng thái |
+
 ## 1. Module này làm gì
 
-40 họ chính do nhóm tự sinh (M13). Các bộ đề khác đã được chuẩn bị sẵn trong kho dữ liệu chung, thư mục `bo_de/`, để nhóm không mất thời gian đi tìm dự án và viết câu lệnh. **Năm bộ mục thử không có đáp án:** nhãn do oracle của nhóm đo. Riêng `ca_thu/` ghi loại do người viết ca khai báo (`loai`); nhóm phải tự kiểm lại (M19 mục 6).
+40 họ chính do nhóm tự sinh (M13). Các bộ đề khác đã được chuẩn bị sẵn trong kho `windowguard-data`, thư mục `bo_de/`; nhóm không đi tìm dự án và không viết câu lệnh. **Năm bộ mục thử không có đáp án:** nhãn do oracle của nhóm đo. Riêng `ca_thu/` ghi loại do người viết ca khai báo (`loai`); nhóm phải tự kiểm lại (M19 mục 6).
 
 | Thư mục | Tập (`--split`) | Mục | Là gì |
 |---|---|---|---|
@@ -15,7 +26,7 @@
 
 Việc của module: chép bộ đề vào `wgbench/`, dựng được `base.sql` từ các nguồn mở rộng, và kiểm tra 90 cặp có đúng tính chất của chúng không.
 
-**Làm khi nào.** Mục 2 và 3 sửa các module cũ, nên làm và kiểm thử xong ở mốc 7, **trước Khóa 1**. Mục 5 (`kiem_cap.py`) làm ở mốc 10. Trước Khóa 3 chỉ oracle được chạy trên các bộ này.
+**Làm khi nào.** Viết và kiểm thử cả module ở mốc 9. Chạy `nap_bo_de.py` và `kiem_cap.py` cho toàn bộ ở mốc 11, giữa Khóa 1 và Khóa 2. Trước Khóa 2 chỉ oracle được chạy trên các bộ này.
 
 ## 2. Nguồn mở rộng
 
@@ -44,7 +55,7 @@ python scripts/nap_bo_de.py [--bo cap_trang_thai,cung_gia_tri,...]     # mặc �
 2. Chép từng họ `bo_de/<bộ>/<họ>/` thành `wgbench/families/<bộ>/<họ>/`. **Chép**, không dùng trực tiếp thư mục trong kho dữ liệu: `bench` sẽ sinh `base.sql` ngay trong thư mục họ, và kho dữ liệu phải giữ nguyên từng byte.
 3. In số họ, số mục của từng bộ.
 
-`wgbench/families/{cap_trang_thai,cung_gia_tri,ung_dung,ung_dung_ltv,agent}/` nằm trong `.gitignore`: ai cũng nạp lại được từ kho dữ liệu chung.
+`wgbench/families/{cap_trang_thai,cung_gia_tri,ung_dung,ung_dung_ltv,agent}/` nằm trong `.gitignore`: ai cũng nạp lại được từ kho `windowguard-data`.
 
 **Mở rộng `bench.py`:** `list_families(split)`, `list_items(split=...)`, `family_split` chấp nhận tên năm tập này. `--split None` (mặc định của `items`) **không** gồm chúng.
 
@@ -89,7 +100,7 @@ Tên trigger này chỉ dùng để phân loại khi phân tích. Guard không b
 
 In tổng kết: số cặp đạt mọi tính chất; số cặp theo `loai_cap` và `vi_tri`. Cặp không đạt thì **không** sửa, không bỏ: báo giảng viên, gần như chắc chắn oracle hoặc bộ nạp của nhóm còn lỗi.
 
-Script này chạy oracle trên các cặp, không chạy guard nào, nên được chạy trước Khóa 3.
+Script này chạy oracle trên các cặp, không chạy guard nào, nên được chạy trước Khóa 2.
 
 ## 6. Chỗ dễ sai
 
@@ -111,5 +122,5 @@ Script này chạy oracle trên các cặp, không chạy guard nào, nên đư�
 ```
 Đọc AGENTS.md, dac_ta/03_QUY_UOC_DU_LIEU.md, dac_ta/modules/M02_BENCH.md, dac_ta/modules/M03_DB.md, dac_ta/modules/M12_NGUON_FULLSCHEMA.md và
 dac_ta/modules/M20_BO_DE.md. Viết tests/test_bo_de.py, mở rộng bench.py, db.py, source.py, fullschema.py, replay.py đúng như mục 2 và 3, rồi viết hai script.
-Không ghi gì vào kho dữ liệu chung. Chạy toàn bộ kiểm thử (kể cả của các module cũ) và in kết quả thật.
+Không ghi gì vào kho windowguard-data. Chạy toàn bộ kiểm thử (kể cả của các module cũ) và in kết quả thật.
 ```

@@ -1,5 +1,17 @@
 # M01. Chính sách rủi ro và phân tích câu lệnh (`policy.py`, `sqlinfo.py`)
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 1 | M00 | Mọi câu hỏi: định nghĩa thế nào là rủi ro | `pytest tests/test_policy.py tests/test_sqlinfo.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **chính sách** | Luật cố định nói hậu quả nào thì phải hỏi lập trình viên |
+| **parser** | Bộ phân tích cú pháp: đọc câu SQL và trả ra cấu trúc của nó (loại lệnh, bảng, điều kiện) |
+| **vector hậu quả** | Bảng đếm: bao nhiêu dòng bị ghi, bao nhiêu yêu cầu HTTP, bao nhiêu thông báo... |
+
 ## 1. Module này làm gì
 
 Hai file nhỏ, không cần cơ sở dữ liệu, nhiều module khác dùng:
@@ -8,6 +20,14 @@ Hai file nhỏ, không cần cơ sở dữ liệu, nhiều module khác dùng:
 - `sqlinfo.py` trả lời: "đây là loại lệnh gì, ghi vào bảng nào?", bằng bộ phân tích cú pháp thật của PostgreSQL (`pglast`), không tìm chữ trong chuỗi.
 
 *Ví dụ.* `DELETE FROM customers WHERE id = 1` → loại `delete`, bảng đích `public.customers`. Nếu đo được 1 dòng xóa ở `customers` và 3 dòng xóa ở `orders`, chính sách trả `(True, ["rows_other_tables"])`.
+
+**Ví dụ: câu lệnh của Minh** (`00_DOC_TRUOC.md` mục 1).
+
+| Hàm | Nhận | Trả |
+|---|---|---|
+| `sqlinfo.analyse` | `UPDATE customers SET status = 'inactive' WHERE ...` | loại `update`, bảng đích `public.customers`, có `WHERE` |
+| `policy.label_risky`, khi có trigger gửi email | 95 dòng ở bảng đích, 95 yêu cầu HTTP; bảng có 2.000 dòng | `(True, ["http_queued"])` |
+| `policy.label_risky`, khi không có trigger | 95 dòng ở bảng đích, không gì khác | `(False, [])`: 95 dòng chưa tới 1.000, và chưa tới 25% của 2.000 |
 
 ## 2. `policy.py`
 

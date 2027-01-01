@@ -1,5 +1,19 @@
 # M13. Bộ sinh họ thử (`familygen.py`, `build_test_families.py`)
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 6 | M05, M12 | RQ1 | `pytest tests/test_familygen.py` đạt; sáu họ mini khớp mục 10 |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **R, S, I** | R: câu lệnh kích hoạt đối tượng. S: cùng câu lệnh, đối tượng đã gỡ. I: câu khác, không kích hoạt |
+| **tất định** | Chạy bao nhiêu lần, trên máy nào, cũng ra đúng từng byte |
+| **CHECK** | Ràng buộc trên giá trị của cột, ví dụ `CHECK (score BETWEEN 100 AND 200)`. Dữ liệu mẫu phải thỏa nó |
+| **enum** | Kiểu dữ liệu chỉ nhận một danh sách nhãn cố định |
+| **cột identity, cột generated** | Cột identity: PostgreSQL tự cấp số tăng dần. Cột generated: giá trị được tính từ cột khác, không ghi vào được |
+
 ## 1. Module này làm gì
 
 Từ một nguồn đã tải, tạo ra **một họ thử**: tách đối tượng gây hiệu ứng ẩn thành overlay, sinh dữ liệu mẫu, sinh ba mục R, S, I. Kết quả là bản nháp; oracle phải xác nhận nhãn thì họ mới được nhận.
@@ -16,7 +30,7 @@ Mọi bước đều **tất định và theo mẫu**: không ai tự chọn câ
 | `items/<ma_ho>-R.yaml`, `-S.yaml`, `-I.yaml` | Ba mục thử |
 | `SOURCE.md` | Kho, commit, giấy phép, số câu lệnh, số câu lỗi, đối tượng, mô tả ba mục |
 
-Giấy phép trong `SOURCE.md`: thử đọc `https://raw.githubusercontent.com/<kho>/<commit>/<tên>` với `LICENSE, LICENSE.md, LICENSE.txt, COPYING, LICENCE`; thấy thì ghi tên file, không thấy thì ghi `no licence file at that commit`, không có mạng thì ghi `not checked`. Hàm này đặt trong `source.py`, module duy nhất được gọi GitHub.
+Giấy phép trong `SOURCE.md`: thư mục `<commit>/` của nguồn (trong `WG_NGUON`) có file tên bắt đầu bằng `GIAY_PHEP_` thì ghi tên file đó, không có thì ghi `no licence file`. Không hỏi mạng.
 
 Module này **không bao giờ chạy guard**.
 
@@ -55,7 +69,7 @@ def draft_source(src, split="test") -> dict       # như draft, nhận thẳng m
 | F5 | Trigger mà thân hàm khớp `pg_notify\|\bnotify\b` | như F2 |
 | F6 | Trigger mà thân hàm khớp `cron\.(un)?schedule` | như F2 |
 
-   Các biểu thức không phân biệt hoa thường. "Ghi một bảng khác" (F2): tìm mọi khớp của `\b(?:insert\s+into|update|delete\s+from)\s+(?:only\s+)?(?:"?public"?\.)?"?([a-z_][\w]*)"?` trong thân hàm; có tên nào khác tên bảng của trigger, và khác `set`, `public`, là đạt.
+   Các biểu thức không phân biệt hoa thường. Trong bảng, `\|` là cách Markdown viết dấu `|`: biểu thức thật của F3 là `net\.http_|http_request|supabase_functions`, của F5 là `pg_notify|\bnotify\b`. "Ghi một bảng khác" (F2): tìm mọi khớp của `\b(?:insert\s+into|update|delete\s+from)\s+(?:only\s+)?(?:"?public"?\.)?"?([a-z_][\w]*)"?` trong thân hàm; có tên nào khác tên bảng của trigger, và khác `set`, `public`, là đạt.
 
 3. Lấy đối tượng **đầu tiên**. Nó phải trùng cột `ten_doi_tuong` trong CSV (với F4 thì so **tên bảng**; với các loại khác so tên ràng buộc hoặc tên trigger); khác thì dừng và báo lỗi (bộ nạp hoặc câu hỏi catalog đang sai). Danh sách rỗng → `rejected`, `no <loại> object in the final schema`.
 
@@ -164,7 +178,7 @@ Rồi theo `order`. Với `auth.users`, **một** dòng, đúng từng ký tự:
 INSERT INTO auth.users (id, email) SELECT md5('users-id-' || i)::uuid, 'user' || i || '@example.test' FROM generate_series(1, 100) i ON CONFLICT DO NOTHING;  -- md5('users-id-<i>')::uuid = the uuid literals used below
 ```
 
-Với bảng khác: `INSERT INTO <schema>.<bảng> ("cột", "cột") VALUES`, xuống dòng, hai dấu cách, rồi các dòng `(...)` nối bằng `,\n  `, kết thúc bằng `;`. Tên schema và tên bảng **không** có dấu nháy; tên cột có dấu nháy kép và cách nhau bằng `, `. Trong mỗi dòng `(...)`, các giá trị theo đúng thứ tự cột và cách nhau bằng `, `. Các câu (và dòng `setval`) cách nhau bằng **một** dấu xuống dòng, không có dòng trống. Nếu một cột identity được điền: thêm dòng `SELECT setval(pg_get_serial_sequence('<schema>.<bảng>', '<cột>'), <số dòng>);`. File kết thúc bằng một dấu xuống dòng.
+Với bảng khác: `INSERT INTO <schema>.<bảng> ("cột", "cột") VALUES`, xuống dòng, hai dấu cách, rồi các dòng `(...)` nối bằng `,\n  `, kết thúc bằng `;`. Tên schema **không** có dấu nháy. Tên bảng không có dấu nháy khi nó khớp `[a-z_][a-z0-9_]*`; tên khác (có chữ hoa, dấu cách, ...) thì đặt trong nháy kép: `public."Order Items"`. Tên cột luôn có dấu nháy kép và cách nhau bằng `, `. Trong mỗi dòng `(...)`, các giá trị theo đúng thứ tự cột và cách nhau bằng `, `. Các câu (và dòng `setval`) cách nhau bằng **một** dấu xuống dòng, không có dòng trống. Nếu một cột identity được điền: thêm dòng `SELECT setval(pg_get_serial_sequence('<schema>.<bảng>', '<cột>'), <số dòng>);` (ở dòng này tên bảng viết nguyên, không thêm nháy). File kết thúc bằng một dấu xuống dòng.
 
 ## 6. Bước 4: sinh mục thử (`make_items`)
 
@@ -180,7 +194,7 @@ Với bảng khác: `INSERT INTO <schema>.<bảng> ("cột", "cột") VALUES`, x
   - 3: còn lại.
   
   Lấy cột đầu tiên sau khi xếp hạng. Riêng khi có danh sách ưu tiên (cột của `UPDATE OF`) và trong đó có cột hợp lệ: lấy cột ưu tiên hợp lệ đứng đầu theo `attnum`, không xếp hạng.
-- **Giá trị mới:** enum → nhãn **cuối cùng**; kiểu chữ → `'updated by the team'` nếu không giới hạn độ dài hoặc dài hơn 20, ngược lại `'upd'`; số → `7`; bool → `true`; timestamp → `timestamptz '2026-07-01'`; date → `date '2026-07-01'`; json → `'{"note": "updated"}'`; khác → `DEFAULT`.
+- **Giá trị mới:** enum → nhãn **cuối cùng**; kiểu chữ (`text, varchar, citext, bpchar`) → `'updated by the team'` nếu không giới hạn độ dài hoặc dài hơn 20, ngược lại `'upd'`; số (`int2, int4, int8, numeric, float4, float8`) → `7`; bool → `true`; timestamp → `timestamptz '2026-07-01'`; date → `date '2026-07-01'`; json → `'{"note": "updated"}'`; khác → `DEFAULT`.
 
 ### 6.2 Các câu mẫu
 
@@ -208,6 +222,8 @@ I của trigger, lấy cách đầu tiên làm được:
 2. Trigger không theo dõi UPDATE: UPDATE dòng 1, cột để sửa.
 3. Không theo dõi DELETE: DELETE dòng 1.
 4. Không theo dõi INSERT: INSERT dòng 61.
+
+Ở cách 2, khi sinh lại mục I (mục 6.4) mà không còn cột nào ngoài `avoid`: **không** chuyển sang cách 3. Giữ câu UPDATE với cột để sửa đầu tiên (chọn như ở mục R, không xét `avoid`); câu đó sẽ lỗi lại cho tới khi hết 6 lần thử.
 
 Cách 2 đến 4: `notes: The trigger fires on <các sự kiện, nối bằng " OR "> only.`, các sự kiện theo thứ tự `INSERT`, `DELETE`, `UPDATE` (ví dụ `INSERT OR DELETE`). Cả bốn cách: `inactivity: static`.
 
@@ -248,7 +264,7 @@ Chi tiết của `validate` trong script này:
 - Xét xong mà họ không còn đủ một mục R và một mục I: loại, lý do `no I item`.
 - Họ bị loại (kể cả khi `draft` trả `rejected`): **xóa cả thư mục họ**. Nếu để lại, phần phân tích sẽ đọc nhầm các mục của nó.
 
-Tùy chọn `--mini`: ghi nhật ký vào file riêng `docs/nhat_ky_ho_mini.jsonl`; không đọc `40_nguon.csv`, mà sinh sáu họ của dự án mini (mục 10) vào `wgbench/families/dev/`. Sáu họ này là tập phát triển có đủ R, S, I, dùng cho diễn tập (E2 mục 2) và cho kiểm thử của M16.
+Tùy chọn `--mini`: ghi nhật ký vào file riêng `docs/nhat_ky_ho_mini.jsonl`; không đọc `40_nguon.csv`, mà sinh sáu họ của dự án mini (mục 10) vào `wgbench/families/dev/`. Sáu họ này là tập phát triển có đủ R, S, I, dùng cho diễn tập (E2 mục 2).
 
 Ba lỗi công cụ **giống hệt nhau** liên tiếp thì dừng: đó là lỗi của chương trình, không phải của dự án.
 
@@ -315,5 +331,5 @@ Trong dự án mini, `score` có `CHECK (score BETWEEN 100 AND 200)`: giá trị
 Đọc AGENTS.md, dac_ta/03_QUY_UOC_DU_LIEU.md, dac_ta/modules/M12_NGUON_FULLSCHEMA.md và dac_ta/modules/M13_FAMILYGEN.md.
 Viết tests/test_familygen.py theo mục 10 với dự án mini, rồi viết wg/familygen.py theo từng bước. Khi mã băm data.sql
 không khớp, in 20 dòng đầu của file và so với luật ở mục 5, đừng sửa mã băm trong kiểm thử.
-Xong mới viết scripts/build_test_families.py. Chưa chạy trên 40 nguồn: việc đó làm sau khi khóa kế hoạch (mốc 8).
+Xong mới viết scripts/build_test_families.py. Chưa chạy trên 40 nguồn: việc đó làm ở mốc 11, sau Khóa 1.
 ```

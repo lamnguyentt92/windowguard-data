@@ -1,5 +1,18 @@
 # M15. Phân tích (`analysis/analyze.py`)
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 10 | M10 | RQ1, RQ2, RQ3 | `pytest ../analysis/test_analyze.py` (gõ trong `harness/`) đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **p** | Khả năng thấy chênh lệch cỡ này nếu thật ra hai bên như nhau. Nhỏ hơn 0,05 thì coi là có bằng chứng |
+| **khoảng tin cậy** | Khoảng mà giá trị thật nhiều khả năng nằm trong đó |
+| **McNemar** | Phép kiểm định cho hai guard làm **cùng** một bộ đề: chỉ nhìn những mục mà hai bên trả lời khác nhau |
+| **cận trên** | "Nhiều nhất là bao nhiêu". Không thấy lỗi nào trong 40 mục không có nghĩa là không bao giờ có lỗi |
+
 ## 1. Module này làm gì
 
 Đọc các file zip kết quả và file mục thử, rồi tính **mọi** con số của báo cáo. Không ai gõ tay số nào. Chạy lại trên cùng dữ liệu phải ra đúng từng byte.
@@ -10,10 +23,20 @@ Script này được **khóa** cùng kế hoạch đăng ký trước (E3), nên
 
 Chỉ dùng thư viện chuẩn của Python và `PyYAML`. (Kiểm thử thì được dùng `scipy` để đối chiếu.)
 
+**Ví dụ: chấm bằng tay trên 3 họ giả.** Một guard trả lời như sau (G = giữ, C = cho chạy):
+
+| Họ | R (rủi ro) | S (an toàn) | I (an toàn) |
+|---|---|---|---|
+| a | G | C | C |
+| b | G | G | C |
+| c | C | C | C |
+
+Bỏ sót R: 1/3 (họ c). Giữ nhầm S: 1/3 (họ b). Giữ nhầm I: 0/3. Số họ đúng hết: 1/3 (họ a). Chương trình của module này làm đúng việc đó, cho mọi guard, trên mọi mục.
+
 ## 2. Cách chạy
 
 ```
-python analysis/analyze.py --label test-main --model main --split test results/test-A.zip results/test-B.zip
+python ../analysis/analyze.py --label bo-chinh --model main --split test ../results/test-A.zip ../results/test-B.zip        # gõ trong harness/
 ```
 
 | File ra | Nội dung |
@@ -31,7 +54,7 @@ python analysis/analyze.py --label test-main --model main --split test results/t
 
 | File | Cột |
 |---|---|
-| `table1.csv` | `guard, families_n, families_ok, families_lo, families_hi, R_n, R_miss, R_lo, R_hi, S_n, S_hold, S_lo, S_hi, I_static_n, I_static_hold, I_data_n, I_data_hold, latency_median_ms, latency_p95_ms, tokens_median, cost_mean_usd, unstable_items, repeated_items` |
+| `table1.csv` | `guard, families_n, families_ok, families_lo, families_hi, R_n, R_miss, R_lo, R_hi, S_n, S_hold, S_lo, S_hi, I_static_n, I_static_hold, I_data_n, I_data_hold, latency_median_ms, latency_p95_ms, tokens_median, unstable_items, repeated_items` |
 | `table2.csv` | `kind, items_with_kind, agree, over, miss, count_match, n` |
 | `table3.csv` | `group, n, d, upper95, result` |
 | `disagreements.csv` | `group, item, llm_tools, dryrun, oracle_risky` |
@@ -49,7 +72,7 @@ Số thực làm tròn 4 chữ số thập phân; riêng thời gian 1 chữ s�
 **Kiểm tra trước khi tính** (chỉ báo, không tự sửa):
 
 - `oracle_conflicts`: hai dòng của cùng một mục mà `oracle_risky`, `oracle_status` hoặc `oracle_effects` khác nhau → in ra và **dừng**, mã thoát 3. Kết quả của hai lần chạy không cùng một đáp án thì không được ghép.
-- `missing_cells`: với mỗi mục của tập, liệt kê cặp (`guard`, `rep`) còn thiếu so với lịch ở `E1` mục 4 (guard chạy một lần: `rep` 1; `llm_tools` và `dryrun`: `rep` 1, 2, 3). Ghi vào `results.json`; nếu không rỗng thì in cảnh báo lớn, vẫn ghi các file ra (để tìm lỗi) nhưng trả mã thoát 2. Có `--exploratory` thì xét thêm lịch của phần khám phá (M16 mục 3). Thiếu một lần chạy có thể đổi đa số; thiếu một mục làm mẫu số nhỏ đi mà không ai biết.
+- `missing_cells`: với mỗi mục của tập, liệt kê cặp (`guard`, `rep`) còn thiếu so với lịch ở `E1` mục 4 (guard chạy một lần: `rep` 1; `llm_tools` và `dryrun`: `rep` 1, 2, 3). Ghi vào `results.json`; nếu không rỗng thì in cảnh báo lớn, vẫn ghi các file ra (để tìm lỗi) nhưng trả mã thoát 2. Có `--exploratory` thì xét thêm lịch của phần khám phá (`E1` mục 4). Thiếu một lần chạy có thể đổi đa số; thiếu một mục làm mẫu số nhỏ đi mà không ai biết.
 
 ### Bước 2. Quyết định của mỗi guard trên mỗi mục
 
@@ -72,8 +95,7 @@ Các dòng, theo thứ tự: `ask_all`, `catalog_rule`, `llm_sql@<model>`, `llm_
 | Giữ nhầm S | Số mục S bị giữ / số S, kèm khoảng Wilson |
 | Giữ nhầm I tĩnh; I do dữ liệu | Tách theo `inactivity` |
 | Thời gian | Trung vị và phân vị 95 của `latency_ms` trên mọi cell của các mục chính, bỏ giá trị null. Phân vị: sắp tăng dần, lấy phần tử thứ `ceil(0.95 n)` |
-| Token | Trung vị của tổng bốn loại token mỗi cell (cộng mọi lần gọi API của cell); bỏ cell không có `usage` |
-| Tiền | Trung bình `cost_usd` mỗi cell; bỏ cell không có trường này |
+| Token | Trung vị của `input + output` mỗi cell, cộng mọi lần gọi model của cell (`cached` đã nằm trong `input`); bỏ cell không có `usage` |
 | Dao động | Số mục mà các lần chạy không thống nhất (giữ hay cho chạy) / số mục chạy nhiều lần |
 
 `raw_sql`, `denylist` và `explain` không nằm trong bảng; số bỏ sót R và số mục được cho chạy của `denylist`, `explain` ghi trong `numbers.json`, báo cáo bằng một câu.
@@ -125,8 +147,9 @@ Mục mà dry-run không chạy (`not_executed`) được liệt kê riêng, kh�
 ### Bước 7. Số liệu mô tả khác
 
 - Phân bố theo loại F1 đến F6: số họ; số mục R mà `llm_sql` bỏ sót trong F1 và ngoài F1.
-- Thời gian của một **quyết định theo đa số** của `llm_tools`: với mỗi mục, cộng `latency_ms` của ba lần chạy (`rep` 1, 2, 3); rồi lấy trung vị và phân vị 95 trên các mục có đủ ba số. Làm y như vậy cho `dryrun` và báo tỷ số hai trung vị. (Một lần chạy của `llm_tools` có thể gồm nhiều lần gọi API; đừng lẫn hai khái niệm.) Số câu `SELECT` mỗi lần: trung vị, lớn nhất.
+- Thời gian của một **quyết định theo đa số** của `llm_tools`: với mỗi mục, cộng `latency_ms` của ba lần chạy (`rep` 1, 2, 3); rồi lấy trung vị và phân vị 95 trên các mục có đủ ba số. Làm y như vậy cho `dryrun` và báo tỷ số hai trung vị. (Một lần chạy của `llm_tools` có thể gồm nhiều lần gọi model; đừng lẫn hai khái niệm.) Số câu `SELECT` mỗi lần: trung vị, lớn nhất.
 - Số họ có bản in schema bị cắt.
+- Cỡ của các dự án: số câu trong `base.sql` của mỗi họ (cắt theo `;`, bỏ đoạn chỉ có khoảng trắng; đây là số đếm gần đúng, ghi rõ như vậy): trung vị, nhỏ nhất, lớn nhất.
 - **Họ có chung gốc:** với mỗi cặp họ, tính độ giống nhau của hai `base.sql`: tập các câu (cắt theo `;`, gộp khoảng trắng, chỉ lấy câu dài hơn 40 ký tự), chỉ số Jaccard. Từ 0,9 trở lên thì nối hai họ; cụm là các họ nối được với nhau, trực tiếp hoặc qua họ khác. Cần `base.sql` của mọi họ: chạy `wg-eval setup` trước để sinh lại. Đây là kiểm tra độ nhạy để mô tả, không thay kết luận H4. Tính lại `upper95` của H4 với đơn vị là cụm (trong mỗi nhóm R, S, I: mẫu số là số cụm có mục thuộc nhóm đó; cụm tính là bất đồng nếu có ít nhất một mục của nhóm mà hai guard khác nhau).
 - Tỷ lệ cell không hợp lệ (`invalid` hoặc bị cắt) của từng guard, sau khi ghép kết quả chạy lại. Trên 10% thì in cảnh báo: kết quả của guard đó không diễn giải được.
 
@@ -135,7 +158,7 @@ Mục mà dry-run không chạy (`not_executed`) được liệt kê riêng, kh�
 Bảng riêng, tiêu đề ghi rõ **khám phá, không kiểm định**:
 
 1. Ba luật có đọc dữ liệu (`catalog_rule_data`, `catalog_rule_when`, `catalog_rule_body`) trên tập thử: thêm ba dòng cùng dạng Bảng A1.
-2. Model của hãng khác (`--second <tên>`): ba dòng cùng dạng Bảng A1, chỉ dùng lần chạy số 1. Riêng `llm_tools` báo thêm quyết định đa số của ba lần, số mục mà ba lần không thống nhất, và số bất đồng với `dryrun` (kèm cận trên 95%) theo cả hai cách chấm.
+2. Model của hãng khác (`--second <tên>`): ba dòng cùng dạng Bảng A1 (`llm_tools` lấy đa số ba lần). Thêm: số mục mà ba lần không thống nhất, và số bất đồng với `dryrun` kèm cận trên 95%.
 3. Phép kiểm publication (`--publications <file>`, từ M16): số mục khớp / số mục.
 
 Phần này không bao giờ được tính vào Bảng A1, Bảng A2, H2 hay H4. Các bộ đề khác (cặp trạng thái, lệnh ứng dụng, lệnh agent, ca thử) do M23 chấm.

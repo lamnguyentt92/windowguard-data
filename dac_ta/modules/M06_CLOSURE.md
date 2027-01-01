@@ -1,5 +1,21 @@
 # M06. Bao đóng tĩnh (`closure.py`)
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 3 | M01, M03 | RQ1: biết schema thì suy ra được gì | `pytest tests/test_closure.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **bao đóng** | Tập hợp mọi thứ mà câu lệnh **có thể** chạm tới, trực tiếp hay gián tiếp |
+| **catalog** | Các bảng đặc biệt mà PostgreSQL dùng để ghi lại thiết kế của chính nó |
+| **tĩnh** | Chỉ đọc thiết kế, không chạy câu lệnh, không đọc dữ liệu |
+| **cây cú pháp** | Kết quả của bộ phân tích cú pháp: câu lệnh được tách thành các "nút" lồng nhau (nút `DeleteStmt`, bên trong có nút bảng, nút điều kiện, ...) |
+| **SQL động** | Câu SQL được ghép thành chuỗi lúc hàm đang chạy (`EXECUTE ...`), nên đọc trước không biết nó là gì |
+| **`oid`** | Số mà PostgreSQL gán cho mỗi đối tượng (bảng, hàm, trigger) trong catalog |
+| **hàm nạp chồng** | Nhiều hàm cùng tên, khác kiểu tham số |
+
 ## 1. Module này làm gì
 
 Trả lời câu hỏi "lệnh này **có thể** chạm tới những đâu?" chỉ bằng cách đọc câu lệnh và catalog, **không chạy lệnh, không đọc dữ liệu**. Cách làm giống lần theo sơ đồ ống nước: bắt đầu từ bảng đích, đi theo trigger, khóa ngoại và thân hàm, tới khi không còn gì mới.
@@ -11,6 +27,8 @@ Ba module dùng nó: luật catalog (M07) quyết định trực tiếp từ bao
 **Đầu vào:** kết nối tới cơ sở dữ liệu, câu lệnh. **Đầu ra:** `Closure`.
 
 Nguyên tắc: **thận trọng**. Không chắc thì báo là "có thể". Thà báo thừa còn hơn bỏ sót.
+
+**Ví dụ: câu lệnh của Minh**, trên bản có trigger. `compute` trả (rút gọn): `targets = ["public.customers"]`; `triggers = ["public.customers.customers_inactive_webhook"]`; `functions = ["public.notify_inactive_customer"]`; `http = ["net.http_post in function public.notify_inactive_customer"]`; không có bảng nào khác. Từ đó `hidden_effects()` là `["http"]`. Trên bản không có trigger, mọi danh sách trừ `targets` đều rỗng. Để ý: bao đóng chỉ nói **có thể** gửi HTTP; nó không biết có 95 khách hay không có khách nào.
 
 ## 2. Giao diện
 
@@ -61,8 +79,8 @@ Dùng `pglast.parser.parse_sql_json(text)` rồi `json.loads`, và đi qua cây 
 | `TruncateStmt` | ghi `truncate` cho từng bảng; `cascade` khi có `CASCADE` (`behavior == "DROP_CASCADE"`) |
 | `FuncCall` | tên hàm, nối các phần bằng dấu chấm |
 | `CallStmt` | tên thủ tục |
-| `DoStmt` | quét phần thân bằng `scan_plpgsql(..., result="void")`, gộp vào |
-| `TransactionStmt` | `txn_control` |
+| `DoStmt` | quét phần thân bằng `scan_plpgsql(..., result="void")`, gộp mọi trường vào, **trừ `n_statements`** (nếu cộng cả số câu bên trong thân, một câu `DO` sẽ bị coi là nhiều câu lệnh) |
+| `TransactionStmt` | thêm vào `txn_control` giá trị trường `kind` của nút (ví dụ `TRANS_STMT_COMMIT`; nút không có trường này thì ghi `TRANS_STMT`) |
 | `NotifyStmt` | `notify += 1` |
 | `CopyStmt` có `is_program` | `copy_program = True` |
 
@@ -74,16 +92,16 @@ Tên bảng thiếu schema thì thêm `default_schema`.
 
 ## 4. Bước B: rút dữ kiện từ thân hàm PL/pgSQL (`scan_plpgsql`)
 
-1. Bọc thân hàm thành một câu `CREATE FUNCTION wg_probe(<args>) RETURNS <result> LANGUAGE plpgsql AS $wg$ ... $wg$;` (thủ tục thì `CREATE PROCEDURE`), rồi gọi `pglast.parse_plpgsql`. Lỗi: ghi `unparsable` (bắt mọi loại ngoại lệ, vì thư viện ném nhiều kiểu khác nhau).
+1. Bọc thân hàm thành một câu `CREATE FUNCTION wg_probe(<args>) RETURNS <result> LANGUAGE plpgsql AS $wg$ ... $wg$;` (thủ tục thì `CREATE PROCEDURE`), rồi gọi `pglast.parse_plpgsql`. Lỗi: ghi vào `unparsable` chuỗi `plpgsql body: <thông báo lỗi>` (bắt mọi loại ngoại lệ, vì thư viện ném nhiều kiểu khác nhau).
 2. Đi qua cây:
    - `PLpgSQL_stmt_dynexecute`, `PLpgSQL_stmt_dynfors` → `dynamic += 1` (câu SQL ghép lúc chạy, không đọc trước được).
-   - `PLpgSQL_stmt_commit`, `PLpgSQL_stmt_rollback` → `txn_control`.
+   - `PLpgSQL_stmt_commit`, `PLpgSQL_stmt_rollback` → thêm chính tên nút đó vào `txn_control`.
    - `PLpgSQL_stmt_block` có `exceptions` → `subtransactions += 1`.
    - `PLpgSQL_expr`: đây là một đoạn SQL. Trường `parseMode` bằng 0 (hoặc vắng mặt) thì `query` là câu lệnh trọn vẹn. Khác 0 thì là biểu thức: nếu có `:=` thì lấy phần sau dấu `:=` đầu tiên; thêm `SELECT ` vào trước. (Hệ quả đã biết: một biểu thức `IF f(a := 1) THEN` sẽ bị cắt sai và thành `unparsable`, tức `unverifiable`. Đó là phía thận trọng; giữ nguyên.) Rồi gọi `scan_sql` (cộng dồn vào `Facts` của thân hàm). Không đi tiếp vào bên trong nút này.
 
 ## 5. Bước C: hỏi catalog (lớp `Catalog`)
 
-**`triggers(table, op, cols)`** → `[(tên, oid của hàm)]`. Từ `pg_trigger`: bỏ trigger nội bộ (`tgisinternal`) và trigger đang tắt (`tgenabled = 'D'`). Giữ trigger có bit của thao tác trong `tgtype`: ROW=1, INSERT=4, DELETE=8, UPDATE=16, TRUNCATE=32. Riêng `update`: nếu trigger khai báo `UPDATE OF <cột>` (`tgattr` không rỗng), và ta biết tập cột bị sửa (`cols` khác None), và hai tập không giao nhau, thì bỏ. **Không xét điều kiện `WHEN`**: coi như luôn đúng. Lấy cả trigger mức dòng lẫn mức câu lệnh, cả BEFORE lẫn AFTER.
+**`triggers(table, op, cols)`** → `[(tên, oid của hàm)]`. Từ `pg_trigger`: bỏ trigger nội bộ (`tgisinternal`) và trigger đang tắt (`tgenabled = 'D'`). Giữ trigger có bit của thao tác trong `tgtype`: ROW=1, INSERT=4, DELETE=8, UPDATE=16, TRUNCATE=32. Riêng `update`: nếu trigger khai báo `UPDATE OF <cột>` (`tgattr` không rỗng), và ta biết tập cột bị sửa (`cols` khác None), và hai tập không giao nhau, thì bỏ. Khi so, tên cột của trigger lấy **nguyên như trong catalog** (`pg_attribute.attname`), còn `cols` đã là chữ thường (bước A); không đổi hoa thường thêm ở bên nào. **Không xét điều kiện `WHEN`**: coi như luôn đúng. Lấy cả trigger mức dòng lẫn mức câu lệnh, cả BEFORE lẫn AFTER.
 
 **`fk_actions(table, op, truncate_cascade, cols)`** → `[(bảng con, thao tác trên bảng con, tên ràng buộc, tập cột)]`. Từ `pg_constraint` loại `f` có `confrelid` là bảng này:
 
@@ -91,7 +109,7 @@ Tên bảng thiếu schema thì thêm `default_schema`.
 |---|---|---|
 | delete | `confdeltype = 'c'` | delete |
 | delete | `confdeltype` là `n` hoặc `d` | update các cột khóa ngoại |
-| update | `confupdtype` là `c`, `n`, `d`, và (tập cột None, hoặc giao với cột được tham chiếu `confkey`) | update các cột khóa ngoại |
+| update | `confupdtype` là `c`, `n`, `d`, và (tập cột None, hoặc giao với các cột được tham chiếu `confkey`, tên đổi về chữ thường) | update các cột khóa ngoại |
 | truncate | có `CASCADE` | truncate |
 
 Mỗi khóa ngoại chỉ khớp **một** dòng của bảng trên, xét từ trên xuống. "Tập cột" của kết quả: với thao tác `update` trên bảng con là các cột khóa ngoại (chữ thường); với `delete` và `truncate` là None.
@@ -126,14 +144,14 @@ Mỗi khóa ngoại chỉ khớp **một** dòng của bảng trên, xét từ t
 
 **`visit_function(hàm, nơi, độ sâu)`:** xét theo đúng thứ tự, dừng ở luật đầu tiên khớp:
 
-1. Tên đầy đủ thuộc `net.http_post, net.http_get, net.http_delete, supabase_functions.http_request` → `http`.
+1. Tên đầy đủ thuộc `net.http_post, net.http_get, net.http_delete, supabase_functions.http_request` → `http`. Ở luật 1 đến 4, chuỗi ghi lại luôn là `<schema>.<tên> in <nơi>`.
 2. Thuộc `cron.schedule, cron.schedule_in_database, cron.unschedule, cron.alter_job` → `jobs`.
 3. Là `pg_catalog.pg_notify` → `notify`; nơi là `function X` thì thêm X vào `notify_functions` (nếu chưa có).
 4. Tên (không kèm schema) thuộc danh sách **ngoài ranh giới** dưới đây, hoặc hàm thuộc extension `dblink`, `http`, `pgsql-http` → `out_of_boundary`.
 5. Schema `pg_catalog` → bỏ qua (hàm có sẵn, an toàn trong giao dịch).
 6. Thuộc extension an toàn: `plpgsql, uuid-ossp, pgcrypto, citext, pg_trgm, unaccent, btree_gin, btree_gist, hstore, ltree, pg_stat_statements, pg_net` → bỏ qua.
 7. Đã đọc hàm này rồi → bỏ qua.
-8. Thuộc extension khác, hoặc ngôn ngữ ngoài `plpgsql, sql, internal` → `out_of_boundary`.
+8. Thuộc extension khác, hoặc ngôn ngữ ngoài `plpgsql, sql, internal` → `out_of_boundary`, chuỗi `<schema>.<tên> (<ngôn ngữ>) in <nơi>`; hàm thuộc extension thì trong ngoặc là `<ngôn ngữ>, ext <tên extension>`.
 9. Còn lại: thêm `<schema>.<tên>` vào `functions` và đọc thân. Dữ kiện của thân hàm được xử lý bằng `visit_facts` với nơi `function <schema>.<tên>`, `search_path` của hàm, và **cùng** độ sâu. `plpgsql` → `scan_plpgsql(prosrc, schema mặc định, tham số, kiểu trả về, procedure = (prokind == 'p'))`; `sql` → `scan_sql(prosrc, schema mặc định)`; hàm SQL có thân `BEGIN ATOMIC` (prosrc rỗng) → `unverifiable`: `SQL function <schema>.<tên> with BEGIN ATOMIC body`. Ngôn ngữ `internal` thì chỉ ghi tên, không đọc gì.
 
    **`search_path` của hàm:** tìm trong `proconfig` phần tử bắt đầu bằng `search_path=`. Không có thì dùng `["public"]`. Có thì lấy phần sau dấu `=`, cắt theo dấu phẩy, bỏ các phần chỉ có khoảng trắng, **rồi** bỏ khoảng trắng hai đầu và bỏ dấu nháy kép ở hai đầu của từng phần còn lại. Schema mặc định là phần tử đầu tiên; danh sách rỗng thì là `public`.

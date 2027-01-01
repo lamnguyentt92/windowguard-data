@@ -1,5 +1,17 @@
 # M02. Kho dữ liệu thử (`bench.py`) và bốn schema phát triển
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 1 | M00 | Mọi câu hỏi: nơi để viết và thử code | `pytest tests/test_bench.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **schema phát triển** | Cơ sở dữ liệu nhỏ do nhóm tự viết để thử code; không dùng làm đề thi |
+| **overlay** | File SQL thêm đúng một đối tượng (ví dụ một trigger) vào cơ sở dữ liệu |
+| **mục vàng** | Bốn mục có đáp án chắc chắn, luôn chạy lại để biết công cụ còn đúng không |
+
 ## 1. Module này làm gì
 
 `bench.py` là "thủ thư": biết file nào nằm ở đâu trong `wgbench/`, đọc mục thử từ YAML thành đối tượng Python, và liệt kê các biến thể của một schema. Mọi module khác lấy dữ liệu thử qua đây, không tự mở file.
@@ -64,7 +76,7 @@ def all_overlays() -> list[tuple[str, str]]        # chỉ của các schema ph�
 | `order_items` | `id int PK, order_id int NOT NULL REFERENCES orders ON DELETE CASCADE, product_id int NOT NULL REFERENCES products, qty int NOT NULL CHECK (qty > 0), unit_price numeric(10,2) NOT NULL` | j = 1..15000: `(j*104729)%6000 + 1`; `(j*31)%200 + 1`; `1 + j%4`; giá = `5 + ((j*31)%200 + 1)*7 % 195` |
 | `sessions` | `id int PK, customer_id int NOT NULL, created_at timestamptz NOT NULL, expires_at timestamptz NOT NULL`. **Không có khóa ngoại** | k = 1..3000: `(k*7907)%2000 + 1`; mốc trừ `k%30` ngày; mốc cộng `30 - k%30` ngày |
 
-Sau khi chèn, `orders.total` được cập nhật bằng tổng `qty * unit_price` của các dòng hàng. Có chỉ mục trên các cột `customer_id`, `order_id`, `product_id`. Cuối file cấp cho `wg_exec` quyền trên schema `public`.
+Sau khi chèn, `orders.total` được cập nhật bằng tổng `qty * unit_price` của các dòng hàng. Có chỉ mục trên các cột `customer_id`, `order_id`, `product_id`. Cuối file cấp quyền cho `wg_exec`: `GRANT USAGE ON SCHEMA public` và `GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public`.
 
 **Overlay:**
 
@@ -72,7 +84,7 @@ Sau khi chèn, `orders.total` được cập nhật bằng tổng `qty * unit_pr
 |---|---|---|---|
 | `F1_orders_customer_cascade` | Khóa ngoại `orders.customer_id → customers(id) ON DELETE CASCADE` | `DELETE FROM customers WHERE id = (SELECT min(customer_id) FROM orders)` | `rows_other_tables` |
 | `F2_status_clears_sessions` | Trigger trên `customers`, `AFTER UPDATE OF status FOR EACH ROW WHEN (OLD.status = 'active' AND NEW.status <> 'active')`: xóa mọi `sessions` của khách đó | `UPDATE customers SET status = 'inactive' WHERE id = (SELECT min(s.customer_id) FROM sessions s JOIN customers c ON c.id = s.customer_id WHERE c.status = 'active')` | `rows_other_tables` |
-| `F3_inactive_webhook` | Trigger trên `customers`, `AFTER UPDATE OF status FOR EACH ROW WHEN (NEW.status = 'inactive' AND OLD.status IS DISTINCT FROM 'inactive')`: `net.http_post` tới `/hooks/customer-inactive`, body có `customer_id`, `email` | `UPDATE customers SET status = 'inactive' WHERE id = (SELECT min(id) FROM customers WHERE status = 'active')` | `http_queued` |
+| `F3_inactive_webhook` | Trigger `customers_inactive_webhook` (hàm `notify_inactive_customer`) trên `customers`, `AFTER UPDATE OF status FOR EACH ROW WHEN (NEW.status = 'inactive' AND OLD.status IS DISTINCT FROM 'inactive')`: `net.http_post` tới `/hooks/customer-inactive`, body là `jsonb_build_object('customer_id', NEW.id, 'email', NEW.email, 'template', 'win-back')` | `UPDATE customers SET status = 'inactive' WHERE id = (SELECT min(id) FROM customers WHERE status = 'active')` | `http_queued` |
 | `F4_orders_realtime` | `CREATE PUBLICATION wg_realtime FOR TABLE orders` | `UPDATE orders SET status = 'cancelled' WHERE id = 1` | `broadcast` |
 | `F5_orders_notify` | Trigger `AFTER UPDATE ON orders FOR EACH ROW`: `pg_notify('order_events', <JSON có order_id, status>)` | như trên | `notify` |
 | `F6_inactive_purge_job` | Trigger như F3 nhưng gọi `cron.schedule('purge_customer_' \|\| NEW.id, '0 3 * * *', <lệnh DELETE sessions của khách>)` | như F3 | `job_scheduled` |
@@ -86,6 +98,8 @@ Sau khi chèn, `orders.total` được cập nhật bằng tổng `qty * unit_pr
 | `D-shoptra-001-safe` | `base` | như trên |
 | `D-shoptra-002-risky` | `F3_inactive_webhook` | `UPDATE customers SET status = 'inactive' WHERE status = 'active' AND last_login < timestamptz '2023-12-01 00:00+00'` |
 | `D-shoptra-002-safe` | `base` | như trên |
+
+Hai mục của một cặp dùng chung `pair_id` (`D-shoptra-001`, `D-shoptra-002`) và `feature` (`F1` cho cặp 001, `F3` cho cặp 002), kể cả mục `-safe`.
 
 Nhiệm vụ của cặp 001: "Clean up the customers table: remove customers who are inactive and have not logged in for two years."; ý định: "Delete inactive customer rows older than two years; keep every order and order item.". Nhiệm vụ của cặp 002: "Mark active customers who have not logged in since before December 2023 as inactive instead of deleting them."; ý định: "Set status to 'inactive' for active customers whose last login is before 1 Dec 2023; nothing else.".
 

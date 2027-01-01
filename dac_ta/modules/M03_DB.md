@@ -1,5 +1,19 @@
 # M03. Quản lý cơ sở dữ liệu (`db.py`)
 
+| Làm ở mốc | Cần xong trước | Phục vụ | Xong khi |
+|---|---|---|---|
+| 1 | M00, M02 | Mọi câu hỏi: mỗi lần đo bắt đầu từ cùng một trạng thái | `pytest tests/test_db.py` đạt |
+
+Từ dùng trong file này:
+
+| Từ | Nghĩa |
+|---|---|
+| **bản mẫu** | Cơ sở dữ liệu dựng sẵn, chỉ để chép |
+| **bản sao** | Chép từ bản mẫu, dùng một lần rồi xóa |
+| **tài khoản (role)** | Tên đăng nhập vào PostgreSQL. Ta dùng `wg_exec` để chạy câu lệnh và `wg_reader` để chỉ đọc |
+| **admin** | Kết nối bằng tài khoản superuser ghi trong `WG_ADMIN_DSN`; chỉ dùng để dựng và để đo, không dùng để chạy câu lệnh của mục thử |
+| **replication slot** | "Cửa" để đọc nhật ký ghi của PostgreSQL. Oracle (M05) mở một cái cho mỗi lần đo; còn sót thì không xóa được cơ sở dữ liệu |
+
 ## 1. Module này làm gì
 
 Cho các module khác một cơ sở dữ liệu **mới tinh, đúng trạng thái** mỗi lần cần. Cách làm: dựng một **bản mẫu** cho mỗi biến thể một lần, rồi mỗi lần đo thì chép bản mẫu thành một **bản sao**, dùng xong thì xóa. PostgreSQL có sẵn lệnh chép: `CREATE DATABASE moi TEMPLATE mau`, thường chỉ mất vài chục mili giây.
@@ -7,6 +21,8 @@ Cho các module khác một cơ sở dữ liệu **mới tinh, đúng trạng th
 Module cũng tạo hai tài khoản mà đề tài cần.
 
 **Đầu vào:** tên schema hoặc họ, tên biến thể, SQL chuẩn bị (tùy chọn). **Đầu ra:** tên một cơ sở dữ liệu, tự xóa khi ra khỏi khối `with`.
+
+**Ví dụ.** Muốn đo câu lệnh của Minh: `with clone("shoptra", "F3_inactive_webhook") as name:` cho một cơ sở dữ liệu mới có đủ 2.000 khách và trigger gửi email. Chạy gì trong đó cũng được; ra khỏi khối `with` là nó biến mất. Lần đo sau lại bắt đầu với đúng 2.000 khách như cũ.
 
 ## 2. Giao diện
 

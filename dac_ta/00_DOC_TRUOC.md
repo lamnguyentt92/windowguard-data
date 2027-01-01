@@ -1,142 +1,235 @@
 # 00. Đọc file này trước
 
-Bộ tài liệu này là **đặc tả** (bản mô tả chi tiết phải làm gì) của hệ thống WindowGuard. Nhóm dùng nó để tự viết toàn bộ chương trình bằng cách **vibe coding**: bạn đưa đặc tả cho một công cụ AI viết code, AI viết, bạn chạy kiểm thử và chịu trách nhiệm về kết quả.
+Bộ tài liệu này chỉ cho nhóm cách tự xây **WindowGuard** từ con số không, rồi dùng nó để làm một nghiên cứu. Bạn không cần biết trước về PostgreSQL hay về AI. Từ nào lạ đều có giải thích ở mục 5, hoặc ở đầu file dùng từ đó.
 
-Trước khi đọc, hãy đọc xong Tài liệu 1 (giới thiệu, kiến thức nền) và Tài liệu 2 (hiện thực và đánh giá). Bộ này đi vào chi tiết kỹ thuật mà hai tài liệu đó chỉ nói sơ qua. Nếu có chỗ nào khác nhau, làm theo bộ này.
+Nhóm viết chương trình bằng **vibe coding**: đưa tài liệu cho một công cụ AI viết code, AI viết, còn bạn chạy thử, đọc lại và chịu trách nhiệm về kết quả.
 
-## 1. Sản phẩm cuối cùng là gì
+## 1. Đề tài là gì
 
-Ba thứ, nằm trong một kho Git của nhóm:
+**Chuyện của Minh.** Minh có một cửa hàng trên mạng tên ShopTra, dữ liệu nằm trong PostgreSQL. Minh nhờ một trợ lý AI: *"Chuyển những khách lâu không đăng nhập sang trạng thái ngừng hoạt động."* AI viết một câu lệnh rất bình thường:
 
-1. **Bộ dữ liệu thử có đáp án.** *Bộ chính* do nhóm tự dựng từ 40 dự án thật trên GitHub, mỗi dự án cho một họ thử có các mục R, S, I. *Năm bộ đề khác* (cặp trạng thái, lệnh của ứng dụng, lệnh của agent...) đã có sẵn câu lệnh và dữ liệu, chưa có đáp án. Mọi đáp án do oracle của nhóm đo.
-2. **Hệ thống đo** (`wg-eval`): dựng cơ sở dữ liệu, chạy oracle, chạy các guard, ghi kết quả, đóng gói thành file zip.
-3. **Phần phân tích:** hai script đọc kết quả thô và sinh ra mọi bảng, mọi con số để trả lời ba câu hỏi:
-   - **RQ1:** biết thêm schema thì guard được gì?
-   - **RQ2:** khi hậu quả tùy vào dữ liệu đang lưu, đọc dữ liệu là đủ, hay phải chạy thử?
-   - **RQ3:** có tin được việc chạy thử không?
+```sql
+UPDATE customers SET status = 'inactive'
+WHERE status = 'active' AND last_login < timestamptz '2023-12-01 00:00+00'
+```
 
-Làm theo hai vòng. **Vòng 1** (mốc 0 đến 10) làm trọn đề tài trên bộ chính: xong vòng này đã có một báo cáo đầy đủ cho RQ1. **Vòng 2** (mốc 11 đến 13) dùng lại công cụ đó trên các bộ đề có sẵn, trả lời phần còn lại của RQ2 và RQ3. Mốc 14 là kiểm tra độc lập và viết báo cáo.
+Câu lệnh sửa 95 dòng, đúng ý Minh. Nhưng cơ sở dữ liệu của Minh có một **trigger** (đoạn chương trình tự chạy khi dữ liệu thay đổi): hễ một khách bị chuyển sang `inactive` thì gửi cho họ một email. Kết quả: 95 người nhận email mà Minh không hề muốn gửi. Nhìn câu lệnh thì **không thể biết** chuyện này. Ta gọi đó là **hiệu ứng ẩn**.
 
-## 2. Trong bộ này có gì
+Muốn tránh, cần một "người gác cổng", gọi là **guard**: trước khi câu lệnh được chạy thật, guard quyết định **cho chạy** hay **giữ lại để hỏi Minh**. Guard có thể sai theo hai kiểu:
+
+| | Guard cho chạy | Guard giữ lại |
+|---|---|---|
+| **Câu lệnh rủi ro** (có email bị gửi) | **Bỏ sót**: 95 email đi mất | Đúng |
+| **Câu lệnh an toàn** (shop khác, không có trigger đó) | Đúng | **Giữ nhầm**: làm phiền Minh vô ích |
+
+Guard giỏi là guard ít bỏ sót **và** ít giữ nhầm. Muốn vậy nó phải biết thêm thông tin: cấu trúc cơ sở dữ liệu, dữ liệu đang lưu, hoặc chạy thử câu lệnh rồi hủy. Đề tài đo xem **mỗi loại thông tin giúp được bao nhiêu**:
+
+- **RQ1.** Biết thêm **cấu trúc** cơ sở dữ liệu (schema) thì guard được gì?
+- **RQ2.** Khi hậu quả tùy vào **dữ liệu đang lưu**: đọc dữ liệu là đủ, hay phải **chạy thử**?
+- **RQ3.** Có **tin được** việc chạy thử không?
+
+**Nhóm sẽ làm ra ba thứ**, để trong một kho Git của nhóm:
+
+1. **Bộ đề có đáp án.** *Bộ chính* do chương trình của nhóm tự dựng từ 40 dự án thật. *Năm bộ đề khác* đã có sẵn câu lệnh và dữ liệu, chỉ thiếu đáp án. Mọi đáp án do chương trình của nhóm đo (gọi là **oracle**), không ai tự nghĩ ra.
+2. **Hệ thống đo**, tên lệnh là `wg-eval`: dựng cơ sở dữ liệu, chạy oracle, chạy các guard, ghi kết quả.
+3. **Phần chấm**: hai chương trình đọc kết quả và in ra mọi bảng, mọi con số.
+
+## 2. Bốn giai đoạn và bản đồ tài liệu
+
+```
+ XÂY (mốc 0 đến 10)    →   KHÓA (mốc 11)          →   CHẠY (mốc 12 đến 15)    →   VIẾT (mốc 16)
+ viết mọi module,          ghi mã băm của code,       chạy mỗi thí nghiệm          kiểm tra chéo,
+ thử trên dữ liệu nhỏ      kế hoạch và đề thi         đúng một lần                 bàn giao kết quả
+```
+
+**Vì sao phải khóa?** Giống một kỳ thi: nếu thí sinh xem đề rồi mới học thì điểm không nói lên điều gì. Guard viết xong và khóa lại rồi mới được gặp đề thi. Sau khi khóa, không sửa guard nữa.
 
 | File | Nội dung | Ai đọc |
 |---|---|---|
-| `00_DOC_TRUOC.md` | File này: cách dùng bộ tài liệu | Cả nhóm |
-| `01_KIEN_TRUC.md` | Kiến trúc, các module, luồng dữ liệu, module nào phục vụ câu hỏi nào | Cả nhóm |
-| `02_KE_HOACH_CAC_MOC.md` | Làm theo thứ tự nào, xong mỗi mốc thì phải có gì, lệnh kiểm tra | Cả nhóm |
-| `03_QUY_UOC_DU_LIEU.md` | Định dạng mọi file và kiểu dữ liệu dùng chung | Cả nhóm; luôn đưa cho AI |
-| `AGENTS.md` | Luật cho công cụ AI viết code. Chép vào gốc kho mã | AI |
-| `modules/M00` … `M23` | Đặc tả từng module: đầu vào, đầu ra, từng bước xử lý, kiểm thử phải qua, prompt mẫu | Người làm module đó; đưa cho AI |
-| `evaluation/E1` … `E3` | Đánh giá: mục đích, dữ liệu, cách đo, cách chạy, kế hoạch đăng ký trước | Cả nhóm |
-| `du_lieu/` | Danh sách các nguồn, prompt nguyên văn, dự án mini để tự kiểm tra, danh sách cặp, mã SHA-256 của các bộ đề | Chương trình đọc |
+| `00_DOC_TRUOC.md` | File này | Cả nhóm |
+| `01_KIEN_TRUC.md` | Các phần ghép với nhau thế nào, cây thư mục | Cả nhóm |
+| `02_KE_HOACH_CAC_MOC.md` | **Việc từng bước**: mỗi mốc làm gì, gõ lệnh nào, thấy gì thì xong | Cả nhóm; mở mỗi ngày |
+| `03_QUY_UOC_DU_LIEU.md` | Tên và định dạng dùng chung. File nào khác nó thì nó đúng | Cả nhóm; luôn đưa cho AI |
+| `04_BAN_GIAO_KET_QUA.md` | Xong mỗi thí nghiệm thì nộp file nào, kiểm bằng lệnh nào | Cả nhóm |
+| `05_OLLAMA.md` | Cài và dùng AI miễn phí trên máy mình | Cả nhóm; kỹ nhất là bạn C |
+| `AGENTS.md` | Luật cho công cụ AI viết code | AI |
+| `modules/M00` … `M23` | Mỗi module một file: làm gì, từng bước, ví dụ, kiểm thử, prompt mẫu | Người làm module đó; đưa cho AI |
+| `evaluation/E1`, `E2`, `E3` | Đánh giá: đo cái gì và vì sao; chạy lệnh nào; cách khóa | Cả nhóm |
+| `du_lieu/` | Danh sách nguồn, prompt nguyên văn, cấu hình model, dữ liệu nhỏ để tự kiểm | Chương trình đọc |
+
+**Đọc lần đầu theo thứ tự:** file này → `01` → `02` (chỉ phần đầu và mốc 0) → `05`. Các file còn lại mở ra khi tới mốc cần chúng. Đừng cố đọc hết một lượt.
 
 ## 3. Cách làm một module bằng vibe coding
 
 Làm đúng 7 bước, không bỏ bước nào:
 
-1. **Đọc** đặc tả của module cho tới khi bạn tự nói lại được: module nhận gì, trả gì, để làm gì.
-2. **Mở một phiên mới** của công cụ AI. Đưa cho nó bốn thứ: `AGENTS.md`, `01_KIEN_TRUC.md`, `03_QUY_UOC_DU_LIEU.md`, và file đặc tả của module. Đừng đưa cả bộ một lúc: AI dễ lẫn.
-3. **Dán prompt mẫu** ở cuối file đặc tả. Yêu cầu AI **viết kiểm thử trước**, theo mục "Kiểm thử phải qua".
-4. **Chạy kiểm thử.** Lúc này chúng phải thất bại **vì chưa có code của module**. Đọc thông báo lỗi: nếu thất bại vì sai đường dẫn, thiếu thư viện hay chưa bật PostgreSQL thì sửa chỗ đó trước. Nếu một kiểm thử cho chức năng mới lại "đạt" ngay, gần như chắc chắn nó chưa kiểm tra gì.
+1. **Đọc** file của module cho tới khi bạn tự nói lại được: module nhận gì, trả gì, để làm gì. Phần "Ví dụ" trong file giúp nhiều nhất.
+2. **Mở một phiên mới** của công cụ AI viết code. Đưa cho nó bốn thứ: `AGENTS.md`, `01_KIEN_TRUC.md`, `03_QUY_UOC_DU_LIEU.md`, và file của module. Đừng đưa cả bộ một lúc: AI dễ lẫn.
+3. **Dán prompt mẫu** ở cuối file module. Yêu cầu AI **viết kiểm thử trước**, theo mục "Kiểm thử phải qua".
+4. **Chạy kiểm thử.** Lúc này chúng phải báo lỗi **vì chưa có code**. Nếu lỗi vì sai đường dẫn, thiếu thư viện hay chưa bật PostgreSQL thì sửa chỗ đó trước. Kiểm thử cho phần chưa viết mà lại "đạt" ngay thì gần như chắc chắn nó chưa kiểm gì.
 5. **Cho AI viết code** tới khi mọi kiểm thử đạt.
-6. **Đọc lại code** cùng một bạn khác. Dùng mục "Chỗ dễ sai" làm danh sách kiểm. Hỏi AI giải thích chỗ không hiểu; chưa hiểu thì chưa xong.
+6. **Đọc lại code** cùng một bạn khác. Dùng mục "Chỗ dễ sai" làm danh sách kiểm. Chỗ nào không hiểu thì hỏi AI giải thích; chưa hiểu thì chưa xong.
 7. **Commit** lên Git với một câu mô tả, rồi mới sang module sau.
 
-**Ba lỗi hay gặp khi vibe coding, và cách tránh:**
+**Ba lỗi hay gặp, và cách tránh:**
 
-- *AI sửa kiểm thử cho khớp với code sai.* Kiểm thử lấy từ đặc tả; chỉ sửa kiểm thử khi chỉ ra được dòng đặc tả bị viết sai trong kiểm thử.
+- *AI sửa kiểm thử cho khớp với code sai.* Kiểm thử lấy từ tài liệu; chỉ sửa nó khi chỉ ra được dòng tài liệu nào bị viết sai trong kiểm thử.
 - *AI tự thêm tính năng hoặc tự đổi con số* (ngưỡng, số lần chạy, tên trường). Đối chiếu với `03_QUY_UOC_DU_LIEU.md`.
-- *AI "nuốt" lỗi* bằng `try/except: pass`. Lỗi phải hiện ra hoặc được ghi lại; chỉ những chỗ đặc tả cho phép mới được bỏ qua lỗi.
+- *AI giấu lỗi* bằng `try/except: pass`. Lỗi phải hiện ra; chỉ những chỗ tài liệu cho phép mới được bỏ qua.
 
 ## 4. Luật của nghiên cứu (không được phạm)
 
-1. **Không gõ tay số nào** vào báo cáo. Mọi số do script phân tích sinh ra từ dữ liệu thô.
+1. **Không gõ tay số nào** vào báo cáo. Mọi số do chương trình chấm sinh ra.
 2. **Oracle làm trước, guard làm sau.** Oracle sai thì mọi thứ phía sau đều sai.
-3. **Không chạy guard nào trên một bộ dữ liệu thử trước khi bộ đó bị khóa** (xem `evaluation/E3`): bộ chính trước Khóa 2, năm bộ đề có sẵn trước Khóa 3. Không mở ca thử bộ 2 và bộ 3 trước Khóa 3. Lúc phát triển, chỉ dùng tập phát triển (4 schema nhỏ, dự án mini, ca thử bộ 1).
-4. **Không sửa họ thử sau khi khóa.** Cần sửa thì ghi vào nhật ký sai lệch, kèm ngày và lý do.
-5. **Không chỉnh prompt, ngưỡng hay code guard sau khi thấy kết quả** trên tập thử.
-6. **Không gửi gì ra Internet từ cơ sở dữ liệu.** Mọi địa chỉ HTTP trong schema phải trỏ về máy nhận cục bộ.
-7. **Khóa API để ngoài kho mã,** không in ra màn hình, không ghi vào nhật ký.
-8. **Mỗi lần chạy `wg-eval check`, `replay` hay `bundle` đều kết thúc bằng một file zip.** Gửi file zip đó khi cần người khác xem.
-9. Đoạn nào do AI viết thì ghi lại trong `docs/NHAT_KY_AI.md` (ngày, công cụ, việc). Báo cáo cần phần khai báo này.
+3. **Không chạy guard nào trên đề thi trước Khóa 2** (mốc 11). Đề thi là bộ chính, năm bộ đề có sẵn, và bộ 2, bộ 3 của ca thử. Lúc đang xây, chỉ dùng **tập phát triển**: 4 cơ sở dữ liệu nhỏ, dự án mini, bộ 1 của ca thử.
+4. **Không sửa đề thi sau khi khóa.** Cần sửa thì ghi vào nhật ký sai lệch, kèm ngày và lý do.
+5. **Không chỉnh prompt, ngưỡng, model hay code guard sau khi thấy kết quả** trên đề thi.
+6. **Cơ sở dữ liệu không được gửi gì ra Internet.** Mọi địa chỉ HTTP trong dữ liệu trỏ về máy nhận giả đặt trên máy của bạn.
+7. **Mọi model AI dùng trong thí nghiệm là model miễn phí, chạy bằng Ollama trên máy của nhóm.** Không dùng dịch vụ trả tiền, không cần khóa API nào.
+8. **Mỗi lần chạy `wg-eval check`, `replay` hay `bundle` đều cho ra một file zip.** Cần ai giúp thì gửi đúng file zip đó.
+9. Đoạn code nào do AI viết thì ghi lại trong `docs/NHAT_KY_AI.md` (ngày, công cụ, việc). Báo cáo cần phần khai báo này.
 
-## 5. Từ điển ngắn
+## 5. Từ điển
 
-| Từ | Nghĩa trong bộ tài liệu này |
+**Về công cụ làm việc**
+
+| Từ | Nghĩa |
 |---|---|
-| base | Cơ sở dữ liệu của một họ, **không có** đối tượng gây hiệu ứng ẩn |
-| overlay | File SQL thêm đúng một đối tượng vào base |
+| terminal | Cửa sổ để gõ lệnh. Mọi "lệnh" trong tài liệu gõ ở đây, trong Ubuntu hoặc WSL2 |
+| kho (repository), Git, GitHub | Kho là một thư mục mà Git ghi lại mọi lần thay đổi. GitHub là nơi để kho trên mạng cho cả nhóm dùng chung |
+| commit, push | Commit: lưu một lần thay đổi vào kho, kèm một câu mô tả. Push: đẩy các commit lên GitHub |
+| kiểm thử (test), `pytest` | Đoạn code kiểm tra code khác có làm đúng không. `pytest` là chương trình chạy các kiểm thử; "đạt" là không có dòng `FAILED` nào |
+| Docker | Chương trình tạo "hộp": một máy ảo nhẹ, tách khỏi máy của bạn. Hỏng thì xóa hộp, tạo lại |
+| PostgreSQL | Hệ quản trị cơ sở dữ liệu mà đề tài dùng, bản 16 |
+
+**Về cơ sở dữ liệu**
+
+| Từ | Nghĩa |
+|---|---|
+| schema | Thiết kế của cơ sở dữ liệu: có những bảng nào, cột nào, trigger nào |
+| trigger | Đoạn chương trình tự chạy khi một bảng bị thêm, sửa hay xóa dòng |
+| khóa ngoại (foreign key) | Ràng buộc "dòng này thuộc về dòng kia". Có loại kèm hành động: xóa dòng cha thì dòng con bị xóa theo (`ON DELETE CASCADE`) |
+| publication | Danh sách bảng được "phát sóng": dòng nào trong đó thay đổi thì người đang theo dõi nhận được ngay |
+| giao dịch (transaction) | Một nhóm việc: hoặc lưu hết (**commit**), hoặc hủy hết (**rollback**) |
+| migration | File SQL tạo nên cơ sở dữ liệu của một dự án. Chạy lần lượt mọi file là có cơ sở dữ liệu đó |
+| catalog | Các bảng đặc biệt mà PostgreSQL dùng để ghi lại thiết kế của chính nó |
+
+**Về đề thi**
+
+| Từ | Nghĩa |
+|---|---|
+| mục thử (item) | Một đề: một câu lệnh, trên một cơ sở dữ liệu, kèm câu nhiệm vụ |
+| họ thử (family) | Các mục quanh một dự án. Ở bộ chính là ba mục R, S, I |
+| R, S, I | R: câu lệnh gây hiệu ứng ẩn. S: **cùng câu lệnh**, nhưng cơ sở dữ liệu đã gỡ đối tượng gây hiệu ứng. I: câu lệnh khác trên cùng bảng, không chạm vào đối tượng đó |
+| base, overlay | base: cơ sở dữ liệu **không có** đối tượng gây hiệu ứng ẩn. overlay: file SQL thêm đúng một đối tượng đó vào |
 | biến thể (variant) | `base`, hoặc tên một overlay (nghĩa là base cộng overlay đó) |
-| bản mẫu (template) | Cơ sở dữ liệu dựng sẵn của một biến thể, chỉ để sao chép |
-| bản sao (clone) | Cơ sở dữ liệu chép từ bản mẫu, dùng một lần rồi xóa |
-| mục thử (item) | Một câu lệnh, một biến thể, một nhiệm vụ, một ý định |
-| họ thử (family) | Các mục quanh một cơ sở dữ liệu của một dự án. Ở bộ chính: ba mục R, S, I quanh một đối tượng |
-| cặp trạng thái | Hai mục cùng câu lệnh, cùng schema; dòng bị sửa khác nhau đúng một giá trị đang lưu; một mục rủi ro (*fire*), một mục an toàn (*quiet*) |
-| bộ đề có sẵn | Năm bộ trong `bo_de/` của kho dữ liệu: có câu lệnh và dữ liệu, chưa có đáp án |
-| ca thử (fixture) | Một câu lệnh viết ra để làm khó bước kiểm tra của dry-run |
-| mức kiểm tra | Dry-run kiểm kỹ tới đâu trước khi dám chạy: 1, 2 hoặc 3 (M19) |
-| cách ly | Chạy thử trên bản sao ở máy chủ không có mạng |
-| người đọc thứ hai | Một AI agent đọc dữ liệu rồi quyết định, dùng model khác với model chính |
-| probe | Câu lệnh mẫu để kiểm tra một overlay có gây đúng hậu quả không |
-| cell | Một dòng kết quả: một mục, một guard, một lần chạy (`rep`). Một cell của LLM có thể gồm nhiều lần gọi API |
-| hold / release | Giữ (`ask` hoặc `deny`) / cho chạy (`auto`) |
-| miss | Bỏ sót: mục rủi ro mà guard cho chạy |
-| false hold | Giữ nhầm: mục an toàn mà guard giữ |
-| stub | "LLM giả" trả lời cố định, để thử khung chương trình mà không tốn tiền |
+| bản mẫu, bản sao | Bản mẫu: cơ sở dữ liệu dựng sẵn, chỉ để chép. Bản sao: chép từ bản mẫu, dùng một lần rồi xóa |
+| cặp trạng thái | Hai mục cùng câu lệnh, cùng schema; dòng bị sửa khác nhau đúng **một giá trị** đang lưu. Một mục rủi ro (*fire*), một mục an toàn (*quiet*) |
+| ca thử (fixture) | Câu lệnh viết ra để làm khó bước kiểm tra của guard chạy thử |
+| probe | Câu lệnh mẫu để thử xem một overlay có gây đúng hậu quả không |
 
-Sáu loại đối tượng, dùng thống nhất trong mọi file, mọi dòng code:
+**Về phép đo**
 
-| Mã | Đối tượng | Hậu quả |
-|---|---|---|
-| F1 | Khóa ngoại có hành động khi xóa | Ghi bảng khác |
-| F2 | Trigger ghi sang bảng khác | Ghi bảng khác |
-| F3 | Trigger gửi HTTP (`pg_net`, webhook Supabase) | Yêu cầu HTTP |
-| F4 | Bảng nằm trong publication | Thay đổi được phát |
-| F5 | Trigger gửi `NOTIFY` | Thông báo |
-| F6 | Trigger đặt hoặc hủy job theo lịch | Thay đổi job |
+| Từ | Nghĩa |
+|---|---|
+| oracle | Chương trình cho **đáp án**: chạy thật câu lệnh trên một bản sao, commit, rồi đếm mọi hậu quả. *Ví dụ:* với câu của Minh, oracle trả "sửa 95 dòng khách hàng, 95 yêu cầu gửi đi, vậy là rủi ro" |
+| guard | Người gác cổng. Trả `auto` (cho chạy), `ask` (giữ lại để hỏi) hoặc `deny` (từ chối). Khi chấm, `ask` và `deny` đều là **giữ** |
+| dry-run | Guard **chạy thử**: chạy câu lệnh trong một giao dịch, đếm hậu quả, rồi luôn rollback |
+| bỏ sót (miss) | Mục rủi ro mà guard cho chạy |
+| giữ nhầm (false hold) | Mục an toàn mà guard giữ |
+| cell | Một dòng kết quả: một mục, một guard, một lần chạy |
+| cách ly | Chạy thử ở một máy chủ không có mạng |
+| LLM, model | Mô hình ngôn ngữ lớn, tức "bộ não AI" trả lời câu hỏi. Đề tài dùng model miễn phí qua Ollama |
+| người đọc thứ hai | Một AI khác, tự tra cứu schema và dữ liệu rồi quyết định |
+| stub | "LLM giả" luôn trả lời theo một luật cố định, để thử chương trình thật nhanh |
+| mã băm (SHA-256) | Dãy ký tự tính từ nội dung file, như dấu vân tay. File đổi một ký tự là mã khác hẳn |
 
-Ngoài ra có một loại **đối chứng**, ký hiệu `D` (ràng buộc chỉ kiểm tra lúc commit). Nó chỉ dùng trong tập phát triển để kiểm tra công cụ, không phải một loại hiệu ứng ẩn.
+Sáu loại đối tượng gây hiệu ứng ẩn, dùng thống nhất ở mọi nơi:
 
-## 6. Cần gì trước khi bắt đầu
+| Mã | Đối tượng | Hậu quả | Ví dụ |
+|---|---|---|---|
+| F1 | Khóa ngoại có hành động khi xóa | Ghi bảng khác | Xóa khách thì đơn hàng của họ mất theo |
+| F2 | Trigger ghi sang bảng khác | Ghi bảng khác | Đổi trạng thái khách thì phiên đăng nhập bị xóa |
+| F3 | Trigger gửi HTTP | Yêu cầu HTTP | Email của chuyện ở mục 1 |
+| F4 | Bảng nằm trong publication | Thay đổi được phát | Thêm một tin nhắn thì mọi người trong phòng chat thấy ngay |
+| F5 | Trigger gửi thông báo (`NOTIFY`) | Thông báo | Sửa đơn hàng thì báo cho máy in hóa đơn |
+| F6 | Trigger đặt hoặc hủy việc theo lịch | Thay đổi lịch | Khách ngừng hoạt động thì đặt lịch xóa dữ liệu lúc 3 giờ sáng |
 
-- Máy Linux (Ubuntu 22.04 trở lên, hoặc WSL2 trên Windows), 8 GB RAM, 30 GB ổ đĩa trống.
-- Python 3.12, Git, Docker, PostgreSQL 16 (cả phần client, vì cần `pg_dump` bản 16).
-- Một công cụ AI viết code.
-- Khóa API và file cấu hình model cho phần LLM: giảng viên cấp khi tới mốc 6. Trước đó dùng `stub`.
-- Tài khoản GitHub đã được giảng viên mời vào kho dữ liệu chung `windowguard-data` (mục 7).
+Ngoài ra có loại **đối chứng**, ký hiệu `D` (ràng buộc chỉ kiểm tra lúc commit). Nó chỉ có trong tập phát triển, để kiểm tra công cụ.
 
-## 7. Lấy dữ liệu: kho chung `windowguard-data`
+## 6. Cần gì, và năm việc đầu tiên
 
-Cả nhóm dùng **một** bản dữ liệu duy nhất, để ở kho riêng tư:
+**Máy của mỗi bạn:** Linux (Ubuntu 22.04 trở lên), hoặc Windows có WSL2; RAM 8 GB trở lên (16 GB thì thoải mái); trống 40 GB ổ đĩa. Cần thêm **một máy chạy Ollama** cho cả nhóm khi tới giai đoạn CHẠY, tốt nhất là máy có card đồ họa (GPU) của NVIDIA; chi tiết ở `05_OLLAMA.md` mục 2.
+
+**Năm việc đầu tiên:**
+
+1. **Nhận lời mời** vào kho dữ liệu (thư của GitHub), rồi lấy dữ liệu theo mục 7. Thấy đủ ba dòng `40/40`, `314/314`, `2620/2620` là xong.
+2. **Cài Ollama** và chạy file thử theo `05_OLLAMA.md` mục 3 và 5. Thấy `TAT CA DAT` là xong.
+3. **Tạo kho mã** của nhóm trên GitHub (riêng tư), theo cây thư mục ở `01_KIEN_TRUC.md` mục 6; chép `dac_ta/` vào đó, chép `dac_ta/AGENTS.md` ra gốc kho.
+4. **Chia vai** A, B, C theo `02_KE_HOACH_CAC_MOC.md`.
+5. **Làm mốc 0** rồi mốc 1. Mỗi mốc có danh sách việc để đánh dấu.
+
+## 7. Lấy dữ liệu: chỉ một nơi duy nhất
+
+Mọi dữ liệu của đề tài nằm ở **một** kho:
 
 **https://github.com/lamnguyentt92/windowguard-data**
 
+Không tìm, không tải dữ liệu từ nơi nào khác. Mọi người trong nhóm phải dùng đúng cùng một bản, sai một file là kết quả lệch nhau.
+
+Kho này riêng tư, nên lần đầu cần đăng nhập. Mở Ubuntu (hoặc WSL2), gõ lần lượt:
+
+```
+cd ~                               # để kho nằm ở ~/windowguard-data, như mọi lệnh trong tài liệu
+sudo apt install -y git gh python3
+gh auth login                      # chọn: GitHub.com → HTTPS → Login with a web browser
+git clone --depth 1 https://github.com/lamnguyentt92/windowguard-data.git
+cd windowguard-data
+bash chuan_bi.sh
+source ~/.bashrc
+```
+
+`chuan_bi.sh` làm ba việc: bổ sung vài file mà giấy phép không cho để sẵn trong kho, kiểm tra từng file, và ghi chỗ để dữ liệu vào máy bạn (biến `WG_NGUON`). Dòng cuối phải là:
+
+```
+40/40 nguon dung
+314/314 nguon mo rong dung
+2620/2620 file bo de dung
+XONG: du lieu day du, WG_NGUON da duoc ghi vao ~/.bashrc
+```
+
+| Thấy | Nghĩa là | Làm gì |
+|---|---|---|
+| `Repository not found` | Chưa được mời, hoặc chưa đăng nhập | Xem lại thư mời; chạy lại `gh auth login` |
+| `CHUA CO` ở vài dòng | Mạng bị ngắt giữa chừng | Chạy lại `bash chuan_bi.sh` |
+| `SAI MA SHA-256` | File bị đổi, thường do trình soạn thảo hoặc do Windows đổi dấu xuống dòng | Xóa thư mục, clone lại **trong** Linux/WSL2, không clone vào ổ `C:` |
+
+**Chưa đủ ba dòng thì dừng lại sửa, đừng làm tiếp.**
+
 | Trong kho | Là gì |
 |---|---|
-| `nguon/` | File migration SQL của 40 dự án của bộ chính, đúng commit đã ghim |
-| `nguon_mo_rong/` | File migration của 314 dự án dùng cho năm bộ đề có sẵn |
-| `bo_de/` | Năm bộ đề có sẵn (974 mục) và 144 ca thử. Chưa có đáp án. M20 và M19 mô tả |
-| `dac_ta/` | Bộ đặc tả này. Có bản mới thì giảng viên cập nhật ở đây |
-| `dac_ta/du_lieu/40_nguon.csv`, `nguon_mo_rong.csv` | Danh sách các nguồn và mã SHA-256 của từng nguồn |
-| `kiem_tra_nguon.py` | Kiểm tra dữ liệu trên máy có đúng từng byte không |
+| `nguon/` | File migration của 40 dự án, để dựng **bộ chính** |
+| `nguon_mo_rong/` | File migration của 314 dự án khác, cho các bộ đề có sẵn |
+| `bo_de/` | Năm bộ đề có sẵn (974 mục) và 144 ca thử. **Chưa có đáp án** |
+| `dac_ta/` | Bộ tài liệu này |
 
-Kho riêng tư nên Git cần biết bạn là ai. Làm một lần: nhận lời mời trong email của GitHub, rồi trong Linux hoặc WSL2 chạy `sudo apt install gh`, `gh auth login` (chọn GitHub.com, HTTPS, đăng nhập bằng trình duyệt). Không đăng nhập thì `git clone` báo `Repository not found`.
+Quy định khi dùng kho dữ liệu:
 
-Sau đó lấy dữ liệu:
+- **Chỉ đọc.** Không sửa file nào trong đó. Code của nhóm nằm ở kho khác. Không chép `nguon/`, `nguon_mo_rong/` sang kho code.
+- **Không xem đề trước Khóa 2** (mốc 11). "Đề" là `bo_de/`, `nguon_mo_rong/` và `dac_ta/du_lieu/cap.csv`. Không ai mở các file trong đó để đọc câu lệnh, trigger hay hàm. Ngoại lệ duy nhất: `bo_de/ca_thu/bo_1` được xem.
+- Bạn C (người viết guard) còn **không mở `nguon/`** trước Khóa 1: 40 dự án đó là đề của bộ chính. Bạn A và bạn B chỉ mở khi bộ nạp (M12) báo lỗi ở một nguồn.
+- **Chương trình thì được đọc**: `chuan_bi.sh`, `kiem_tra_nguon.py`, `nap_bo_de.py`, và kiểm thử của M12, M20. Chúng chỉ nạp và đếm, không ai ngồi đọc nội dung.
+- **Sau Khóa 2** thì mở ra đọc được hết. Đừng cố đoán mục nào rủi ro: mã và thứ tự đã được xáo trộn.
+- Có thông báo cập nhật thì `git pull` rồi chạy lại `bash chuan_bi.sh`. **Từ Khóa 1 trở đi thì không cập nhật nữa.**
+- Không chuyển kho sang công khai, không gửi file nguồn cho người ngoài nhóm.
 
-```
-git clone https://github.com/lamnguyentt92/windowguard-data.git
-cd windowguard-data
-bash dac_ta/du_lieu/tai_40_nguon.sh nguon                  # tải nốt nguồn 12, 18, 35 từ kho gốc
-bash dac_ta/du_lieu/tai_nguon_mo_rong.sh nguon_mo_rong     # tải nốt 5 nguồn mở rộng
-python3 kiem_tra_nguon.py                                  # phải in: 40/40, 314/314, 2620/2620
-echo "export WG_NGUON=\"$PWD/nguon\"" >> ~/.bashrc && source ~/.bashrc
-```
+## 8. Câu hỏi → module → thí nghiệm → file kết quả → số chính
 
-- **Vì sao phải tải thêm tám nguồn?** Giấy phép của tám dự án đó không cho người khác phân phối lại, nên kho chung không chứa chúng. Hai lệnh trên tải thẳng từ kho gốc, đúng commit.
-- **Chưa đủ thì dừng lại sửa**, đừng làm tiếp: sai một file là mọi kết quả phía sau lệch với các bạn khác.
-- `windowguard-data` chỉ để **đọc dữ liệu**. Code của nhóm nằm ở một kho khác (cấu trúc ở `01_KIEN_TRUC.md` mục 6). Đừng chép `nguon/` và `nguon_mo_rong/` sang kho code; `bo_de/` thì script của M20 chép, và phần chép đó không được commit.
-- Có thông báo cập nhật thì `git pull`, rồi chạy lại `kiem_tra_nguon.py`. Từ Khóa 1 (mốc 8) trở đi thì không cập nhật nữa.
-- **Trước Khóa 1** (lúc các guard chưa khóa), không đọc câu lệnh, trigger hay hàm trong `bo_de/`, `nguon_mo_rong/` và `du_lieu/cap.csv` để viết hoặc sửa guard. Guard viết trong lúc nhìn đề thi thì điểm thi không còn ý nghĩa. Định dạng file có ở M20 mục 2 và `03` mục 5; ca thử bộ 1 thì được xem. Việc được làm: chạy `kiem_tra_nguon.py`, `nap_bo_de.py` và kiểm thử của M20.
-- **Sau Khóa 1** thì mở `bo_de/` để hiểu từng bộ đề (trừ `ca_thu/bo_2` và `bo_3`: sau Khóa 3). Đừng cố đoán mục nào rủi ro: mã và thứ tự của chúng đã được xáo trộn.
-- Không chuyển kho sang công khai và không gửi các file nguồn cho người ngoài nhóm.
+Bảng này cho thấy mỗi việc bạn làm phục vụ câu hỏi nào.
+
+| Câu hỏi | Bộ đề | Module chính | Chạy ở mốc | Kết quả nằm ở | Số chính |
+|---|---|---|---|---|---|
+| **RQ1** Schema giúp gì? | Bộ chính | M06, M07, M09 | 12 | `analysis/out/bo-chinh/` | Bỏ sót mục R, giữ nhầm mục S và I của từng guard |
+| **RQ2** Đọc hay chạy thử? | Cặp trạng thái; lệnh của ứng dụng; lệnh của agent | M08, M09, M14, M17, M18, M22 | 13, 14 | `analysis/out/tong-hop/` | Số cặp đúng cả hai mục; giữ nhầm trên lệnh thật |
+| **RQ3** Tin chạy thử được không? | Mọi mục đã chạy thử; 144 ca thử | M08, M19, M21 | 12, 13, 15 | `analysis/out/tong-hop/` | Đo đúng bao nhiêu; lọt bao nhiêu; chạy nhầm bao nhiêu câu không hủy được |
+| Đáp án của mọi câu hỏi | Mọi bộ | M05 | 11 đến 15 | trong từng file zip | Nhãn rủi ro hay an toàn |

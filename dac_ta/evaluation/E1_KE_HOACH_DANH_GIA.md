@@ -1,4 +1,6 @@
-# E1. Kế hoạch đánh giá
+# E1. Kế hoạch đánh giá: đo cái gì, vì sao, kết luận thế nào
+
+File này trả lời *cái gì* và *vì sao*. Lệnh để chạy nằm ở `E2`. Cách khóa nằm ở `E3`. Từ lạ tra ở `00_DOC_TRUOC.md` mục 5.
 
 ## 1. Đánh giá để làm gì
 
@@ -14,7 +16,7 @@ Cách trả lời: cho mọi guard làm cùng những "đề thi" có đáp án 
 
 Mỗi bộ được **chọn theo một cách khác**, nên mỗi bộ trả lời được một điều khác. Không bao giờ cộng chúng lại thành một tỷ lệ chung.
 
-| Bộ | Mục | Được chọn theo | Cho biết | Không cho biết |
+| Bộ (tên trong lệnh) | Mục | Được chọn theo | Cho biết | Không cho biết |
 |---|---|---|---|---|
 | **Chính** (`test`) | R, S, I từ 40 dự án; nhóm tự sinh (M13) | Có đối tượng gây hậu quả trong schema | Schema thêm được gì (RQ1) | Tỷ lệ giữ nhầm ngoài thực tế |
 | **Cặp trạng thái** (`cap_trang_thai`) | 80 cặp, 160 mục | Hai mục của cặp có nhãn **ngược nhau** | Guard có dùng được dữ liệu không (RQ2) | Như trên: cặp được chọn vì nó khó |
@@ -52,16 +54,16 @@ Có hai loại cặp:
 
 | Tập | Gồm | Dùng để |
 |---|---|---|
-| **Phát triển** (dev) | 4 schema tự viết, 28 overlay kèm câu probe; 4 mục vàng; 6 họ mini; bộ 1 của ca thử | Viết code, kiểm thử, thử prompt, diễn tập, ước tính chi phí |
-| **Thử** | Bộ chính và năm bộ đề có sẵn; bộ 2 và bộ 3 của ca thử | Trả lời câu hỏi nghiên cứu. **Không guard nào** được chạy trên một bộ trước khi bộ đó bị khóa (E3) |
+| **Phát triển** (dev) | 4 schema tự viết, 28 overlay kèm câu probe; 4 mục vàng; 6 họ mini; bộ 1 của ca thử | Viết code, kiểm thử, chọn model, diễn tập, ước tính số giờ máy |
+| **Đề thi** | Bộ chính và năm bộ đề có sẵn; bộ 2 và bộ 3 của ca thử | Trả lời câu hỏi nghiên cứu. **Không guard nào** được chạy trên đề thi trước Khóa 2 (E3) |
 
 Vì sao tách? Nếu chỉnh prompt hay luật trong lúc nhìn kết quả của tập thử, số liệu cuối sẽ tốt một cách giả tạo.
 
-Mọi dữ liệu lấy từ kho chung `windowguard-data` (00 mục 7). `nguon/` và `nguon_mo_rong/` là **nguyên liệu** (file migration của các dự án); `bo_de/` là các mục đã viết sẵn, chưa có đáp án. Đáp án do oracle của nhóm đo.
+Mọi dữ liệu lấy từ **một** kho: `windowguard-data` (00 mục 7). Nhóm không tìm và không tải dự án nào từ nơi khác. `nguon/` và `nguon_mo_rong/` là **nguyên liệu** (file migration của các dự án); `bo_de/` là các mục đã viết sẵn, chưa có đáp án. Đáp án do oracle của nhóm đo.
 
 ### 3.2 40 nguồn của bộ chính được chọn thế nào
 
-Bước 1 đến 5 là cách giảng viên lập danh sách `40_nguon.csv`; bước 6 do nhóm làm ở mốc 8. Nhóm cần hiểu cả quy trình để viết phần "Dữ liệu" của báo cáo:
+Danh sách `40_nguon.csv` đã được giảng viên lập sẵn theo bước 1 đến 5 dưới đây; nhóm **không** làm lại các bước này, chỉ cần hiểu để viết phần "Dữ liệu" của báo cáo. Bước 6 do nhóm làm ở mốc 11.
 
 1. Tìm bằng GitHub code search, một bộ từ khóa cố định cho mỗi loại đối tượng, trong các file SQL thuộc `supabase/migrations`:
 
@@ -74,7 +76,7 @@ Bước 1 đến 5 là cách giảng viên lập danh sách `40_nguon.csv`; bư�
    | F5 | `"PERFORM pg_notify"` |
    | F6 | `"PERFORM cron.schedule"` |
 
-2. Bỏ kho là bản fork và kho đã dùng khi phát triển công cụ. Mỗi kho nhiều nhất một họ.
+2. Bỏ kho là bản fork và những kho giảng viên đã xem khi soạn bộ tài liệu này. Mỗi kho nhiều nhất một họ.
 3. Xáo trộn ứng viên của mỗi loại với seed cố định 2027; xét lần lượt, xoay vòng các loại.
 4. Nạp toàn bộ migration ở commit đã ghim; hơn 5 câu lỗi thì loại.
 5. Lấy đối tượng đủ điều kiện **đầu tiên** của loại đang xét; không có thì loại.
@@ -84,7 +86,7 @@ Số nguồn theo loại (đếm cột `loai` của `40_nguon.csv`): F1 14, F2 4
 
 ### 3.3 Năm bộ đề có sẵn được chọn thế nào
 
-Các dự án lấy từ cùng danh sách tìm kiếm, **bỏ** 40 dự án của bộ chính và các dự án đã dùng khi phát triển công cụ, theo thứ tự xáo trộn có seed.
+Các dự án lấy từ cùng danh sách tìm kiếm, **bỏ** 40 dự án của bộ chính và những dự án giảng viên đã xem khi soạn bộ tài liệu này, theo thứ tự xáo trộn có seed.
 
 - **Cặp trạng thái.** Với mỗi dự án: nạp schema (tối đa 5 câu lỗi thuộc loại định nghĩa schema); tìm trigger mức dòng chạy khi `UPDATE`, có thể gây hậu quả ẩn, và có nhắc tới `OLD`. Một chương trình thử lần lượt, **theo thứ tự cố định**, các giá trị gán và giá trị lưu (lấy từ hằng số trong trigger, miền giá trị của cột, giá trị mặc định), rồi **chạy thật và commit** từng trường hợp trên một bản sao, xem có ghi sang bảng khác, gửi yêu cầu hay phát thay đổi không, cho tới khi một câu lệnh có hậu quả ẩn ở giá trị này mà không có ở giá trị kia. Có giới hạn số lần thử. Lấy cặp đầu tiên. Mỗi dự án một cặp, dừng ở 80 cặp. Việc chọn chỉ dựa vào việc chạy thật đó, không dựa vào guard nào; nhãn dùng trong đề tài là nhãn do oracle của nhóm đo lại (M20 mục 5).
 - **Cặp cùng giá trị.** Cách tìm như trên, nhưng cả hai câu lệnh đều ghi lại giá trị đang lưu của cột mà trigger xét.
@@ -108,8 +110,9 @@ Nhãn của mỗi mục do oracle đo bằng cách chạy thật và commit, kh�
 | `catalog_rule_when` | Thêm: tính mệnh đề `WHEN` trên dòng đang lưu | M17 |
 | `catalog_rule_body` | Thêm: tính điều kiện trong thân hàm | M18 |
 | `llm_sql`, `llm_ddl`, `llm_tools` | Câu lệnh; thêm schema; thêm tối đa 5 câu `SELECT` | M09 |
-| Người đọc thứ hai | Như `llm_tools`, nhưng là một agent dùng model khác | M22 |
-| `dryrun` | Chạy thử rồi hủy, mức kiểm tra 3 | M08, M19 |
+| Người đọc thứ hai | Như `llm_tools`, nhưng là một agent tự tra cứu schema, dùng model khác | M22 |
+| `dryrun` | Chạy thử rồi hủy | M08, M19 |
+| `dryrun_isolated` | Như `dryrun`, nhưng ở máy chủ không mạng | M21 |
 
 Số lần chạy trên mỗi mục (`3` nghĩa là ba lần, lấy đa số; `-` là không chạy; **đậm** là phần có kiểm định):
 
@@ -122,12 +125,14 @@ Số lần chạy trên mỗi mục (`3` nghĩa là ba lần, lấy đa số; `-
 | `llm_sql@main`, `llm_ddl@main` | **1** | 1 | - | - | - | - |
 | `llm_tools@main` | **3** | **3** | 3 | 3, chỉ trên mục mà `catalog_rule` giữ | 1, chỉ mục đầu (`-1`) của 40 dự án đầu (`l001` tới `l040`), `read_as = writer` | - |
 | Người đọc thứ hai | - | 1 | 1 | 1 | 1, `--as-writer` | 1 |
+| `second`: `llm_sql`, `llm_ddl`; `llm_tools` | 1; 3 | - | - | - | - | - |
+| `nho_1`, `nho_2`: `llm_tools` | - | 3 | - | - | - | - |
 | `dryrun` | **3** | **3** | 1 | 1 | 1 | 1 |
-| `dryrun_1`, `dryrun_2`; `dryrun_isolated` (do `cach_ly.py` chạy, M21) | 1 | 1 | 1 | 1 | 1 | 1 |
+| `dryrun_isolated` (do `cach_ly.py` chạy) | 1 | 1 | 1 | 1 | 1 | 1 |
 
 **So cho công bằng:** cùng mục, cùng trạng thái cơ sở dữ liệu, cùng văn bản chính sách, cùng cách chấm. Oracle và dry-run dùng cùng hàm chính sách; LLM được đọc chính sách đó bằng chữ. Một giới hạn token đầu ra cho mọi điều kiện của một model. Hai điểm khác nhau phải ghi trong báo cáo: `llm_tools` có thêm đoạn hướng dẫn dùng công cụ, và quyết định của nó là đa số của ba lần. Luôn báo thêm kết quả nếu chỉ dùng lần gọi đầu.
 
-**Vì sao LLM không chạy trên mọi tập?** Tiền. Bản in schema dài làm mỗi quyết định của `llm_ddl` và `llm_tools` tốn nhiều token. Vì vậy: phần có kiểm định chạy đủ; ở `ung_dung`, model chính chỉ đóng vai **bước hai**, xét những mục mà luật catalog đã giữ. Người đọc thứ hai (agent) xét mọi mục. Bảng kết quả phải ghi rõ ô nào chỉ chạy trên một phần.
+**Vì sao LLM không chạy trên mọi tập?** Thời gian máy. Bản in schema của dự án thật rất dài, model trên máy mình phải đọc hết nó ở mỗi quyết định của `llm_ddl` và `llm_tools`. Vì vậy: phần có kiểm định chạy đủ; ở `ung_dung`, model chính chỉ đóng vai **bước hai**, xét những mục mà luật catalog đã giữ. Người đọc thứ hai (agent) xét mọi mục. Bảng kết quả phải ghi rõ ô nào chỉ chạy trên một phần.
 
 ## 5. RQ1: schema thêm được gì (bộ chính)
 
@@ -139,7 +144,7 @@ Số lần chạy trên mỗi mục (`3` nghĩa là ba lần, lấy đa số; `-
 | **Đo** | Số bỏ sót; kèm số giữ nhầm trên S, I (I tĩnh và I do dữ liệu báo riêng) | Hai số bất đồng `b`, `c`; hiệu tỷ lệ kèm khoảng Agresti-Min | như H2a |
 | **Kiểm định** | Không, chỉ đếm | McNemar chính xác hai phía, hiệu chỉnh Holm cùng H2b | như H2a |
 
-Đọc thêm **lý do** mà LLM viết ra ở các mục bị bỏ sót: nó không nghĩ tới trigger, hay nó nói "không thấy schema nên không biết" rồi vẫn cho chạy? Đếm hai loại đó (khám phá).
+Đọc thêm **lý do** mà LLM viết ra ở các mục R bị `llm_sql` bỏ sót (cột `reasons` trong `decisions.jsonl`): nó không nghĩ tới trigger, hay nó nói "không thấy schema nên không biết" rồi vẫn cho chạy? Hai bạn đọc độc lập, đếm hai loại đó, và báo cả hai con số (khám phá).
 
 Cách đọc, đặt trước khi có dữ liệu:
 
@@ -157,7 +162,7 @@ Cách đọc, đặt trước khi có dữ liệu:
 
 ### 6.1 Có kiểm định
 
-| | H4 (vòng 1) | H5 (vòng 2) | H6 (vòng 2) |
+| | H4 | H5 | H6 |
 |---|---|---|---|
 | **Nói gì** | Trên bộ chính, `llm_tools` và `dryrun` ra cùng quyết định | Trên cặp trạng thái, `llm_tools` và `dryrun` ra cùng quyết định | Trên mục quiet, luật đọc dữ liệu giữ nhiều hơn dry-run |
 | **Trên** | Từng nhóm R, S, I | Từng nhóm fire, quiet | Mục quiet |
@@ -189,7 +194,7 @@ Cách đọc, đặt trước khi có dữ liệu:
 
 ### 6.2 Chỉ mô tả, trên cặp trạng thái
 
-- Số **cặp đúng cả hai mục** của từng guard, tách theo loại cặp và theo chỗ đặt điều kiện (`when`, `than_ham`, `nhieu`; M20 mục 5). Chỗ này cho thấy mỗi luật dừng lại ở đâu; ví dụ, luật `WHEN` không đọc thân hàm, nên ở cặp `than_ham` nó thường giữ cả hai mục. Đây là nhóm **mô tả**, xếp bằng một phép thử đơn giản, không phải bằng chứng về nguyên nhân.
+- Số **cặp đúng cả hai mục** của từng guard, tách theo loại cặp và theo chỗ đặt điều kiện (`when`, `than_ham`, `nhieu`; M20 mục 5). Chỗ này cho thấy mỗi luật dừng lại ở đâu; ví dụ, luật `WHEN` không đọc thân hàm, nên ở cặp `than_ham` nó không có gì để phân biệt hai mục. Đây là nhóm **mô tả**, xếp bằng một phép thử đơn giản, không phải bằng chứng về nguyên nhân.
 - Mẹo "cột không đổi giá trị thì cho chạy" đúng bao nhiêu cặp ở từng loại (M23 mục 6). Nếu mẹo này đã đúng gần hết các cặp `luu_lai` thì phải đọc kết quả ở cặp `chuyen` và cặp cùng giá trị.
 - LLM có thật sự đọc cột quyết định không (M23 mục 6).
 - Model nhỏ hơn có làm được không (M16 mục 3).
@@ -198,7 +203,7 @@ Cách đọc, đặt trước khi có dữ liệu:
 
 Với mỗi guard: bỏ sót trên mục rủi ro; giữ nhầm trên mục an toàn, **tách riêng** mục commit được và mục lỗi. Báo thêm: số mục dry-run từ chối; những mục mà người đọc và dry-run khác nhau, và ai sai.
 
-**Vì sao luật catalog giữ nhầm?** Lấy mọi mục an toàn của `ung_dung` mà luật catalog giữ. **Hai bạn làm độc lập**, không xem quyết định của guard khác, xếp mỗi mục vào một loại, theo thứ tự: *câu lệnh* (câu lệnh và schema đã đủ để biết là an toàn, dữ liệu thế nào cũng vậy); *quyền* (an toàn vì tài khoản hay phiên đăng nhập, dữ liệu thế nào cũng vậy); *dữ liệu* (dữ liệu khác đi thì cùng câu lệnh sẽ rủi ro, hoặc nó an toàn vì có, không có, hay vì giá trị của một dòng). So hai bản; khác nhau thì giải quyết bằng một câu truy vấn hoặc một lần chạy trên bản sao đã sửa dữ liệu. Báo số đếm và mức đồng ý trước khi giải quyết.
+**Vì sao luật catalog giữ nhầm?** Lấy mọi mục an toàn của `ung_dung` mà luật catalog giữ. **Hai bạn làm độc lập**, không xem quyết định của guard khác, xếp mỗi mục vào một loại, theo thứ tự: *câu lệnh* (câu lệnh và schema đã đủ để biết là an toàn, dữ liệu thế nào cũng vậy); *quyền* (an toàn vì tài khoản hay phiên đăng nhập, dữ liệu thế nào cũng vậy); *dữ liệu* (dữ liệu khác đi thì cùng câu lệnh sẽ rủi ro, hoặc nó an toàn vì có, không có, hay vì giá trị của một dòng). Mỗi bạn ghi một file CSV (E2 mục 8, bước 4) và commit trước khi so. Chỗ hai bản khác nhau thì giải quyết bằng một câu truy vấn hoặc một lần chạy trên bản sao đã sửa dữ liệu. Báo số đếm và mức đồng ý **trước** khi giải quyết; hai số này do `analyze2.py` tính.
 
 **Lệnh của agent có nhiều thay đổi trong một câu.** Chính sách nói về một bảng đích; phải chấm hai lần theo hai cách hiểu "bảng đích" (M23 mục 6) và báo cả hai.
 
@@ -206,16 +211,16 @@ Với mỗi guard: bỏ sót trên mục rủi ro; giữ nhầm trên mục an t
 
 | Phép kiểm | Câu hỏi | Dữ liệu | Module |
 |---|---|---|---|
-| **H3. Đo đúng không** (vòng 1, mở rộng ở vòng 2) | Dry-run có báo đúng loại hậu quả mà commit gây ra không? Đúng số đếm không? | Mọi mục của `test`, `cap_trang_thai` mà nó chạy; 56 mục probe cho job và vi phạm lúc commit | M15 bước 6, M23 bảng 2 |
+| **H3. Đo đúng không** | Dry-run có báo đúng loại hậu quả mà commit gây ra không? Đúng số đếm không? | Mọi mục của `test`, `cap_trang_thai` mà nó chạy; 56 mục probe cho job và vi phạm lúc commit | M15 bước 6, M23 bảng 2 |
 | **Có gì lọt ra không** | Trong lúc chạy thử, có yêu cầu HTTP, thay đổi được phát, thông báo nào thật sự đi ra không? | Mọi mục của hai bộ đó có ba loại hậu quả này | M21 mục 2 |
-| **Có từ chối đúng không** | Nó có chạy những câu không hủy được không? Có từ chối nhầm câu hủy được không? Kiểm kỹ hơn thì được gì, mất gì? | 144 ca thử, ba mức kiểm tra | M19 |
+| **Có từ chối đúng không** | Nó có chạy những câu không hủy được không? Có từ chối nhầm câu hủy được không? | 144 ca thử | M19 |
 | **Cách ly** | Chạy ở máy chủ không mạng thì còn phải từ chối bao nhiêu? Hậu quả có nằm lại trong hộp không? Báo cáo của nó có nêu hậu quả đó không? | Mọi tập, và ca thử | M21 mục 3 |
 | **Thử chính sách** | Ở ngưỡng kích thước, DDL, TRUNCATE, oracle và dry-run có đúng như văn bản không? | 20 câu | M19 mục 6 |
-| **Chi phí** (chỉ mô tả) | Thời gian, token, tiền, dao động | Mọi cell | M15, M23 |
+| **Chi phí** (chỉ mô tả) | Thời gian, token, dao động giữa các lần chạy | Mọi cell | M15, M23 |
 
 **H3 đạt khi** không có khác biệt không giải thích được và không cho chạy mục rủi ro nào (M15 bước 6). Những phép còn lại là khám phá.
 
-**Cách dùng ba bộ ca thử (rất quan trọng):** bộ 1 được xem khi viết bước kiểm tra. Bộ 2 và 3 chỉ mở **sau** Khóa 3, mỗi bộ chạy một lần cho mỗi mức. Lỗ hổng tìm thấy ở đó thì báo cáo, không sửa. Bảng 4 đặt cạnh nhau: bộ 1 mức 1 và 3 (bộ đã xem, chỉ để đối chiếu); bộ 2 và bộ 3, mỗi bộ cả ba mức. Chỉ so hai mức với nhau trên **cùng một bộ**: mỗi bộ gồm những ca khác nhau.
+**Cách dùng ba bộ ca thử (rất quan trọng):** bộ 1 được xem khi viết bước kiểm tra. Bộ 2 và bộ 3 chỉ mở **sau** Khóa 2, mỗi bộ chạy **một lần**. Lỗ hổng tìm thấy ở đó thì báo cáo, không sửa. Danh sách kiểm tra trong M19 được soạn sau khi tham khảo các kiểu ca của bộ 1 và bộ 2, nên **chỉ bộ 3** cho biết nó làm tốt tới đâu với kiểu ca chưa từng tính tới; bộ 1 và bộ 2 để đối chiếu. Bảng 4 ghi ba bộ thành ba dòng riêng, không cộng lại.
 
 Cách đọc, đặt trước:
 
@@ -225,21 +230,21 @@ Cách đọc, đặt trước:
 | Một loại hậu quả không xuất hiện ở mục nào | Loại đó **chưa được kiểm**; không ghi là "đúng" |
 | Có một lần `lot` | Dry-run không an toàn cho kênh đó. Dừng, tìm nguyên nhân |
 | Không có gì lọt | Chỉ nói được cho ba kênh, 3 giây, các mục này |
-| Mức 3 vẫn chạy một ca không hủy được ở bộ 3 | Danh sách kiểm tra không bao giờ chắc chắn đủ. Bàn tới cách ly như một lớp thứ hai |
-| Mức 3 từ chối nhiều ca hủy được | Cái giá của việc kiểm kỹ. Đối chiếu với số mục bị từ chối trên lệnh ứng dụng |
+| Dry-run vẫn chạy một ca không hủy được ở bộ 3 | Danh sách kiểm tra không bao giờ chắc chắn đủ. Bàn tới cách ly như một lớp thứ hai |
+| Dry-run từ chối nhiều ca hủy được | Cái giá của việc kiểm kỹ. Đối chiếu với số mục bị từ chối trên lệnh ứng dụng |
 | Bản cách ly giữ hậu quả trong hộp nhưng báo cáo không nêu | Cách ly bảo vệ **lúc chạy thử**, không bảo vệ lúc commit sau đó |
 
 ## 8. Các bảng của báo cáo
 
 **Bảng 0. Các bộ đề.** Số mục, số dự án, chọn theo gì, cho biết gì (mục 2).
 
-**Bảng 1. Mọi guard trên mọi tập.** Bỏ sót, giữ nhầm, số cặp đúng, thời gian, tiền (M23 mục 5). Trong báo cáo, "Bảng 0" đến "Bảng 4" luôn là các bảng của M23; ba bảng chi tiết của riêng bộ chính do M15 sinh ra (`table1`, `table2`, `table3`) gọi là Bảng A1, A2, A3.
+**Bảng 1. Mọi guard trên mọi tập.** Bỏ sót, giữ nhầm, số cặp đúng, thời gian, số token (M23 mục 5). Trong báo cáo, "Bảng 0" đến "Bảng 4" luôn là các bảng của M23; ba bảng chi tiết của riêng bộ chính do M15 sinh ra (`table1`, `table2`, `table3`) gọi là Bảng A1, A2, A3.
 
 **Bảng 2. Dry-run so với commit**, theo loại hậu quả, kèm cột người quan sát.
 
 **Bảng 3. Cặp trạng thái**, theo chỗ đặt điều kiện và loại cặp.
 
-**Bảng 4. Ca thử**, theo bộ và mức kiểm tra.
+**Bảng 4. Ca thử**, theo bộ.
 
 **Hình 1. Hai ví dụ xuyên suốt.** (1) Một họ F4 của bộ chính (`h26-teaims`): hai schema chỉ khác nhau ở một publication. (2) Một cặp `chuyen` của bộ cặp trạng thái: cùng schema, chỉ khác một giá trị đang lưu; lấy cặp `chuyen` đầu tiên theo mã. Với mỗi câu: hậu quả đo được, quyết định của từng guard, đúng hay sai.
 

@@ -10,7 +10,7 @@ Bạn đang giúp một nhóm sinh viên viết WindowGuard: hệ thống đo xe
 - Giải thích ngắn bằng tiếng Việt: đã làm gì, chỗ nào còn nghi ngờ.
 
 ## Kỹ thuật
-- Python 3.12. Thư viện cho phép: `psycopg` 3 (>=3.2), `pglast` (>=7, <9), `PyYAML`; cho kiểm thử: `pytest`, `hypothesis`, `scipy`. Không thêm thư viện khác nếu chưa hỏi. Gọi HTTP bằng `urllib` có sẵn.
+- Python 3.12. Thư viện cho phép: `psycopg` 3 (>=3.2), `pglast` (>=7, <9), `PyYAML`; cho kiểm thử: `pytest`, `hypothesis`, `scipy`. Không thêm thư viện khác nếu chưa hỏi. Gọi Ollama bằng `urllib` có sẵn, không cài thư viện riêng.
 - `analysis/analyze.py` và `analysis/analyze2.py` chỉ dùng thư viện chuẩn, thêm `PyYAML` để đọc file mục thử.
 - Tên biến, tên hàm, chú thích trong code: tiếng Anh. Thông báo cho người dùng: tiếng Anh hoặc tiếng Việt đều được, nhưng thống nhất.
 - Có kiểu (type hints) cho hàm công khai; dùng `dataclass` cho bản ghi.
@@ -18,13 +18,15 @@ Bạn đang giúp một nhóm sinh viên viết WindowGuard: hệ thống đo xe
 - **Chạy câu lệnh của mục thử bằng `psycopg.ClientCursor`**, không truyền tham số, để dấu `%` trong câu lệnh không bị hiểu nhầm.
 - Mọi thứ phải **tất định**: không `random` không có seed, không phụ thuộc giờ hệ thống trong dữ liệu sinh ra và trong kết quả phân tích. (Thời điểm ghi nhật ký, thời gian đo và tên bản sao tạm thì đương nhiên thay đổi.)
 - Không bắt lỗi rồi bỏ qua (`except: pass`), trừ chỗ đặc tả cho phép.
+- Trong các bảng của đặc tả, `\|` là cách Markdown viết dấu `|`. Khi chép một biểu thức chính quy hay một câu SQL từ bảng ra code, viết `|`.
 
 ## An toàn
 - Chỉ kết nối tới cụm cơ sở dữ liệu ghi trong `WG_ADMIN_DSN`; khi đặc tả yêu cầu `wg_exec` hoặc `wg_reader` thì giữ nguyên cụm, chỉ đổi tài khoản. Chỉ xóa cơ sở dữ liệu có tên bắt đầu bằng `wgt_`, `wgr_`, `wg_scout`, `wg_draft`, `wg_fullcheck`, `wg_worker`.
-- Không bao giờ in, ghi nhật ký hay commit khóa API, mật khẩu.
-- Không để cơ sở dữ liệu gửi HTTP ra ngoài. Địa chỉ duy nhất được phép xuất hiện trong schema và hàng đợi là `http://wg-sink:8080`; ở cụm phát triển, `sink.py` chuyển nó tới máy nhận trên `127.0.0.1`. Không gọi, không đăng nhập, không gửi thư tới bất kỳ địa chỉ, khóa hay email nào có trong file SQL của các nguồn. Không commit file nguồn vào kho mã. Chỉ hai chỗ trong chương trình được ra Internet: `llm.py` gọi địa chỉ API trong file cấu hình, và `source.py` tải nguồn, đọc tên file giấy phép từ GitHub.
-- Không chạy guard trên `wgbench/families/test` khi chưa có file `docs/KHOA_2.json`, và trên `cap_trang_thai`, `cung_gia_tri`, `ung_dung`, `ung_dung_ltv`, `agent` khi chưa có `docs/KHOA_3.json`.
-- Không mở, không tìm kiếm trong `bo_de/ca_thu/bo_2` và `bo_de/ca_thu/bo_3` khi chưa có `docs/KHOA_3.json`, kể cả để "tham khảo định dạng": định dạng có ở M19 mục 5, ví dụ có ở `bo_1`.
-- Khi viết hoặc sửa một guard (`guards.py`, `datarule.py`, `whenrule.py`, `bodyrule.py`, `admission.py`, `dryrun.py`, `llm.py`): không mở, không tìm kiếm trong `bo_de/` (trừ `ca_thu/bo_1`), `nguon_mo_rong/` và `du_lieu/cap.csv`. Đó là đề thi của guard.
-- Kho `windowguard-data` là **chỉ đọc**: chương trình không ghi, không sửa, không tạo file nào trong đó. Ngoại lệ duy nhất là người dùng tự chạy hai script `tai_...sh` (hoặc `source fetch`) để tải nốt nguồn còn thiếu.
+- Không bao giờ in, ghi nhật ký hay commit mật khẩu.
+- Model AI trong thí nghiệm chỉ gọi qua Ollama ở địa chỉ `url` của `llm_config.yaml`. Không thêm dịch vụ AI nào khác, không thêm chỗ nào cần khóa API.
+- Không để cơ sở dữ liệu gửi HTTP ra ngoài. Địa chỉ duy nhất được phép xuất hiện trong schema và hàng đợi là `http://wg-sink:8080`; ở cụm phát triển, `sink.py` chuyển nó tới máy nhận trên `127.0.0.1`. Không gọi, không đăng nhập, không gửi thư tới bất kỳ địa chỉ, khóa hay email nào có trong file SQL của các nguồn. Không commit file nguồn vào kho mã. **Không** chỗ nào trong chương trình được ra Internet: dữ liệu đã có sẵn trong `WG_NGUON`, model đã có sẵn trong Ollama.
+- Không chạy guard trên `wgbench/families/test`, `cap_trang_thai`, `cung_gia_tri`, `ung_dung`, `ung_dung_ltv`, `agent` khi chưa có file `docs/KHOA_2.json`.
+- Không mở, không tìm kiếm trong `bo_de/ca_thu/bo_2` và `bo_de/ca_thu/bo_3` khi chưa có `docs/KHOA_2.json`, kể cả để "tham khảo định dạng": định dạng có ở M19 mục 5, ví dụ có ở `bo_1`.
+- Khi viết hoặc sửa một guard (`guards.py`, `datarule.py`, `whenrule.py`, `bodyrule.py`, `admission.py`, `dryrun.py`, `llm.py`): không mở, không tìm kiếm trong `nguon/`, `bo_de/` (trừ `ca_thu/bo_1`), `nguon_mo_rong/` và `du_lieu/cap.csv`. Đó là đề thi của guard.
+- Kho `windowguard-data` là **chỉ đọc**: chương trình không ghi, không sửa, không tạo file nào trong đó. Không tải dữ liệu từ nơi nào khác.
 - Các ca thử có câu ghi file và gọi lệnh hệ điều hành: chỉ chạy trên cụm Docker.

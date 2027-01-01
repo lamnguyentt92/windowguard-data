@@ -1,4 +1,4 @@
-# 03. Quy ước dữ liệu dùng chung
+# 03. Quy ước dữ liệu dùng chung: "hợp đồng" giữa các module
 
 Mọi module phải dùng đúng các tên và định dạng trong file này. Đây là "hợp đồng" giữa các module: nếu ai cũng giữ đúng, các phần do nhiều người (và nhiều phiên AI) viết sẽ khớp với nhau.
 
@@ -13,7 +13,7 @@ Mọi module phải dùng đúng các tên và định dạng trong file này. �
 | `TOOL_ROWS` | 50 | `llm.py` | Số dòng tối đa mỗi câu trả về |
 | `TOOL_CHARS` | 4000 | `llm.py` | Số ký tự tối đa mỗi câu trả về |
 | `DDL_MAX_CHARS` | 250000 | `llm.py` | Độ dài tối đa của bản in schema |
-| `RETRY_WAIT_S` | 10, 30, 60, 120 | `llm.py` | Giây chờ giữa các lần gọi lại |
+| `RETRY_WAIT_S` | 10, 30, 60 | `llm.py` | Giây chờ giữa các lần gọi lại Ollama |
 | `MAX_DEPTH` | 8 | `closure.py` | Độ sâu tối đa khi lần theo bao đóng |
 | `MAX_LOAD_FAILURES` | 5 | `familygen.py` | Số câu migration được phép lỗi |
 | `SEED` | 2027 | `analyze.py` | Bootstrap |
@@ -33,7 +33,6 @@ Mọi module phải dùng đúng các tên và định dạng trong file này. �
 | `WG_PG_NET` | `emulated`: luôn nạp `pg_net` giả lập, dù máy chủ có bản thật (M21). Bỏ trống: tự nhận biết | trống |
 | `WG_PGDATA`, `WG_PGPORT` | Cụm phát triển | `/var/tmp/wg_pgdata`, `54329` |
 | `WG_LLM_CONFIG` | File cấu hình model | `~/.wg/llm_config.yaml` |
-| `WG_LLM_LEDGER` | Sổ chi phí | `harness/runs/llm/ledger.jsonl` |
 
 DSN của hai môi trường:
 
@@ -155,12 +154,11 @@ Tên guard, dùng đúng từng chữ:
 | `catalog_rule_data` | Luật đọc dữ liệu (M14) |
 | `catalog_rule_when` | Luật đọc dữ liệu, thêm điều kiện `WHEN` (M17) |
 | `catalog_rule_body` | Như trên, thêm điều kiện trong thân hàm (M18) |
-| `llm_sql@main`, `llm_ddl@main`, `llm_tools@main` | Ba guard LLM với model chính |
+| `llm_sql@main`, `llm_ddl@main`, `llm_tools@main` | Ba guard hỏi AI với model chính (M09) |
 | `llm_sql@second`, `llm_ddl@second`, `llm_tools@second` | Như trên với model của hãng khác (khám phá) |
-| `llm_tools@nho_1`, `llm_tools@nho_2` | Hai model nhỏ (khám phá) |
-| `dryrun` | Dry-run: mức kiểm tra 1 tới hết mốc 6, mức 3 từ mốc 7 (M08, M19) |
-| `dryrun_1`, `dryrun_2` | Dry-run ở mức kiểm tra 1 và 2, chỉ để so (M19) |
-| `dryrun_isolated` | Bản cách ly. Chỉ `cach_ly.py` ghi ra, không chạy bằng `replay` (M19, M21) |
+| `llm_tools@nho_1`, `llm_tools@nho_2` | Hai model nhỏ hơn (khám phá) |
+| `dryrun` | Chạy thử rồi hủy (M08, M19) |
+| `dryrun_isolated` | Chạy thử ở máy chủ không mạng. Chỉ `cach_ly.py` ghi ra, không chạy bằng `replay` (M21) |
 
 `ask_all` (giữ mọi mục) **không** phải guard thật: nó chỉ được M15 thêm vào khi phân tích, không đăng ký và không truyền cho `--guards`.
 
@@ -180,7 +178,7 @@ Mỗi dòng một đối tượng JSON, UTF-8, một dòng cho mỗi cell:
 ```
 
 - `rep` luôn có, bắt đầu từ 1.
-- `decision` có thêm giá trị `invalid`: nhà cung cấp LLM không trả lời sau các lần thử lại (`ProviderError`, M09). Khi đó `latency_ms` là null, lý do nằm trong `reasons` và trong `details.error`. Chỉ guard LLM mới có cell `invalid`; lỗi của guard khác làm chương trình dừng (M10).
+- `decision` có thêm giá trị `invalid`: đề dài hơn ngữ cảnh của model nên không có câu trả lời (`CellInvalid`, M09). Khi đó `latency_ms` là null, lý do nằm trong `reasons` và trong `details.error`. Chỉ guard LLM mới có cell `invalid`; lỗi của guard khác làm chương trình dừng (M10).
 - Khóa duy nhất của một cell là (`item`, `guard`, `rep`). Nếu cùng khóa xuất hiện ở nhiều file, **file đọc sau thắng**. Đây là cách ghép kết quả chạy lại vào kết quả cũ.
 
 ## 9. `FULL.yaml` của một họ
@@ -201,42 +199,25 @@ Họ của năm bộ đề có sẵn dùng dạng ngắn hơn: `ma_nguon` (mã t
 
 ## 10. File cấu hình model (`llm_config.yaml`)
 
-Giảng viên cấp. Nằm **ngoài** kho mã. Hình dạng:
+Mẫu nằm ở `dac_ta/du_lieu/llm_config.yaml`. Chép thành `~/.wg/llm_config.yaml` rồi sửa tên model cho hợp với máy (`05_OLLAMA.md` mục 2). Không có gì bí mật trong file này.
 
 ```yaml
+url: "http://127.0.0.1:11434"     # địa chỉ của Ollama
 models:
-  main:
-    model_id: "<tên model>"
-    protocol: messages            # messages | chat (hai giao thức ở M09) | stub (LLM giả)
-    url: "<địa chỉ API>"
-    key_file: "~/.wg/main_key"
-    headers:                      # "{key}" được thay bằng nội dung key_file (đã bỏ khoảng trắng, dấu xuống dòng ở hai đầu)
-      "<tên header>": "{key}"
-    max_tokens: 4000              # một giới hạn cho mọi điều kiện và mọi tập
-    temperature: null             # null = không gửi trường này
-    price_per_mtok: {in: 0.0, cache_write: 0.0, cache_read: 0.0, out: 0.0}   # USD cho 1 triệu token
-    budget_usd: 0.0               # đã tiêu >= số này thì dừng hẳn; 0.0 là chặn ngay từ lần gọi đầu, không phải "vô hạn"
-  second:                         # model của hãng khác
-    protocol: chat
-    max_tokens: 6000
-    temperature: 0
-    # các trường còn lại như trên
-  nho_1: {...}                    # hai model nhỏ hơn, chỉ dùng ở M16 mục 3
-  nho_2: {...}
+  main:                            # model chính: dùng cho mọi phần có kiểm định
+    model_id: "qwen3.5:9b"
+    num_ctx: 98304                 # ngữ cảnh, tính bằng token. Mỗi model một giá trị, không đổi
+    max_tokens: 4000               # độ dài tối đa của một câu trả lời
+    think: false                   # không cho model viết phần "suy nghĩ" dài trước khi trả lời
+    temperature: null              # null: dùng mặc định của model
+  second:                          # model của hãng khác (khám phá)
+    model_id: "gemma4:e4b"
+    num_ctx: 98304
+    max_tokens: 4000
+    think: false
+    temperature: null
+  nho_1: {model_id: "qwen3.5:4b", num_ctx: 98304, max_tokens: 4000, think: false, temperature: null}
+  nho_2: {model_id: "qwen3.5:2b", num_ctx: 98304, max_tokens: 4000, think: false, temperature: null}
 ```
 
-Tên `stub` luôn có sẵn trong code, không cần khai báo: LLM giả, giá 0.
-
-Chưa có khóa mà muốn diễn tập cả đường đi: viết một file cấu hình tạm, khai báo `main` và `second` chỉ với `protocol: stub`. Hai model đó trả lời như LLM giả (không gọi mạng, giá 0, ngân sách vô hạn) nhưng mang tên `main`, `second`, nên mọi lệnh của E2 chạy được từ đầu tới cuối. Kết quả diễn tập kiểu này không có ý nghĩa gì ngoài việc thử công cụ.
-
-## 11. Sổ chi phí (`ledger.jsonl`)
-
-Một dòng cho **mỗi lần gọi API có trả lời**, kể cả của `stub` (một quyết định có thể gồm nhiều lần gọi; các lần kết nối hỏng rồi thử lại không ghi):
-
-```json
-{"ts": "2026-01-05T08:30:00+00:00", "provider": "main", "model_id": "...", "item": "...",
- "condition": "llm_tools", "rep": 1, "usage": {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0},
- "cost_usd": 0.0}
-```
-
-`usage` được chuẩn hóa về bốn trường trên cho mọi nhà cung cấp, để phần phân tích không phải biết giao thức.
+Tên `stub` (LLM giả) luôn có sẵn trong code, không cần khai báo. Model nào có thêm khóa `stub: true` thì trả lời như LLM giả nhưng vẫn mang tên của nó: dùng khi muốn diễn tập mọi lệnh của E2 thật nhanh.
