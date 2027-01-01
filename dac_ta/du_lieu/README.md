@@ -12,8 +12,9 @@ File SQL của các dự án **không** nằm ở thư mục này mà ở `nguon
 | `thu_ollama.py` | `05_OLLAMA.md` mục 5, 6 | Thử Ollama và model; đo tốc độ |
 | `prompt/policy.txt`, `tool_note.txt`, `extensions_note.txt` | M09, M22 | Prompt nguyên văn. Không sửa, kể cả một dấu cách |
 | `mini_du_an/` | M12, M13 | Ba file migration tự viết, để kiểm tra bộ nạp và bộ sinh |
-| `tai_40_nguon.sh`, `tai_nguon_mo_rong.sh` | | Do `chuan_bi.sh` gọi. Bạn không cần gõ trực tiếp |
 
 Khi chép vào kho mã: `40_nguon.csv`, `nguon_mo_rong.csv`, `cap.csv`, `bo_de_sha256.txt` vào `wgbench/`; `prompt/` vào `harness/wg/prompts/`; `mini_du_an/` vào `harness/tests/fixtures/`. Không để trình soạn thảo đổi dấu xuống dòng của các file này (đặt `* -text` cho chúng trong `.gitattributes`): đổi một byte là sai mã SHA-256.
+
+Cột `kho_github` và `commit` chỉ dùng để ghép tên thư mục và ghi tên tác giả. Không tải gì từ các địa chỉ đó: file đã có sẵn trong `nguon/` và `nguon_mo_rong/`.
 
 Cột của `40_nguon.csv`: `ma_ho` là tên thư mục họ thử; `bang` là bảng mà mục R ghi vào; `ten_doi_tuong` là tên ràng buộc, trigger, hoặc bảng được phát.

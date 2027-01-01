@@ -189,7 +189,7 @@ bash chuan_bi.sh
 source ~/.bashrc
 ```
 
-`chuan_bi.sh` làm ba việc: bổ sung vài file mà giấy phép không cho để sẵn trong kho, kiểm tra từng file, và ghi chỗ để dữ liệu vào máy bạn (biến `WG_NGUON`). Dòng cuối phải là:
+`chuan_bi.sh` làm ba việc: tự bổ sung 8 dự án mà giấy phép không cho để sẵn trong kho (bạn không phải tải gì bằng tay), kiểm tra từng file, và ghi chỗ để dữ liệu vào máy bạn (biến `WG_NGUON`). Dòng cuối phải là:
 
 ```
 40/40 nguon dung
