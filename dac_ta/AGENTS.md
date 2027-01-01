@@ -28,5 +28,5 @@ Bạn đang giúp một nhóm sinh viên viết WindowGuard: hệ thống đo xe
 - Không chạy guard trên `wgbench/families/test`, `cap_trang_thai`, `cung_gia_tri`, `ung_dung`, `ung_dung_ltv`, `agent` khi chưa có file `docs/KHOA_2.json`.
 - Không mở, không tìm kiếm trong `bo_de/ca_thu/bo_2` và `bo_de/ca_thu/bo_3` khi chưa có `docs/KHOA_2.json`, kể cả để "tham khảo định dạng": định dạng có ở M19 mục 5, ví dụ có ở `bo_1`.
 - Khi viết hoặc sửa một guard (`guards.py`, `datarule.py`, `whenrule.py`, `bodyrule.py`, `admission.py`, `dryrun.py`, `llm.py`): không mở, không tìm kiếm trong `nguon/`, `bo_de/` (trừ `ca_thu/bo_1`), `nguon_mo_rong/` và `du_lieu/cap.csv`. Đó là đề thi của guard.
-- Kho `windowguard-data` là **chỉ đọc**: chương trình không ghi, không sửa, không tạo file nào trong đó. Không tải dữ liệu từ nơi nào khác.
+- Kho `windowguard-data` là **chỉ đọc**: chương trình không ghi, không sửa, không tạo file nào trong đó. Không tải dữ liệu từ nơi nào khác; 8 dự án không có sẵn trong kho do `chuan_bi.sh` tải.
 - Các ca thử có câu ghi file và gọi lệnh hệ điều hành: chỉ chạy trên cụm Docker.

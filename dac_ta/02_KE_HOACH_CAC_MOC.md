@@ -73,7 +73,7 @@ GIAI ĐOẠN VIẾT
 
 | Lệnh | Phải thấy |
 |---|---|
-| `bash chuan_bi.sh` (trong `windowguard-data`) | Dòng cuối bắt đầu bằng `XONG` |
+| `bash chuan_bi.sh` (trong `windowguard-data`; lệnh này tải 8 dự án còn thiếu rồi kiểm tra tất cả) | Dòng cuối bắt đầu bằng `XONG` |
 | `python3 ~/windowguard-data/dac_ta/du_lieu/thu_ollama.py --model qwen3.5:2b` | `TAT CA DAT` |
 | `bash scripts/devdb.sh start`, chép dòng `export WG_ADMIN_DSN=...` nó in ra, rồi `pytest tests/test_env.py` | Mọi kiểm thử đạt |
 

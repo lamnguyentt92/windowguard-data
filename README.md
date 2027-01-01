@@ -1,6 +1,8 @@
 # windowguard-data: dữ liệu và hướng dẫn của đề tài WindowGuard
 
-Mọi thứ cần để làm đề tài nằm ở đây, **chỉ ở đây**. Kho dành riêng cho thành viên đề tài.
+Kho này chứa hướng dẫn và dữ liệu của đề tài, dành riêng cho thành viên. Có sẵn 346 trong 354 dự án nguồn; **8 dự án còn lại phải tự tải**, và lệnh `bash chuan_bi.sh` làm việc đó cho bạn.
+
+**Bạn nhận bộ này dưới dạng file zip?** File zip chỉ có hướng dẫn, chưa có dữ liệu. Làm theo mục "Bắt đầu" để lấy dữ liệu.
 
 ## Bắt đầu
 
@@ -31,10 +33,10 @@ Rồi mở **`dac_ta/00_DOC_TRUOC.md`** và làm theo.
 | Thư mục, file | Nội dung |
 |---|---|
 | `dac_ta/` | Bộ hướng dẫn. Bắt đầu từ `dac_ta/00_DOC_TRUOC.md` |
-| `nguon/` | File migration SQL của 40 dự án, để dựng **bộ chính** |
-| `nguon_mo_rong/` | File migration SQL của 314 dự án khác, cho các bộ đề có sẵn |
+| `nguon/` | File migration SQL của 40 dự án, để dựng **bộ chính** (37 có sẵn, 3 tự tải) |
+| `nguon_mo_rong/` | File migration SQL của 314 dự án khác, cho các bộ đề có sẵn (309 có sẵn, 5 tự tải) |
 | `bo_de/` | Các bộ đề có sẵn: câu lệnh và dữ liệu, **chưa có đáp án**. Đáp án do oracle của nhóm đo |
-| `chuan_bi.sh` | Bổ sung file còn thiếu, kiểm tra, ghi chỗ để dữ liệu. Chạy lại bao nhiêu lần cũng được |
+| `chuan_bi.sh` | Tải 8 dự án còn thiếu (danh sách: `dac_ta/00_DOC_TRUOC.md` mục 7), kiểm tra, ghi chỗ để dữ liệu. Chạy lại bao nhiêu lần cũng được |
 | `kiem_tra_nguon.py` | Chỉ kiểm tra: mọi file có đúng từng byte không |
 
 ## Trong `bo_de/` có gì

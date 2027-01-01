@@ -169,13 +169,15 @@ Ngoài ra có loại **đối chứng**, ký hiệu `D` (ràng buộc chỉ ki�
 4. **Chia vai** A, B, C theo `02_KE_HOACH_CAC_MOC.md`.
 5. **Làm mốc 0** rồi mốc 1. Mỗi mốc có danh sách việc để đánh dấu.
 
-## 7. Lấy dữ liệu: chỉ một nơi duy nhất
+## 7. Lấy dữ liệu: một kho chung, cộng 8 dự án tự tải
 
-Mọi dữ liệu của đề tài nằm ở **một** kho:
+Dữ liệu của đề tài nằm ở **một** kho:
 
 **https://github.com/lamnguyentt92/windowguard-data**
 
-Không tìm, không tải dữ liệu từ nơi nào khác. Mọi người trong nhóm phải dùng đúng cùng một bản, sai một file là kết quả lệch nhau.
+Kho có sẵn 346 trong 354 dự án, và toàn bộ bộ đề. **Còn 8 dự án phải tự tải**, vì giấy phép của chúng không cho người khác chép lại để sẵn trong kho. Bạn không phải tải bằng tay: lệnh `bash chuan_bi.sh` dưới đây tải đủ cả 8, đúng phiên bản, đặt đúng thư mục.
+
+Ngoài kho trên và 8 dự án này, không tìm, không tải dữ liệu từ nơi nào khác. Mọi người trong nhóm phải dùng đúng cùng một bản, sai một file là kết quả lệch nhau.
 
 Kho này riêng tư, nên lần đầu cần đăng nhập. Mở Ubuntu (hoặc WSL2), gõ lần lượt:
 
@@ -189,7 +191,7 @@ bash chuan_bi.sh
 source ~/.bashrc
 ```
 
-`chuan_bi.sh` làm ba việc: tự bổ sung 8 dự án mà giấy phép không cho để sẵn trong kho (bạn không phải tải gì bằng tay), kiểm tra từng file, và ghi chỗ để dữ liệu vào máy bạn (biến `WG_NGUON`). Dòng cuối phải là:
+`chuan_bi.sh` làm ba việc: tải 8 dự án còn thiếu, kiểm tra từng file, và ghi chỗ để dữ liệu vào máy bạn (biến `WG_NGUON`). Cuối màn hình phải có đủ bốn dòng này:
 
 ```
 40/40 nguon dung
@@ -201,15 +203,32 @@ XONG: du lieu day du, WG_NGUON da duoc ghi vao ~/.bashrc
 | Thấy | Nghĩa là | Làm gì |
 |---|---|---|
 | `Repository not found` | Chưa được mời, hoặc chưa đăng nhập | Xem lại thư mời; chạy lại `gh auth login` |
-| `CHUA CO` ở vài dòng | Mạng bị ngắt giữa chừng | Chạy lại `bash chuan_bi.sh` |
+| `LOI`, rồi `CHUA CO` ở một trong 8 dự án tự tải | Mạng bị ngắt giữa chừng, hoặc tác giả đã xóa dự án | Chạy lại `bash chuan_bi.sh`. Vẫn lỗi thì gửi dòng đó cho giảng viên |
+| `CHUA CO` ở một dự án khác | Lúc clone bị thiếu file | Xóa thư mục, clone lại |
+| `Day khong phai kho windowguard-data` | Bạn đang gõ lệnh trong thư mục giải nén từ file zip | `cd ~/windowguard-data` rồi gõ lại |
 | `SAI MA SHA-256` | File bị đổi, thường do trình soạn thảo hoặc do Windows đổi dấu xuống dòng | Xóa thư mục, clone lại **trong** Linux/WSL2, không clone vào ổ `C:` |
 
 **Chưa đủ ba dòng thì dừng lại sửa, đừng làm tiếp.**
 
+**8 dự án tự tải** (bảng này chỉ để biết và để đối chiếu khi có lỗi):
+
+| Mã | Dự án trên GitHub | Commit | Số file | Dùng cho bộ |
+|---|---|---|---|---|
+| 12 | `merveealpay/agentguard-starter` | `1620ee72c1` | 7 | Chính |
+| 18 | `liamcrettol/rerolled` | `ceaa521aa9` | 82 | Chính |
+| 35 | `khairyKY/kais-flow` | `00eca11db9` | 91 | Chính |
+| m125 | `ilyaskhan12Q/ZYR0` | `f5b342dcf2` | 80 | Ứng dụng |
+| m150 | `kenithphilip/Anvil` | `931eb14385` | 230 | Cặp trạng thái |
+| m155 | `kingyepz-uopeople/FaidaFleet` | `02c1582f19` | 17 | Ứng dụng |
+| m165 | `Laszlo23/auraos` | `a9a30b4d51` | 115 | Ứng dụng, dữ liệu lập trình viên |
+| m209 | `NnnotAnwar/shiftella-app` | `dfe10fd3ae` | 91 | Cặp trạng thái |
+
+Tải sớm, ngay ngày đầu: tác giả có thể xóa dự án bất cứ lúc nào. Các file này chỉ để trên máy của bạn: không đưa vào kho code của nhóm, không gửi cho người khác.
+
 | Trong kho | Là gì |
 |---|---|
-| `nguon/` | File migration của 40 dự án, để dựng **bộ chính** |
-| `nguon_mo_rong/` | File migration của 314 dự án khác, cho các bộ đề có sẵn |
+| `nguon/` | File migration của 40 dự án, để dựng **bộ chính** (37 có sẵn, 3 tự tải) |
+| `nguon_mo_rong/` | File migration của 314 dự án khác, cho các bộ đề có sẵn (309 có sẵn, 5 tự tải) |
 | `bo_de/` | Năm bộ đề có sẵn (974 mục) và 144 ca thử. **Chưa có đáp án** |
 | `dac_ta/` | Bộ tài liệu này |
 

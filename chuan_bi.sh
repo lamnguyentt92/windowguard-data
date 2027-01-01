@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Chuan bi du lieu: bo sung 8 du an con thieu, kiem tung file, ghi WG_NGUON vao ~/.bashrc.
+# Chuan bi du lieu: tai 8 du an khong co san, kiem tung file, ghi WG_NGUON vao ~/.bashrc.
 # Cach dung (trong thu muc windowguard-data):  bash chuan_bi.sh
 # Chay lai bao nhieu lan cung duoc.
 set -u
@@ -9,9 +9,11 @@ for cmd in git python3; do
 done
 case "$PWD" in /mnt/[a-z]/*) echo "Thu muc nay nam tren o dia cua Windows ($PWD). Hay clone lai vao trong Linux, vi du: cd ~"; exit 1;; esac
 
+[ -d nguon ] && [ -d nguon_mo_rong ] && [ -d bo_de ] || { echo "Day khong phai kho windowguard-data (chua co du lieu). Hay clone kho truoc: xem README.md, muc Bat dau"; exit 1; }
+
 # 346 trong 354 du an da nam san trong kho nay. 8 du an duoi day co giay phep cam chep lai cho nguoi khac,
 # nen lenh nay lay chung tu kho cua tac gia, dung commit da ghim.
-echo "[1/3] Bo sung 8 du an ma giay phep khong cho de san trong kho ..."
+echo "[1/3] Tai 8 du an khong co san trong kho ..."
 export GIT_TERMINAL_PROMPT=0
 while read -r dir repo sha; do
   dest="$dir/$sha"
